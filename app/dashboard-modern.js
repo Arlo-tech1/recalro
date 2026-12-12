@@ -6,6 +6,7 @@
 
   R.page("dashboard", { title: "Dashboard", render(view) {
     const due = R.dueCards(), fresh = R.newCards();
+    const hasSubjects = R.subjects().length > 0, hasCards = R.cards().length > 0;
     const todayMins = R.minutesFor(R.activityOn(R.dayKey()));
     const weeklyMins = R.minutesFor(R.activitySince(R.startOfWeek()));
     const goal = R.state.settings.dailyGoal || 30;
@@ -22,6 +23,8 @@
     }).slice(0, 3);
     const primary = due.length ? ui.link(`Review ${R.plural(due.length, "card")}`, "review", { icon: "play", size: "lg" })
       : fresh.length ? ui.link("Learn new cards", "flashcards", { icon: "play", size: "lg" })
+      : !hasSubjects ? ui.link("Add your first subject", "subjects", { icon: "plus", size: "lg" })
+      : !hasCards ? ui.link("Add flashcards", "flashcards", { icon: "plus", size: "lg" })
       : ui.link("Take a quick practice", "practice", { icon: "zap", size: "lg" });
     const summary = [
       { label: "Study streak", value: R.plural(streak.current, "day"), detail: streak.todayDone ? `Best: ${R.plural(streak.best, "day")}` : streak.current ? "Study today to keep it going" : "Start with one session", route: "quests", glyph: "flame", cls: "is-streak" },
@@ -35,7 +38,7 @@
         <section class="hero-card" aria-labelledby="dashGreeting">
           <div class="hero-main">
             <h1 id="dashGreeting">${esc(R.timeGreeting())}, <span class="dash-name ${R.firstName().length > 16 ? "is-long" : ""}">${esc(R.firstName())}</span></h1>
-            <p>${due.length ? `You have ${R.plural(due.length, "card")} ready for review. A short session will keep you moving.` : "Choose one small step today and keep your learning moving."}</p>
+            <p>${due.length ? `You have ${R.plural(due.length, "card")} ready for review. A short session will keep you moving.` : !hasSubjects ? "Add a subject to set up your learning space and start tracking progress." : !hasCards ? "Add a few flashcards to start reviewing and build your learning history." : "Choose one small step today and keep your learning moving."}</p>
             <div class="hero-actions">${primary}${ui.link("Ask the tutor", "tutor", { tone: "ghost", icon: "sparkles", size: "lg" })}</div>
           </div>
           <div class="hero-goal">
@@ -65,7 +68,7 @@
                 <span class="ci-progress">${ui.progress(mastery, { label: `${subject.name} mastery` })}<span>${mastery}%</span></span>
               </span>${icon("chevron-right", "ci-arrow")}
             </a>`;
-          }).join("") || ui.empty({ icon: "book", title: "Your subjects will appear here", body: "Add a subject to start building your learning space." })}</div>
+          }).join("") || ui.empty({ icon: "book", title: "Your subjects will appear here", body: "Add a subject to start building your learning space.", action: ui.link("Add your first subject", "subjects", { icon: "plus" }) })}</div>
         </section>
 
         <section class="card dash-section dash-plan">
@@ -96,10 +99,12 @@
       </div>`;
 
     const series = R.series(7);
-    R.$("#dashChart", view).innerHTML = R.chart.columns(series.map((day, index) => ({
-      label: R.dayName(day.day).slice(0, 3), value: day.xp, highlight: index === 6,
-      tip: `${R.fmtDate(day.day, { weekday: "long" })}: ${R.fmt(day.xp)} XP`,
-    })), { aria: "XP earned per day, last 7 days", unit: " XP" });
+    R.$("#dashChart", view).innerHTML = series.some((day) => day.xp > 0)
+      ? R.chart.columns(series.map((day, index) => ({
+        label: R.dayName(day.day).slice(0, 3), value: day.xp, highlight: index === 6,
+        tip: `${R.fmtDate(day.day, { weekday: "long" })}: ${R.fmt(day.xp)} XP`,
+      })), { aria: "XP earned per day, last 7 days", unit: " XP" })
+      : ui.empty({ icon: "chart", title: "Your progress appears after a study session", body: "Review cards or answer a practice question to start this chart.", action: ui.link("Start studying", R.subjects().length ? "flashcards" : "subjects", { icon: "play" }) });
     view.addEventListener("click", (event) => {
       const button = event.target.closest("[data-plan]");
       if (!button) return;

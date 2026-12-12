@@ -29,7 +29,7 @@ The OpenAI API key is read only by the server. Never add it to browser JavaScrip
 1. Set `OPENAI_API_KEY` in `.env`.
 2. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. `SUPABASE_ANON_KEY` is also accepted for older projects. Do not use a Supabase secret/service-role key in the browser config.
 3. In Supabase, enable email/password sign-up with email confirmations. Add `http://localhost:8000/**` to the Auth redirect URL allowlist for local development; set the production Site URL and add its exact redirect URL before deploying.
-4. Apply `supabase/migrations/0001_profiles_and_learning_state.sql`, then `supabase/migrations/0002_usernames.sql` in the Supabase SQL Editor.
+4. Apply `supabase/migrations/0001_profiles_and_learning_state.sql`, `0002_usernames.sql`, and `0003_ai_daily_usage.sql` in the Supabase SQL Editor. The AI endpoints require the quota migration before they can run.
 5. Run `npm run dev`.
 
 New sign-ups create a Supabase account. Supabase sends its configured confirmation link to the learner's email; after confirmation, the learner can sign in. The application does not provide a demo or arbitrary-credential sign-in path.
@@ -37,6 +37,8 @@ New sign-ups create a Supabase account. Supabase sends its configured confirmati
 Signed-in learner state is synced to `public.user_app_state`; profile and onboarding data are stored in `public.profiles`. Browser local storage is used as the offline cache. Existing local learner state is not cleared by the launch cleanup.
 
 The AI Tutor and related server endpoints require a valid Supabase access token and a working OpenAI configuration. The OpenAI key must remain server-side. The app loads `supabase-js` v2 from jsDelivr only when Supabase is configured.
+
+The quota migration sets daily per-account defaults of 50 tutor requests, 10 voice sessions, 20 transcriptions and 60 speech requests, resetting at 00:00 UTC. Account deletion also requires the server-only `SUPABASE_SERVICE_ROLE_KEY`; never expose that key in browser code.
 
 Optional model overrides: `OPENAI_TUTOR_MODEL` (default `gpt-4.1-mini`), `OPENAI_TRANSCRIBE_MODEL` (default `gpt-4o-mini-transcribe`) and `OPENAI_TTS_MODEL` (default `gpt-4o-mini-tts`). Uploads are limited to 12 MB. DOCX extraction reads the main document body; complex layout, headers, footers and embedded images may not be preserved.
 

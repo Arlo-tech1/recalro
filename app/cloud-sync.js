@@ -87,5 +87,14 @@
     clearTimeout(timer);
   }
 
-  window.RecalroCloudSync = { activate, deactivate, flush, schedule };
+  async function forget() {
+    clearTimeout(timer);
+    if (writing) await writing.catch(() => false);
+    clearTimeout(timer);
+    activeUserId = null;
+    pending = null;
+    local(() => localStorage.removeItem(OWNER_KEY));
+  }
+
+  window.RecalroCloudSync = { activate, deactivate, flush, forget, schedule };
 })();

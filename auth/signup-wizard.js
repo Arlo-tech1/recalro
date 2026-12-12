@@ -14,29 +14,6 @@
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const TOTAL = 8, REVIEW = 6;
-  const POLICY = {
-    terms: [
-      "Recalro Terms of Service",
-      "Recalro is a learning service. For questions about these terms, contact info@recalro.com.",
-      "You are responsible for keeping your account credentials secure and for activity under your account. Provide accurate account information and use the service only when legally able to agree to these terms. If you are not able to consent under applicable law, get permission from a parent or legal guardian.",
-      "You keep ownership of the notes, files, prompts and other content you add. You give Recalro permission to host, store and process that content only as needed to provide and maintain the service.",
-      "When you use AI features, the text, prompts and files you submit may be sent to OpenAI to generate a response. AI responses can be inaccurate or incomplete; check important information against reliable sources.",
-      "Do not use Recalro unlawfully, infringe another person's rights, attempt to access another account, or disrupt the service. Recalro may limit or suspend access when needed to protect learners or the service.",
-      "The service may change over time and is provided as available. To the extent allowed by applicable law, Recalro is not responsible for indirect losses arising from use of the service. Nothing in these terms limits rights that cannot legally be limited.",
-      "These terms are governed by the laws of Nigeria, subject to any mandatory protections that apply to you. You can contact info@recalro.com with questions or requests about your account.",
-    ].join("\n\n"),
-    privacy: [
-      "Recalro Privacy Policy",
-      "Recalro uses the information described here to provide the learning workspace. For privacy questions or requests, contact info@recalro.com.",
-      "Information may include your name, username, email address, academic and onboarding details, study materials, flashcards, summaries, tutor conversations, and learning activity. The app also stores a local cache in your browser.",
-      "Supabase is used for authentication and to store your profile and synced learning state. When you use AI features, the prompts, text or files you submit are sent through Recalro's server to OpenAI to provide the requested response. Hosting and infrastructure providers may process technical request data needed to operate the service.",
-      "Information is used to create and secure your account, save and sync your learning space, provide requested features, and respond to support or privacy requests. Recalro does not sell personal information.",
-      "Service providers may process information in countries where they operate. Data is retained while needed to provide the service and for legitimate operational or legal needs. You may request access, correction or deletion by emailing info@recalro.com; some data may remain in backups or where retention is required by law.",
-      "Recalro uses reasonable safeguards, but no online service can guarantee absolute security. If you are not able to consent to data processing under applicable law, use Recalro only with permission from a parent or legal guardian.",
-      "This policy may be updated as the service changes. Material updates will be reflected here.",
-    ].join("\n\n"),
-  };
-
   const blank = () => ({
     step: 0, furthest: 0, returnTo: null,
     account: { name: "", username: "", email: "", password: "", confirm: "", terms: false },
@@ -118,7 +95,7 @@
           </div>
         </div>
         <div class="sw-field" data-field="sw-terms">
-          <label class="sw-check"><input type="checkbox" id="sw-terms" data-bind="account.terms" ${S.account.terms ? "checked" : ""} aria-describedby="sw-terms-err"><span>I agree to the <button type="button" class="sw-link" data-legal="terms">Terms of Service</button> and <button type="button" class="sw-link" data-legal="privacy">Privacy Policy</button>.</span></label>
+          <label class="sw-check"><input type="checkbox" id="sw-terms" data-bind="account.terms" ${S.account.terms ? "checked" : ""} aria-describedby="sw-terms-err"><span>I agree to the <a class="sw-link" href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a class="sw-link" href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
           <p class="sw-err" id="sw-terms-err"></p>
         </div>
       </div>
@@ -414,8 +391,7 @@
         <button type="button" class="sw-back" data-back>${icon("arrow-left")}<span>Back</span></button>
         <button type="button" class="sw-next" data-next><span class="sw-spinner" aria-hidden="true"></span><span class="sw-next-label">Continue</span>${icon("arrow-right")}</button>
       </div>
-      <p class="sr-only" aria-live="polite" data-live></p>
-      <dialog class="sw-dialog" aria-labelledby="sw-dialog-title"><h2 id="sw-dialog-title"></h2><p></p><button type="button" class="sw-next" data-close-dialog><span class="sw-next-label">Got it</span></button></dialog>`;
+      <p class="sr-only" aria-live="polite" data-live></p>`;
     viewport = root.querySelector(".sw-viewport"); btnBack = root.querySelector("[data-back]"); btnNext = root.querySelector("[data-next]"); live = root.querySelector("[data-live]");
 
     btnNext.addEventListener("click", next);
@@ -427,7 +403,6 @@
     root.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && e.target.matches("input:not([type=checkbox]):not([type=radio]):not([role=combobox])") && !e.isComposing) { e.preventDefault(); next(); }
     });
-    root.querySelector(".sw-dialog").addEventListener("click", (e) => { if (e.target.matches("dialog, [data-close-dialog], [data-close-dialog] *")) e.currentTarget.close(); });
   }
 
   function show() { render(0); focusStep(true); }
@@ -442,13 +417,6 @@
       return;
     }
     if (t.closest("[data-google]")) { window.R.toast("Google sign-in isn't connected. Use email instead.", { icon: "info" }); return; }
-    const legal = t.closest("[data-legal]");
-    if (legal) {
-      const dlg = root.querySelector(".sw-dialog"), terms = legal.dataset.legal === "terms";
-      dlg.querySelector("h2").textContent = terms ? "Terms of Service" : "Privacy Policy";
-      dlg.querySelector("p").textContent = POLICY[terms ? "terms" : "privacy"];
-      dlg.showModal(); return;
-    }
     const goBtn = t.closest("[data-go]");
     if (goBtn) { go(Number(goBtn.dataset.go), -1); return; }
     const edit = t.closest("[data-edit]");

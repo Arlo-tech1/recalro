@@ -61,8 +61,11 @@
     let index = 0, flipped = false, xp = 0, busy = false;
     const startedAt = Date.now(), results = [];
     if (!queue.length) {
-      const hasCards = R.cards(q.subject).length > 0;
-      view.innerHTML = `<div class="session-done">${ui.empty({ icon: hasCards ? "check-circle" : "cards", title: hasCards ? "Nothing due here" : "No cards in this deck yet", body: hasCards ? `No due or new cards in ${esc(built.label)}. You can cram the deck for extra practice.` : "Create your own flashcards from a subject you are studying.", action: `${hasCards ? ui.link("Cram this deck", `flashcards?${new URLSearchParams({ ...q, cram: 1 })}`, { icon: "refresh" }) : ui.link("Add a subject", "subjects?new=1", { icon: "plus" })} ${ui.link("Back to decks", "flashcards", { tone: "ghost" })}` })}</div>`;
+      const hasCards = R.cards().some((c) => (!q.subject || c.subject === q.subject) && (!q.module || c.module === q.module));
+      const hasSubject = q.module ? !!R.module(q.module) : q.subject ? !!R.subject(q.subject) : R.subjects().length > 0;
+      const emptyTitle = hasCards ? q.mode === "risk" ? "No at-risk cards here" : "Nothing due here" : hasSubject ? "No cards in this deck yet" : "No study decks yet";
+      const emptyBody = hasCards ? q.mode === "risk" ? "No cards in this deck are currently flagged as at risk." : `No due or new cards in ${esc(built.label)}. You can cram the deck for extra practice.` : "Create your own flashcards from a subject you are studying.";
+      view.innerHTML = `<div class="session-done">${ui.empty({ icon: hasCards ? "check-circle" : "cards", title: emptyTitle, body: emptyBody, action: `${hasCards && q.mode !== "risk" ? ui.link("Cram this deck", `flashcards?${new URLSearchParams({ ...q, cram: 1 })}`, { icon: "refresh" }) : hasCards ? ui.link("Review center", "review", { icon: "cards" }) : hasSubject ? ui.link("Open decks to add cards", "flashcards", { icon: "plus" }) : ui.link("Add a subject", "subjects?new=1", { icon: "plus" })} ${ui.link("Back to decks", "flashcards", { tone: "ghost" })}` })}</div>`;
       return;
     }
     // Distraction-free: navigation hides while reviewing (the X ends the session).

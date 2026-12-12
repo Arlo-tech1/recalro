@@ -215,6 +215,27 @@ const RecalroAuth = {
     const onboarding = { ...(profile.onboarding || {}), username:username || null };
     return saveProfile({ ...profile, username:username || null, onboarding });
   },
+  async deleteAccount(password) {
+    const user = authUser();
+    if (!user?.email) throw new Error("Sign in again before deleting your account.");
+    const client = await authClient();
+    const { data, error } = await client.auth.signInWithPassword({ email:user.email, password });
+    if (error || !data?.session?.access_token) throw new Error("We couldn't confirm your password. Your account was not deleted.");
+    supabaseSession = data.session;
+    const response = await fetch("/api/account/delete", {
+      method:"DELETE",
+      headers:{ Authorization:`Bearer ${data.session.access_token}` },
+      cache:"no-store",
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Your account could not be deleted. Please try again.");
+    await window.RecalroCloudSync?.forget();
+    window.R?.resetForCloudUser();
+    await client.auth.signOut({ scope:"local" }).catch(() => {});
+    supabaseSession = null;
+    goLanding();
+    toast("Your account and synced learning data were deleted.", { icon:"check" });
+  },
   ensureProfile,
   saveProfile,
   async signOut() {
@@ -451,15 +472,6 @@ function setFooterGroupState(event) { footerGroups.forEach((group) => { group.op
 setFooterGroupState(footerBreakpoint);
 footerBreakpoint.addEventListener("change", setFooterGroupState);
 footerGroups.forEach((group) => group.querySelector("summary").addEventListener("click", (event) => { if (!footerBreakpoint.matches) event.preventDefault(); }));
-$("#newsletterForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const email = $("#newsletterEmail"), status = $("#newsletterStatus");
-  status.textContent = "";
-  email.setAttribute("aria-invalid", "false");
-  if (!email.checkValidity()) { email.setAttribute("aria-invalid", "true"); status.textContent = "Enter a valid email address."; email.reportValidity(); return; }
-  status.textContent = "Newsletter sign-up is unavailable because no subscription service is connected. Your email has not been sent or saved.";
-});
-
 /* ---------- InteractiveFlashcardPreview (hero): a playable 3-card review ----------
    Question → flip → answer → rating → XP reward → progress → AI tutor feedback.
    Uses a simple history example. Nothing here is saved. */

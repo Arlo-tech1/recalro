@@ -149,8 +149,8 @@
     const range = Number(ctx.query.range || 30);
     const s = R.series(range), list = R.activitySince(s[0].day);
     const xp = R.sum(list, (a) => a.xp), mins = R.minutesFor(list), acc = R.accuracy(list), activeDays = s.filter((d) => d.xp > 0).length;
-    const weekly = range > 31;
-    const cols = weekly ? Array.from({ length: Math.ceil(range / 7) }, (_, i) => { const chunk = s.slice(i * 7, i * 7 + 7); return { label: R.fmtDate(chunk[0].day), value: R.sum(chunk, (d) => d.xp), tip: `Week of ${R.fmtDate(chunk[0].day)}: ${R.fmt(R.sum(chunk, (d) => d.xp))} XP` }; }) : s.map((d, i) => ({ label: range <= 7 ? wk(d.day) : R.fmtDate(d.day, { day: "numeric" }), value: d.xp, highlight: i === s.length - 1, tip: `${R.fmtDate(d.day, { weekday: "short", month: "short", day: "numeric" })}: ${R.fmt(d.xp)} XP · ~${Math.round(d.minutes)} min` }));
+    const weekly = range > 7;
+    const cols = weekly ? Array.from({ length: Math.ceil(range / 7) }, (_, i) => { const chunk = s.slice(i * 7, i * 7 + 7); return { label: R.fmtDate(chunk[0].day), value: R.sum(chunk, (d) => d.xp), tip: `7-day period starting ${R.fmtDate(chunk[0].day)}: ${R.fmt(R.sum(chunk, (d) => d.xp))} XP` }; }) : s.map((d, i) => ({ label: range <= 7 ? wk(d.day) : R.fmtDate(d.day, { day: "numeric" }), value: d.xp, highlight: i === s.length - 1, tip: `${R.fmtDate(d.day, { weekday: "short", month: "short", day: "numeric" })}: ${R.fmt(d.xp)} XP · ~${Math.round(d.minutes)} min` }));
     const types = [["review", "Flashcard reviews"], ["answer", "Practice answers"], ["pastq", "Past questions"], ["explain", "Explanations"], ["summary", "Summaries"], ["vault", "Vault saves"], ["chat", "Tutor questions"]].map(([t, l]) => ({ label: l, n: list.filter((a) => a.t === t).length, mins: R.minutesFor(list.filter((a) => a.t === t)) })).filter((x) => x.n);
     const totalTypeMins = R.sum(types, (t) => t.mins) || 1;
     // Insights from data
@@ -162,6 +162,11 @@
     const subj = R.subjects().map((x) => ({ x, n: list.filter((a) => a.subject === x.id).length })).sort((a, b) => b.n - a.n);
     if (subj[0]?.n) insights.push({ icon: "book", text: `<b>${esc(subj[0].x.name)}</b> got most of your attention (${R.plural(subj[0].n, "activity", "activities")}).${subj.find((x) => !x.n) ? ` ${esc(subj.find((x) => !x.n).x.name)} hasn't been touched in this period.` : ""}` });
     if (R.weakTopics()[0]) insights.push({ icon: "target", text: `Your most error-prone topic is <b>${esc(R.weakTopics()[0].module.name)}</b>. <a href="#/app/weakness">See the weakness detector</a>.` });
+    const studyAction = ui.link(R.subjects().length ? "Open flashcards" : "Add a subject", R.subjects().length ? "flashcards" : "subjects", { icon: R.subjects().length ? "cards" : "plus" });
+    const period = weekly ? "7-day period" : "day";
+    const xpChart = xp ? R.chart.columns(cols, { aria: `XP per ${period}`, unit: " XP", height: 200 }) + R.chart.table([weekly ? "Period starting" : "Day", "XP"], cols.map((c) => [c.tip.split(":")[0].replace("7-day period starting ", ""), R.fmt(c.value)])) : ui.empty({ icon: "chart", title: "No study activity in this range", body: "Your XP trends appear after you review or practise.", action: studyAction });
+    const masteryChart = !R.subjects().length ? ui.empty({ icon: "book", title: "Add a subject to track mastery", action: ui.link("Add a subject", "subjects", { icon: "plus" }) }) : !R.cards().length ? ui.empty({ icon: "cards", title: "Add flashcards to start tracking mastery", action: ui.link("Open flashcards", "flashcards", { icon: "plus" }) }) : R.chart.hbars(R.subjects().map((x) => ({ label: x.name, value: R.subjectMastery(x.id), color: sc(x.id), sub: `${R.fmt(list.filter((a) => a.subject === x.id).length)} activities in range` })));
+    const consistencyChart = list.length ? R.chart.heatmap(range > 30 ? 13 : 8) : ui.empty({ icon: "calendar", title: "Study consistency appears after your first session", action: studyAction });
 
     view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Learning analytics", desc: "Trends from your recorded study activity. Use them to decide where your next session should go.", actions: ui.segmented("range", [["7", "7 days"], ["30", "30 days"], ["90", "90 days"]], String(range)) })}
       <div class="stat-row">
@@ -171,11 +176,11 @@
         ${statTile({ label: "Active days", value: `${activeDays}<small>/${range}</small>`, sub: "Days with study", icon: "calendar" })}
       </div>
       <div class="grid-12">
-        ${ui.card(R.chart.columns(cols, { aria: `XP per ${weekly ? "week" : "day"}`, unit: " XP", height: 200 }) + R.chart.table([weekly ? "Week of" : "Day", "XP"], cols.map((c) => [c.tip.split(":")[0], R.fmt(c.value)])), { title: `XP per ${weekly ? "week" : "day"}`, icon: "chart", cls: "span-8" })}
+        ${ui.card(xpChart, { title: `XP per ${period}`, icon: "chart", cls: "span-8" })}
         ${ui.card(insights.length ? `<ul class="insights">${insights.map((i) => `<li>${icon(i.icon)}<p>${i.text}</p></li>`).join("")}</ul>` : ui.empty({ icon: "bulb", title: "Insights appear as you study", body: "Complete a few reviews or practice questions and Recalro will surface patterns here." }), { title: "Insights", icon: "bulb", cls: "span-4" })}
-        ${ui.card(s.some((d) => d.accuracy != null) ? R.chart.line(s.map((d) => R.fmtDate(d.day)), [{ name: "Accuracy", color: "var(--teal)", values: s.map((d) => d.accuracy) }], { max: 100, unit: "%", aria: "Accuracy trend" }) + R.chart.table(["Day", "Accuracy", "Attempts"], s.filter((d) => d.attempts).map((d) => [R.fmtDate(d.day), R.pct(d.accuracy), d.attempts])) : ui.empty({ icon: "target", title: "No accuracy data in this range" }), { title: "Accuracy trend", icon: "target", cls: "span-6" })}
-        ${ui.card(R.chart.hbars(R.subjects().map((x) => ({ label: x.name, value: R.subjectMastery(x.id), color: sc(x.id), sub: `${R.fmt(list.filter((a) => a.subject === x.id).length)} activities in range` }))), { title: "Subject mastery", icon: "map", cls: "span-6", sub: "Share of each subject's cards you recall reliably" })}
-        ${ui.card(R.chart.heatmap(range > 30 ? 13 : 8), { title: "Study consistency", icon: "calendar", cls: "span-6" })}
+        ${ui.card(s.some((d) => d.accuracy != null) ? R.chart.line(s.map((d) => R.fmtDate(d.day)), [{ name: "Accuracy", color: "var(--teal)", values: s.map((d) => d.accuracy) }], { max: 100, unit: "%", aria: "Accuracy trend" }) + R.chart.table(["Day", "Accuracy", "Attempts"], s.filter((d) => d.attempts).map((d) => [R.fmtDate(d.day), R.pct(d.accuracy), d.attempts])) : ui.empty({ icon: "target", title: "No accuracy data in this range", body: "Practice questions and reviews will add accuracy data." }), { title: "Accuracy trend", icon: "target", cls: "span-6" })}
+        ${ui.card(masteryChart, { title: "Subject mastery", icon: "map", cls: "span-6", sub: "Share of each subject's cards you recall reliably" })}
+        ${ui.card(consistencyChart, { title: "Study consistency", icon: "calendar", cls: "span-6" })}
         ${ui.card(types.length ? R.chart.hbars(types.map((t) => ({ label: t.label, value: (t.mins / totalTypeMins) * 100, sub: `${R.fmt(t.n)} · ~${Math.round(t.mins)} min` }))) : ui.empty({ icon: "clock", title: "No activity in this range" }), { title: "Where your time goes", icon: "clock", cls: "span-6", sub: "Share of estimated study time" })}
       </div>`;
     view.addEventListener("click", (e) => { const seg = e.target.closest("[data-seg='range']"); if (seg) R.go(`analytics?range=${seg.dataset.value}`); });
