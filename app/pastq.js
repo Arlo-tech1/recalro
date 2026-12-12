@@ -167,7 +167,7 @@
   const persist = () => { const s = store(); if (run && !run.finished) s.active = { ...run, similar: null }; else delete s.active; R.save({ localOnly: true }); };
   R.page("pastq", {
     title: "Past Questions",
-    crumb: (ctx) => ({ course: "Course", run: "CBT", result: "Results", continue: "Continue", mistakes: "My Mistakes", performance: "Performance", papers: "PDF Papers" }[ctx.sub[0]] || null),
+    crumb: (ctx) => ({ course: "Course", run: "CBT", result: "Results", continue: "Continue", mistakes: "My Mistakes", performance: "Performance", papers: "PDF Papers", written: "Written practice" }[ctx.sub[0]] || null),
     leave: () => {
       if (R.currentRoute()?.sub[0] !== "run" || !run || run.finished) return true;
       persist();
@@ -182,6 +182,7 @@
       if (sub === "course") return ensure(view, () => course(arg)?.collections || [], () => CourseSetup(view, arg, ctx.query));
       if (sub === "result") { const a = store().attempts.find((x) => x.id === arg); return ensure(view, () => a?.collections || [], () => ExaminationResults(view, arg)); }
       if (sub === "papers") return ensure(view, null, () => Hub(view, "papers", ctx.query));
+      if (sub === "written") return WrittenPaper(view, arg);
       if (sub === "mistakes") return ensure(view, () => [...new Set(mistakes().map((m) => m.collection))], () => Hub(view, "mistakes", ctx.query));
       if (sub === "continue") return ensure(view, () => store().active?.collections || [], () => Hub(view, "continue", ctx.query));
       if (sub === "performance") return ensure(view, null, () => Hub(view, "performance", ctx.query));
@@ -226,7 +227,7 @@
       count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
       list.innerHTML = rows.length ? rows.map((p) => {
         const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
-        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview</a><a class="btn btn-primary btn-sm" href="${esc(p.file)}" download>Download</a></div></li>`;
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><a class="btn btn-ghost btn-sm" href="${esc(p.file)}" download>Download</a></div></li>`;
       }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
     };
     input.addEventListener("input", () => {
@@ -240,6 +241,67 @@
       draw(panel._pqPapers);
     }).catch(() => {
       if (panel.isConnected) { count.textContent = ""; list.innerHTML = `<li class="pq-doc-empty">The PDF library could not load. Check your connection and try again.</li>`; }
+    });
+  }
+
+  /* ---------- Written paper practice ---------- */
+  function WrittenPaper(view, id) {
+    const render = (papers) => {
+      const p = papers.find((x) => x.id === id);
+      if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "pastq/papers") }); return; }
+      const key = `recalro_written_paper_${p.id}`;
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch { saved = {}; }
+      const answers = Array.isArray(saved.answers) && saved.answers.length ? saved.answers : [{ question: 1, response: "" }];
+      const answerRows = () => answers.map((a, i) => `<section class="pq-written-answer-row"><label>Question <input type="number" min="1" max="999" value="${esc(a.question || i + 1)}" data-answer-number aria-label="Question number"></label><textarea rows="5" data-answer-text aria-label="Answer for question ${esc(a.question || i + 1)}" placeholder="Write your answer here">${esc(a.response || "")}</textarea><button type="button" class="link-btn" data-remove-answer ${answers.length < 2 ? "hidden" : ""}>Remove answer</button></section>`).join("");
+      view.innerHTML = `
+        <a class="pq-back" href="#/app/pastq/papers">${icon("arrow-left")}Back to PDF Papers</a>
+        <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><a class="btn btn-soft" href="${esc(p.file)}" target="_blank" rel="noopener">Open PDF separately</a></header>
+        <div class="pq-written-note">${icon("info")}<p>This is a written paper. Read each question in the PDF, enter your response on the answer sheet, then review your work against your course materials. Recalro does not auto-mark these answers.</p></div>
+        <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><iframe src="${esc(p.file)}#view=FitH" title="${esc(p.code)} past paper PDF"></iframe></section>
+          <form class="pq-written-answer" data-written-form><h2>Your answer sheet</h2><p>Add a response for each question you attempt. You can save and return to your answers on this device.</p><div class="pq-written-answers">${answerRows()}</div><button type="button" class="btn btn-soft" data-add-answer>${icon("plus")}Add question response</button><div class="pq-written-actions"><span class="pq-written-state" role="status">${saved.completedAt ? `Completed ${esc(new Date(saved.completedAt).toLocaleDateString())}` : saved.updatedAt ? "Draft saved on this device" : "Draft saves on this device"}</span><button type="submit" class="btn btn-primary">${saved.completedAt ? "Update answer sheet" : "Mark practice complete"}</button></div><small>Your responses stay in this browser and are not included in the automatic score.</small></form></div>`;
+      const form = R.$("[data-written-form]", view), rows = R.$(".pq-written-answers", form), state = R.$(".pq-written-state", form);
+      let saveTimer;
+      const saveDraft = () => {
+        state.textContent = "Saving draft…";
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          saved = { ...saved, answers: R.$$(".pq-written-answer-row", rows).map((row) => ({ question: R.$("[data-answer-number]", row).value, response: R.$("[data-answer-text]", row).value })), updatedAt: new Date().toISOString() };
+          delete saved.completedAt;
+          try { localStorage.setItem(key, JSON.stringify(saved)); state.textContent = "Draft saved on this device"; }
+          catch { state.textContent = "Could not save draft on this device"; }
+        }, 300);
+      };
+      rows.addEventListener("input", saveDraft);
+      rows.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-remove-answer]")) return;
+        const row = event.target.closest(".pq-written-answer-row");
+        if (R.$$(".pq-written-answer-row", rows).length < 2) return;
+        row.remove();
+        R.$$("[data-remove-answer]", rows).forEach((button) => { button.hidden = R.$$(".pq-written-answer-row", rows).length < 2; });
+        saveDraft();
+      });
+      form.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-add-answer]")) return;
+        const n = R.$$(".pq-written-answer-row", rows).length + 1;
+        answers.push({ question: n, response: "" });
+        rows.insertAdjacentHTML("beforeend", `<section class="pq-written-answer-row"><label>Question <input type="number" min="1" max="999" value="${n}" data-answer-number aria-label="Question number"></label><textarea rows="5" data-answer-text aria-label="Answer for question ${n}" placeholder="Write your answer here"></textarea><button type="button" class="link-btn" data-remove-answer>Remove answer</button></section>`);
+        R.$$('[data-remove-answer]', rows).forEach((button) => { button.hidden = false; });
+        saveDraft();
+        R.$("[data-answer-text]", rows.lastElementChild)?.focus();
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearTimeout(saveTimer);
+        saved = { ...saved, answers: R.$$(".pq-written-answer-row", rows).map((row) => ({ question: R.$("[data-answer-number]", row).value, response: R.$("[data-answer-text]", row).value })), updatedAt: new Date().toISOString(), completedAt: new Date().toISOString() };
+        if (!saved.answers.some((a) => a.response.trim())) { delete saved.completedAt; state.textContent = "Write at least one response before completing this paper"; return; }
+        try { localStorage.setItem(key, JSON.stringify(saved)); state.textContent = `Completed ${new Date(saved.completedAt).toLocaleDateString()}`; R.toast("Written practice saved on this device.", { icon: "check-circle" }); }
+        catch { state.textContent = "Could not save this answer sheet on your device"; }
+      });
+    };
+    if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
+    paperLibraryPromise.then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
+      if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "pastq/papers") });
     });
   }
 
