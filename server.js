@@ -82,7 +82,16 @@ async function gemini(pathname, body) {
   if (!key) throw Object.assign(new Error('Gemini is not configured. Add GEMINI_API_KEY to the server environment.'), { status:503 });
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${pathname}`, { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body), signal:AbortSignal.timeout(60000) });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw Object.assign(new Error(response.status === 429 ? 'Gemini is at its usage limit. Please try again later.' : 'Gemini is unavailable. Please try again later.'), { status:response.status === 429 ? 429 : 502 });
+  if (!response.ok) {
+    const providerStatus = /^[A-Z_]+$/.test(data.error?.status || '') ? data.error.status : 'UNKNOWN';
+    console.error(JSON.stringify({ event:'recalro_gemini_error', upstream_status:response.status, provider_status:providerStatus }));
+    let message = 'Gemini is temporarily unavailable. Please try again later.';
+    if (response.status === 429) message = 'Gemini is at its usage limit. Please try again later.';
+    else if (response.status === 404) message = 'The configured Gemini model is unavailable. Please contact support.';
+    else if (response.status === 401 || response.status === 403) message = 'Gemini access is not configured correctly. Please contact support.';
+    else if (response.status === 400) message = 'Gemini could not process this request. Please try a different file or topic.';
+    throw Object.assign(new Error(message), { status:response.status === 429 ? 429 : 502 });
+  }
   return data;
 }
 function extractDocxText(buffer) {
@@ -230,7 +239,7 @@ async function handleRequest(req, res) {
       if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
       if (!await consumeGeminiQuota(req, res, 'tutor')) return;
       const prompt = 'Transcribe this entire past examination paper faithfully into clean, readable plain text. Preserve every question, numbering, answer choice, instruction, formula, and page order. Do not answer questions, summarize, add, or invent anything. Mark illegible text as [unclear] and describe missing diagrams as [diagram: describe from original]. Preserve mathematical notation where possible.';
-      const model = process.env.GEMINI_PAPER_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-2.5-flash-lite';
+      const model = process.env.GEMINI_PAPER_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite';
       const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }, { inlineData:{ mimeType:'application/pdf', data:file.toString('base64') } }] }], generationConfig:{ maxOutputTokens:16384 } });
       const candidate = result.candidates?.[0];
       if (candidate?.finishReason && candidate.finishReason !== 'STOP') return json(res,502,{error:'The transcription could not be completed. Please try a shorter paper.'});
@@ -247,7 +256,7 @@ async function handleRequest(req, res) {
       if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
       if (!await consumeGeminiQuota(req, res, 'tutor')) return;
       const prompt = body.kind === 'cards' ? `Create 8 accurate study flashcards for ${subject} about ${topic}. Return only a JSON array of objects with string properties front and back.` : `Write a clear, accurate study guide for ${subject} about ${topic}. Use headings, explanations and examples. Use plain text.`;
-      const model = process.env.GEMINI_STUDY_MODEL || 'gemini-2.5-flash-lite';
+      const model = process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite';
       const generationConfig = body.kind === 'cards' ? { responseMimeType:'application/json' } : {};
       const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }] }], generationConfig });
       const text = result.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();

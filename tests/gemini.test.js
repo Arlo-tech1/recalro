@@ -12,11 +12,13 @@ const realFetch = global.fetch;
 const requests = [];
 let quotaAllowed = true;
 let paperFinishReason = 'STOP';
+let geminiErrorStatus = 0;
 global.fetch = async (url, options) => {
   requests.push({ url:String(url), options });
   if (String(url).includes('/auth/v1/user')) return Response.json({ id:'learner' });
   if (String(url).includes('/rpc/consume_ai_daily_quota')) return Response.json([{ allowed:quotaAllowed }]);
   if (String(url).includes('/auth_tokens')) return Response.json({ name:'short-lived-token' });
+  if (geminiErrorStatus) return Response.json({ error:{ status:'NOT_FOUND', message:'provider details' } }, { status:geminiErrorStatus });
   if (options?.body && JSON.parse(options.body)?.contents?.[0]?.parts?.some(part => part.inlineData)) return Response.json({ candidates:[{ finishReason:paperFinishReason, content:{ parts:[{ text:'1. Explain the cell.' }] } }] });
   return Response.json({ candidates:[{ content:{ parts:[{ text:'[{"front":"Question?","back":"Answer"}]' }] } }] });
 };
@@ -67,6 +69,7 @@ test('a selected library PDF is sent to Gemini only after validation and quota a
   assert.equal(response.status, 200);
   assert.equal((await response.json()).text, '1. Explain the cell.');
   const request = requests.find(item => item.url.includes('generativelanguage.googleapis.com') && item.options?.body && JSON.parse(item.options.body)?.contents?.[0]?.parts?.some(part => part.inlineData));
+  assert.match(request.url, /models\/gemini-3\.5-flash-lite:generateContent/);
   const pdf = JSON.parse(request.options.body).contents[0].parts[1].inlineData;
   assert.equal(pdf.mimeType, 'application/pdf');
   assert.ok(Buffer.from(pdf.data, 'base64').subarray(0, 1024).includes(Buffer.from('%PDF-')));
@@ -74,6 +77,18 @@ test('a selected library PDF is sent to Gemini only after validation and quota a
   const providerCount = requests.filter(item => item.url.includes('generativelanguage.googleapis.com')).length;
   assert.equal((await post('/api/gemini-paper', { paperId })).status, 429);
   assert.equal(requests.filter(item => item.url.includes('generativelanguage.googleapis.com')).length, providerCount);
+});
+
+test('an unavailable model reports a useful error without exposing provider details', async () => {
+  quotaAllowed = true;
+  geminiErrorStatus = 404;
+  const paperId = require('../data/pastq/paper-library.json').papers[0].id;
+  const response = await post('/api/gemini-paper', { paperId });
+  assert.equal(response.status, 502);
+  const result = await response.json();
+  assert.match(result.error, /configured Gemini model is unavailable/);
+  assert.doesNotMatch(result.error, /provider details/);
+  geminiErrorStatus = 0;
 });
 
 test('a truncated paper transcription is not returned as complete', async () => {
