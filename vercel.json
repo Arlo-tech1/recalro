@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/gemini-paper.js": {
+      "includeFiles": "past-papers/**"
+    }
+  }
+}

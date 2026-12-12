@@ -68,7 +68,23 @@ async function requireSupabaseUser(req, res) {
   if (!response.ok) { json(res, 401, { error:'Your session has expired. Sign in again to continue.' }); return null; }
   return response.json();
 }
+async function consumeGeminiQuota(req, res, feature) {
+  const config = supabaseConfig();
+  const response = await fetch(`${config.url}/rest/v1/rpc/consume_ai_daily_quota`, { method:'POST', headers:{ apikey:config.key, Authorization:req.headers.authorization, 'Content-Type':'application/json' }, body:JSON.stringify({ p_feature:feature }) });
+  if (!response.ok) { json(res, 503, { error:'AI usage limits are unavailable. Please try again later.' }); return false; }
+  const result = await response.json();
+  if (!result?.[0]?.allowed) { json(res, 429, { error:'You have reached your daily AI limit. Please try again tomorrow.' }); return false; }
+  return true;
+}
 async function openai(pathname, options) { const r = await fetch(`https://api.openai.com/v1/${pathname}`, { ...options, headers: { Authorization:`Bearer ${process.env.OPENAI_API_KEY}`, ...(options.headers || {}) } }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error?.message || `OpenAI request failed (${r.status}).`); return data; }
+async function gemini(pathname, body) {
+  const key = process.env.GEMINI_API_KEY?.trim();
+  if (!key) throw Object.assign(new Error('Gemini is not configured. Add GEMINI_API_KEY to the server environment.'), { status:503 });
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${pathname}`, { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body), signal:AbortSignal.timeout(60000) });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(response.status === 429 ? 'Gemini is at its usage limit. Please try again later.' : 'Gemini is unavailable. Please try again later.'), { status:response.status === 429 ? 429 : 502 });
+  return data;
+}
 function extractDocxText(buffer) {
   let cursor = 0;
   while (cursor + 46 < buffer.length) {
@@ -184,6 +200,65 @@ async function handleRequest(req, res) {
       if (institutionCache.size > 150) institutionCache.clear();
       institutionCache.set(key, { items, until:Date.now() + 5*60*1000 });
       return json(res, 200, { items });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/gemini-voice') {
+      if (!await requireSupabaseUser(req, res)) return;
+      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      if (!await consumeGeminiQuota(req, res, 'voice_session')) return;
+      const body = await readBody(req);
+      const model = process.env.GEMINI_LIVE_MODEL || 'gemini-2.5-flash-native-audio-preview-12-2025';
+      const history = selectTutorHistory(body.history, '', { maxMessages:6, maxChars:6600, perMessage:1100, recentCount:6 }).map(m => `${m.role === 'assistant' ? 'Tutor' : 'Learner'}: ${m.content}`).join('\n');
+      const subject = String(body.subject || 'general learning').slice(0,120).replace(/[\r\n]/g,' ');
+      const instruction = `You are Recalro, a helpful academic tutor having a spoken conversation about ${subject}. Be accurate, brief and conversational. Admit uncertainty. Recent conversation:\n${history}`;
+      const setup = { model:`models/${model}`, generationConfig:{ responseModalities:['AUDIO'] }, systemInstruction:{ parts:[{ text:instruction }] }, inputAudioTranscription:{}, outputAudioTranscription:{} };
+      const token = await gemini('auth_tokens', { uses:1, expireTime:new Date(Date.now() + 15*60*1000).toISOString(), newSessionExpireTime:new Date(Date.now() + 60*1000).toISOString(), bidiGenerateContentSetup:setup });
+      if (!token.name) throw new Error('Could not start the Gemini voice session.');
+      return json(res,200,{ token:token.name, model });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/gemini-paper') {
+      if (!await requireSupabaseUser(req, res)) return;
+      const body = await readBody(req);
+      const paperId = String(body.paperId || '');
+      if (!/^[a-f0-9]{64}$/.test(paperId)) return json(res,400,{error:'Select a valid past paper.'});
+      const library = require('./data/pastq/paper-library.json');
+      const paper = library.papers.find(item => item.id === paperId && item.file === `/past-papers/${paperId}.pdf`);
+      if (!paper) return json(res,404,{error:'This past paper is not in the library.'});
+      let file;
+      try { file = await fs.promises.readFile(path.join(__dirname, 'past-papers', `${paperId}.pdf`)); }
+      catch { return json(res,503,{error:'The original paper is temporarily unavailable.'}); }
+      if (!file.subarray(0, 1024).includes(Buffer.from('%PDF-'))) return json(res,422,{error:'This file is not a readable PDF.'});
+      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      if (!await consumeGeminiQuota(req, res, 'tutor')) return;
+      const prompt = 'Transcribe this entire past examination paper faithfully into clean, readable plain text. Preserve every question, numbering, answer choice, instruction, formula, and page order. Do not answer questions, summarize, add, or invent anything. Mark illegible text as [unclear] and describe missing diagrams as [diagram: describe from original]. Preserve mathematical notation where possible.';
+      const model = process.env.GEMINI_PAPER_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-2.5-flash-lite';
+      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }, { inlineData:{ mimeType:'application/pdf', data:file.toString('base64') } }] }], generationConfig:{ maxOutputTokens:16384 } });
+      const candidate = result.candidates?.[0];
+      if (candidate?.finishReason && candidate.finishReason !== 'STOP') return json(res,502,{error:'The transcription could not be completed. Please try a shorter paper.'});
+      const text = candidate?.content?.parts?.map(part => part.text || '').join('').trim();
+      if (!text) return json(res,502,{error:'Gemini returned no transcription. Please try again.'});
+      return json(res,200,{ text });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/gemini-study') {
+      if (!await requireSupabaseUser(req, res)) return;
+      const body = await readBody(req);
+      const topic = String(body.topic || '').trim().slice(0,4000);
+      const subject = String(body.subject || '').trim().slice(0,120);
+      if (!topic || !['cards','pdf'].includes(body.kind)) return json(res,400,{error:'Enter a topic to generate study material.'});
+      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      if (!await consumeGeminiQuota(req, res, 'tutor')) return;
+      const prompt = body.kind === 'cards' ? `Create 8 accurate study flashcards for ${subject} about ${topic}. Return only a JSON array of objects with string properties front and back.` : `Write a clear, accurate study guide for ${subject} about ${topic}. Use headings, explanations and examples. Use plain text.`;
+      const model = process.env.GEMINI_STUDY_MODEL || 'gemini-2.5-flash-lite';
+      const generationConfig = body.kind === 'cards' ? { responseMimeType:'application/json' } : {};
+      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }] }], generationConfig });
+      const text = result.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
+      if (!text) throw new Error('Gemini returned no study material. Please try again.');
+      if (body.kind === 'pdf') return json(res,200,{ text });
+      let cards;
+      try { cards = JSON.parse(text); } catch { throw new Error('Gemini returned an invalid flashcard set. Please try again.'); }
+      if (!Array.isArray(cards)) throw new Error('Gemini returned an invalid flashcard set. Please try again.');
+      cards = cards.filter(card => typeof card.front === 'string' && typeof card.back === 'string' && card.front.trim() && card.back.trim()).slice(0,20).map(card => ({ front:card.front.trim().slice(0,300), back:card.back.trim().slice(0,600) }));
+      if (!cards.length) throw new Error('Gemini returned no usable flashcards. Please try again.');
+      return json(res,200,{ cards });
     }
     if (req.method === 'POST' && url.pathname === '/api/tutor') {
       if (!requireKey(res)) return;

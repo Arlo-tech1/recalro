@@ -239,6 +239,7 @@
     if (!R.subject(subject)) subject = R.subjects()[0]?.id || "";
     let streaming = null, attachment = null, learningMode = "ask", voiceSession = false, voiceConnecting = false, voiceScreen = null;
     let voicePeer = null, voiceChannel = null, voiceStream = null, voiceAudio = null, voiceAudioBlocked = false;
+    let geminiSocket = null, geminiAudio = null, geminiProcessor = null, geminiPlaybackTime = 0, geminiSources = new Set(), geminiUserText = "", geminiAssistantText = "", geminiGeneration = 0;
     let voiceLevelContext = null, voiceLevelAnalyser = null, voiceLevelFrame = 0, voiceMicMuted = false;
     let pendingVoiceUser = null, pendingVoiceAssistantText = "", voiceUsageTotals = emptyVoiceUsage(), voiceUsageSending = false;
     const shell = R.$("#shell");
@@ -622,6 +623,15 @@
       } catch { voiceLevelAnalyser = null; }
     }
     function stopVoiceTransport() {
+      geminiGeneration++;
+      if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText);
+      if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText);
+      geminiUserText = ""; geminiAssistantText = "";
+      if (geminiSocket) { geminiSocket.onclose = null; geminiSocket.close(); geminiSocket = null; }
+      if (geminiProcessor) { geminiProcessor.disconnect(); geminiProcessor = null; }
+      geminiSources.forEach((source) => { try { source.stop(); } catch {} }); geminiSources.clear();
+      if (geminiAudio && geminiAudio.state !== "closed") geminiAudio.close().catch(() => {});
+      geminiAudio = null; geminiPlaybackTime = 0;
       cancelAnimationFrame(voiceLevelFrame); voiceLevelFrame = 0;
       if (voiceLevelContext && voiceLevelContext.state !== "closed") voiceLevelContext.close().catch(() => {});
       voiceLevelContext = null; voiceLevelAnalyser = null;
@@ -632,6 +642,72 @@
       voiceAudioBlocked = false; voiceConnecting = false;
     }
     async function startVoiceMode() {
+      return startGeminiVoiceMode();
+    }
+    async function startGeminiVoiceMode() {
+      if (voiceConnecting) return;
+      stopVoiceTransport();
+      const generation = geminiGeneration;
+      voiceConnecting = true; voiceSession = true; voiceMicMuted = false;
+      voiceScreen.hidden = false; root.classList.add("is-voice"); R.setFocusMode(true);
+      voiceState("connecting", 0, "Connecting securely to your tutor…");
+      try {
+        if (!navigator.mediaDevices?.getUserMedia || !window.WebSocket) throw new Error("Live voice requires a supported browser on HTTPS or localhost.");
+        const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+        if (!voiceSession || generation !== geminiGeneration) { stream.getTracks().forEach(track => track.stop()); return; }
+        voiceStream = stream;
+        const history = (chat?.messages || []).filter(message => ["user", "assistant"].includes(message.role)).slice(-20).map(message => ({ role:message.role, content:String(message.text || message.md || "").slice(0,2000) }));
+        const response = await fetch("/api/gemini-voice", { method:"POST", headers:{ "Content-Type":"application/json", ...(await apiAuthHeaders()) }, body:JSON.stringify({ subject:R.subject(subject)?.name || "general learning", history }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Voice chat could not connect.");
+        if (!voiceSession || generation !== geminiGeneration) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        geminiAudio = new AudioContextClass(); await geminiAudio.resume();
+        geminiSocket = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(data.token)}`);
+        const socket = geminiSocket;
+        socket.onopen = () => socket.send(JSON.stringify({ setup:{ model:`models/${data.model}` } }));
+        socket.onmessage = async (event) => {
+          if (generation !== geminiGeneration) return;
+          let message;
+          try { message = JSON.parse(typeof event.data === "string" ? event.data : await event.data.text()); } catch { return; }
+          if (message.setupComplete) {
+            const input = geminiAudio.createMediaStreamSource(voiceStream);
+            geminiProcessor = geminiAudio.createScriptProcessor(4096, 1, 1);
+            input.connect(geminiProcessor); geminiProcessor.connect(geminiAudio.destination);
+            geminiProcessor.onaudioprocess = (audioEvent) => {
+              if (socket.readyState !== WebSocket.OPEN || voiceMicMuted) return;
+              const inputSamples = audioEvent.inputBuffer.getChannelData(0), ratio = geminiAudio.sampleRate / 16000;
+              const pcm = new Int16Array(Math.floor(inputSamples.length / ratio));
+              for (let i = 0; i < pcm.length; i++) { const sample = Math.max(-1, Math.min(1, inputSamples[Math.floor(i * ratio)])); pcm[i] = sample < 0 ? sample * 32768 : sample * 32767; }
+              const bytes = new Uint8Array(pcm.buffer); let binary = "";
+              for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+              socket.send(JSON.stringify({ realtimeInput:{ audio:{ mimeType:"audio/pcm;rate=16000", data:btoa(binary) } } }));
+            };
+            voiceConnecting = false; voiceState("listening", 0, "Speak naturally. Recalro will answer out loud.");
+          }
+          const content = message.serverContent;
+          if (!content) return;
+          if (content.inputTranscription?.text) geminiUserText += content.inputTranscription.text;
+          if (content.outputTranscription?.text) { if (geminiUserText.trim()) { addVoiceMessage("user", geminiUserText); geminiUserText = ""; } geminiAssistantText += content.outputTranscription.text; voiceState("speaking", .4, geminiAssistantText.slice(-280)); }
+          if (content.interrupted) { geminiSources.forEach(source => { try { source.stop(); } catch {} }); geminiSources.clear(); geminiPlaybackTime = 0; if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiAssistantText = ""; }
+          for (const part of content.modelTurn?.parts || []) {
+            if (!part.inlineData?.data) continue;
+            const binary = atob(part.inlineData.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+            const samples = new Int16Array(bytes.buffer), buffer = geminiAudio.createBuffer(1, samples.length, 24000), channel = buffer.getChannelData(0);
+            for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
+            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(geminiAudio.destination); geminiSources.add(source); source.onended = () => geminiSources.delete(source);
+            geminiPlaybackTime = Math.max(geminiAudio.currentTime, geminiPlaybackTime); source.start(geminiPlaybackTime); geminiPlaybackTime += buffer.duration;
+          }
+          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; voiceState("listening", 0, "Your turn. I'm listening."); }
+        };
+        socket.onerror = () => { if (generation === geminiGeneration) voiceState("error", 0, "The voice connection failed. Tap the microphone to retry."); };
+        socket.onclose = () => { if (generation === geminiGeneration && voiceSession) { voiceConnecting = false; voiceState("error", 0, "Voice session ended. Tap the microphone to reconnect."); } };
+      } catch (error) {
+        if (generation !== geminiGeneration) return;
+        stopVoiceTransport(); voiceSession = true; voiceState("error", 0, error.message || "Voice chat could not connect.");
+      }
+    }
+    async function startOpenAiVoiceMode() {
       if (voiceConnecting || (voiceSession && voicePeer?.connectionState === "connected")) return;
       void flushVoiceUsage();
       stopVoiceTransport(); voiceSession = true; voiceMicMuted = false;
@@ -682,6 +758,13 @@
     }
     async function toggleVoiceCapture() {
       if (!voiceSession) return;
+      if (geminiSocket) {
+        if (voiceScreen.dataset.state === "error") { await startGeminiVoiceMode(); return; }
+        voiceMicMuted = !voiceMicMuted;
+        voiceStream?.getAudioTracks().forEach(track => { track.enabled = !voiceMicMuted; });
+        voiceState(voiceMicMuted ? "muted" : "listening", 0, voiceMicMuted ? "Your microphone is off." : "I'm listening.");
+        return;
+      }
       if (voiceAudioBlocked && voiceAudio) {
         try { await voiceAudio.play(); voiceAudioBlocked = false; voiceState("listening", 0, "Speak naturally. Recalro will answer out loud."); } catch { voiceState("error", 0, "Audio is blocked. Tap again to enable playback."); }
         return;

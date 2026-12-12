@@ -218,6 +218,74 @@
 
   /* ---------- Original past-paper PDFs ---------- */
   let paperLibraryPromise = null;
+  const paperTranscriptions = new Map();
+  const paperDrafts = new Map();
+  function openPaperTranscription(paper) {
+    const userId = window.RecalroAuth?.currentUser?.()?.id;
+    if (!userId) { R.toast("Sign in to use AI transcription.", { icon:"info" }); return; }
+    const draftKey = `recalro-paper-draft:${userId}:${paper.id}`;
+    if (paperTranscriptions.has(draftKey)) { R.toast("This paper is already being processed.", { icon:"info" }); return; }
+    let draft = "";
+    try { draft = paperDrafts.get(draftKey) ?? localStorage.getItem(draftKey) ?? ""; } catch { draft = paperDrafts.get(draftKey) || ""; }
+    const saveDraft = (text) => { paperDrafts.set(draftKey, text); try { localStorage.setItem(draftKey, text); return true; } catch { return false; } };
+    let saving = true;
+    R.dialog({
+      title:"Review AI transcription",
+      size:"lg",
+      body:`<div class="pq-paper-review"><p>Generate one paper, then compare and edit the text before saving. Diagrams and unclear text need checking against the original.</p><a href="${esc(paper.file)}" target="_blank" rel="noopener">Open original PDF</a><p><button type="button" class="btn btn-soft" data-paper-generate>${draft ? "Generate again" : "Generate transcription"}</button></p><p data-paper-status role="status"></p><label for="paper-draft-${esc(paper.id)}">Transcription</label><textarea id="paper-draft-${esc(paper.id)}" data-paper-draft rows="16" placeholder="Your transcription will appear here."></textarea></div>`,
+      actions:[{ label:"Close" }, { label:"Save as PDF", tone:"primary", onClick:(dialog) => {
+        const text = dialog.querySelector('[data-paper-draft]').value.trim();
+        if (!text) { R.toast("Generate or enter a transcription first.", { icon:"info" }); return true; }
+        const printWindow = window.open("", "_blank");
+        if (!printWindow) { R.toast("Allow pop-ups to save the PDF.", { icon:"info" }); return true; }
+        printWindow.document.title = `${paper.code} ${paper.title} - Recalro`;
+        const style = printWindow.document.createElement("style");
+        style.textContent = '@page { margin: 22mm 18mm; } body { font: 12pt/1.55 sans-serif; color: #111; } h1 { font-size: 18pt; } .watermark { position: fixed; top: 45%; left: 15%; transform: rotate(-35deg); color: rgba(0, 80, 75, .15); font: bold 42pt sans-serif; pointer-events: none; } .paper-text { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; }';
+        const watermark = printWindow.document.createElement("div"); watermark.className = "watermark"; watermark.textContent = "recalro.com";
+        const heading = printWindow.document.createElement("h1"); heading.textContent = `${paper.code} — ${paper.title}`;
+        const content = printWindow.document.createElement("div"); content.className = "paper-text"; content.textContent = text;
+        printWindow.document.head.append(style); printWindow.document.body.append(watermark, heading, content);
+        printWindow.focus(); printWindow.print();
+        R.toast("Choose Save as PDF in the print dialog.");
+        return true;
+      } }],
+      onOpen:(dialog) => {
+        const textarea = dialog.querySelector('[data-paper-draft]');
+        const button = dialog.querySelector('[data-paper-generate]');
+        const status = dialog.querySelector('[data-paper-status]');
+        textarea.value = draft;
+        status.textContent = draft ? "Draft saved in this browser. Review it against the original." : "One request processes this paper. Review the result before saving.";
+        textarea.addEventListener('input', () => { saving = saveDraft(textarea.value); status.textContent = saving ? "Draft saved in this browser." : "Could not save the draft in this browser. Keep this window open while you review."; });
+        button.addEventListener('click', async () => {
+          if (paperTranscriptions.has(draftKey)) { status.textContent = "This paper is already being processed."; return; }
+          if (textarea.value.trim() && !await R.confirm({ title:"Generate again?", body:"This uses another AI request and replaces the current draft if it succeeds.", confirmLabel:"Generate again" })) return;
+          const previousText = textarea.value;
+          button.disabled = true; textarea.readOnly = true; status.textContent = "Reading the paper…";
+          const request = (async () => {
+            await window.RecalroAuth?.ready;
+            const token = window.RecalroAuth?.accessToken?.();
+            if (!token) throw new Error("Sign in to use AI transcription.");
+            const response = await fetch('/api/gemini-paper', { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:`Bearer ${token}` }, body:JSON.stringify({ paperId:paper.id }) });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'The paper could not be transcribed.');
+            return data.text;
+          })();
+          paperTranscriptions.set(draftKey, request);
+          try {
+            const text = await request;
+            if ((paperDrafts.get(draftKey) ?? previousText) !== previousText || textarea.value !== previousText) {
+              status.textContent = "Your edits were kept. Generate again if you want to replace them.";
+            } else {
+              textarea.value = text; saving = saveDraft(text);
+              status.textContent = saving ? "Draft saved in this browser. Compare it with the original and edit it before saving." : "Transcription ready. Browser storage is unavailable, so keep this window open while you review.";
+            }
+            button.textContent = "Generate again";
+          } catch (error) { status.textContent = error.message || "The paper could not be transcribed."; }
+          finally { paperTranscriptions.delete(draftKey); button.disabled = false; textarea.readOnly = false; }
+        });
+      }
+    });
+  }
   function PdfPaperLibrary(panel, view, query = {}) {
     panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or session" autocomplete="off"></label><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
     const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
@@ -227,12 +295,17 @@
       count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
       list.innerHTML = rows.length ? rows.map((p) => {
         const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
-        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><a class="btn btn-ghost btn-sm" href="${esc(p.file)}" download>Download</a></div></li>`;
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><a class="btn btn-ghost btn-sm" href="${esc(p.file)}" download>Download</a><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Download AI perfected version</button></div></li>`;
       }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
     };
     input.addEventListener("input", () => {
       const papers = panel._pqPapers;
       if (papers) draw(papers);
+    });
+    list.addEventListener("click", (event) => {
+      const button = event.target.closest('[data-paper-perfect]');
+      const paper = panel._pqPapers?.find(item => item.id === button?.dataset.paperPerfect);
+      if (paper) openPaperTranscription(paper);
     });
     if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
     paperLibraryPromise.then((data) => {

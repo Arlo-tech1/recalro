@@ -32,6 +32,38 @@
   }
   R.addCardDialog = addCardDialog;
 
+  function generateStudyDialog(subject, kind) {
+    R.formDialog({ title: kind === "cards" ? "Generate flashcards" : "Create a study guide PDF", submitLabel: "Generate",
+      fields: [{ name: "topic", label: "Topic or study notes", type: "textarea", required: true, maxLength: 4000, placeholder: "What would you like to study?" }, ...(kind === "cards" ? [{ name: "module", label: "Module", type: "select", options: (subject.modules || []).map((m) => [m.id, m.name]) }] : [])],
+      onSubmit: async (values) => {
+        const printWindow = kind === "pdf" ? window.open("", "_blank") : null;
+        if (kind === "pdf" && !printWindow) { R.toast("Allow pop-ups to create a PDF.", { icon: "info" }); return; }
+        if (printWindow) printWindow.document.body.textContent = "Preparing your study guide…";
+        R.toast("Generating study material…");
+        try {
+          await window.RecalroAuth?.ready;
+          const token = window.RecalroAuth?.accessToken?.();
+          if (!token) throw new Error("Sign in to generate study material.");
+          const response = await fetch("/api/gemini-study", { method:"POST", headers:{ "Content-Type":"application/json", Authorization:`Bearer ${token}` }, body:JSON.stringify({ kind, topic:values.topic, subject:subject.name }) });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Could not generate study material.");
+          if (kind === "cards") {
+            if (!R.subject(subject.id)?.modules?.some(module => module.id === values.module)) throw new Error("The selected module is no longer available.");
+            R.update(state => result.cards.forEach(card => state.customCards.push({ id:"uc-" + R.uid(), subject:subject.id, module:values.module, front:card.front, back:card.back })));
+            R.toast(`${result.cards.length} flashcards added.`); R.refresh();
+          } else {
+            printWindow.document.title = `${subject.name} study guide`;
+            printWindow.document.body.textContent = "";
+            const heading = printWindow.document.createElement("h1"); heading.textContent = subject.name;
+            const content = printWindow.document.createElement("div"); content.style.whiteSpace = "pre-wrap"; content.style.fontFamily = "sans-serif"; content.textContent = result.text;
+            printWindow.document.body.append(heading, content); printWindow.focus(); printWindow.print();
+            R.toast("Choose Save as PDF in the print dialog.");
+          }
+        } catch (error) { if (printWindow) printWindow.close(); R.toast(error.message || "Could not generate study material.", { icon:"info" }); }
+      }
+    });
+  }
+
   /* ======================= SUBJECTS ======================= */
   R.page("subjects", {
     title: "My Subjects",
@@ -97,7 +129,7 @@
         ${mats.length ? `<ul class="materials">${mats.map((f) => `<li><span class="file-ic">${icon(f.text ? "note" : "file")}</span><div><b>${esc(f.name)}</b><small>${(f.size / 1024).toFixed(0)} KB · added ${R.relTime(f.addedAt)}</small></div>
           ${f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Awaiting processing service", "neutral", "clock")}
           <div class="row-actions">${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
-    if (tab === "cards") body = ui.card(`<ul class="card-table">${cards.map((c) => { const st = R.state.cards[c.id]; return `<li><div><b>${esc(c.front)}</b><small>${esc(c.back)}</small></div><span class="ct-meta">${R.module(c.module)?.name ? `<small>${esc(R.module(c.module).name)}</small>` : ""}${st ? ui.pill(R.isDue(c.id) ? "Due" : `Next ${R.inDays(st.due)}`, R.isDue(c.id) ? "teal" : "neutral") : ui.pill("New", "orange")}</span></li>`; }).join("")}</ul>`, { title: `${R.plural(cards.length, "card")}`, icon: "cards", action: ui.btn("Add card", { size: "sm", icon: "plus", attrs: "data-addcard" }) });
+    if (tab === "cards") body = ui.card(`<div class="hero-actions">${ui.btn("Generate flashcards", { tone:"soft", size:"sm", attrs:"data-generate-cards" })}${ui.btn("Create study guide PDF", { tone:"soft", size:"sm", attrs:"data-generate-pdf" })}</div><ul class="card-table">${cards.map((c) => { const st = R.state.cards[c.id]; return `<li><div><b>${esc(c.front)}</b><small>${esc(c.back)}</small></div><span class="ct-meta">${R.module(c.module)?.name ? `<small>${esc(R.module(c.module).name)}</small>` : ""}${st ? ui.pill(R.isDue(c.id) ? "Due" : `Next ${R.inDays(st.due)}`, R.isDue(c.id) ? "teal" : "neutral") : ui.pill("New", "orange")}</span></li>`; }).join("")}</ul>`, { title: `${R.plural(cards.length, "card")}`, icon: "cards", action: ui.btn("Add card", { size: "sm", icon: "plus", attrs: "data-addcard" }) });
 
     view.innerHTML = `<div class="subject-hero" style="--sc:${sc(s.id)}"><div><a class="back-link" href="#/app/subjects">${icon("arrow-left")}All subjects</a><div class="eyebrow">${esc(s.field || "Subject")} ${s.sample ? ui.sample("Sample course") : ""}</div><h1>${esc(s.name)}</h1>
         <div class="hero-stats"><span><b>${R.pct(m)}</b> mastery</span><span><b>${cards.length}</b> cards</span><span><b>${due}</b> due</span><span><b>${(s.modules || []).length}</b> modules</span></div></div>
@@ -106,6 +138,8 @@
 
     view.addEventListener("click", (e) => {
       if (e.target.closest("[data-addcard]")) addCardDialog(s.id);
+      if (e.target.closest("[data-generate-cards]")) generateStudyDialog(s, "cards");
+      if (e.target.closest("[data-generate-pdf]")) generateStudyDialog(s, "pdf");
       if (e.target.closest("[data-addmod]")) R.formDialog({ title: "Add a module", fields: [{ name: "name", label: "Module name", required: true, maxLength: 60 }], submitLabel: "Add module", onSubmit: (v) => { R.update(() => s.modules.push({ id: "m-" + R.uid(), name: v.name.trim() })); R.refresh(); } });
       const del = e.target.closest("[data-delfile]"); if (del) { R.update((st) => (st.materials = st.materials.filter((f) => f.id !== del.dataset.delfile))); R.refresh(); }
       const sum = e.target.closest("[data-summarize]"); if (sum) { const f = R.state.materials.find((x) => x.id === sum.dataset.summarize); sessionStorage.setItem("recalro-summary-source", JSON.stringify({ title: f.name.replace(/\.[^.]+$/, ""), text: f.text, subject: s.id })); R.go("summaries?from=material"); }
