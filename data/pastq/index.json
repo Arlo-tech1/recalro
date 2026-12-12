@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T03:46:42",
+ "generatedAt": "2026-12-12T23:30:39",
  "notice": "Historical EKSU examination questions, transcribed from photographed papers. Answers checked and explanations written by Recalro, not by EKSU. Questions still under academic review are held back. Recalro is not affiliated with or endorsed by Ekiti State University.",
  "scope": "public",
  "institutions": [
@@ -11,6 +11,25 @@
   }
  ],
  "courses": [
+  {
+   "id": "eksu-gst112",
+   "institution": "eksu",
+   "code": "GST 112",
+   "title": "Use of Library and Study Skills",
+   "level": 100,
+   "semester": 2,
+   "faculty": "General Studies",
+   "department": "Directorate of Part-Time Programmes",
+   "collections": [
+    "eksu-gst112-2016-2017",
+    "eksu-gst112-2010-2011"
+   ],
+   "sessions": [
+    "2016/2017",
+    "2010/2011"
+   ],
+   "verifiedCount": 69
+  },
   {
    "id": "eksu-gst116",
    "institution": "eksu",
@@ -47,6 +66,64 @@
   }
  ],
  "collections": [
+  {
+   "id": "eksu-gst112-2010-2011",
+   "course": "eksu-gst112",
+   "institution": "eksu",
+   "code": "GST 112",
+   "title": "Use of Library and Study Skills",
+   "session": "2010/2011",
+   "semester": 2,
+   "level": 100,
+   "faculty": "General Studies",
+   "department": "Directorate of Part-Time Programmes",
+   "programme": "Part-time",
+   "kind": "past",
+   "authentic": true,
+   "verifiedCount": 42,
+   "extractedCount": 50,
+   "expectedQuestions": 50,
+   "heldBack": 8,
+   "paperNote": "Left edge of page 1 is clipped, so question numbers 1–19 are inferred from their order on the page.",
+   "topics": {
+    "Library ICT and automation": 8,
+    "Cataloguing and classification": 15,
+    "Referencing and academic honesty": 4,
+    "Library resources": 7,
+    "Library organisation and services": 7,
+    "Parts of a book": 1
+   },
+   "approval": "public"
+  },
+  {
+   "id": "eksu-gst112-2016-2017",
+   "course": "eksu-gst112",
+   "institution": "eksu",
+   "code": "GST 112",
+   "title": "Use of Library and Study Skills",
+   "session": "2016/2017",
+   "semester": 2,
+   "level": 100,
+   "faculty": "General Studies",
+   "department": "Directorate of General Studies",
+   "programme": null,
+   "kind": "past",
+   "authentic": true,
+   "verifiedCount": 27,
+   "extractedCount": 34,
+   "expectedQuestions": 70,
+   "heldBack": 7,
+   "paperNote": "Partial paper: the answer grid has 70 rows but the scan contains only questions 1–34. Numbers 11–23 are clipped and inferred from order.",
+   "topics": {
+    "Library resources": 9,
+    "Library organisation and services": 4,
+    "Cataloguing and classification": 8,
+    "Parts of a book": 2,
+    "Library ICT and automation": 2,
+    "Referencing and academic honesty": 2
+   },
+   "approval": "public"
+  },
   {
    "id": "eksu-gst116-2016-2017",
    "course": "eksu-gst116",

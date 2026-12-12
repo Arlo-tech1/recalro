@@ -31,7 +31,16 @@ def main():
 def export(OUT, approved, notice, scope):
     print(f"--- {scope} export -> {os.path.relpath(OUT, ROOT)}")
     os.makedirs(OUT, exist_ok=True)
-    for f in glob.glob(os.path.join(OUT, "*.json")): os.remove(f)
+    # Remove only question files owned by the previous generated index. Other
+    # static catalogues (for example paper-library.json) share this directory.
+    previous_index = os.path.join(OUT, "index.json")
+    if os.path.isfile(previous_index):
+        previous = json.load(open(previous_index, encoding="utf-8"))
+        for collection in previous.get("collections", []):
+            collection_id = collection.get("id", "")
+            if re.fullmatch(r"eksu-[a-z0-9-]+", collection_id):
+                old_file = os.path.join(OUT, collection_id + ".json")
+                if os.path.isfile(old_file): os.remove(old_file)
     if not approved: return
 
     papers = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(SRC, "*.json")))]

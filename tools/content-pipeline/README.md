@@ -20,6 +20,8 @@ To publish the course-organized PDF library, run `python3 -I tools/content-pipel
 
 **Published 2026-12-02 at the product owner's request, before publication clearance:** GST 118 2011/12 and GST 116 2016/17 (92 verified questions).
 
+**Published 2026-12-12 at the product owner's request:** GST 112 2010/11 (42 verified) and the surviving portion of GST 112 2016/17 (27 verified). Only verified questions are exported; 15 questions remain held back for review.
+
 > `npm run dev` (plain `server.js`) serves the whole project folder on all network interfaces, including the private folders. Use `npm run pilot` while those folders exist on disk. Hardening `server.js` is a backend change and is listed for review.
 
 ## Pipeline stages
