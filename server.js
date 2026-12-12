@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT || 8000);
 const PUBLIC_DIR = __dirname;
 const MAX_BODY = 16 * 1024 * 1024;
-const MIME_TYPES = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2' };
+const MIME_TYPES = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.pdf':'application/pdf','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2' };
 const institutionCache = new Map();
 const COUNTRY_CODES = { Nigeria:'NG', Ghana:'GH', Kenya:'KE', 'South Africa':'ZA', 'United Kingdom':'GB', 'United States':'US', Canada:'CA', India:'IN' };
 

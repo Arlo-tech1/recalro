@@ -1,6 +1,6 @@
 # Past-question content pipeline and private pilot
 
-This folder holds tooling only. **Academic content never lives in git.** Source documents (`/the-pdf/`, `/Recalro-EKSU-Materials/`) and everything extracted from them (`/private-content/`) are gitignored.
+This folder holds tooling for a local, private question-review pipeline. Source documents (`/the-pdf/`, `/Recalro-EKSU-Materials/`) and review work (`/private-content/`) are gitignored. The product owner has separately requested a public static library of past-paper PDFs; only the exported copies in `/past-papers/` and their metadata catalog are committed.
 
 ## Run the private pilot (local only)
 
@@ -15,6 +15,8 @@ npm run pilot                                          # http://127.0.0.1:8100/
 - returns 403 for `/the-pdf`, `/private-content`, `/Recalro-EKSU-Materials` and `/tools`
 
 Papers approved with `scope: "public"` in `approvals.json` are also exported to `data/pastq/` (committed and deployed). The live site loads only those. On `localhost` the app tries the private pilot first, then `data/pastq/`. Unapproved papers and held-back questions are never exported.
+
+To publish the course-organized PDF library, run `python3 -I tools/content-pipeline/export_paper_library.py`. It writes unique PDF content to `/past-papers/` and the catalog to `data/pastq/paper-library.json`. Exact duplicate files share one copy; separate scans remain. Any source hash with an inventory note flagging personal information is excluded. The Past Questions page shows the files under **PDF Papers** with preview and download links. The original source folder remains ignored.
 
 **Published 2026-12-02 at the product owner's request, before publication clearance:** GST 118 2011/12 and GST 116 2016/17 (92 verified questions).
 

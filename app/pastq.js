@@ -1,7 +1,7 @@
 /* ==========================================================================
    Past Questions (EKSU first) and the CBT workspace.
    Components:
-     PastQuestionsHub (tabs: Courses · Continue · My Mistakes · Performance)
+     PastQuestionsHub (tabs: Courses · PDF Papers · Continue · My Mistakes · Performance)
      CourseLibrary (CourseSearch, CourseFilters, CourseCard) · CourseSetup
      CBTWorkspace (CBTQuestion, AnswerOption, ExaminationProgress,
      ExaminationTimer, FlagQuestion, QuestionNavigator/QuestionPalette,
@@ -167,7 +167,7 @@
   const persist = () => { const s = store(); if (run && !run.finished) s.active = { ...run, similar: null }; else delete s.active; R.save({ localOnly: true }); };
   R.page("pastq", {
     title: "Past Questions",
-    crumb: (ctx) => ({ course: "Course", run: "CBT", result: "Results", continue: "Continue", mistakes: "My Mistakes", performance: "Performance" }[ctx.sub[0]] || null),
+    crumb: (ctx) => ({ course: "Course", run: "CBT", result: "Results", continue: "Continue", mistakes: "My Mistakes", performance: "Performance", papers: "PDF Papers" }[ctx.sub[0]] || null),
     leave: () => {
       if (R.currentRoute()?.sub[0] !== "run" || !run || run.finished) return true;
       persist();
@@ -181,6 +181,7 @@
       if (sub === "setup") { const c = coll(arg); R.go(c ? `pastq/course/${c.course}?session=${encodeURIComponent(c.session)}` : "pastq"); return; }
       if (sub === "course") return ensure(view, () => course(arg)?.collections || [], () => CourseSetup(view, arg, ctx.query));
       if (sub === "result") { const a = store().attempts.find((x) => x.id === arg); return ensure(view, () => a?.collections || [], () => ExaminationResults(view, arg)); }
+      if (sub === "papers") return ensure(view, null, () => Hub(view, "papers", ctx.query));
       if (sub === "mistakes") return ensure(view, () => [...new Set(mistakes().map((m) => m.collection))], () => Hub(view, "mistakes", ctx.query));
       if (sub === "continue") return ensure(view, () => store().active?.collections || [], () => Hub(view, "continue", ctx.query));
       if (sub === "performance") return ensure(view, null, () => Hub(view, "performance", ctx.query));
@@ -197,6 +198,7 @@
     const due = dueMistakes().length, p = performance();
     const tabs = [
       { id: "courses", label: "Courses", icon: "book", route: "pastq" },
+      { id: "papers", label: "PDF Papers", icon: "file", route: "pastq/papers" },
       { id: "continue", label: "Continue", icon: "play", route: "pastq/continue", count: store().active ? 1 : null },
       { id: "mistakes", label: "My Mistakes", icon: "target", route: "pastq/mistakes", count: due || null },
       { id: "performance", label: "Performance", icon: "chart", route: "pastq/performance" },
@@ -210,7 +212,35 @@
       ${ui.tabs(tabs, tab, "Past Questions sections").replace('class="tabs"', 'class="tabs pq-tabs"')}
       <div class="pq-panel"></div>`;
     const panel = R.$(".pq-panel", view);
-    ({ courses: CourseLibrary, continue: ContinuePanel, mistakes: MistakeNotebook, performance: PerformancePanel })[tab](panel, view, query);
+    ({ courses: CourseLibrary, papers: PdfPaperLibrary, continue: ContinuePanel, mistakes: MistakeNotebook, performance: PerformancePanel })[tab](panel, view, query);
+  }
+
+  /* ---------- Original past-paper PDFs ---------- */
+  let paperLibraryPromise = null;
+  function PdfPaperLibrary(panel, view, query = {}) {
+    panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or session" autocomplete="off"></label><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
+    const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
+    const draw = (papers) => {
+      const term = input.value.trim().toLowerCase();
+      const rows = papers.filter((p) => `${p.code} ${p.title} ${p.session || ""} ${p.level || ""}`.toLowerCase().includes(term));
+      count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
+      list.innerHTML = rows.length ? rows.map((p) => {
+        const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview</a><a class="btn btn-primary btn-sm" href="${esc(p.file)}" download>Download</a></div></li>`;
+      }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
+    };
+    input.addEventListener("input", () => {
+      const papers = panel._pqPapers;
+      if (papers) draw(papers);
+    });
+    if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
+    paperLibraryPromise.then((data) => {
+      if (!panel.isConnected) return;
+      panel._pqPapers = data.papers || [];
+      draw(panel._pqPapers);
+    }).catch(() => {
+      if (panel.isConnected) { count.textContent = ""; list.innerHTML = `<li class="pq-doc-empty">The PDF library could not load. Check your connection and try again.</li>`; }
+    });
   }
 
   /* ---------- Courses ---------- */
