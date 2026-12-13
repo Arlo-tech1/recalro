@@ -70,7 +70,28 @@ async function requireSupabaseUser(req, res) {
   if (!response.ok) { json(res, 401, { error:'Your session has expired. Sign in again to continue.' }); return null; }
   return response.json();
 }
+async function aiAdmissionRpc(req,name,id) {
+  const c=supabaseConfig();
+  const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:c.key,Authorization:req.headers.authorization,'Content-Type':'application/json'},body:JSON.stringify({p_request_id:id}),signal:AbortSignal.timeout(4000)});
+  if(!r.ok)throw new Error('AI admission is unavailable');
+  return name==='recalro_ai_release'?null:await r.json();
+}
+async function admitAI(req,res) {
+  const id=crypto.randomUUID();req.aiAdmissionId=id;
+  const deadline=Date.now()+4500;
+  try {
+    do {
+      const result=await aiAdmissionRpc(req,'recalro_ai_admit',id);
+      if(result.state==='active')return true;
+      if(result.state!=='waiting')break;
+      await new Promise(resolve=>setTimeout(resolve,650));
+    }while(Date.now()<deadline);
+    res.setHeader('Retry-After','5');
+    json(res,429,{error:'AI is busy or another request is running. Wait a few seconds and retry.'});return false;
+  }catch{json(res,503,{error:'AI admission is temporarily unavailable. Please retry.'});return false;}
+}
 async function consumeGeminiQuota(req, res, feature) {
+  if(!await admitAI(req,res))return false;
   const config = supabaseConfig();
   const response = await fetch(`${config.url}/rest/v1/rpc/consume_ai_daily_quota`, { method:'POST', headers:{ apikey:config.key, Authorization:req.headers.authorization, 'Content-Type':'application/json' }, body:JSON.stringify({ p_feature:feature }) });
   if (!response.ok) { json(res, 503, { error:'AI usage limits are unavailable. Please try again later.' }); return false; }
@@ -107,29 +128,10 @@ async function gemini(pathname, body, key) {
     else if (response.status === 400) message = 'Gemini could not process this request. Please try a different file or topic.';
     throw Object.assign(new Error(message), { status:response.status === 429 ? 429 : 502 });
   }
+  const usage=data.usageMetadata||{}; if(pathname.includes(':generateContent'))console.info(JSON.stringify({event:'recalro_gemini_usage',model:pathname.split(':')[0],input_tokens:Number(usage.promptTokenCount)||0,output_tokens:Number(usage.candidatesTokenCount)||0,total_tokens:Number(usage.totalTokenCount)||0}));
   return data;
 }
-function extractDocxText(buffer) {
-  let cursor = 0;
-  while (cursor + 46 < buffer.length) {
-    if (buffer.readUInt32LE(cursor) !== 0x02014b50) { cursor++; continue; }
-    const method = buffer.readUInt16LE(cursor + 10);
-    const compressedSize = buffer.readUInt32LE(cursor + 20);
-    const nameLen = buffer.readUInt16LE(cursor + 28), extraLen = buffer.readUInt16LE(cursor + 30), commentLen = buffer.readUInt16LE(cursor + 32);
-    const localOffset = buffer.readUInt32LE(cursor + 42);
-    const name = buffer.subarray(cursor + 46, cursor + 46 + nameLen).toString('utf8');
-    if (name === 'word/document.xml') {
-      const localNameLen = buffer.readUInt16LE(localOffset + 26), localExtraLen = buffer.readUInt16LE(localOffset + 28);
-      const start = localOffset + 30 + localNameLen + localExtraLen;
-      const compressed = buffer.subarray(start, start + compressedSize);
-      const xml = method === 0 ? compressed.toString('utf8') : method === 8 ? zlib.inflateRawSync(compressed).toString('utf8') : '';
-      if (!xml) throw new Error('This DOCX compression format is not supported. Please export it as PDF or TXT.');
-      return xml.replace(/<w:tab\b[^>]*\/>/g,'\t').replace(/<w:br\b[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
-    }
-    cursor += 46 + nameLen + extraLen + commentLen;
-  }
-  throw new Error('Could not read text from this DOCX file. Please export it as PDF or TXT.');
-}
+function extractDocxText(buffer) { return require('./lib/office-text').extractOffice(buffer,'docx'); }
 function dataUrlParts(value) { const m = /^data:([^;]+);base64,([A-Za-z0-9+/=]+)$/.exec(value || ''); if (!m) throw new Error('The attachment could not be read. Please upload it again.'); return { mime:m[1], buffer:Buffer.from(m[2], 'base64') }; }
 const SEARCH_STOPWORDS = new Set('the a an and or of to in on for is are was were be by with as at it this that from what why how when which who does do can could would should about into your you me my we our their there than then so if not no yes explain tell give make help please'.split(' '));
 function searchTerms(text) { return new Set((String(text || '').toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter(word => !SEARCH_STOPWORDS.has(word))); }
@@ -198,7 +200,13 @@ async function handleRequest(req, res) {
     }
     if (req.method === 'GET' && apiPath === '/api/health') {
       const config = supabaseConfig();
-      return json(res, 200, { ok:true, aiConfigured:/^sk-/.test(process.env.OPENAI_API_KEY?.trim() || ''), supabaseConfigured:Boolean(config.url && config.key) });
+      return json(res, 200, { ok:true, aiConfigured:/^sk-/.test(process.env.OPENAI_API_KEY?.trim() || ''), supabaseConfigured:Boolean(config.url && config.key),geminiConfigured:[process.env.GEMINI_API_KEY,process.env.GEMINI_API_KEY_2,process.env.GEMINI_API_KEY_3].filter(k=>Boolean(k?.trim())).length });
+    }
+    if (req.method==='DELETE' && apiPath==='/api/account/delete') {
+      if(!await requireSupabaseUser(req,res))return;
+      const c=supabaseConfig(), response=await fetch(c.url+'/rest/v1/rpc/recalro_ops_student',{method:'POST',headers:{apikey:c.key,Authorization:req.headers.authorization,'Content-Type':'application/json'},body:JSON.stringify({p_action:'ticket',p_data:{category:'privacy',title:'Account deletion request',body:'I request deletion of my Recalro account and synced learning data. Please contact me to verify and complete the request.'}}),signal:AbortSignal.timeout(8000)});
+      if(!response.ok)return json(res,502,{error:'Unable to submit the deletion request. Contact support.'});
+      return json(res,202,{requested:true,message:'Deletion requested; your account has not yet been deleted.'});
     }
     if (req.method === 'GET' && apiPath === '/api/institutions') {
       const q = String(url.searchParams.get('q') || '').trim().replace(/[+\-=!(){}\[\]^"~*?:\\/|<>]/g, ' ').replace(/\s+/g, ' ').slice(0, 80);
@@ -425,7 +433,7 @@ async function handleRequest(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res,405,{error:'Method not allowed.'});
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/') pathname = '/index.html';
-    if (pathname.split('/').some(part => part.startsWith('.')) || pathname === '/supabase' || pathname.startsWith('/supabase/')) return json(res,403,{error:'Forbidden'});
+    if (pathname.split('/').some(part => part.startsWith('.')) || /^\/(supabase|tests|docs|design|tools)(\/|$)/.test(pathname) || /\.zip$/i.test(pathname) || /^\/(server\.js|package(?:-lock)?\.json|vercel\.json)$/.test(pathname)) return json(res,403,{error:'Forbidden'});
     const filePath = path.resolve(PUBLIC_DIR, `.${pathname}`);
     if (!filePath.startsWith(PUBLIC_DIR + path.sep)) return json(res,403,{error:'Forbidden'});
     fs.stat(filePath,(err,stat)=>{
@@ -434,7 +442,7 @@ async function handleRequest(req, res) {
       res.writeHead(200,{'Content-Type':type,'Content-Length':stat.size,'X-Content-Type-Options':'nosniff'});
       if(req.method==='HEAD') return res.end(); fs.createReadStream(filePath).pipe(res);
     });
-  } catch (err) { console.error(err); if (!res.headersSent) json(res,err.status || 500,{error:err.message || 'Unexpected server error.'}); }
+  } catch (err) { console.error(err); if (!res.headersSent) json(res,err.status || 500,{error:err.message || 'Unexpected server error.'}); } finally { if(req.aiAdmissionId)try{await aiAdmissionRpc(req,'recalro_ai_release',req.aiAdmissionId);}catch{} }
 }
 
 module.exports = handleRequest;

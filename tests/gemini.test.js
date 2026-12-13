@@ -18,6 +18,8 @@ let groupUnavailable = false;
 global.fetch = async (url, options) => {
   requests.push({ url:String(url), options });
   if (String(url).includes('/auth/v1/user')) return Response.json({ id:'learner' });
+  if (String(url).includes('/rpc/recalro_ai_admit')) return Response.json({state:'active'});
+  if (String(url).includes('/rpc/recalro_ai_release')) return new Response(null,{status:204});
   if (String(url).includes('/rpc/consume_ai_daily_quota')) return Response.json([{ allowed:quotaAllowed }]);
   if (String(url).includes('/rpc/get_ai_provider_group')) return groupUnavailable ? new Response('', { status:503 }) : Response.json(groupSlot);
   if (String(url).includes('/auth_tokens')) return Response.json({ name:'short-lived-token' });
