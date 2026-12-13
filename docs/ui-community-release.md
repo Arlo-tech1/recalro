@@ -1,0 +1,3 @@
+# Workspace UI and community release
+
+Core study routes are prominent, while Community and Rewards retain their own groups. Invitation-only study circles use current membership checks and owner-only invite management. Shared review counts are self-reported and do not issue XP/gems or competitive ranks. Existing private goals, achievements, challenges and rewards are preserved. Public Journal has three editorial guides with crawlable URLs and metadata. No blog CMS yet: articles are static files. Browser tests use fictional/mocked auth, not real student credentials. Live device and provider checks, actual account deletion, MFA, protected archive delivery, full storage accounting and verified rankings remain outstanding.
