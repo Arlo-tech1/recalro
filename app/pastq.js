@@ -181,7 +181,7 @@
       if (sub === "setup") { const c = coll(arg); R.go(c ? `pastq/course/${c.course}?session=${encodeURIComponent(c.session)}` : "pastq"); return; }
       if (sub === "course") return ensure(view, () => course(arg)?.collections || [], () => CourseSetup(view, arg, ctx.query));
       if (sub === "result") { const a = store().attempts.find((x) => x.id === arg); return ensure(view, () => a?.collections || [], () => ExaminationResults(view, arg)); }
-      if (sub === "papers") return ensure(view, null, () => Hub(view, "papers", ctx.query));
+      if (sub === "papers") { R.go("library" + (Object.keys(ctx.query || {}).length ? "?" + new URLSearchParams(ctx.query).toString() : "")); return; }
       if (sub === "written") return WrittenPaper(view, arg);
       if (sub === "mistakes") return ensure(view, () => [...new Set(mistakes().map((m) => m.collection))], () => Hub(view, "mistakes", ctx.query));
       if (sub === "continue") return ensure(view, () => store().active?.collections || [], () => Hub(view, "continue", ctx.query));
@@ -199,7 +199,7 @@
     const due = dueMistakes().length, p = performance();
     const tabs = [
       { id: "courses", label: "Courses", icon: "book", route: "pastq" },
-      { id: "papers", label: "PDF Papers", icon: "file", route: "pastq/papers" },
+      
       { id: "continue", label: "Continue", icon: "play", route: "pastq/continue", count: store().active ? 1 : null },
       { id: "mistakes", label: "My Mistakes", icon: "target", route: "pastq/mistakes", count: due || null },
       { id: "performance", label: "Performance", icon: "chart", route: "pastq/performance" },
@@ -210,6 +210,7 @@
         <div class="pq-hub-ring">${ui.ring(p.readiness ?? 0, { size: 84, stroke: 8, tone: "orange", label: p.readiness == null ? "—" : `${p.readiness}%`, sub: "ready", aria: p.readiness == null ? "Readiness appears after 20 answers" : `Readiness ${p.readiness}%` })}<small>${p.readiness == null ? `Readiness after ${Math.max(0, 20 - p.attempted)} more answers` : "70% recent accuracy · 30% coverage"}</small></div>
       </header>
       ${pilotNotice()}
+      <p>${ui.link("Browse past-paper PDFs in Library", "library", { tone:"soft", icon:"archive" })}</p>
       ${ui.tabs(tabs, tab, "Past Questions sections").replace('class="tabs"', 'class="tabs pq-tabs"')}
       <div class="pq-panel"></div>`;
     const panel = R.$(".pq-panel", view);
@@ -281,23 +282,38 @@
       }
     });
   }
+  R.page("library", { title:"Library", render(view, ctx) {
+    view.classList.add("view-pastq");
+    view.innerHTML = `${ui.header({ eyebrow:"Resources", title:"Library", desc:"Find past examination papers and your own study materials by course, year and semester.", actions:ui.link("My subjects", "subjects", { icon:"book", tone:"soft" }) })}<div class="pq-panel"></div>`;
+    PdfPaperLibrary(R.$(".pq-panel", view), view, ctx.query);
+  } });
   function PdfPaperLibrary(panel, view, query = {}) {
-    panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or session" autocomplete="off"></label><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
+    panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or year" autocomplete="off"></label><div class="toolbar" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0"><label>Academic session / year <select data-paper-session data-native><option value="">All years</option></select></label><label>Semester <select data-paper-semester data-native><option value="">All semesters</option><option value="1">First semester</option><option value="2">Second semester</option><option value="unknown">Not recorded</option></select></label><label>Level <select data-paper-level data-native><option value="">All levels</option></select></label></div><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
     const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
+    const session = panel.querySelector("[data-paper-session]"), semester = panel.querySelector("[data-paper-semester]"), level = panel.querySelector("[data-paper-level]");
     const draw = (papers) => {
       const term = input.value.trim().toLowerCase();
-      const rows = papers.filter((p) => `${p.code} ${p.title} ${p.session || ""} ${p.level || ""}`.toLowerCase().includes(term));
+      const rows = papers.filter(p => `${p.code} ${p.title} ${p.session || ""} ${p.level || ""} ${p.semester === 1 ? "first semester" : p.semester === 2 ? "second semester" : ""}`.toLowerCase().includes(term) && (!session.value || (p.session || "unknown") === session.value) && (!semester.value || String(p.semester || "unknown") === semester.value) && (!level.value || String(p.level || "unknown") === level.value));
       count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
       list.innerHTML = rows.length ? rows.map((p) => {
         const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
-        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><button type="button" class="btn btn-ghost btn-sm" data-paper-download="${esc(p.id)}">Download</button><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Download AI perfected version</button></div></li>`;
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><button type="button" class="btn btn-soft btn-sm" data-paper-preview="${esc(p.id)}">Preview PDF</button><button type="button" class="btn btn-ghost btn-sm" data-paper-download="${esc(p.id)}">Download</button><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Download AI perfected version</button></div></li>`;
       }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
     };
     input.addEventListener("input", () => {
       const papers = panel._pqPapers;
       if (papers) draw(papers);
     });
+    [session, semester, level].forEach(select => select.addEventListener("change", () => { if (panel._pqPapers) draw(panel._pqPapers); }));
     list.addEventListener("click", async (event) => {
+      const preview = event.target.closest("[data-paper-preview]");
+      if (preview) {
+        const paper = panel._pqPapers?.find(item => item.id === preview.dataset.paperPreview);
+        if (!paper || preview.disabled) return;
+        preview.disabled = true;
+        try { await R.previewBrandedPaper(paper); } catch (error) { R.toast(error.message || "Could not preview PDF.", { icon:"info" }); } finally { preview.disabled = false; }
+        return;
+      }
       const download = event.target.closest('[data-paper-download]');
       if (download) {
         const paper = panel._pqPapers?.find(item => item.id === download.dataset.paperDownload);
@@ -316,6 +332,12 @@
     paperLibraryPromise.then((data) => {
       if (!panel.isConnected) return;
       panel._pqPapers = data.papers || [];
+      const populate = (select, values) => values.forEach(value => { const option = document.createElement("option"); option.value = value; option.textContent = value === "unknown" ? "Not recorded" : value; select.append(option); });
+      populate(session, [...new Set(panel._pqPapers.map(p => p.session || "unknown"))].sort((a,b) => a === "unknown" ? 1 : b === "unknown" ? -1 : b.localeCompare(a)));
+      populate(level, [...new Set(panel._pqPapers.map(p => String(p.level || "unknown")))].sort());
+      if ([...session.options].some(o => o.value === query.session)) session.value = query.session;
+      if ([...semester.options].some(o => o.value === query.semester)) semester.value = query.semester;
+      if ([...level.options].some(o => o.value === query.level)) level.value = query.level;
       draw(panel._pqPapers);
     }).catch(() => {
       if (panel.isConnected) { count.textContent = ""; list.innerHTML = `<li class="pq-doc-empty">The PDF library could not load. Check your connection and try again.</li>`; }
@@ -326,14 +348,14 @@
   function WrittenPaper(view, id) {
     const render = (papers) => {
       const p = papers.find((x) => x.id === id);
-      if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "pastq/papers") }); return; }
+      if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "library") }); return; }
       const key = `recalro_written_paper_${p.id}`;
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch { saved = {}; }
       const answers = Array.isArray(saved.answers) && saved.answers.length ? saved.answers : [{ question: 1, response: "" }];
       const answerRows = () => answers.map((a, i) => `<section class="pq-written-answer-row"><label>Question <input type="number" min="1" max="999" value="${esc(a.question || i + 1)}" data-answer-number aria-label="Question number"></label><textarea rows="5" data-answer-text aria-label="Answer for question ${esc(a.question || i + 1)}" placeholder="Write your answer here">${esc(a.response || "")}</textarea><button type="button" class="link-btn" data-remove-answer ${answers.length < 2 ? "hidden" : ""}>Remove answer</button></section>`).join("");
       view.innerHTML = `
-        <a class="pq-back" href="#/app/pastq/papers">${icon("arrow-left")}Back to PDF Papers</a>
+        <a class="pq-back" href="#/app/library">${icon("arrow-left")}Back to PDF Papers</a>
         <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><a class="btn btn-soft" href="${esc(p.file)}" target="_blank" rel="noopener">Open PDF separately</a></header>
         <div class="pq-written-note">${icon("info")}<p>This is a written paper. Read each question in the PDF, enter your response on the answer sheet, then review your work against your course materials. Recalro does not auto-mark these answers.</p></div>
         <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><iframe src="${esc(p.file)}#view=FitH" title="${esc(p.code)} past paper PDF"></iframe></section>
@@ -379,7 +401,7 @@
     };
     if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
     paperLibraryPromise.then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
-      if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "pastq/papers") });
+      if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "library") });
     });
   }
 

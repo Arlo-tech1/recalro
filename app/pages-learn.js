@@ -109,7 +109,7 @@
       if (filter === "new") list = list.filter((s) => !R.lastStudied(s.id));
       if (filter === "mine") list = list.filter((s) => !s.sample);
       if (q) list = list.filter((s) => `${s.name} ${s.field} ${(s.modules || []).map((m) => m.name).join(" ")}`.toLowerCase().includes(q));
-      view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "My subjects", desc: "Your courses, modules and study materials in one place.", actions: ui.btn("Browse EKSU courses", { tone:"soft", icon:"book", attrs:"data-eksu-courses" }) + ui.btn("Add subject", { icon: "plus", attrs: "data-add" }) })}
+      view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "My subjects", desc: "Your courses, modules and study materials in one place. Find downloadable past papers in Library.", actions: ui.link("Library", "library", { tone:"soft", icon:"archive" }) + ui.btn("Browse EKSU courses", { tone:"soft", icon:"book", attrs:"data-eksu-courses" }) + ui.btn("Add subject", { icon: "plus", attrs: "data-add" }) })}
         <div class="toolbar"><label class="search">${icon("search")}<input type="search" id="subjSearch" placeholder="Search subjects and modules" value="${esc(ctx.query.q || "")}" aria-label="Search subjects"></label>${ui.segmented("sfilter", [["all", "All"], ["progress", "In progress"], ["new", "Not started"], ["mine", "My subjects"]], filter)}</div>
         ${list.length ? `<div class="subject-grid">${list.map((s) => {
           const m = R.subjectMastery(s.id), due = R.dueCards(s.id).length, n = R.cards(s.id).length, last = R.lastStudied(s.id), mats = R.state.materials.filter((x) => x.subject === s.id).length;

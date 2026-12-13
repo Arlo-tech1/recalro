@@ -16,6 +16,7 @@
     { id: "overview", label: "Overview", icon: "home", items: [{ route: "dashboard", label: "Dashboard", icon: "home", keywords: "home overview command centre" }] },
     { id: "learning", label: "Learning", icon: "book", items: [
       { route: "subjects", label: "Subjects", icon: "book", keywords: "courses materials upload documents" },
+      { route: "library", label: "Library", icon: "archive", keywords: "PDF notes documents past papers downloads semester session year" },
       { route: "roadmap", label: "Learning Roadmap", icon: "map", keywords: "path modules milestones journey" },
       { route: "planner", label: "Study Planner", icon: "calendar", keywords: "schedule calendar deadlines tasks" },
       { route: "vault", label: "Knowledge Vault", icon: "archive", keywords: "formulas definitions laws dates notes library" } ] },
@@ -49,7 +50,7 @@
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.
   const TABS = [
     { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard"] },
-    { id: "learn", label: "Learn", icon: "book", route: "subjects", covers: ["subjects", "roadmap", "planner", "vault"] },
+    { id: "library", label: "Library", icon: "archive", route: "library", covers: ["library"] },
     { id: "practice", label: "Practice", icon: "cards", route: "review", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
     { id: "tutor", label: "AI Tutor", icon: "sparkles", route: "tutor", covers: ["tutor", "summaries"] },
   ];
@@ -486,7 +487,7 @@
     const all = R.commands();
     let results = [], active = 0;
     R.dialog({ cls: "cmd-dialog", labelled: false,
-      body: `<div class="cmd-input">${icon("search")}<input type="text" placeholder="Search pages, actions, subjects and vault…" aria-label="Search Recalro" role="combobox" aria-expanded="true" aria-controls="cmdList" autocomplete="off"><kbd>Esc</kbd></div><ul class="cmd-list" id="cmdList" role="listbox"></ul>`,
+      body: `<div class="cmd-input">${icon("search")}<input type="text" placeholder="Search pages, actions, subjects and library…" aria-label="Search Recalro" role="combobox" aria-expanded="true" aria-controls="cmdList" autocomplete="off"><kbd>Esc</kbd></div><ul class="cmd-list" id="cmdList" role="listbox"></ul>`,
       onOpen: (d, close) => {
         const input = d.querySelector("input"), list = d.querySelector("#cmdList");
         const draw = () => {
