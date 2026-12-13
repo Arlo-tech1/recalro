@@ -240,7 +240,7 @@
         const button = dialog.querySelector('.r-dialog-actions .btn-primary');
         if (button?.disabled) return true;
         if (button) { button.disabled = true; button.textContent = 'Preparing…'; }
-        try { await R.downloadExamPdf({ title:`${paper.code} — ${paper.title}`, text }); R.toast('Your PDF has been downloaded.'); }
+        try { await R.downloadExamPdf({ title:[paper.code,paper.title,paper.session,paper.semester===1?"First semester":paper.semester===2?"Second semester":""].filter(Boolean).join(" — "), text }); R.toast('Your PDF has been downloaded.'); }
         catch (error) { R.toast(error.message || 'The PDF could not be prepared. Please try again.', { icon:'info' }); }
         finally { if (button) { button.disabled = false; button.textContent = 'Download PDF'; } }
         return true;

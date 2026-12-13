@@ -236,6 +236,7 @@
       R.dialog({title:"Review extracted text",size:"lg",body:'<p>Check the extracted academic content. Images and complex formatting may not be reproduced. Keep your original document.</p><textarea data-review-text rows="14" style="width:100%" aria-label="Extracted text"></textarea>',actions:[{label:"Cancel",onClick:()=>finish(null)},{label:"Use reviewed text",tone:"primary",onClick:dialog=>finish(dialog.querySelector("[data-review-text]").value)}],onOpen:dialog=>{dialog.querySelector("[data-review-text]").value=text;},onClose:()=>finish(null)});
     });
   }
+  window.R.reviewAcademicText=reviewText;
   window.R.prepareMaterialPdf = async (file,subject,options={}) => {
     const {owner,db,bucket}=await cloudContext();
     if (!file.size || file.size>MAX) throw new Error("Choose a nonempty file under 25 MB.");

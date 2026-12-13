@@ -73,9 +73,7 @@
     R.formDialog({ title: kind === "cards" ? "Generate flashcards" : "Create a study guide PDF", submitLabel: "Generate",
       fields: [{ name: "topic", label: "Topic or study notes", type: "textarea", required: true, maxLength: 4000, placeholder: "What would you like to study?" }, ...(kind === "cards" ? [{ name: "module", label: "Module", type: "select", options: (subject.modules || []).map((m) => [m.id, m.name]) }] : [])],
       onSubmit: async (values) => {
-        const printWindow = kind === "pdf" ? window.open("", "_blank") : null;
-        if (kind === "pdf" && !printWindow) { R.toast("Allow pop-ups to create a PDF.", { icon: "info" }); return; }
-        if (printWindow) printWindow.document.body.textContent = "Preparing your study guide…";
+        const printWindow = null;
         R.toast("Generating study material…");
         try {
           await window.RecalroAuth?.ready;
@@ -89,8 +87,13 @@
             R.update(state => result.cards.forEach(card => state.customCards.push({ id:"uc-" + R.uid(), subject:subject.id, module:values.module, front:card.front, back:card.back })));
             R.toast(`${result.cards.length} flashcards added.`); R.refresh();
           } else {
-            await R.printBrandedDocument(printWindow, { title:`${subject.name} study guide`, text:result.text });
-            R.toast("Choose Save as PDF in the print dialog.");
+            const reviewed=await R.reviewAcademicText(result.text);
+            if(!reviewed?.trim())return;
+            const file=new File([reviewed],`${subject.courseCode||subject.name} study guide.txt`,{type:"text/plain"});
+            const rec=await R.prepareMaterialPdf(file,subject);
+            R.update(st=>{st.materials=st.materials.filter(x=>x.id!==rec.id);st.materials.push(rec);});
+            await R.downloadMaterialPdf(rec);
+            R.toast("Study guide saved in Library.");
           }
         } catch (error) { if (printWindow) printWindow.close(); R.toast(error.message || "Could not generate study material.", { icon:"info" }); }
       }
