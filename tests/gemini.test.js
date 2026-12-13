@@ -11,6 +11,7 @@ process.env.GEMINI_API_KEY = 'test-key';
 const realFetch = global.fetch;
 const requests = [];
 let quotaAllowed = true;
+let admissionState = 'active';
 let paperFinishReason = 'STOP';
 let geminiErrorStatus = 0;
 let groupSlot = 1;
@@ -18,7 +19,7 @@ let groupUnavailable = false;
 global.fetch = async (url, options) => {
   requests.push({ url:String(url), options });
   if (String(url).includes('/auth/v1/user')) return Response.json({ id:'learner' });
-  if (String(url).includes('/rpc/recalro_ai_admit')) return Response.json({state:'active'});
+  if (String(url).includes('/rpc/recalro_ai_admit')) return Response.json({state:admissionState});
   if (String(url).includes('/rpc/recalro_ai_release')) return new Response(null,{status:204});
   if (String(url).includes('/rpc/consume_ai_daily_quota')) return Response.json([{ allowed:quotaAllowed }]);
   if (String(url).includes('/rpc/get_ai_provider_group')) return groupUnavailable ? new Response('', { status:503 }) : Response.json(groupSlot);
@@ -159,3 +160,5 @@ test('assigned groups use the same connection across tutor, study and voice', as
     groupUnavailable = false;
   }
 });
+
+test('duplicate AI admission stops the request before provider work', async()=>{quotaAllowed=true;admissionState='duplicate';const before=requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length;try{const response=await post('/api/gemini-study',{kind:'cards',topic:'test'});assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'5');assert.equal(requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length,before);}finally{admissionState='active';}});

@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('cloud writes use conditional revision and preserve conflict recovery',()=>{const s=read('app/cloud-sync.js');assert.match(s,/\.eq\("updated_at",revision\)/);assert.doesNotMatch(s,/\.upsert\(/);assert.match(s,/backupKey/);assert.match(s,/saveConflict/);});
+test('archive corrections and written drafts preserve ownership',()=>{const s=read('app/pastq.js');assert.match(s,/archiveWithCorrections/);assert.match(s,/recalro_written_paper_\$\{owner\}_\$\{p.id\}/);assert.match(s,/R\.brandedPaperBlob/);assert.equal(JSON.parse(read('data/eksu/courses.json')).courses['Named courses'].length,492);});
+test('account deletion endpoint is a request, not a false success',()=>{assert.match(read('server.js'),/json\(res,202,\{requested:true/);assert.match(read('privacy.html'),/does not immediately delete/);assert.doesNotMatch(read('app.js'),/synced learning data were deleted/);});
+test('admission release is in the request finally block',()=>{assert.match(read('server.js'),/finally \{ if\(req\.aiAdmissionId\)/);assert.match(read('server.js'),/await admitAI\(req,res\)/);});
+test('SEO files exist and admin is excluded',()=>{assert.match(read('robots.txt'),/Disallow: \/admin.html/);assert.doesNotMatch(read('sitemap.xml'),/admin/);assert.match(read('index.html'),/rel="canonical"/);});

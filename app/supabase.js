@@ -9,7 +9,7 @@
     if (window.supabase?.createClient) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js";
       script.async = true;
       script.onload = () => window.supabase?.createClient ? resolve() : reject(new Error("Supabase JavaScript did not load."));
       script.onerror = () => reject(new Error("Could not load Supabase. Check your internet connection and try again."));
