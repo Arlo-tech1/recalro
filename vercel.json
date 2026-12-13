@@ -3,5 +3,11 @@
     "api/gemini-paper.js": {
       "includeFiles": "past-papers/**"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/api/library-extract",
+      "destination": "/api/gemini-study"
+    }
+  ]
 }
