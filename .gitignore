@@ -8,3 +8,5 @@ node_modules/
 /Recalro-EKSU-Materials/
 .DS_Store
 /private-content/
+
+/public/

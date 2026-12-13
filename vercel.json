@@ -89,5 +89,7 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node tools/build-public.js",
+  "outputDirectory": "public"
 }
