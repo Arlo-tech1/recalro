@@ -158,8 +158,8 @@
             <a href="#/app/tutor?subject=${s.id}" class="action-tile">${icon("sparkles")}<b>Ask the tutor</b><small>Subject context</small></a>
             <a href="#/app/readiness?subject=${s.id}" class="action-tile">${icon("gauge")}<b>Readiness</b><small>${R.pct(R.readiness(s.id).score)} estimated</small></a>
             <a href="#/app/roadmap?subject=${s.id}" class="action-tile">${icon("map")}<b>Roadmap</b><small>See your path</small></a></div>`, { title: "Study this subject", icon: "zap", cls: "span-4" })}</div>`;
-    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, images, TXT or Markdown (up to 25 MB)</small></label>
-        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved to your private cloud Library. Keep the original file; Recalro stores only the branded copy. Export Word or PowerPoint documents to PDF first.</span></p>
+    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, images, TXT, Markdown, DOCX and PPTX</small></label>
+        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved to your private cloud Library. Keep the original file; Recalro stores only the branded copy. Standard files: 25 MB; Office extraction and AI transcription: 3 MB. Office extraction is text-only; export to PDF to retain diagrams and layout.</span></p><label><input type="checkbox" data-material-ocr> AI transcription for PDF or image uploads (uses AI quota; review text before saving)</label>
         ${mats.length ? `<ul class="materials">${mats.map((f) => `<li><span class="file-ic">${icon(f.text ? "note" : "file")}</span><div><b>${esc(f.name)}</b><small>${(f.size / 1024).toFixed(0)} KB · added ${R.relTime(f.addedAt)}</small></div>
           ${f.branded ? ui.pill("Branded PDF", "teal", "check") : f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Re-upload to process", "neutral", "clock")}
           <div class="row-actions">${f.branded ? ui.btn("Download PDF", {tone:"soft",size:"sm",attrs:`data-material-download="${esc(f.id)}"`}) : ""}${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
@@ -189,7 +189,7 @@
           for(const file of files){
             try{
               R.toast("Preparing "+file.name+"…",{icon:"upload"});
-              const rec=await R.prepareMaterialPdf(file,s);
+              const rec=await R.prepareMaterialPdf(file,s,{ocr:!!view.querySelector("[data-material-ocr]")?.checked});
               R.update(st=>{st.materials=st.materials.filter(x=>x.id!==rec.id);st.materials.push(rec);});
               R.toast(file.name+" is ready in your private Library.");
             }catch(error){R.toast(file.name+": "+error.message,{icon:"info"});}

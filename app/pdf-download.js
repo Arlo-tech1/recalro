@@ -85,8 +85,8 @@
     window.R.save({localOnly:true});
     return all.length;
   };
-  async function lookup(db,owner,subject,hash){
-    const {data,error}=await db.from(TABLE).select("*").eq("user_id",owner).eq("subject_id",subject).eq("source_sha256",hash).eq("template_version",VERSION).maybeSingle();
+  async function lookup(db,owner,subject,hash,version=VERSION){
+    const {data,error}=await db.from(TABLE).select("*").eq("user_id",owner).eq("subject_id",subject).eq("source_sha256",hash).eq("template_version",version).maybeSingle();
     if(error)throw error;
     return data;
   }
@@ -99,19 +99,79 @@
     if(result.error)throw result.error;
     return rowMaterial(result.data);
   }
-  window.R.prepareMaterialPdf = async (file,subject) => {
+  let cataloguePromise;
+  function catalogue(){
+    if(!cataloguePromise)cataloguePromise=fetch("/data/eksu/catalogue.json").then(r=>{if(!r.ok)throw new Error("Catalogue unavailable");return r.json();}).then(d=>d.courses?.["Named courses"]||[]).catch(()=>{cataloguePromise=null;return [];});
+    return cataloguePromise;
+  }
+  const normalizeCode=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  async function detectCourse(file,subject,text){
+    const corpus=(file.name+" "+String(text||"").slice(0,12000)).toUpperCase();
+    const codes=new Set([...corpus.matchAll(/(?:^|[^A-Z0-9])([A-Z]{2,6})[\s_-]*(\d{3,4})(?![A-Z0-9])/g)].map(m=>m[1]+m[2]));
+    const entries=await catalogue(), matches=entries.filter(r=>codes.has(normalizeCode(r["Course code"])));
+    const keys=[...new Set(matches.map(r=>normalizeCode(r["Course code"])))];
+    const selected=normalizeCode(subject.courseCode);
+    const chosen=keys.length===1?matches.filter(r=>normalizeCode(r["Course code"])===keys[0]):matches.filter(r=>normalizeCode(r["Course code"])===selected);
+    const titles=[...new Set(chosen.map(r=>r["Course title"]).filter(Boolean))];
+    const semesters=[...new Set(chosen.map(r=>r.Semester).filter(Boolean))];
+    const levels=[...new Set(chosen.map(r=>r.Level).filter(Boolean))];
+    const dateMatches=[...new Set([...corpus.matchAll(/\b(20\d{2}|19\d{2})\s*[/–-]\s*(20\d{2}|19\d{2})\b/g)].map(m=>m[1]+"/"+m[2]))];
+    const session=dateMatches.length===1?dateMatches[0]:null;
+    const termMatches=[...new Set([...corpus.matchAll(/\b(FIRST|SECOND|1ST|2ND)\s+SEMESTER\b/g)].map(m=>["FIRST","1ST"].includes(m[1])?1:2))];
+    const detectedSemester=termMatches.length===1?termMatches[0]:null;
+    if(keys.length===1&&selected&&keys[0]!==selected)throw new Error("Detected "+chosen[0]["Course code"]+" but this workspace is "+subject.courseCode+". Open the correct subject before uploading.");
+    const suggestion={...subject,courseCode:subject.courseCode||(titles.length===1?chosen[0]["Course code"]:""),name:subject.name,level:subject.level||(levels.length===1?levels[0]:null),semester:detectedSemester||subject.semester||(semesters.length===1?({First:1,Second:2}[semesters[0]]||null):null),session:session||subject.session||null};
+    if(!subject.courseCode&&titles.length===1)suggestion.name=titles[0];
+    const details=[suggestion.courseCode,suggestion.name,suggestion.level&&suggestion.level+" Level",suggestion.semester===1?"First semester":suggestion.semester===2?"Second semester":"Semester not recorded",suggestion.session||"Academic session not recorded"].filter(Boolean).join(" · ");
+    const ok=await window.R.confirm({title:"Confirm document information",body:details+(keys.length>1?" — Multiple course codes detected; verify the selected subject.":""),confirmLabel:"Confirm and save",cancelLabel:"Cancel"});
+    if(!ok)throw new Error("Upload cancelled. Choose the correct subject or update its details.");
+    return suggestion;
+  }
+  function readDataUrl(file,mime){
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).replace(/^data:[^;]*;/,"data:"+mime+";"));reader.onerror=()=>reject(new Error("Could not read document."));reader.readAsDataURL(file);
+    });
+  }
+  async function extractDocument(file,kind,db){
+    if(file.size>3*1024*1024)throw new Error("OCR and Office extraction support up to 3 MB. Split the file or upload a standard PDF.");
+    const ext=file.name.split(".").pop().toLowerCase(), mime=kind==="docx"?"application/vnd.openxmlformats-officedocument.wordprocessingml.document":kind==="pptx"?"application/vnd.openxmlformats-officedocument.presentationml.presentation":({pdf:"application/pdf",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp"}[ext]||file.type);
+    const {data}=await db.auth.getSession();if(!data?.session?.access_token)throw new Error("Sign in again.");
+    const response=await fetch("/api/library-extract",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+data.session.access_token},body:JSON.stringify({kind,data:await readDataUrl(file,mime)})});
+    const result=await response.json().catch(()=>({}));if(!response.ok||!result.text)throw new Error(result.error||"Document extraction failed.");
+    return result.text;
+  }
+  async function reviewText(text){
+    return new Promise(resolve=>{
+      let done=false;
+      const finish=v=>{if(!done){done=true;resolve(v);}};
+      R.dialog({title:"Review extracted text",size:"lg",body:'<p>Check the extracted academic content. Images and complex formatting may not be reproduced. Keep your original document.</p><textarea data-review-text rows="14" style="width:100%" aria-label="Extracted text"></textarea>',actions:[{label:"Cancel",onClick:()=>finish(null)},{label:"Use reviewed text",tone:"primary",onClick:dialog=>finish(dialog.querySelector("[data-review-text]").value)}],onOpen:dialog=>{dialog.querySelector("[data-review-text]").value=text;},onClose:()=>finish(null)});
+    });
+  }
+  window.R.prepareMaterialPdf = async (file,subject,options={}) => {
     const {owner,db,bucket}=await cloudContext();
     if (!file.size || file.size>MAX) throw new Error("Choose a nonempty file under 25 MB.");
     const hash=await sha256(file); await checkOwner(owner);
-    const existing=await lookup(db,owner,subject.id,hash);
+    const office=file.name.toLowerCase().match(/\.(docx|pptx)$/)?.[1];
+    const version=options.ocr&&!office?3:VERSION;
+    const existing=await lookup(db,owner,subject.id,hash,version);
     if(existing)return recoverPending(db,bucket,owner,existing);
-    const title=[subject.courseCode,subject.name,file.name.replace(/\.[^.]+$/,"")].filter(Boolean).join(" - ");
     let text=null, bytes;
-    if (/\.(txt|md)$/i.test(file.name) || ["text/plain","text/markdown"].includes(file.type)) {
-      if(file.size>300*1024) throw new Error("Split text files larger than 300 KB.");
+    const plainText=/\.(txt|md)$/i.test(file.name)||["text/plain","text/markdown"].includes(file.type);
+    if(office||options.ocr&&!plainText){
+      text=await extractDocument(file,office||"ocr",db);
+      text=await reviewText(text);
+      if(!text?.trim())throw new Error("No reviewed text was supplied.");
+    }else if(plainText){
+      if(file.size>300*1024)throw new Error("Split text files larger than 300 KB.");
       text=await file.text();
-      if(!text.trim()) throw new Error("This text file is empty.");
-      bytes=await examPdfBytes({title,text,kind:"notes"});
+      if(!text.trim())throw new Error("This text file is empty.");
+    }
+    subject=await detectCourse(file,subject,text);
+    const title=[subject.courseCode,subject.name,file.name.replace(/\.[^.]+$/,"")].filter(Boolean).join(" - ");
+    if (text!==null) {
+      if(new TextEncoder().encode(text).length>300*1024)throw new Error("Reviewed text exceeds 300 KB.");
+      const header=[title,subject.session,subject.semester===1?"First semester":subject.semester===2?"Second semester":null].filter(Boolean).join(" · ");
+      bytes=await examPdfBytes({title:header,text,kind:"notes"});
     } else {
       const [,logo,qr]=await Promise.all([loadTools(),getBytes("/assets/recalro-mark-2026.png"),getBytes("/assets/recalro-qr.png")]);
       let input;
@@ -133,10 +193,10 @@
     await checkOwner(owner);
     if(!bytes.length||bytes.length>MAX)throw new Error("The branded PDF exceeds 25 MB. Split the source into smaller documents.");
     if(text && new TextEncoder().encode(text).length>300*1024)throw new Error("Extracted text exceeds 300 KB.");
-    const payload={user_id:owner,subject_id:subject.id,source_sha256:hash,template_version:VERSION,name:file.name.slice(0,255),source_type:(file.type||"").slice(0,150),source_bytes:file.size,pdf_bytes:bytes.length,course_code:String(subject.courseCode||"").slice(0,100),course_title:String(subject.name||"").slice(0,250),level:subject.level?String(subject.level).slice(0,20):null,semester:[1,2].includes(Number(subject.semester))?Number(subject.semester):null,academic_session:subject.session?String(subject.session).slice(0,40):null,extracted_text:text,status:"pending"};
+    const payload={user_id:owner,subject_id:subject.id,source_sha256:hash,template_version:version,name:file.name.slice(0,255),source_type:(file.type||"").slice(0,150),source_bytes:file.size,pdf_bytes:bytes.length,course_code:String(subject.courseCode||"").slice(0,100),course_title:String(subject.name||"").slice(0,250),level:subject.level?String(subject.level).slice(0,20):null,semester:[1,2].includes(Number(subject.semester))?Number(subject.semester):null,academic_session:subject.session?String(subject.session).slice(0,40):null,extracted_text:text,status:"pending"};
     const inserted=await db.from(TABLE).insert(payload).select("*").single();
     if(inserted.error){
-      if(inserted.error.code==="23505"){const row=await lookup(db,owner,subject.id,hash); if(row)return recoverPending(db,bucket,owner,row);}
+      if(inserted.error.code==="23505"){const row=await lookup(db,owner,subject.id,hash,version); if(row)return recoverPending(db,bucket,owner,row);}
       throw inserted.error;
     }
     const row=inserted.data,path=objectPath(owner,row.id);
