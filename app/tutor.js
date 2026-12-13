@@ -433,7 +433,7 @@
       if (replaceIdx != null) thread.querySelector(`[data-idx="${replaceIdx}"]`)?.replaceWith(typing); else thread.append(typing);
       toBottom(true);
       composer.setStreaming(true);
-      const stopReasoning=R.startReasoning(typing);
+      let stopReasoning=R.startReasoning(typing);
       let m;
       try {
         const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
@@ -447,8 +447,8 @@
           // Retry only an explicit admission refusal, which has not consumed provider quota.
           if(attempt===0&&response.status===429&&["AI_REQUEST_IN_PROGRESS","AI_QUEUE_BUSY"].includes(data.code)){
             const delay=Math.min(5000,Math.max(1000,(Number(response.headers.get("Retry-After"))||2)*1000));
-            const label=typing.querySelector("[data-reasoning-text]");stopReasoning();if(label)label.textContent="Waiting for an available AI connection…";
-            await new Promise(resolve=>setTimeout(resolve,delay));if(controller.signal.aborted)throw new DOMException("Aborted","AbortError");continue;
+            stopReasoning();R.setReasoningText(typing,"Waiting for an available AI connection…");
+            await new Promise(resolve=>setTimeout(resolve,delay));if(controller.signal.aborted)throw new DOMException("Aborted","AbortError");R.setReasoningText(typing,"Preparing your request…");stopReasoning=R.startReasoning(typing);continue;
           }
           break;
         }
@@ -505,8 +505,8 @@
     voiceScreen = document.createElement("section");
     voiceScreen.className = "tw-voice-screen"; voiceScreen.hidden = true; voiceScreen.setAttribute("aria-label", "Voice conversation");
     voiceScreen.innerHTML = `<header class="tw-voice-head"><button type="button" class="icon-btn" data-voice-exit aria-label="Close voice chat">${icon("chevron-left")}</button><span>Voice chat</span><button type="button" class="icon-btn" data-voice-options aria-label="Tutor options">${icon("more")}</button></header>
-      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb>${R.voiceVisualizerMarkup()}</div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
-      <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Finish speaking">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
+      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb>${R.voiceVisualizerMarkup()}</div><h1 data-voice-status>Voice chat ready</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
+      <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Mute microphone">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
     root.append(voiceScreen);
 
     async function transcribeAudio(blob) {
@@ -520,13 +520,14 @@
       const changed = voiceScreen.dataset.state !== state;
       voiceScreen.dataset.state = state;
       const status = voiceScreen.querySelector("[data-voice-status]"), mic = voiceScreen.querySelector("[data-voice-toggle]"), orb = voiceScreen.querySelector("[data-voice-orb]");
-      const labels = { connecting: "Starting voice chat…", listening: "Listening…", thinking: "Thinking it through…", speaking: "Recalro is speaking", muted: "Microphone muted", error: "Voice chat couldn't connect" };
+      const labels = { idle:"Voice chat ready", connecting: "Starting voice chat…", listening: "Listening…", thinking: "Thinking it through…", speaking: "Recalro is speaking", muted: "Microphone muted", error: "Voice chat couldn't connect" };
       if (changed) status.textContent = labels[state] || "Voice chat";
       if (caption !== undefined) { const cap = voiceScreen.querySelector("[data-voice-caption]"); if (cap.textContent !== caption) cap.textContent = caption; }
       R.updateVoiceVisualizer(orb,state,level);
-      if (changed) {
+      if (changed || mic.dataset.muted !== String(voiceMicMuted)) {
+        mic.dataset.muted = String(voiceMicMuted);
         mic.disabled = state === "connecting";
-        mic.setAttribute("aria-label", state === "speaking" ? "Interrupt Recalro" : state === "error" ? "Retry voice chat" : voiceMicMuted ? "Unmute microphone" : "Mute microphone");
+        mic.setAttribute("aria-label", state === "error" ? "Retry voice chat" : state === "speaking" && !geminiSocket ? "Interrupt Recalro" : voiceMicMuted ? "Unmute microphone" : "Mute microphone");
         mic.classList.toggle("is-live", state === "listening" && !voiceMicMuted);
         mic.classList.toggle("is-muted", voiceMicMuted);
       }
@@ -681,8 +682,10 @@
         if (!voiceSession || generation !== geminiGeneration) return;
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         geminiAudio = new AudioContextClass(); await geminiAudio.resume();
+        if (!voiceSession || generation !== geminiGeneration) return;
+        let lastMicSpeech=0,heardMicSpeech=false;
         const playbackMeter=geminiAudio.createAnalyser();playbackMeter.fftSize=256;playbackMeter.connect(geminiAudio.destination);
-        const outputSamples=new Uint8Array(playbackMeter.fftSize);const outputTick=()=>{if(!voiceSession||generation!==geminiGeneration)return;if(geminiSources.size&&geminiPlaybackTime>geminiAudio.currentTime){playbackMeter.getByteTimeDomainData(outputSamples);const rms=Math.sqrt(outputSamples.reduce((sum,v)=>sum+((v-128)/128)**2,0)/outputSamples.length);if(voiceScreen.dataset.state!=="muted")voiceState("speaking",Math.min(1,rms*5));}requestAnimationFrame(outputTick);};requestAnimationFrame(outputTick);
+        const outputSamples=new Uint8Array(playbackMeter.fftSize);const outputTick=()=>{if(!voiceSession||generation!==geminiGeneration)return;if(geminiSources.size&&geminiPlaybackTime>geminiAudio.currentTime){playbackMeter.getByteTimeDomainData(outputSamples);const rms=Math.sqrt(outputSamples.reduce((sum,v)=>sum+((v-128)/128)**2,0)/outputSamples.length);if(!["error","connecting"].includes(voiceScreen.dataset.state))voiceState("speaking",Math.min(1,rms*5));}requestAnimationFrame(outputTick);};requestAnimationFrame(outputTick);
         geminiSocket = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(data.token)}`);
         const socket = geminiSocket;
         socket.onopen = () => socket.send(JSON.stringify({ setup:{ model:`models/${data.model}` } }));
@@ -690,6 +693,7 @@
           if (generation !== geminiGeneration) return;
           let message;
           try { message = JSON.parse(typeof event.data === "string" ? event.data : await event.data.text()); } catch { return; }
+          if (!voiceSession || generation !== geminiGeneration) return;
           if (message.setupComplete) {
             const input = geminiAudio.createMediaStreamSource(voiceStream);
             geminiProcessor = geminiAudio.createScriptProcessor(4096, 1, 1);
@@ -697,7 +701,15 @@
             geminiProcessor.onaudioprocess = (audioEvent) => {
               if (socket.readyState !== WebSocket.OPEN || voiceMicMuted) return;
               const inputSamples = audioEvent.inputBuffer.getChannelData(0), ratio = geminiAudio.sampleRate / 16000;
-              if(voiceScreen.dataset.state==="listening"){const rms=Math.sqrt(inputSamples.reduce((sum,v)=>sum+v*v,0)/inputSamples.length);R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));}
+              const rms=Math.sqrt(inputSamples.reduce((sum,v)=>sum+v*v,0)/inputSamples.length),now=performance.now(),state=voiceScreen.dataset.state;
+              // Local silence is a waiting indicator, not an assertion about model reasoning.
+              if(state==="listening"||state==="thinking"){
+                if(rms>.025){lastMicSpeech=now;heardMicSpeech=true;if(state==="thinking")voiceState("listening",Math.min(1,rms*5),"I'm listening.");}
+                if(state==="listening"){
+                  R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));
+                  if(heardMicSpeech&&now-lastMicSpeech>850){heardMicSpeech=false;voiceState("thinking",0,"Waiting for Recalro’s response…");}
+                }
+              }else{heardMicSpeech=false;}
               const pcm = new Int16Array(Math.floor(inputSamples.length / ratio));
               for (let i = 0; i < pcm.length; i++) { const sample = Math.max(-1, Math.min(1, inputSamples[Math.floor(i * ratio)])); pcm[i] = sample < 0 ? sample * 32768 : sample * 32767; }
               const bytes = new Uint8Array(pcm.buffer); let binary = "";
@@ -709,17 +721,17 @@
           const content = message.serverContent;
           if (!content) return;
           if (content.inputTranscription?.text) geminiUserText += content.inputTranscription.text;
-          if (content.outputTranscription?.text) { if (geminiUserText.trim()) { addVoiceMessage("user", geminiUserText); geminiUserText = ""; } geminiAssistantText += content.outputTranscription.text; voiceState("speaking", .4, geminiAssistantText.slice(-280)); }
-          if (content.interrupted) { geminiSources.forEach(source => { try { source.stop(); } catch {} }); geminiSources.clear(); geminiPlaybackTime = 0; if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiAssistantText = ""; }
+          if (content.outputTranscription?.text) { if (geminiUserText.trim()) { addVoiceMessage("user", geminiUserText); geminiUserText = ""; } geminiAssistantText += content.outputTranscription.text; if(!geminiSources.size&&!voiceMicMuted)voiceState("thinking",0,"Preparing spoken response…"); }
+          if (content.interrupted) { geminiSources.forEach(source => { try { source.stop(); } catch {} }); geminiSources.clear(); geminiPlaybackTime = 0; if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiAssistantText = ""; heardMicSpeech=false; voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"I’m listening."); }
           for (const part of content.modelTurn?.parts || []) {
             if (!part.inlineData?.data) continue;
             const binary = atob(part.inlineData.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
             const samples = new Int16Array(bytes.buffer), buffer = geminiAudio.createBuffer(1, samples.length, 24000), channel = buffer.getChannelData(0);
             for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
-            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(playbackMeter); geminiSources.add(source); source.onended = () => {geminiSources.delete(source);if(!geminiSources.size&&voiceSession&&generation===geminiGeneration&&!voiceMicMuted)voiceState("listening",0,"Your turn. I’m listening.");};
-            geminiPlaybackTime = Math.max(geminiAudio.currentTime, geminiPlaybackTime); source.start(geminiPlaybackTime); geminiPlaybackTime += buffer.duration;
+            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(playbackMeter); geminiSources.add(source); source.onended = () => {geminiSources.delete(source);if(!geminiSources.size&&voiceSession&&generation===geminiGeneration&&voiceScreen.dataset.state!=="error")voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"Your turn. I’m listening.");};
+            geminiPlaybackTime = Math.max(geminiAudio.currentTime, geminiPlaybackTime); source.start(geminiPlaybackTime); geminiPlaybackTime += buffer.duration;heardMicSpeech=false;voiceState("speaking",0,geminiAssistantText.slice(-280)||"Recalro is answering.");
           }
-          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; if(!geminiSources.size)voiceState("listening", 0, "Your turn. I'm listening."); }
+          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; if(!geminiSources.size)voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"Your turn. I’m listening."); }
         };
         socket.onerror = () => { if (generation === geminiGeneration) voiceState("error", 0, "The voice connection failed. Tap the microphone to retry."); };
         socket.onclose = () => { if (generation === geminiGeneration && voiceSession) { voiceConnecting = false; voiceState("error", 0, "Voice session ended. Tap the microphone to reconnect."); } };
@@ -774,7 +786,7 @@
     function closeVoiceMode() {
       if (pendingVoiceAssistantText) saveVoiceAssistantTranscript();
       void flushVoiceUsage();
-      voiceSession = false; speechCancel(); stopVoiceTransport(); voiceScreen.hidden = true;
+      voiceSession = false; speechCancel(); stopVoiceTransport(); voiceState("idle",0,"Voice chat ready."); voiceScreen.hidden = true;
       root.classList.remove("is-voice"); R.setFocusMode(false);
     }
     async function toggleVoiceCapture() {
@@ -783,7 +795,7 @@
         if (voiceScreen.dataset.state === "error") { await startGeminiVoiceMode(); return; }
         voiceMicMuted = !voiceMicMuted;
         voiceStream?.getAudioTracks().forEach(track => { track.enabled = !voiceMicMuted; });
-        voiceState(voiceMicMuted ? "muted" : "listening", 0, voiceMicMuted ? "Your microphone is off." : "I'm listening.");
+        voiceState(geminiSources.size?"speaking":voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":geminiSources.size?"Recalro is answering.":"I’m listening.");
         return;
       }
       if (voiceAudioBlocked && voiceAudio) {
