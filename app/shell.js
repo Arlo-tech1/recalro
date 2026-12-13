@@ -39,12 +39,16 @@
       {route:"readiness",label:"Exam readiness",icon:"gauge",keywords:"readiness estimate"},
       {route:"reports",label:"Weekly reports",icon:"report",keywords:"summary export"}
     ]},
-    { id:"rewards",label:"Personal achievements",icon:"award",items:[
+    { id:"community",label:"Community",icon:"users",items:[
+      {route:"circles",label:"Study circles",icon:"users",keywords:"invite group friends members"},
+      {route:"groups",label:"Private study goals",icon:"target",keywords:"personal groups"},
+      {route:"leaderboards",label:"Learning tiers",icon:"trophy",keywords:"rank personal progress"}
+    ]},
+    { id:"rewards",label:"Rewards",icon:"award",items:[
       {route:"quests",label:"Daily goals",icon:"check-circle",keywords:"quests"},
       {route:"achievements",label:"Achievements",icon:"award",keywords:"badges"},
       {route:"challenges",label:"Personal challenges",icon:"swords",keywords:"weekly goals"},
-      {route:"store",label:"Profile rewards",icon:"bag",keywords:"gems avatar"},
-      {route:"groups",label:"Personal study goals",icon:"users",keywords:"private groups"}
+      {route:"store",label:"Profile rewards",icon:"bag",keywords:"gems avatar"}
     ]}
   ];
   R.ACCOUNT = [

@@ -49,16 +49,16 @@
     return { total: Math.min(g.goal, g.baseProgress + mine), mine };
   };
   R.page("groups", {
-    title: "Study Groups",
+    title: "Private study goals",
     crumb: (ctx) => (ctx.sub[0] ? R.groups().find((g) => g.id === ctx.sub[0])?.name || "Group" : null),
     render(view, ctx) {
       if (ctx.sub[0]) return groupDetail(view, ctx.sub[0]);
       const groups = R.groups(), joined = groups.filter((g) => R.state.joinedGroups.includes(g.id));
-      view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Study groups", desc: "Create a private study space for your own learning goals.", actions: ui.btn("Create group", { icon: "plus", attrs: "data-newgroup" }) })}
-        ${groups.length ? `<h2 class="section-h">Your study groups</h2><div class="group-grid">${groups.map(groupCard).join("")}</div>` : ui.empty({ icon: "users", title: "No study groups yet", body: "Create a private group to set a study target and track your own contributions.", action: ui.btn("Create a group", { icon: "plus", attrs: "data-newgroup" }) })}`;
+      view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Private study goals", desc: "Track your own weekly review targets. For shared goals, create or join a study circle.", actions: ui.btn("Create goal", { icon: "plus", attrs: "data-newgroup" }) })}
+        ${groups.length ? `<h2 class="section-h">Your study groups</h2><div class="group-grid">${groups.map(groupCard).join("")}</div>` : ui.empty({ icon: "users", title: "No personal goals yet", body: "Set a weekly review target and track your own progress.", action: ui.btn("Create a goal", { icon: "plus", attrs: "data-newgroup" }) })}`;
       view.addEventListener("click", (e) => {
         const j = e.target.closest("[data-join]"); if (j) { e.preventDefault(); toggleJoin(j.dataset.join, j); }
-        if (e.target.closest("[data-newgroup]")) R.formDialog({ title: "Create a study group", description: "This creates a local group on this device. Inviting others needs the backend.", submitLabel: "Create group", fields: [{ name: "name", label: "Group name", required: true, maxLength: 60 }, { name: "topic", label: "Focus", maxLength: 60, placeholder: "e.g. Finals revision" }, { name: "goal", label: "Weekly review goal", type: "number", value: 50, min: 10, max: 1000, step: 10, required: true }],
+        if (e.target.closest("[data-newgroup]")) R.formDialog({ title: "Create a study group", description: "This creates a private goal, not a shared study circle.", submitLabel: "Create group", fields: [{ name: "name", label: "Group name", required: true, maxLength: 60 }, { name: "topic", label: "Focus", maxLength: 60, placeholder: "e.g. Finals revision" }, { name: "goal", label: "Weekly review goal", type: "number", value: 50, min: 10, max: 1000, step: 10, required: true }],
           onSubmit: (v) => { const g = { id: "cg-" + R.uid(), name: v.name.trim(), topic: v.topic.trim() || "Personal group", goal: Number(v.goal) }; R.update((st) => { st.customGroups.push(g); st.joinedGroups.push(g.id); }); checkRewards(); R.toast(`${g.name} created.`, { icon: "users" }); R.go(`groups/${g.id}`); } });
       });
     },
@@ -89,10 +89,10 @@
     view.innerHTML = `<div class="subject-hero group-hero"><div><a class="back-link" href="#/app/groups">${icon("arrow-left")}All groups</a><div class="eyebrow">${esc(g.topic)}</div><h1>${esc(g.name)}</h1><div class="hero-stats"><span><b>${R.fmt(g.memberCount)}</b> members</span><span><b>${R.fmt(p.total)}</b> reviews this week</span></div></div>
         <div class="hero-side">${ui.btn(joined ? "Leave group" : "Join group", { tone: joined ? "ghost" : "primary", icon: joined ? "logout" : "plus", attrs: `data-join="${g.id}"` })}</div></div>
       <div class="grid-12">
-        ${ui.card(`<div class="mission">${ui.ring((p.total / g.goal) * 100, { size: 120, stroke: 11, label: R.pct((p.total / g.goal) * 100), sub: "complete" })}<div><h3>Complete ${R.fmt(g.goal)} reviews together</h3><p>${R.fmt(p.total)} of ${R.fmt(g.goal)} done. ${joined ? `Your contribution: <b>${R.plural(p.mine, "review")}</b>.` : "Join to contribute your reviews."}</p>${joined ? ui.link("Contribute now", g.subject ? `flashcards?subject=${g.subject}` : "flashcards", { size: "sm", icon: "cards" }) : ""}</div></div>`, { title: "Weekly group mission", icon: "flag", cls: "span-8" })}
+        ${ui.card(`<div class="mission">${ui.ring((p.total / g.goal) * 100, { size: 120, stroke: 11, label: R.pct((p.total / g.goal) * 100), sub: "complete" })}<div><h3>Complete ${R.fmt(g.goal)} reviews</h3><p>${R.fmt(p.total)} of ${R.fmt(g.goal)} done. ${joined ? `Your contribution: <b>${R.plural(p.mine, "review")}</b>.` : "Join to contribute your reviews."}</p>${joined ? ui.link("Contribute now", g.subject ? `flashcards?subject=${g.subject}` : "flashcards", { size: "sm", icon: "cards" }) : ""}</div></div>`, { title: "Weekly personal target", icon: "flag", cls: "span-8" })}
         ${ui.card(`<ul class="members">${members.map((m, i) => `<li class="${m.me ? "is-me" : ""}"><span class="rank">${i + 1}</span>${m.me ? ui.avatar(30) : peerAv(m.name)}<span>${esc(m.me ? `${m.name} (you)` : m.name)}</span><b>${R.fmt(m.xp)} XP</b></li>`).join("")}</ul>`, { title: "Members this week", icon: "users", cls: "span-4" })}
         ${ui.card(feed.length ? `<ul class="feed">${feed.map(([n, what, h, mine]) => `<li>${mine ? ui.avatar(30) : peerAv(n)}<p><b>${esc(mine ? "You" : n)}</b> ${esc(what)}<small>${h <= 0 ? "just now" : `${h} h ago`}</small></p></li>`).join("")}</ul>` : `<p class="muted small">No activity yet.</p>`, { title: "Recent activity", icon: "clock", cls: "span-6" })}
-        ${ui.card(`<p class="muted small">Group achievements will appear as you and your members study together.</p>`, { title: "Group achievements", icon: "award", cls: "span-6" })}
+        ${ui.card(`<p class="muted small">Your personal study achievements are available on the Achievements page.</p>`, { title: "Personal achievements", icon: "award", cls: "span-6" })}
       </div>`;
     view.addEventListener("click", (e) => { const j = e.target.closest("[data-join]"); if (j) toggleJoin(j.dataset.join, j); });
   }
@@ -108,7 +108,7 @@
           <div class="ch-reward"><span class="reward-chip">${icon("bolt")}+${c.xp} XP</span><span class="reward-chip gem">${icon("gem")}+${c.gems}</span></div>
           ${c.claimed ? ui.pill("Claimed", "teal", "check") : c.done ? ui.btn("Claim reward", { attrs: `data-claim="${c.id}"` }) : `<span class="muted small">${R.fmt(c.target - c.progress)} to go</span>`}
         </article>`).join("")}</div>
-      ${ui.card(`<div class="priority"><span class="rec-icon">${icon("users")}</span><div><h3>Group missions</h3><p>Team up in a study group and contribute your reviews to a shared weekly goal.</p></div>${ui.link("Study groups", "groups", { tone: "soft", size: "sm" })}</div>`)}`;
+      ${ui.card(`<div class="priority"><span class="rec-icon">${icon("users")}</span><div><h3>Group missions</h3><p>Create or join an invitation-only study circle and share progress towards a weekly goal.</p></div>${ui.link("Study circles", "circles", { tone: "soft", size: "sm" })}</div>`)}`;
     view.addEventListener("click", (e) => {
       const c = e.target.closest("[data-claim]");
       if (c) { const res = R.claimChallenge(c.dataset.claim); if (res) { const ch = R.content.challenges.find((x) => x.id === c.dataset.claim); R.burst(c, { count: 24, spread: 110 }); R.celebrate({ eyebrow: "Challenge complete", title: ch.title, subtitle: "A week of real effort, rewarded.", icon: ch.icon, tone: "orange", rewards: `<span class="reward-chip">${icon("bolt")}+${ch.xp} XP</span><span class="reward-chip gem">${icon("gem")}+${ch.gems} gems</span>`, onCta: () => R.refresh() }); } }
@@ -123,18 +123,18 @@
     const name = (b) => (b.me ? (R.state.settings.leaderboardPrivate ? "You" : `${R.displayName()} (you)`) : b.name);
     let body;
     if (tab === "league") body = `<div class="grid-12">
-      ${ui.card(hasPeers ? `<ol class="board">${board.map((b, i) => `<li class="${b.me ? "is-me" : ""} ${i < 3 ? "promo" : ""}"><span class="rank r${i + 1}">${i < 3 ? icon("trophy") : i + 1}</span>${b.me ? ui.avatar(32) : peerAv(b.name)}<span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)} XP</b></li>`).join("")}</ol>` : ui.empty({ icon: "trophy", title: "Shared rankings aren't available yet", body: "Your study XP is tracked here. Weekly rankings will appear when community results can be shared." }), { title: `Week of ${R.fmtDate(R.startOfWeek())}`, icon: "trophy", cls: "span-8", sub: hasPeers ? "Top 3 are in the promotion zone" : "Your weekly study activity" })}
+      ${ui.card(hasPeers ? `<ol class="board">${board.map((b, i) => `<li class="${b.me ? "is-me" : ""} ${i < 3 ? "promo" : ""}"><span class="rank r${i + 1}">${i < 3 ? icon("trophy") : i + 1}</span>${b.me ? ui.avatar(32) : peerAv(b.name)}<span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)} XP</b></li>`).join("")}</ol>` : ui.empty({ icon: "trophy", title: "Your weekly progress", body: "Your own study activity earns experience points. Shared study circles are available without competitive rankings." }), { title: `Week of ${R.fmtDate(R.startOfWeek())}`, icon: "trophy", cls: "span-8", sub: hasPeers ? "Top 3 are in the promotion zone" : "Your weekly study activity" })}
       <div class="span-4 stack">
         ${ui.card(`<div class="league-badge league-${lg.id}">${icon("shield")}<b>${lg.name}</b></div><p class="center">${next ? `${R.fmt(next.min - total)} XP to <b>${next.name}</b>` : "Top league reached!"}</p>${next ? ui.progress(((total - lg.min) / (next.min - lg.min)) * 100, { tone: "orange", label: "League progress" }) : ""}
           <ol class="tiers">${leagues.map((l, i) => `<li class="${i < li ? "past" : i === li ? "now" : ""}"><span>${icon(i <= li ? "shield" : "lock")}</span>${l.name}<small>${R.fmt(l.min)}+ XP</small></li>`).join("")}</ol>`, { title: "Your league", icon: "shield" })}
-        ${ui.card(`<ul class="mini-list"><li>${icon("arrow-up-right")}<span>Top 3 each week move up a league</span></li><li>${icon("gem")}<span>League rewards are paid in gems</span></li><li>${icon("shield")}<span>Only verified study activity counts</span></li></ul><p class="muted small">Weekly payouts need backend verification.</p>`, { title: "Rewards", icon: "gem" })}
+        ${ui.card(`<ul class="mini-list"><li>${icon("arrow-up-right")}<span>Build experience through regular practice</span></li><li>${icon("gem")}<span>Earn personal rewards through milestones</span></li><li>${icon("shield")}<span>Community rankings are not enabled</span></li></ul><p class="muted small">Gems are virtual in-app rewards, not money.</p>`, { title: "Rewards", icon: "gem" })}
       </div></div>`;
     else body = hasPeers ? `<div class="grid-12">${R.subjects().map((s) => {
       const mine = R.sum(R.activitySince(R.startOfWeek()).filter((a) => a.subject === s.id), (a) => a.xp);
       const rows = [...R.content.peers.slice(0, 5).map(([n]) => ({ name: n, xp: R.hash(n + s.id) % 220 })), { name: R.displayName(), xp: mine, me: true }].sort((a, b) => b.xp - a.xp);
       return ui.card(`<ol class="board compact">${rows.map((b, i) => `<li class="${b.me ? "is-me" : ""}"><span class="rank">${i + 1}</span><span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)}</b></li>`).join("")}</ol>`, { title: s.name, icon: "book", cls: "span-4", sub: "XP this week" });
     }).join("")}</div>` : ui.empty({ icon: "book", title: "Subject rankings aren't available yet", body: "Your subject progress is available in analytics. Shared rankings will appear here when community results can be shared." });
-    view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Leaderboards", desc: "Track your study activity and progress through learning tiers.", meta: `${ui.pill(`${lg.name} tier`, "orange", "shield")} ${ui.pill(`${R.fmt(weekly)} XP this week`, "neutral", "bolt")}` })}
+    view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Learning tiers", desc: "Track your personal experience points and learning milestones. Competitive rankings are not yet verified.", meta: `${ui.pill(`${lg.name} tier`, "orange", "shield")} ${ui.pill(`${R.fmt(weekly)} XP this week`, "neutral", "bolt")}` })}
       ${ui.tabs([{ id: "league", label: "Weekly league", route: "leaderboards", icon: "trophy" }, { id: "subjects", label: "By subject", route: "leaderboards?tab=subjects", icon: "book" }], tab, "Leaderboard views")}${body}`;
   } });
 
@@ -143,7 +143,7 @@
     const quests = R.todaysQuests(), st = R.streak(), done = quests.filter((q) => q.done).length;
     const midnight = R.addDays(R.startOfDay(), 1);
     const left = () => { const s = Math.max(0, Math.floor((midnight - Date.now()) / 1000)); return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`; };
-    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Daily quests", desc: "Three small objectives a day. They track your activity automatically and pay out the moment you finish.", meta: ui.pill(`Resets in <span id="qReset">${left()}</span>`, "neutral", "clock") })}
+    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Daily quests", desc: "Three daily objectives track your recorded study activity and award virtual rewards when completed.", meta: ui.pill(`Resets in <span id="qReset">${left()}</span>`, "neutral", "clock") })}
       <div class="grid-12">
         <div class="span-8 stack">
           <div class="quest-list">${quests.map((q) => `<article class="quest ${q.done ? "is-done" : ""}">
@@ -173,7 +173,7 @@
     const next = list.filter((a) => !a.unlockedAt).sort((a, b) => (b.value / b.target) - (a.value / a.target))[0];
     const nextReward = next && rewardFor(next.id);
     const earnedDecorations = PROFILE_REWARDS.filter((r) => list.find((a) => a.id === r.achievement)?.unlockedAt).length;
-    view.innerHTML = `${ui.header({ eyebrow: "Your study journey", title: "Achievements", desc: "Every milestone comes from real study. Earn gems and profile decorations as you build your learning streak." })}
+    view.innerHTML = `${ui.header({ eyebrow: "Your study journey", title: "Achievements", desc: "Track your recorded study milestones. Earn gems and profile decorations as you build your learning streak." })}
       <section class="ach-journey">
         <div class="ach-journey-main">
           <div class="ach-journey-copy"><span class="eyebrow">${next ? "Next study reward" : "Journey complete"}</span><h2>${next ? esc(next.name) : "You have earned every achievement"}</h2><p>${next ? esc(next.desc) : "Your full decoration collection is ready to equip on your profile."}</p>

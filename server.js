@@ -433,6 +433,7 @@ async function handleRequest(req, res) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return json(res,405,{error:'Method not allowed.'});
     let pathname = decodeURIComponent(url.pathname);
     if (pathname === '/') pathname = '/index.html';
+    if (pathname === '/blog/' || pathname === '/blog') pathname = '/blog/index.html';
     if (pathname.split('/').some(part => part.startsWith('.')) || /^\/(supabase|tests|docs|design|tools)(\/|$)/.test(pathname) || /\.zip$/i.test(pathname) || /^\/(server\.js|package(?:-lock)?\.json|vercel\.json)$/.test(pathname)) return json(res,403,{error:'Forbidden'});
     const filePath = path.resolve(PUBLIC_DIR, `.${pathname}`);
     if (!filePath.startsWith(PUBLIC_DIR + path.sep)) return json(res,403,{error:'Forbidden'});

@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const roots=['index.html','admin.html','privacy.html','terms.html','offline.html','manifest.webmanifest','pwa.js','sw.js','robots.txt','sitemap.xml','app.js','auth.css','legal.css','marketing.css','styles.css','lib/branded-pdf.js','lib/exam-pdf.js'];
-const dirs=['app','admin','auth','marketing','assets','data','past-papers'];
+const dirs=['app','admin','auth','marketing','assets','data','past-papers','blog'];
 const safe=/\.(?:html|css|js|json|pdf|png|jpe?g|webp|svg|ico|mp4|woff2?|ttf|txt|md|xml|webmanifest)$/i;
 function build(destination=path.join(root,'public')){
  const target=path.resolve(destination);
