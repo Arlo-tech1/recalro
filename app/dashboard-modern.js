@@ -14,7 +14,7 @@
     const accuracy = R.accuracy(R.activitySince(R.addDays(R.startOfDay(), -6)));
     const subjects = R.subjects().map((subject) => ({ subject, last: R.lastStudied(subject.id) }))
       .sort((a, b) => (b.last || "").localeCompare(a.last || "")).slice(0, 3);
-    const streak = R.streak();
+    const streak = R.streak(), distinctions=R.achievementList(), earned=distinctions.filter(a=>a.unlockedAt), next=distinctions.filter(a=>!a.unlockedAt).sort((a,b)=>b.value/b.target-a.value/a.target)[0];
     const todayTasks = R.state.planner.filter((task) => task.date === R.dayKey()).sort((a,b)=>Number(a.done)-Number(b.done)||String(a.time||"").localeCompare(String(b.time||""))).slice(0, 5);
     const upcoming = R.cards().filter((card) => {
       const saved = R.state.cards[card.id], next = saved?.due ? new Date(saved.due) : null;
@@ -29,18 +29,18 @@
       { label: "Study streak", value: R.plural(streak.current, "day"), detail: streak.todayDone ? `Best: ${R.plural(streak.best, "day")}` : streak.current ? "Study today to keep it going" : "Start with one session", route: "quests", glyph: "flame", cls: "is-streak" },
       { label: "Flashcards due", value: due.length, detail: `${fresh.length} new available`, route: "review", glyph: "cards" },
       { label: "Study time", value: `${(weeklyMins / 60).toFixed(1)} h`, detail: "This week · estimated", route: "reports", glyph: "clock" },
-      { label: "Recent accuracy", value: R.pct(accuracy), detail: "Last 7 days", route: "analytics", glyph: "target" },
+      { label: "Recent accuracy", value: accuracy==null?"—":R.pct(accuracy), detail: accuracy==null?"No recorded attempts":"Last 7 days", route: "analytics", glyph: "target" },
     ];
 
     view.innerHTML = `
       <div class="dash dash-modern">
         <section class="hero-card" aria-labelledby="dashGreeting">
           <div class="hero-main">
-            <h1 id="dashGreeting">${esc(R.timeGreeting())}, <span class="dash-name ${R.firstName().length > 16 ? "is-long" : ""}">${esc(R.firstName())}</span></h1>
+            <span class="dash-date">${esc(new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}</span><h1 id="dashGreeting">${esc(R.timeGreeting())}, <span class="dash-name ${R.firstName().length > 16 ? "is-long" : ""}">${esc(R.firstName())}</span></h1>
             <p>${due.length ? `You have ${R.plural(due.length, "card")} ready for review. A short session will keep you moving.` : !hasSubjects ? "Add a subject to set up your learning space and start tracking progress." : !hasCards ? "Add a few flashcards to start reviewing and build your learning history." : "Choose one small step today and keep your learning moving."}</p>
             <div class="hero-actions">${primary}${ui.link("Browse library", "library", { tone: "ghost", icon: "archive", size: "lg" })}</div>
           </div>
-          <div class="hero-goal">
+          <div class="hero-goal"><div class="dash-profile-summary">${R.academicProfileTrigger()}</div>
             <div class="goal-title"><b>Daily goal</b><span>${Math.round(todayMins)} of ${goal} min</span></div>
             ${ui.progress(goalPct, { label: `Daily goal: ${Math.round(todayMins)} of ${goal} minutes` })}
             <small>${goalPct}% complete · estimated from activity</small>
@@ -83,7 +83,7 @@
         </section>
 
         <section class="card dash-section dash-progress">
-          <div class="card-head"><div class="card-title"><h2>Learning progress</h2><p>Your activity over the last 7 days</p></div>${ui.link("Full analytics", "analytics", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
+          <div class="card-head"><div class="card-title"><h2>Learning activity</h2><p>Estimated study minutes over the last 7 days</p></div>${ui.link("Full analytics", "analytics", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
           <div id="dashChart"></div>
         </section>
 
@@ -92,14 +92,15 @@
           <div class="due-hero"><div><strong>${due.length}</strong><span>due now</span></div><div><strong>${fresh.length}</strong><span>new</span></div></div>
           ${upcoming.length ? `<ul class="mini-list">${upcoming.map((card) => `<li>${ui.subjectDot(card.subject)}<span>${esc(card.front)}</span></li>`).join("")}</ul>` : `<p class="muted small">Review cards to build a schedule for the week ahead.</p>`}
         </section>
+        <section class="card dash-section dash-distinction"><div class="card-head"><div class="card-title"><h2>Academic distinctions</h2><p>${earned.length} of ${distinctions.length} in-app milestones earned</p></div>${ui.link("View collection","achievements",{tone:"ghost",size:"sm"})}</div>${next?`<div class="dash-distinction-row">${R.distinctionMark(next.icon,false,"silver")}<div><strong>${esc(next.name)}</strong><p class="muted small">${esc(next.desc)}</p>${ui.progress(next.value/next.target*100,{label:"Next distinction progress"})}<small>${R.fmt(next.value)} / ${R.fmt(next.target)}</small></div></div>`:`<p class="muted small">${distinctions.length?"All current milestones earned.":"Start learning to build your collection."}</p>`}</section>
       </div>`;
 
     const series = R.series(7);
-    R.$("#dashChart", view).innerHTML = series.some((day) => day.xp > 0)
+    R.$("#dashChart", view).innerHTML = series.some((day) => day.minutes > 0)
       ? R.chart.columns(series.map((day, index) => ({
-        label: R.dayName(day.day).slice(0, 3), value: day.xp, highlight: index === 6,
-        tip: `${R.fmtDate(day.day, { weekday: "long" })}: ${R.fmt(day.xp)} XP`,
-      })), { aria: "XP earned per day, last 7 days", unit: " XP" })
+        label: R.dayName(day.day).slice(0, 3), value: day.minutes, highlight: index === 6,
+        tip: `${R.fmtDate(day.day, { weekday: "long" })}: ${R.fmt(day.minutes)} min`,
+      })), { aria: "Estimated study minutes per day, last 7 days", unit: " min" })
       : ui.empty({ icon: "chart", title: "Your progress appears after a study session", body: "Review cards or answer a practice question to start this chart.", action: ui.link("Start studying", R.subjects().length ? "flashcards" : "subjects", { icon: "play" }) });
     view.addEventListener("click", (event) => {
       const button = event.target.closest("[data-plan]");

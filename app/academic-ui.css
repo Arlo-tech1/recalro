@@ -3,3 +3,74 @@
 @media(max-width:767px){.tw{grid-template-columns:minmax(0,1fr)!important;min-height:0;height:var(--tw-h)}.tw-head{height:58px;gap:5px;padding:0 10px}.tw-head .icon-btn{width:36px;height:40px;flex:none}.tw-head .tw-subject{flex:1;max-width:none;overflow:hidden;order:1}.tw-head>[data-newchat]{order:3}.tw-head>[data-more]{order:4}.tw-subject-label{max-width:calc(100vw - 175px)}.tw-subject-label b{font-size:13px}.tw-subject-label small{font-size:11px}.tw-thread{padding:18px 12px 12px;gap:18px}.tw.is-empty .tw-thread{padding:24px 16px}.tw-empty .tw-orb{margin-bottom:16px}.tw-empty h1{font-size:27px;max-width:300px;margin-inline:auto!important}.tw-empty>p{font-size:13px}.tw-starters{margin-top:24px;gap:8px}.tw-starter{min-height:76px;padding:11px;gap:7px}.tw-dock{padding:5px 10px max(8px,env(safe-area-inset-bottom))}.tw-input{grid-template-columns:36px 36px minmax(0,1fr) 36px 38px;border-radius:15px;padding:6px;gap:3px}.tw-input .tw-tool,.tw-input .tw-send{width:36px;height:36px}.tw-input textarea{min-height:40px!important;font-size:16px!important;padding:8px!important}.tw-hint{display:flex!important;font-size:10px}.tw-hint>span:last-child{display:inline!important}.tw-iq{padding:12px}.tw-iq-option{font-size:13px}.tw-iq>.btn{width:100%}.tw-voice-stage{padding:10px}.tw-voice-orb{margin-bottom:24px!important}.tw-voice-controls{gap:18px}}
 @media(max-height:580px){.tw.is-empty .tw-thread{margin:0 auto;padding-top:12px}.tw-empty h1{font-size:22px}.tw-empty .tw-orb{margin-bottom:8px;width:30px;height:30px}.tw-starters{margin-top:14px}.tw-starter{min-height:62px}.tw-voice-orb{height:110px!important;margin-bottom:10px!important}}
 @media(prefers-reduced-motion:reduce){.tw,.tw-starter,.tw-iq,.tw-iq-option,.tw-iq-feedback,.rv-wave i,.rt-mark,.rt-reasoning [data-reasoning-text],.r-sheet.tw-history-sheet{animation:none!important;transition:none!important}.rt-reasoning [data-reasoning-text]{background:none;color:var(--text-2)}}
+/* Academic identity and dashboard: understated surfaces, meaningful progress. */
+#app .dash-modern>.hero-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:none;overflow:visible;padding:24px;isolation:auto}
+#app .dash-modern>.hero-card:before,#app .dash-modern>.hero-card:after{display:none}
+#app .dash-modern .hero-main h1{color:var(--ink);font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.04em}
+#app .dash-modern .hero-main p,#app .dash-modern .hero-goal,#app .dash-modern .goal-title span,#app .dash-modern .hero-goal small{color:var(--text-2)}
+#app .dash-modern .hero-actions .btn-ghost{color:var(--ink);background:var(--surface-2);border-color:var(--line)}
+#app .dash-modern .hero-goal .progress{background:var(--surface-3);border:0;height:6px}
+#app .dash-modern .hero-goal .progress i{background:var(--teal-700);box-shadow:none}
+#app .dash-date{display:block;font-size:12px;color:var(--text-3);font-weight:600;margin-bottom:8px}
+#app .dash-modern>.stat-row{border-radius:14px;box-shadow:none}
+#app .dash-modern .stat strong,#app .dash-modern .stat.is-streak strong{color:var(--ink);font-weight:700}
+#app .dash-modern .stat-ic,#app .dash-modern .stat.is-streak .stat-ic{background:var(--surface-2);color:var(--teal-700)}
+#app .dash-modern .dash-quick-link{border-radius:12px}
+#app .dash-modern .dash-distinction{grid-column:1/-1}
+#app .dash-distinction-row{display:flex;align-items:center;gap:16px}
+#app .dash-distinction-row>div{min-width:0;flex:1;display:grid;gap:7px}
+#app .dash-distinction-row .academic-medal{width:60px;height:60px;flex:none}
+#app .dash-distinction-row p{margin:0}
+#app .dash-distinction-row small{color:var(--text-3);font-size:12px}
+.academic-medal{--metal:#99764b;position:relative;width:100%;height:100%;min-width:0;aspect-ratio:1;display:grid;place-items:center;color:var(--metal);border-radius:50%;background:radial-gradient(ellipse at 34% 25%,color-mix(in srgb,var(--metal) 11%,var(--surface)),var(--surface));box-shadow:none}
+.academic-medal.finish-silver{--metal:#89959e}.academic-medal.finish-gold{--metal:#a98a4b}
+.academic-medal.is-pending{--metal:var(--text-3);background:var(--surface-2)}
+.academic-medal .medal-outline{position:absolute;inset:0;width:100%;height:100%}
+.academic-medal .medal-glyph{display:grid;place-items:center;width:42%;height:42%}
+.academic-medal .medal-glyph .ic{width:100%!important;height:100%!important;stroke-width:1.65}
+#app .view-achievements .badge .badge-art,#app .view-achievements .badge.is-unlocked .badge-art{background:none;box-shadow:none;width:62px;height:62px;border-radius:50%;margin:0 auto 8px}
+#app .view-achievements .badge{border:1px solid var(--line);background:var(--surface);box-shadow:none;border-radius:14px;padding:18px 14px;transition:transform .2s,border-color .2s}
+#app .view-achievements .badge:hover{transform:translateY(-2px);border-color:var(--teal)}
+#app .view-achievements .ach-journey{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+#app .view-achievements .ach-journey-stats{background:var(--surface-2);border-color:var(--line)}
+#app .view-achievements .ach-journey-stats>div{border-color:var(--line)}
+#app .view-achievements .ach-journey-copy>.eyebrow{color:var(--text-3)}
+#app .badge-rarity{color:var(--text-2);background:var(--surface-2);border-color:var(--line);font-weight:600}
+#app .profile-reward-mark{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}
+.distinction-detail{width:92px;height:92px;margin:0 auto 20px;animation:rq-in .35s both}
+#app .profile-hero{border-radius:16px;box-shadow:none}
+#app .profile-hero .profile-cover-art{height:110px;background:linear-gradient(115deg,#183b3e,#426663)!important}
+#app .profile-hero.banner-memory .profile-cover-art,#app .profile-hero.banner-curator .profile-cover-art{background:linear-gradient(115deg,#263e49,#607f8b)!important}
+#app .profile-hero.banner-scholar .profile-cover-art,#app .profile-hero.banner-mastery .profile-cover-art{background:linear-gradient(115deg,#273333,#756a51)!important}
+#app .profile-hero.banner-exam .profile-cover-art,#app .profile-hero.banner-perfect .profile-cover-art{background:linear-gradient(115deg,#4a4335,#8e7954)!important}
+#app .profile-hero .profile-cover-art:before{opacity:.4}
+#app .profile-hero .profile-cover-art>span{background:none;border:0;color:#c9d9d5}
+#app .profile-hero .profile-identity h1{font-weight:700}
+#app .profile-decoration-card,#app .profile-panel{border-radius:14px;box-shadow:none}
+#app .profile-decoration-preview{border-radius:10px;background:var(--surface-2)}
+#app .profile-decoration-card.is-earned .profile-decoration-preview{background:var(--surface-2)}
+#app .profile-banner-sample{filter:saturate(.45)}
+#app .view-store .store-item{box-shadow:none;border-radius:14px}
+#app .view-store .store-hero{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.academic-hover{position:relative;min-width:0;display:block}
+.academic-own-trigger,.academic-member-trigger{display:flex;align-items:center;gap:10px;color:var(--ink);background:transparent;border:0;padding:4px;text-align:left;font:inherit;text-decoration:none;cursor:pointer;width:100%;min-width:0}
+.academic-own-trigger>span:nth-child(2),.academic-member-trigger>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.academic-own-trigger b,.academic-member-trigger b{font-size:13px;overflow-wrap:anywhere}
+.academic-own-trigger small,.academic-member-trigger small{font-size:11px;color:var(--text-3)}
+.academic-avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--teal-700);font-size:16px;font-weight:700}
+.academic-avatar.small-avatar{width:34px;height:34px;font-size:12px}
+.academic-hover-panel{display:none;position:absolute;top:100%;right:0;z-index:25;width:min(260px,calc(100vw - 32px));padding-top:8px;pointer-events:none}
+.academic-member-trigger+.academic-hover-panel{right:auto;left:0}
+.academic-card{border:1px solid var(--line);border-radius:15px;background:var(--surface);overflow:hidden;box-shadow:0 12px 32px #00000018;color:var(--ink)}
+.academic-card-banner{height:60px;background:linear-gradient(115deg,#183b3e,#5b7771)}
+.academic-card-body{padding:14px;display:grid;gap:7px;min-width:0}
+.academic-card-body>.academic-avatar,.academic-card-body>.avatar{margin-top:-35px;border:3px solid var(--surface)}
+.academic-card-body h3{font-size:17px;margin:4px 0 0;overflow-wrap:anywhere}
+.academic-card-body p{margin:0;line-height:1.5}
+.academic-card-stats{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.academic-card-stats>span{display:grid;gap:4px;flex:1}
+.academic-card-stats b{font-size:19px}.academic-card-stats small{font-size:11px;color:var(--text-2)}
+.academic-medal-row{display:flex;gap:7px}.academic-medal-row .academic-medal{width:35px;height:35px}
+@media(hover:hover) and (pointer:fine){.academic-hover:hover>.academic-hover-panel,.academic-hover:focus-within>.academic-hover-panel{display:block;animation:rq-in .22s both}}
+@media(max-width:767px){#app .dash-modern>.hero-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}#app .dash-modern .hero-main h1{font-size:28px}#app .dash-modern .hero-goal{padding:14px 0 0;border-top:1px solid var(--line)}#app .dash-modern .dash-profile-summary{display:none}#app .view-achievements .badge{padding:13px 10px}#app .view-achievements .badge .badge-art{width:50px;height:50px}#app .profile-hero .profile-cover-art{height:90px}#app .dash-distinction-row{gap:10px}#app .dash-distinction-row .academic-medal{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.academic-hover-panel,.distinction-detail,#app .view-achievements .badge{animation:none!important;transition:none!important}}
