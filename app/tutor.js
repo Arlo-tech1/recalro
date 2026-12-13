@@ -374,11 +374,11 @@
     }
 
     /* ChatMessage + MessageActions */
-    function messageHTML(m, idx, isLast) {
+    function messageHTML(m, idx, isLast, revealInteraction=true) {
       if (m.role === "user") return `<div class="tw-msg tw-user" data-idx="${idx}"><div class="tw-bubble">${m.image ? `<img src="${m.image}" alt="Attached image" class="tw-img">` : m.imageName ? `<span class="pill pill-neutral">${icon("image")}${esc(m.imageName)}</span>` : ""}${m.text ? `<p>${esc(m.text).replace(/\n/g, "<br>")}</p>` : ""}</div></div>`;
       if (m.error) return `<div class="tw-msg tw-ai is-error" data-idx="${idx}"><span class="tw-av">${icon("info")}</span><div class="tw-ai-body"><p>${esc(m.errorMessage || "That answer didn't come through. Please try again.")}</p><button type="button" class="btn btn-soft btn-sm" data-retry>${icon("refresh")}<span>Retry</span></button></div></div>`;
       const content = m.md != null ? (m.stopped != null ? stoppedHTML(m) : R.md(m.md)) : m.html || esc(m.text || "");
-      return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>${m.stopped==null&&m.interaction?R.tutorInteractionMarkup(m,idx):""}
+      return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>${revealInteraction&&m.stopped==null&&m.interaction?R.tutorInteractionMarkup(m,idx):""}
         ${m.stopped ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : ""}
         <div class="tw-actions" role="group" aria-label="Response actions">
           <button type="button" class="tw-act" data-copy aria-label="Copy response" data-tip="Copy">${icon("copy")}</button>
@@ -461,7 +461,7 @@
       const idx = chat.messages.indexOf(m);
       // Earlier answers lose their Regenerate button.
       thread.querySelectorAll(".tw-ai [data-regen]").forEach((b) => b.remove());
-      const holder = document.createElement("div"); holder.innerHTML = messageHTML(m, idx, true);
+      const holder = document.createElement("div"); holder.innerHTML = messageHTML(m, idx, true, false);
       const el = holder.firstElementChild; typing.replaceWith(el);
       if (m.error) { composer.setStreaming(false); return m; }
       // Answer content is rendered (unsanitised HTML never enters: R.md escapes everything).
