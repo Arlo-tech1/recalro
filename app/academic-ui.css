@@ -74,3 +74,26 @@
 @media(hover:hover) and (pointer:fine){.academic-hover:hover>.academic-hover-panel,.academic-hover:focus-within>.academic-hover-panel{display:block;animation:rq-in .22s both}}
 @media(max-width:767px){#app .dash-modern>.hero-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}#app .dash-modern .hero-main h1{font-size:28px}#app .dash-modern .hero-goal{padding:14px 0 0;border-top:1px solid var(--line)}#app .dash-modern .dash-profile-summary{display:none}#app .view-achievements .badge{padding:13px 10px}#app .view-achievements .badge .badge-art{width:50px;height:50px}#app .profile-hero .profile-cover-art{height:90px}#app .dash-distinction-row{gap:10px}#app .dash-distinction-row .academic-medal{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.academic-hover-panel,.distinction-detail,#app .view-achievements .badge{animation:none!important;transition:none!important}}
+
+/* Mobile Safari: lock the document for the entire tutor route, not just after
+   the keyboard has already opened. Size the shell to the visual viewport. */
+@media(max-width:767px){
+  html.tutor-viewport,body.tutor-viewport{height:100%;max-height:100%;overflow:hidden!important;overscroll-behavior:none}
+  body.tutor-viewport #app:not(.hidden) #shell[data-route="tutor"]{position:fixed;inset:var(--vv-top,0px) 0 auto;height:var(--vvh,100dvh);min-height:0!important;max-height:var(--vvh,100dvh);width:100%;overflow:hidden;--tutor-nav-space:calc(var(--tabbar-h,64px) + env(safe-area-inset-bottom))}
+  body.tutor-viewport #app #shell[data-route="tutor"] .main{position:absolute;inset:0 0 var(--tutor-nav-space);margin:0!important;height:auto!important;min-height:0;overflow:hidden;transition:none}
+  body.tutor-viewport #app #shell[data-route="tutor"].hide-tutor-nav,body.tutor-viewport #app #shell[data-route="tutor"].is-focus,body.tutor-viewport.kb-open #app #shell[data-route="tutor"]{--tutor-nav-space:0px}
+  body.tutor-viewport #app #shell[data-route="tutor"] #view.view-tutor{position:relative!important;inset:auto!important;z-index:auto;width:100%;height:100%!important;max-height:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;transform:none!important;overscroll-behavior:none}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw{height:100%!important;--tw-h:100%;max-height:100%;min-height:0!important;overflow:hidden}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw-main,body.tutor-viewport #app #shell[data-route="tutor"] .tw-body{min-height:0;overflow:hidden}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw-scroll{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-behavior:auto}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tabbar{position:absolute;bottom:0;left:0;right:0}
+  body.tutor-viewport.kb-open #app #shell[data-route="tutor"] .tabbar{display:none!important}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw-head{flex:none;height:58px;min-height:58px}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw-dock{flex:none;padding:4px 10px max(8px,env(safe-area-inset-bottom));min-height:0}
+  body.tutor-viewport.kb-open #app #shell[data-route="tutor"] .tw-dock{padding-bottom:6px}
+  body.tutor-viewport.kb-open #app #shell[data-route="tutor"] .tw-input{padding:4px 6px}
+  body.tutor-viewport.kb-open #app #shell[data-route="tutor"] .tw-input textarea{max-height:25vh;min-height:36px!important;padding:6px!important}
+  body.tutor-viewport.kb-open #app #shell[data-route="tutor"] .tw-hint{display:none!important}
+  body.tutor-viewport #app #shell[data-route="tutor"] .tw-voice-screen{position:absolute;inset:0;height:100%;max-height:100%;min-height:0}
+  body.kb-open .r-sheet.tw-history-sheet{top:var(--vv-top,0px)!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}
+}

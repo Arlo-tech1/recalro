@@ -98,7 +98,7 @@
     try { cleanup = def.render(view, ctx) || null; }
     catch (error) { console.error(`Recalro: the ${ctx.page} page failed to render`, error); view.innerHTML = R.ui.empty({ icon: "info", title: "This page couldn't load", body: "Something went wrong while building this page. Try again, or head back to your dashboard.", action: R.ui.link("Back to dashboard", "dashboard") }); }
     updateChrome(ctx, def);
-    R.animate(view, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260 });
+    if(ctx.page!=="tutor")R.animate(view, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260 });
     window.scrollTo(0, 0);
     view.focus({ preventScroll: true });
   };
@@ -210,6 +210,8 @@
     R.$$(".nav-group").forEach((g) => g.classList.toggle("has-active", !!item && g.dataset.group === item.group.id));
     if (item && item.group.id !== "overview" && item.group.id !== "account") openGroup(item.group.id);
     R.$("#shell").dataset.route = ctx.page;
+    document.documentElement.classList.toggle("tutor-viewport",ctx.page==="tutor");
+    document.body.classList.toggle("tutor-viewport",ctx.page==="tutor");
     R.showMobileNav?.();
     const tab = activeTab(ctx.page);
     R.$$(".tabbar [data-tab]").forEach((t) => { const on = t.dataset.tab === tab; t.classList.toggle("is-active", on); if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
@@ -447,26 +449,34 @@
     });
     SmartMobileNavigation();
     // Keep inputs and their scrollable lists in the actual visual viewport while the keyboard is up.
-    const vv = window.visualViewport;
-    if (vv) {
-      const onVV = () => {
-        const active = document.activeElement;
-        const typing = !!active?.matches?.('input:not([type="button"]):not([type="submit"]):not([type="checkbox"]), textarea, select, [contenteditable="true"]');
-        const layoutHeight = window.innerHeight || document.documentElement.clientHeight;
-        const screenHeight = window.screen?.height || layoutHeight;
-        const keyboardVisible = layoutHeight - vv.height > 100 || vv.height < screenHeight * .78;
-        const open = typing && keyboardVisible;
-        document.body.classList.toggle("kb-open", open);
-        document.documentElement.style.setProperty("--vvh", `${vv.height}px`);
-        document.documentElement.style.setProperty("--vv-top", `${Math.max(0, vv.offsetTop || 0)}px`);
+    const vv=window.visualViewport;
+    if(vv){
+      let baseline=vv.height,lastWidth=window.innerWidth,keyboardOpen=false,frame=0;
+      const onVV=()=>{
+        frame=0;
+        const active=document.activeElement,typing=!!active?.matches?.('textarea, input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="file"]):not([type="radio"]), [contenteditable="true"]');
+        const mobile=window.matchMedia("(max-width: 767px)").matches,tutor=mobile&&document.body.classList.contains("tutor-viewport");
+        const width=window.innerWidth,height=vv.height,layout=window.innerHeight||document.documentElement.clientHeight;
+        if(Math.abs(width-lastWidth)>70){baseline=height;lastWidth=width;keyboardOpen=false;}
+        if(!typing&&!keyboardOpen)baseline=Math.max(height,layout);
+        const obscured=Math.max(layout,baseline)-height>100;
+        keyboardOpen=mobile&&obscured&&(typing||keyboardOpen);
+        if(!obscured&&!typing)baseline=Math.max(height,layout);
+        document.body.classList.toggle("kb-open",keyboardOpen);
+        document.documentElement.style.setProperty("--vvh",Math.round(height)+"px");
+        document.documentElement.style.setProperty("--vv-top",Math.round(Math.max(0,vv.offsetTop||0))+"px");
+        // The document stays still. Only the tutor's internal message pane scrolls.
+        if(tutor&&vv.scale<=1.01&&window.scrollY>0)window.scrollTo(0,0);
       };
-      const settle = () => { onVV(); setTimeout(onVV, 120); setTimeout(onVV, 320); };
-      vv.addEventListener("resize", onVV, { passive: true });
-      vv.addEventListener("scroll", onVV, { passive: true });
-      window.addEventListener("resize", onVV, { passive: true });
+      const schedule=()=>{if(!frame)frame=requestAnimationFrame(onVV);};
+      const settle=()=>{schedule();setTimeout(schedule,100);setTimeout(schedule,280);setTimeout(schedule,500);};
+      vv.addEventListener("resize",schedule,{passive:true});
+      vv.addEventListener("scroll",schedule,{passive:true});
+      window.addEventListener("resize",schedule,{passive:true});
+      window.addEventListener("scroll",schedule,{passive:true});
+      document.addEventListener("focusin",settle);
+      document.addEventListener("focusout",settle);
       onVV();
-      document.addEventListener("focusin", () => requestAnimationFrame(settle));
-      document.addEventListener("focusout", () => { setTimeout(onVV, 80); setTimeout(onVV, 360); });
     }
   }
 
@@ -538,6 +548,7 @@
     R.renderRoute();
   };
   R.closeApp = () => {
+    document.documentElement.classList.remove("tutor-viewport");document.body.classList.remove("tutor-viewport","kb-open");
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     current = null; lastHash = null;
     if ("speechSynthesis" in window) speechSynthesis.cancel();

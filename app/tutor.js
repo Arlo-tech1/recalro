@@ -323,7 +323,7 @@
     /* ---------- Shared head actions ---------- */
     function newChat() {
       if (mode !== "chat") { R.go(`tutor?new=1&subject=${subject}`); return; }
-      stopStream(); attachment=null; composer.clear(); chat = null; R.replaceRoute("tutor?new=1"); drawHistory(); drawThread(); composer.focus();
+      stopStream(); attachment=null; composer.clear(); chat = null; R.replaceRoute("tutor?new=1"); drawHistory(); drawThread(); if(!phone())composer.focus();
     }
     view.addEventListener("click", (e) => {
       if (e.target.closest("[data-subject]")) chooseSubject();
@@ -439,8 +439,19 @@
         const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
         const subjectName = R.subject(subject)?.name || "General learning";
         const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null };
-        const response = await fetch("/api/tutor", { signal:controller.signal, method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify(payload) });
-        const data = await response.json();
+        const headers={"Content-Type":"application/json",...(await apiAuthHeaders())};
+        let response,data;
+        for(let attempt=0;attempt<2;attempt++){
+          response=await fetch("/api/tutor",{signal:controller.signal,method:"POST",headers,body:JSON.stringify(payload)});
+          data=await response.json();
+          // Retry only an explicit admission refusal, which has not consumed provider quota.
+          if(attempt===0&&response.status===429&&["AI_REQUEST_IN_PROGRESS","AI_QUEUE_BUSY"].includes(data.code)){
+            const delay=Math.min(5000,Math.max(1000,(Number(response.headers.get("Retry-After"))||2)*1000));
+            const label=typing.querySelector("[data-reasoning-text]");stopReasoning();if(label)label.textContent="Waiting for an available AI connection…";
+            await new Promise(resolve=>setTimeout(resolve,delay));if(controller.signal.aborted)throw new DOMException("Aborted","AbortError");continue;
+          }
+          break;
+        }
         if (!response.ok) throw new Error(data.error || "The tutor could not respond. Please try again.");
         m = { role: "assistant", md: data.answer, interaction:data.interaction||null, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
       } catch (err) { if(!controller.signal.aborted)m = { role: "assistant", error: true, prompt, errorMessage: err.message }; } finally {stopReasoning();if(request===controller)request=null;}
@@ -828,7 +839,7 @@
     };
     const onKey = (e) => {
       if (!view.isConnected) return;
-      if (e.key === "Escape" && streaming) { e.preventDefault(); stopStream(); }
+      if (e.key === "Escape" && (streaming||request)) { e.preventDefault(); stopStream(); }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") { e.preventDefault(); newChat(); }
     };
     document.addEventListener("keydown", onKey);
@@ -856,7 +867,7 @@
       </form>`;
     const form = el.querySelector("form"), ta = el.querySelector("textarea"), sendBtn = el.querySelector(".tw-send"), file = el.querySelector("input[type=file]"), prev = el.querySelector(".tw-attach"), micBtn = el.querySelector("[data-mic]");
     let streaming = false, hasAttachment = false;
-    const grow = () => { ta.style.height = "auto"; ta.style.height = `${Math.min(phone() ? 140 : 220, ta.scrollHeight)}px`; };
+    const grow = () => { ta.style.height="auto";const limit=phone()?Math.max(44,Math.min(112,Math.floor((window.visualViewport?.height||innerHeight)*.25))):220;ta.style.height=`${Math.min(limit,ta.scrollHeight)}px`; };
     const sync = () => {
       if (streaming) return;
       const ready = !!ta.value.trim() || hasAttachment;
@@ -883,9 +894,9 @@
     api.setPlaceholder();
     sync();
     ta.addEventListener("input", () => { grow(); sync(); });
-    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !(phone() && !e.ctrlKey && !e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing ) { e.preventDefault(); form.requestSubmit(); } });
     // On phones, keep the newest message in view when the keyboard opens.
-    ta.addEventListener("focus", () => setTimeout(() => { const s = el.closest(".tw-main")?.querySelector(".tw-scroll"); if (s) s.scrollTop = s.scrollHeight; }, 300));
+    ta.addEventListener("focus",()=>{const scroll=el.closest(".tw-main")?.querySelector(".tw-scroll");const near=scroll&&scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<100;if(near)setTimeout(()=>{if(el.isConnected&&document.activeElement===ta)scroll.scrollTop=scroll.scrollHeight;},300);});
     form.addEventListener("submit", (e) => { e.preventDefault(); if (streaming) return; onSend(ta.value); });
     sendBtn.addEventListener("click", (e) => { if (streaming) { e.preventDefault(); onStop(); } else if (sendBtn.classList.contains("is-voice")) { e.preventDefault(); onVoiceMode?.(); } });
     file.addEventListener("change", () => {

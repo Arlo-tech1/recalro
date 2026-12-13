@@ -12,6 +12,7 @@ const realFetch = global.fetch;
 const requests = [];
 let quotaAllowed = true;
 let admissionState = 'active';
+let releaseDelay=0,releaseCompleted=false,releaseAttempts=0,failReleaseOnce=false;
 let paperFinishReason = 'STOP';
 let geminiErrorStatus = 0;
 let groupSlot = 1;
@@ -20,7 +21,7 @@ global.fetch = async (url, options) => {
   requests.push({ url:String(url), options });
   if (String(url).includes('/auth/v1/user')) return Response.json({ id:'learner' });
   if (String(url).includes('/rpc/recalro_ai_admit')) return Response.json({state:admissionState});
-  if (String(url).includes('/rpc/recalro_ai_release')) return new Response(null,{status:204});
+  if (String(url).includes('/rpc/recalro_ai_release')) {releaseAttempts++;if(failReleaseOnce){failReleaseOnce=false;return new Response(null,{status:503});}if(releaseDelay)await new Promise(resolve=>setTimeout(resolve,releaseDelay));releaseCompleted=true;return new Response(null,{status:204});}
   if (String(url).includes('/rpc/consume_ai_daily_quota')) return Response.json([{ allowed:quotaAllowed }]);
   if (String(url).includes('/rpc/get_ai_provider_group')) return groupUnavailable ? new Response('', { status:503 }) : Response.json(groupSlot);
   if (String(url).includes('/auth_tokens')) return Response.json({ name:'short-lived-token' });
@@ -162,3 +163,8 @@ test('assigned groups use the same connection across tutor, study and voice', as
 });
 
 test('duplicate AI admission stops the request before provider work', async()=>{quotaAllowed=true;admissionState='duplicate';const before=requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length;try{const response=await post('/api/gemini-study',{kind:'cards',topic:'test'});assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'5');assert.equal(requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length,before);}finally{admissionState='active';}});
+
+test('AI lease cleanup completes before successful tutor response reaches browser',async()=>{quotaAllowed=true;admissionState='active';releaseDelay=90;releaseCompleted=false;try{const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,200);await response.json();assert.equal(releaseCompleted,true);}finally{releaseDelay=0;}});
+test('quota and provider errors also release admission before responding',async()=>{releaseDelay=50;try{quotaAllowed=false;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Hello'})).status,429);assert.equal(releaseCompleted,true);quotaAllowed=true;geminiErrorStatus=404;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Hello'})).status,502);assert.equal(releaseCompleted,true);}finally{releaseDelay=0;quotaAllowed=true;geminiErrorStatus=0;}});
+test('transient release failure is retried before delivering response',async()=>{releaseCompleted=false;releaseAttempts=0;failReleaseOnce=true;const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,200);assert.equal(releaseAttempts,2);assert.equal(releaseCompleted,true);});
+test('duplicate admission has explicit pre-provider retry code',async()=>{admissionState='duplicate';try{const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,429);assert.equal((await response.json()).code,'AI_REQUEST_IN_PROGRESS');}finally{admissionState='active';}});
