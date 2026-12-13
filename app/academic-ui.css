@@ -119,3 +119,57 @@
 
 /* Streamed text remains readable while Markdown and knowledge checks are being finalized. */
 .tw-live-draft{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;line-height:1.7}.tw-live-draft::after{content:"";display:inline-block;width:2px;height:1em;vertical-align:-.12em;margin-left:3px;background:var(--teal-700);animation:rv-pulse 1s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tw-live-draft::after{animation:none}}
+
+
+/* Tutor-only clean white interface: no workspace gradients or glass surfaces.
+   The student's dark-mode preference and all other routes are left intact. */
+#app #shell[data-route="tutor"] .tw-ai{gap:0}
+#app #shell[data-route="tutor"] .tw-ai>.tw-ai-body{flex:1 1 100%;width:100%;min-width:0}
+html:has(body:not(.dark) #app:not(.hidden) #shell[data-route="tutor"]){
+  background:#fff!important;
+}
+body:not(.dark):has(#app:not(.hidden) #shell[data-route="tutor"]){
+  background:#fff;
+}
+body:not(.dark) #app #shell[data-route="tutor"],
+body:not(.dark) #app #shell[data-route="tutor"] :is(.main,.view-tutor,.tw,.tw-main,.tw-head,.tw-body,.tw-scroll,.tw-thread,.tw-dock,.tw-history,.tw-voice-screen){
+  background:#fff;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body:not(.dark) #app #shell[data-route="tutor"] :is(.tw-head,.tw-dock,.tw-history,.tw-input){
+  box-shadow:none;
+}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-head{border-bottom:1px solid #eee}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-history{border-right-color:#eee}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-bubble{
+  background:#fff;
+  border:1px solid #e5e7e9;
+}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-input{
+  background:#fff;
+  border:1px solid #dedfe1;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-input:focus-within{
+  border-color:var(--teal);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 12%,transparent);
+}
+body:not(.dark) #app #shell[data-route="tutor"] :is(.tw-tool,.tw-starter,.tw-hsearch,.tw-chip){
+  background:#fff;
+  box-shadow:none;
+}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-tool:hover,
+body:not(.dark) #app #shell[data-route="tutor"] .tw-tool:focus-visible{
+  background:#f4f4f5;
+}
+body:not(.dark) #app #shell[data-route="tutor"] .tw-tool.is-recording{
+  background:var(--bad-50);
+}
+body:not(.dark):has(#app:not(.hidden) #shell[data-route="tutor"]) .r-sheet.tw-history-sheet{
+  background:#fff!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
