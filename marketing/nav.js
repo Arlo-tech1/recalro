@@ -16,20 +16,25 @@
 
   const FEATURES = [
     { title: "AI Learning", items: [
-      { label: "AI Tutor", desc: "Step-by-step help grounded in your notes.", icon: "sparkles", demo: "tutor" },
+      { label: "AI Tutor", desc: "Ask questions with optional study attachments.", icon: "sparkles", demo: "tutor" },
       { label: "AI Summaries", desc: "Long chapters condensed to what matters.", icon: "file", href: "#story-2" },
       { label: "Smart Study Materials", desc: "Upload notes and PDFs for each subject.", icon: "upload", href: "#story-1" },
     ] },
     { title: "Memory & Revision", items: [
       { label: "Flashcards", desc: "Recall-first cards that flip, rate and adapt.", icon: "cards", demo: "flashcards" },
-      { label: "Spaced Repetition", desc: "Reviews timed just before you'd forget.", icon: "refresh", demo: "curve" },
+      { label: "Spaced Repetition", desc: "Review timing based on your ratings.", icon: "refresh", demo: "curve" },
       { label: "Knowledge Vault", desc: "Formulas, laws and definitions, sorted.", icon: "archive", demo: "vault" },
       { label: "Forgetting Curve", desc: "See memory fade and how reviews lift it.", icon: "brain", demo: "curve" },
     ] },
+    { title: "Library & Community", items: [
+      { label: "Past-question Library", desc: "Search, preview and download branded PDFs.", icon: "archive", href: "#learning-tools" },
+      { label: "Study groups", desc: "Discussions, shared flashcards and scheduled revision.", icon: "users", href: "#community" },
+      { label: "Study materials & voice", desc: "Supported uploads, read aloud and AI voice tools.", icon: "sparkles", href: "#learning-tools" },
+    ]},
     { title: "Performance", items: [
       { label: "Learning Analytics", desc: "Streaks, accuracy and study time at a glance.", icon: "chart", href: "#platform" },
-      { label: "Weakness Detector", desc: "Pinpoints the topics costing you marks.", icon: "target", href: "#story-5" },
-      { label: "Exam Readiness", desc: "Timed practice and a readiness score.", icon: "gauge", demo: "exam" },
+      { label: "Weakness Detector", desc: "Review weaker topics using practice results.", icon: "target", href: "#story-5" },
+      { label: "Exam Readiness", desc: "Timed practice and estimated readiness.", icon: "gauge", demo: "exam" },
       { label: "Personal Roadmap", desc: "Topics and milestones in a clear path.", icon: "map", demo: "roadmap" },
       { label: "Progress & Rewards", desc: "Streaks, quests and earned achievements.", icon: "trophy", demo: "rewards" },
     ] },
@@ -57,9 +62,9 @@
       <div class="mk-mega-foot">
         <a class="mk-mega-feature" href="#top" data-nav-target data-focus-demo>
           <span class="mk-mega-feature-ic">${icon("play")}</span>
-          <span><b>Try a live review</b><small>Flip a card, rate it, earn XP. No account needed.</small></span>
+          <span><b>Try a live review</b><small>Try a sample card and simulated XP. No account needed.</small></span>
         </a>
-        <a class="mk-mega-all" href="#features" data-nav-target>See every feature in action ${icon("arrow-right")}</a>
+        <a class="mk-mega-all" href="#features" data-nav-target>Explore interactive examples ${icon("arrow-right")}</a>
       </div>
     </div>`;
 

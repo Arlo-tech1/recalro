@@ -65,7 +65,7 @@
   ];
   const navItem = (route) => { for (const g of R.NAV) for (const it of g.items) if (it.route === route) return { ...it, group: g }; const a = R.ACCOUNT.find((x) => x.route === route); return a ? { ...a, group: { id: "account", label: "Account" } } : null; };
   // Names used by the marketing page and older code.
-  const LEGACY = { Dashboard: "dashboard", "AI Tutor": "tutor", Flashcards: "flashcards", "Exam Simulator": "exam", Roadmap: "roadmap", "Knowledge Vault": "vault", "Memory Center": "memory", "Study Planner": "planner", "Study Groups": "groups", Subjects: "subjects", "Exam Readiness": "readiness", "Weekly Reports": "reports", Settings: "settings" };
+  const LEGACY = { Dashboard: "dashboard", "AI Tutor": "tutor", Flashcards: "flashcards", "Exam Simulator": "exam", Roadmap: "roadmap", "Knowledge Vault": "vault", "Memory Center": "memory", "Study Planner": "planner", "Study Groups": "circles", Subjects: "subjects", "Exam Readiness": "readiness", "Weekly Reports": "reports", Settings: "settings" };
 
   /* ---------- Page registry & router ---------- */
   R.pages = {};
