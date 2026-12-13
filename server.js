@@ -6,6 +6,7 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { cleanAcademicOutput } = require('./lib/academic-text');
 const { resolveApiPath } = require('./lib/api-routes');
+const { greetingReply,simpleTutorQuestion,tutorGenerationConfig,stripIncompleteInteraction,streamTutorProvider } = require('./lib/tutor-speed');
 
 const PORT = Number(process.env.PORT || 8000);
 const PUBLIC_DIR = __dirname;
@@ -87,7 +88,8 @@ async function releaseAI(req) {
   }
   console.warn(JSON.stringify({event:'recalro_ai_release_failed'}));
 }
-async function finishAI(req,res,status,data){await releaseAI(req);return json(res,status,data);}
+function tutorTiming(req,status){const p=req.tutorPerf;if(!p||p.logged)return;p.logged=true;const {started,logged,...stages}=p;console.info(JSON.stringify({event:'recalro_tutor_latency',status,...stages,total_ms:Date.now()-started}));}
+async function finishAI(req,res,status,data){const started=Date.now();await releaseAI(req);if(req.tutorPerf)req.tutorPerf.release_ms=Date.now()-started;tutorTiming(req,status);if(!res.destroyed)return json(res,status,data);}
 async function admitAI(req,res) {
   const id=crypto.randomUUID();req.aiAdmissionId=id;
   const deadline=Date.now()+4500;
@@ -107,9 +109,10 @@ async function admitAI(req,res) {
   }catch{await finishAI(req,res,503,{code:'AI_ADMISSION_UNAVAILABLE',error:'AI admission is temporarily unavailable. Please retry.'});return false;}
 }
 async function consumeGeminiQuota(req, res, feature) {
-  if(!await admitAI(req,res))return false;
-  const config = supabaseConfig();
+  const admissionStarted=Date.now();const admitted=await admitAI(req,res);if(req.tutorPerf)req.tutorPerf.admission_ms=Date.now()-admissionStarted;if(!admitted)return false;
+  const quotaStarted=Date.now();const config = supabaseConfig();
   const response = await fetch(`${config.url}/rest/v1/rpc/consume_ai_daily_quota`, { method:'POST', headers:{ apikey:config.key, Authorization:req.headers.authorization, 'Content-Type':'application/json' }, body:JSON.stringify({ p_feature:feature }),signal:AbortSignal.timeout(8000) });
+  if(req.tutorPerf)req.tutorPerf.quota_ms=Date.now()-quotaStarted;
   if (!response.ok) { await finishAI(req,res,503,{code:'AI_QUOTA_UNAVAILABLE',error:'AI usage limits are unavailable. Please try again later.'}); return false; }
   const result = await response.json();
   if (!result?.[0]?.allowed) { await finishAI(req,res,429,{code:'AI_DAILY_LIMIT',error:'Your AI allowance is exhausted or restricted. Please check your account limits or try again tomorrow.'}); return false; }
@@ -130,9 +133,9 @@ async function geminiKeyForUser(req, res) {
   if (![1, 2, 3].includes(slot)) { json(res, 503, { error:'AI connection assignment is unavailable. Please try again later.' }); return null; }
   return (slot === 2 ? process.env.GEMINI_API_KEY_2?.trim() : slot === 3 ? process.env.GEMINI_API_KEY_3?.trim() : primary) || primary;
 }
-async function gemini(pathname, body, key) {
+async function gemini(pathname, body, key, timeoutMs=60000) {
   if (!key) throw Object.assign(new Error('Gemini is not configured. Add GEMINI_API_KEY to the server environment.'), { status:503 });
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${pathname}`, { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body), signal:AbortSignal.timeout(60000) });
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${pathname}`, { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body), signal:AbortSignal.timeout(timeoutMs) });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const providerStatus = /^[A-Z_]+$/.test(data.error?.status || '') ? data.error.status : 'UNKNOWN';
@@ -142,7 +145,7 @@ async function gemini(pathname, body, key) {
     else if (response.status === 404) message = 'The configured Gemini model is unavailable. Please contact support.';
     else if (response.status === 401 || response.status === 403) message = 'Gemini access is not configured correctly. Please contact support.';
     else if (response.status === 400) message = 'Gemini could not process this request. Please try a different file or topic.';
-    throw Object.assign(new Error(message), { status:response.status === 429 ? 429 : 502 });
+    throw Object.assign(new Error(message), { status:response.status === 429 ? 429 : 502,upstreamStatus:response.status });
   }
   const usage=data.usageMetadata||{}; if(pathname.includes(':generateContent'))console.info(JSON.stringify({event:'recalro_gemini_usage',model:pathname.split(':')[0],input_tokens:Number(usage.promptTokenCount)||0,output_tokens:Number(usage.candidatesTokenCount)||0,total_tokens:Number(usage.totalTokenCount)||0}));
   return data;
@@ -332,8 +335,10 @@ async function handleRequest(req, res) {
       return await finishAI(req,res,200,{ cards });
     }
     if (req.method === 'POST' && apiPath === '/api/tutor') {
-      if (!await requireSupabaseUser(req, res)) return;
+      const perf=req.tutorPerf={started:Date.now(),route:'tutor'};
+      const user=await requireSupabaseUser(req,res);perf.auth_ms=Date.now()-perf.started;if(!user){tutorTiming(req,res.statusCode||401);return;}
       const body = await readBody(req);
+      const greeting=greetingReply(body.message,body.mode,body.attachment,body.interactive);if(greeting){perf.strategy='local-greeting';return await finishAI(req,res,200,greeting);}
       const subject = String(body.subject || 'your subject').slice(0,120);
       const modePrompts = { ask:'Answer clearly and conversationally.', simple:'Explain in plain, beginner-friendly language. Define unfamiliar terms and use a relatable everyday example.', notes:'Use the supplied study material as the primary source. Distinguish what the material says from any extra explanation.', summary:'Create a well-organized, concise summary with key ideas, definitions and takeaways.', quiz:'Act as an active-recall tutor. Ask one question at a time and wait for the student to answer; do not reveal the answer immediately.', steps:'Break the solution into numbered steps, show reasoning and check units or assumptions where relevant.' };
       const message = String(body.message || 'Please help me study.').slice(0,12000);
@@ -362,21 +367,70 @@ async function handleRequest(req, res) {
         }
         else return await finishAI(req,res,415,{error:'Unsupported attachment. Use an image, PDF, TXT or Markdown file.'});
       }
-      const key = await geminiKeyForUser(req, res); if (!key) return;
+      const keyStarted=Date.now(),key=await geminiKeyForUser(req,res);perf.key_ms=Date.now()-keyStarted;if(!key){tutorTiming(req,res.statusCode||503);return;}
       if (!await consumeGeminiQuota(req, res, 'tutor')) return;
-      // Gemma's text model has a larger free allowance. PDFs/images use a multimodal Gemini model.
+      // Preserve the current provider, assigned key, and free-tier-oriented text model.
       const model = hasMedia ? (process.env.GEMINI_TUTOR_MEDIA_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite') : (process.env.GEMINI_TUTOR_MODEL || 'gemma-4-26b-a4b-it');
       const mode = ['ask','simple','notes','summary','quiz','steps'].includes(body.mode) ? body.mode : 'ask';
       const detailedRequest = /\b(detailed|in depth|in-depth|comprehensive|step by step|step-by-step|show your work|show all workings|full explanation)\b/i.test(message);
       const outputLimits = { ask:900, simple:900, notes:1200, summary:1200, quiz:700, steps:1800 };
-      const outputLimit = detailedRequest ? 1800 : outputLimits[mode];
-      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ role:'user', parts:content }], generationConfig:{ maxOutputTokens:outputLimit } }, key);
-      const candidate = result.candidates?.[0];
-      if (candidate?.finishReason && candidate.finishReason !== 'STOP') return await finishAI(req,res,502,{error:'The answer could not be completed. Please try a shorter question.'});
-      const answer = candidate?.content?.parts?.filter(part => !part.thought).map(part => part.text || '').join('\n').trim();
-      if (!answer) throw new Error('The AI returned an empty response. Please try again.');
-      const parsed=require('./lib/tutor-interactions').parseTutorInteraction(answer);
-      return await finishAI(req,res,200,{...parsed,follow:parsed.interaction?[]:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']});
+      const outputLimit = detailedRequest ? 1800 : outputLimits[mode],simple=!detailedRequest&&simpleTutorQuestion(message,mode,body.attachment,interactive);
+      perf.strategy=simple?'simple':'academic';perf.streaming=body.stream===true;
+      const fallback=!body.attachment&&process.env.GEMINI_TUTOR_FALLBACK_MODEL?.trim();
+      const models=fallback&&fallback!==model?[model,fallback]:[model];
+      const disconnect=new AbortController();
+      const closed=()=>{if(!res.writableEnded)disconnect.abort();};
+      res.once?.('close',closed);
+      let streamOpened=false,delivered=false;
+      const sendEvent=event=>{
+        if(res.destroyed||disconnect.signal.aborted)return;
+        if(!streamOpened){res.writeHead(200,{'Content-Type':'application/x-ndjson; charset=utf-8','Cache-Control':'no-store, no-transform','X-Accel-Buffering':'no'});streamOpened=true;}
+        res.write(JSON.stringify(event)+'\n');
+      };
+      const onDelta=text=>{if(!text)return;if(!delivered){delivered=true;perf.first_text_ms=Date.now()-perf.started;}sendEvent({type:'delta',text});};
+      let raw,usage={},failure;const providerStarted=Date.now();
+      try{
+        for(let index=0;index<models.length;index++){
+          const current=models[index];perf.model=current;perf.attempts=index+1;
+          const generationConfig=tutorGenerationConfig(current,outputLimit,simple);
+          const payload={contents:[{role:'user',parts:content}],generationConfig};
+          try{
+            const timeoutMs=simple?20000:55000;
+            if(body.stream===true){
+              const result=await streamTutorProvider({model:current,body:payload,key,signal:disconnect.signal,onDelta,timeoutMs});raw=result.raw;usage=result.usage;
+            }else{
+              const result=await gemini('models/'+encodeURIComponent(current)+':generateContent',payload,key,timeoutMs);
+              const candidate=result.candidates?.[0];
+              if(candidate?.finishReason&&candidate.finishReason!=='STOP')throw Object.assign(new Error('The answer could not be completed. Please try a shorter question.'),{status:502});
+              raw=stripIncompleteInteraction((candidate?.content?.parts||[]).filter(part=>!part.thought).map(part=>part.text||'').join('\n').trim());usage=result.usageMetadata||{};
+              if(!raw)throw Object.assign(new Error('The AI returned an empty response. Please try again.'),{status:502});
+            }
+            failure=null;break;
+          }catch(error){
+            failure=error;
+            // Fallback is opt-in, same assigned key, one admitted request, never after visible output.
+            if(disconnect.signal.aborted||delivered||index===models.length-1||![429,500,502,503,504].includes(error.upstreamStatus))break;
+            console.warn(JSON.stringify({event:'recalro_tutor_fallback',upstream_status:error.upstreamStatus}));
+          }
+        }
+        perf.provider_ms=Date.now()-providerStarted;
+        if(failure)throw failure;
+        if(!raw?.trim())throw Object.assign(new Error('The AI returned an empty response. Please try again.'),{status:502});
+        perf.input_tokens=Number(usage.promptTokenCount)||0;perf.output_tokens=Number(usage.candidatesTokenCount)||0;perf.thought_tokens=Number(usage.thoughtsTokenCount)||0;perf.total_tokens=Number(usage.totalTokenCount)||0;
+        const parsed=require('./lib/tutor-interactions').parseTutorInteraction(raw);
+        const result={...parsed,follow:parsed.interaction?[]:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']};
+        if(body.stream!==true)return await finishAI(req,res,200,result);
+        const releaseStarted=Date.now();await releaseAI(req);perf.release_ms=Date.now()-releaseStarted;tutorTiming(req,disconnect.signal.aborted?499:200);
+        if(!disconnect.signal.aborted&&!res.destroyed){sendEvent({type:'done',...result});res.end();}
+      }catch(error){
+        perf.provider_ms=Date.now()-providerStarted;
+        const status=disconnect.signal.aborted?499:error.status||(error.name==='TimeoutError'?504:502);
+        const message=error.status?error.message:status===504?'The AI took too long to respond. Please try again.':'The AI connection was interrupted. Please try again.';
+        console.warn(JSON.stringify({event:'recalro_tutor_generation_failed',status,upstream_status:error.upstreamStatus||null}));
+        if(streamOpened||disconnect.signal.aborted||res.destroyed){const releaseStarted=Date.now();await releaseAI(req);perf.release_ms=Date.now()-releaseStarted;tutorTiming(req,status);if(!disconnect.signal.aborted&&!res.destroyed){sendEvent({type:'error',error:message});res.end();}}
+        else return await finishAI(req,res,status,{error:message});
+      }finally{res.removeListener?.('close',closed);}
+      return;
     }
     if (req.method === 'POST' && apiPath === '/api/voice-session') {
       if (!requireKey(res)) return;

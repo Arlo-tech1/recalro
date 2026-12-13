@@ -116,3 +116,6 @@
 @keyframes rv-sim{from{transform:translate(var(--x),calc((6px - var(--bar))/2)) scaleY(.5)}to{transform:translate(var(--x),calc((6px - var(--bar))/2)) scaleY(1.3)}}
 @media(max-width:360px){.rv-wave{--rv-scale:.88}.rv-wave[data-size=lg]{--rv-scale:1}}
 @media(prefers-reduced-motion:reduce){.rt-word,.rv-wave i{animation:none!important;transition:none!important;filter:none}.rt-reasoning [data-reasoning-text]{background:none;color:var(--text-2)}}
+
+/* Streamed text remains readable while Markdown and knowledge checks are being finalized. */
+.tw-live-draft{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;line-height:1.7}.tw-live-draft::after{content:"";display:inline-block;width:2px;height:1em;vertical-align:-.12em;margin-left:3px;background:var(--teal-700);animation:rv-pulse 1s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tw-live-draft::after{animation:none}}

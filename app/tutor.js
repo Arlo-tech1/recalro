@@ -15,6 +15,22 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, R.reducedMotion() ? 0 : ms));
   const blobToBase64 = (blob) => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.onerror = reject; reader.readAsDataURL(blob); });
   async function apiAuthHeaders() { await window.RecalroAuth?.ready; const token = window.RecalroAuth?.accessToken?.(); if (!token) throw new Error("Sign in to use Recalro AI."); return { Authorization:`Bearer ${token}` }; }
+  // New clients opt into NDJSON; older servers and non-streaming responses still use JSON.
+  async function readTutorResponse(response,onDelta){
+    if(!response.ok||!response.headers.get("content-type")?.includes("application/x-ndjson"))return response.json();
+    let buffer="",final=null;
+    const processLine=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==="delta"&&typeof event.text==="string")onDelta(event.text);else if(event.type==="done")final=event;else if(event.type==="error")throw new Error(event.error||"The AI response was interrupted.");};
+    const ingest=text=>{buffer+=text;let index;while((index=buffer.indexOf("\n"))>=0){const line=buffer.slice(0,index);buffer=buffer.slice(index+1);processLine(line);}if(buffer.length>1000000)throw new Error("The AI response was too large.");};
+    if(response.body?.getReader){
+      const reader=response.body.getReader(),decoder=new TextDecoder();
+      try{while(true){const {done,value}=await reader.read();if(done)break;ingest(decoder.decode(value,{stream:true}));}ingest(decoder.decode());}
+      catch(error){try{await reader.cancel();}catch{}throw error;}
+      finally{reader.releaseLock();}
+    }else ingest(await response.text());
+    if(buffer.trim())processLine(buffer);
+    if(!final||typeof final.answer!=="string")throw new Error("The AI response was interrupted. Please try again.");
+    return final;
+  }
   const emptyVoiceUsage = () => ({ responses:0, total_tokens:0, input_tokens:0, output_tokens:0, input_text_tokens:0, input_audio_tokens:0, input_image_tokens:0, cached_input_tokens:0, output_text_tokens:0, output_audio_tokens:0 });
   function readVoiceUsage(usage) {
     if (!usage || typeof usage !== "object") return null;
@@ -379,7 +395,7 @@
       if (m.error) return `<div class="tw-msg tw-ai is-error" data-idx="${idx}"><span class="tw-av">${icon("info")}</span><div class="tw-ai-body"><p>${esc(m.errorMessage || "That answer didn't come through. Please try again.")}</p><button type="button" class="btn btn-soft btn-sm" data-retry>${icon("refresh")}<span>Retry</span></button></div></div>`;
       const content = m.md != null ? (m.stopped != null ? stoppedHTML(m) : R.md(m.md)) : m.html || esc(m.text || "");
       return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>${revealInteraction&&m.stopped==null&&m.interaction?R.tutorInteractionMarkup(m,idx):""}
-        ${m.stopped ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : ""}
+        ${m.stopped != null ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : m.interrupted ? `<p class="tw-stopped">${icon("stop")}${m.interrupted==="stopped"?"Response stopped.":"Response interrupted."} <button type="button" class="link-btn" data-send="Continue from where you stopped.">Continue</button></p>` : ""}
         <div class="tw-actions" role="group" aria-label="Response actions">
           <button type="button" class="tw-act" data-copy aria-label="Copy response" data-tip="Copy">${icon("copy")}</button>
           <button type="button" class="tw-act" data-speak aria-label="Read response aloud" data-tip="Read aloud">${icon("volume")}</button>
@@ -401,28 +417,9 @@
       follow.innerHTML = last?.role === "assistant" && last.follow?.length && !streaming ? last.follow.slice(0, 3).map((f) => `<button type="button" class="tw-chip" data-send="${esc(f)}">${icon("arrow-up-right")}${esc(f)}</button>`).join("") : "";
     }
 
-    /* Streaming: reveal the rendered answer block by block (provider output would stream the same way). */
-    async function revealAnswer(el, m) {
-      const target=chat,md = el.querySelector(".tw-md"), blocks = [...md.children];
-      md.innerHTML = "";
-      const token = (streaming = { stop: false, msg: m });
-      composer.setStreaming(true);
-      for (let i = 0; i < blocks.length; i++) {
-        if (token.stop||disposed||chat!==target) { m.stopped = i; break; }
-        md.append(blocks[i]);
-        R.animate(blocks[i], [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 240 });
-        toBottom();
-        await wait(blocks[i].textContent.length > 120 ? 420 : 260);
-      }
-      if (m.stopped != null) R.save();
-      if(streaming===token)streaming = null; composer.setStreaming(false);
-      if(disposed||chat!==target||!el.isConnected)return;
-      el.outerHTML = messageHTML(m, target.messages.indexOf(m), true);
-      drawFollow(); toBottom();
-    }
     // A stopped answer keeps only the blocks that had arrived; "Continue" shows the rest.
     const stoppedHTML = (m) => { const tmp = document.createElement("div"); tmp.innerHTML = R.md(m.md); return [...tmp.children].slice(0, m.stopped).map((n) => n.outerHTML).join(""); };
-    function stopStream() { if(request){request.abort();request=null;composer?.setStreaming(false);} if(streaming)streaming.stop=true; }
+    function stopStream() { if(request)request.abort(); if(streaming)streaming.stop=true; }
 
     async function respond(prompt, replaceIdx) {
       if(request||streaming||disposed||!chat)return;
@@ -434,16 +431,17 @@
       toBottom(true);
       composer.setStreaming(true);
       let stopReasoning=R.startReasoning(typing);
-      let m;
+      let m,partial="",preview=null;
+      const showDelta=delta=>{if(controller.signal.aborted||disposed||chat!==target)return;if(!preview){stopReasoning();typing.classList.remove("is-typing");preview=document.createElement("div");preview.className="tw-md tw-live-draft";typing.querySelector(".tw-ai-body").replaceChildren(preview);}partial+=delta;preview.textContent=partial;toBottom();};
       try {
         const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
         const subjectName = R.subject(subject)?.name || "General learning";
-        const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null };
+        const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null,stream:true };
         const headers={"Content-Type":"application/json",...(await apiAuthHeaders())};
         let response,data;
         for(let attempt=0;attempt<2;attempt++){
           response=await fetch("/api/tutor",{signal:controller.signal,method:"POST",headers,body:JSON.stringify(payload)});
-          data=await response.json();
+          data=await readTutorResponse(response,showDelta);
           // Retry only an explicit admission refusal, which has not consumed provider quota.
           if(attempt===0&&response.status===429&&["AI_REQUEST_IN_PROGRESS","AI_QUEUE_BUSY"].includes(data.code)){
             const delay=Math.min(5000,Math.max(1000,(Number(response.headers.get("Retry-After"))||2)*1000));
@@ -454,20 +452,16 @@
         }
         if (!response.ok) throw new Error(data.error || "The tutor could not respond. Please try again.");
         m = { role: "assistant", md: data.answer, interaction:data.interaction||null, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
-      } catch (err) { if(!controller.signal.aborted)m = { role: "assistant", error: true, prompt, errorMessage: err.message }; } finally {stopReasoning();if(request===controller)request=null;}
-      if(controller.signal.aborted||disposed||chat!==target){typing.remove();if(!request&&!streaming)composer.setStreaming(false);return;}
+      } catch (err) { if(partial.trim())m={role:"assistant",md:partial,interrupted:controller.signal.aborted?"stopped":"connection",follow:[],at:new Date().toISOString()};else if(!controller.signal.aborted)m={role:"assistant",error:true,prompt,errorMessage:err.message}; } finally {stopReasoning();if(request===controller)request=null;}
+      if(disposed||chat!==target||!m){typing.remove();if(!request&&!streaming)composer.setStreaming(false);return;}
       if (replaceIdx != null) target.messages[replaceIdx] = m; else target.messages.push(m);
       chat.updatedAt = new Date().toISOString(); R.save();
       const idx = chat.messages.indexOf(m);
       // Earlier answers lose their Regenerate button.
       thread.querySelectorAll(".tw-ai [data-regen]").forEach((b) => b.remove());
-      const holder = document.createElement("div"); holder.innerHTML = messageHTML(m, idx, true, false);
-      const el = holder.firstElementChild; typing.replaceWith(el);
-      if (m.error) { composer.setStreaming(false); return m; }
-      // Answer content is rendered (unsanitised HTML never enters: R.md escapes everything).
-      el.querySelector(".tw-actions").hidden = true;
-      await revealAnswer(el, m);
-      drawHistory();
+      // The stream has finished: render validated Markdown and interactive controls once.
+      const holder=document.createElement("div");holder.innerHTML=messageHTML(m,idx,true);
+      typing.replaceWith(holder.firstElementChild);composer.setStreaming(false);drawFollow();toBottom();drawHistory();
       return m;
     }
     async function send(text) {
