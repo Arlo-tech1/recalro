@@ -325,7 +325,7 @@ authForm.addEventListener("submit", async (event) => {
         if (profile) window.R.update((st) => { st.profile.displayName = profile.display_name; st.profile.onboarding = profile.onboarding || {}; });
       } catch (error) {
         console.error("Recalro: could not load the Supabase profile or learning state.", error);
-        toast("You are signed in, but cloud data isn't ready. Apply the Supabase migration and try again.", { icon:"info" });
+        toast("Your account is signed in, but study data could not sync. Check your connection and try again.", { icon:"info" });
       }
     }
     authForm.reset();
@@ -560,7 +560,7 @@ async function bootstrapAuth() {
       if (profile) window.R.update((st) => { st.profile.displayName = profile.display_name; st.profile.onboarding = profile.onboarding || {}; });
     } catch (error) {
       console.error("Recalro: could not restore Supabase data.", error);
-      toast("You are signed in, but cloud data isn't ready. Apply the Supabase migration.", { icon:"info" });
+      toast("Your account is signed in, but study data could not sync. Check your connection and try again.", { icon:"info" });
     }
   }
   const authReturn = new URLSearchParams(location.search).get("auth");

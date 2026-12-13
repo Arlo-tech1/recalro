@@ -18,7 +18,7 @@
     { title: "AI Learning", items: [
       { label: "AI Tutor", desc: "Step-by-step help grounded in your notes.", icon: "sparkles", demo: "tutor" },
       { label: "AI Summaries", desc: "Long chapters condensed to what matters.", icon: "file", href: "#story-2" },
-      { label: "Smart Study Materials", desc: "Upload notes and PDFs, get organised topics.", icon: "upload", href: "#story-1" },
+      { label: "Smart Study Materials", desc: "Upload notes and PDFs for each subject.", icon: "upload", href: "#story-1" },
     ] },
     { title: "Memory & Revision", items: [
       { label: "Flashcards", desc: "Recall-first cards that flip, rate and adapt.", icon: "cards", demo: "flashcards" },
@@ -38,6 +38,7 @@
     { id: "platform", label: "Platform", href: "#platform" },
     { id: "how", label: "How it works", href: "#how" },
     { id: "features", label: "Features", href: "#features", mega: true },
+    { id: "blog", label: "Blog", href: "/blog/" },
   ];
   const itemHref = (it) => it.href || `#demo-${it.demo}`;
   const itemAttrs = (it) => `href="${itemHref(it)}" data-nav-target${it.demo ? ` data-demo="${it.demo}"` : ""}`;
@@ -112,6 +113,7 @@
     function go(link) {
       const href = link.getAttribute("href") || "";
       if (link.hasAttribute("data-focus-demo")) { scrollToEl(document.body, 0); onDemo?.(); return; }
+      if (href.startsWith("/blog/")) { location.assign(href); return; }
       if (href === "#top") { scrollToEl(document.body, 0); return; }
       const target = $(href);
       if (!target) return;
@@ -166,7 +168,7 @@
     document.fonts?.ready.then(restIndicator);
 
     // Scroll-spy: the section nearest the top third of the viewport is "current".
-    const sections = LINKS.map((l) => $(l.href)).filter(Boolean);
+    const sections = LINKS.filter(l=>l.href.startsWith("#")).map((l) => $(l.href)).filter(Boolean);
     function spy() {
       const line = window.innerHeight * 0.35;
       let current = null;

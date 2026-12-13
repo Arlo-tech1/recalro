@@ -14,9 +14,8 @@
     const accuracy = R.accuracy(R.activitySince(R.addDays(R.startOfDay(), -6)));
     const subjects = R.subjects().map((subject) => ({ subject, last: R.lastStudied(subject.id) }))
       .sort((a, b) => (b.last || "").localeCompare(a.last || "")).slice(0, 3);
-    const quests = R.todaysQuests();
-    const streak = R.streak(), level = R.levelInfo();
-    const todayTasks = R.state.planner.filter((task) => task.date === R.dayKey()).slice(0, 2);
+    const streak = R.streak();
+    const todayTasks = R.state.planner.filter((task) => task.date === R.dayKey()).sort((a,b)=>Number(a.done)-Number(b.done)||String(a.time||"").localeCompare(String(b.time||""))).slice(0, 5);
     const upcoming = R.cards().filter((card) => {
       const saved = R.state.cards[card.id], next = saved?.due ? new Date(saved.due) : null;
       return next && next > new Date() && next < R.addDays(new Date(), 7);
@@ -39,7 +38,7 @@
           <div class="hero-main">
             <h1 id="dashGreeting">${esc(R.timeGreeting())}, <span class="dash-name ${R.firstName().length > 16 ? "is-long" : ""}">${esc(R.firstName())}</span></h1>
             <p>${due.length ? `You have ${R.plural(due.length, "card")} ready for review. A short session will keep you moving.` : !hasSubjects ? "Add a subject to set up your learning space and start tracking progress." : !hasCards ? "Add a few flashcards to start reviewing and build your learning history." : "Choose one small step today and keep your learning moving."}</p>
-            <div class="hero-actions">${primary}${ui.link("Ask the tutor", "tutor", { tone: "ghost", icon: "sparkles", size: "lg" })}</div>
+            <div class="hero-actions">${primary}${ui.link("Browse library", "library", { tone: "ghost", icon: "archive", size: "lg" })}</div>
           </div>
           <div class="hero-goal">
             <div class="goal-title"><b>Daily goal</b><span>${Math.round(todayMins)} of ${goal} min</span></div>
@@ -48,6 +47,7 @@
           </div>
         </section>
 
+        <div class="dash-quick" aria-label="Quick access">${[["subjects","book","My subjects","Organise notes and courses"],["library","archive","Library","Find and download papers"],["pastq","cap","Past questions","Practise with CBT"],["tutor","sparkles","AI Tutor","Get help with a topic"]].map(([route,glyph,title,description])=>`<a href="#/app/${route}" class="dash-quick-link"><span class="dash-quick-icon">${icon(glyph)}</span><span><b>${title}</b><small>${description}</small></span>${icon("chevron-right")}</a>`).join("")}</div>
         <div class="stat-row" aria-label="Your learning at a glance">
           ${summary.map((item) => `<a class="stat ${item.cls || ""}" href="#/app/${item.route}">
             <span class="stat-ic">${icon(item.glyph)}</span>
@@ -60,7 +60,7 @@
           <div class="continue-list">${subjects.map(({ subject, last }) => {
             const modules = R.moduleStatus(subject), active = modules.find((item) => item.status === "active") || modules[modules.length - 1];
             const mastery = clamp(R.subjectMastery(subject.id));
-            const route = active ? `flashcards?module=${active.id}` : `subjects/${subject.id}`;
+            const route = `subjects/${subject.id}`;
             return `<a class="continue-item" href="#/app/${route}">
               <span class="ci-icon">${icon("book")}</span>
               <span class="ci-body"><span class="ci-top"><strong>${esc(subject.name)}</strong></span>
@@ -72,18 +72,14 @@
         </section>
 
         <section class="card dash-section dash-plan">
-          <div class="card-head"><div class="card-title"><h2>Today's learning plan</h2><p>${quests.filter((quest) => quest.done).length} of ${quests.length} quests complete · Level ${level.level}</p></div>${ui.link("Quests", "quests", { tone: "ghost", size: "sm" })}</div>
+          <div class="card-head"><div class="card-title"><h2>Today’s study plan</h2><p>${todayTasks.filter(task=>task.done).length} of ${todayTasks.length} planned tasks complete</p></div>${ui.link("Planner", "planner", { tone: "ghost", size: "sm" })}</div>
           <ul class="plan-list">
-            ${quests.slice(0, 3).map((quest) => `<li class="plan-item ${quest.done ? "is-done" : ""}">
-              <span class="plan-check">${icon(quest.done ? "check" : quest.icon)}</span>
-              <span class="plan-copy"><b>${esc(quest.title)}</b><small>${quest.progress} of ${quest.target} complete</small></span>
-            </li>`).join("")}
             ${todayTasks.map((task) => `<li class="plan-item ${task.done ? "is-done" : ""}">
               <button type="button" class="plan-check as-btn" data-plan="${esc(task.id)}" aria-pressed="${task.done}" aria-label="Mark ${esc(task.title)} as ${task.done ? "not done" : "done"}">${icon(task.done ? "check" : "calendar")}</button>
-              <span class="plan-copy"><b>${esc(task.title)}</b><small>${task.duration} min · Study planner</small></span>
+              <span class="plan-copy"><b>${esc(task.title)}</b><small>${task.time?esc(task.time)+" · ":""}${task.duration} min</small></span>
             </li>`).join("")}
           </ul>
-          ${todayTasks.length ? "" : `<a class="plan-add" href="#/app/planner">${icon("plus")}Plan a study block</a>`}
+          ${todayTasks.length ? "" : `<p class="muted small">Nothing scheduled yet. Set aside time for a focused session.</p>`}<a class="plan-add" href="#/app/planner">${icon("plus")}Plan a study block</a>
         </section>
 
         <section class="card dash-section dash-progress">

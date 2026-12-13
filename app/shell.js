@@ -13,35 +13,39 @@
      side panel; expanded, only the group you're in is open (accordion).
      Profile and Settings live in the account area, not the feature list. */
   R.NAV = [
-    { id: "overview", label: "Overview", icon: "home", items: [{ route: "dashboard", label: "Dashboard", icon: "home", keywords: "home overview command centre" }] },
-    { id: "learning", label: "Learning", icon: "book", items: [
-      { route: "subjects", label: "Subjects", icon: "book", keywords: "courses materials upload documents" },
-      { route: "library", label: "Library", icon: "archive", keywords: "PDF notes documents past papers downloads semester session year" },
-      { route: "roadmap", label: "Learning Roadmap", icon: "map", keywords: "path modules milestones journey" },
-      { route: "planner", label: "Study Planner", icon: "calendar", keywords: "schedule calendar deadlines tasks" },
-      { route: "vault", label: "Knowledge Vault", icon: "archive", keywords: "formulas definitions laws dates notes library" } ] },
-    { id: "study", label: "Study Tools", icon: "cards", items: [
-      { route: "flashcards", label: "Flashcards", icon: "cards", badge: "due", keywords: "cards decks recall" },
-      { route: "review", label: "Review Center", icon: "refresh", keywords: "due queue spaced repetition" },
-      { route: "practice", label: "Quick Practice", icon: "zap", keywords: "quiz questions" },
-      { route: "exam", label: "Exam Simulator", icon: "clipboard", keywords: "test timed mock" },
-      { route: "pastq", label: "Past Questions", icon: "cap", keywords: "eksu cbt past questions exam practice gst mth phy chm" },
-      { route: "tutor", label: "AI Tutor", icon: "sparkles", keywords: "chat ask explain it to me" },
-      { route: "summaries", label: "Summaries", icon: "file", keywords: "notes read aloud listen audio" } ] },
-    { id: "insights", label: "Insights", icon: "chart", items: [
-      { route: "analytics", label: "Analytics", icon: "chart", keywords: "stats charts trends" },
-      { route: "weakness", label: "Weakness Detector", icon: "target", keywords: "mistakes weak topics" },
-      { route: "memory", label: "Memory Center", icon: "brain", keywords: "forgetting curve retention" },
-      { route: "readiness", label: "Exam Readiness", icon: "gauge", keywords: "prepared score" },
-      { route: "reports", label: "Weekly Reports", icon: "report", keywords: "summary week export" } ] },
-    { id: "community", label: "Community", icon: "users", items: [
-      { route: "groups", label: "Study Groups", icon: "users", keywords: "team collaborate" },
-      { route: "challenges", label: "Challenges", icon: "swords", keywords: "weekly goals" },
-      { route: "leaderboards", label: "Leaderboards", icon: "trophy", keywords: "league ranking" } ] },
-    { id: "rewards", label: "Rewards", icon: "award", items: [
-      { route: "achievements", label: "Achievements", icon: "award", keywords: "badges" },
-      { route: "quests", label: "Daily Quests", icon: "check-circle", keywords: "goals today" },
-      { route: "store", label: "Reward Store", icon: "bag", keywords: "shop gems avatar frame" } ] },
+    { id: "overview", label: "Workspace", icon: "home", items: [
+      {route:"dashboard",label:"Overview",icon:"home",keywords:"dashboard home"},
+      {route:"subjects",label:"My subjects",icon:"book",keywords:"courses materials upload documents"},
+      {route:"library",label:"Library",icon:"archive",keywords:"PDF notes documents past papers downloads semester session year"},
+      {route:"tutor",label:"AI Tutor",icon:"sparkles",keywords:"chat ask explain voice"}
+    ]},
+    { id:"study",label:"Revision & exams",icon:"cards",items:[
+      {route:"review",label:"Review center",icon:"refresh",badge:"due",keywords:"spaced repetition due"},
+      {route:"flashcards",label:"Flashcards",icon:"cards",keywords:"decks recall"},
+      {route:"pastq",label:"Past questions & CBT",icon:"cap",keywords:"EKSU CBT exams"},
+      {route:"practice",label:"Quick practice",icon:"zap",keywords:"quiz"},
+      {route:"exam",label:"Exam simulator",icon:"clipboard",keywords:"timed mock"}
+    ]},
+    { id:"learning",label:"Organisation",icon:"calendar",items:[
+      {route:"planner",label:"Study planner",icon:"calendar",keywords:"schedule tasks deadlines"},
+      {route:"roadmap",label:"Learning roadmap",icon:"map",keywords:"milestones"},
+      {route:"vault",label:"Knowledge vault",icon:"archive",keywords:"notes formulas definitions"},
+      {route:"summaries",label:"Summaries",icon:"file",keywords:"study guides audio read aloud"}
+    ]},
+    { id:"insights",label:"My progress",icon:"chart",items:[
+      {route:"analytics",label:"Learning analytics",icon:"chart",keywords:"stats charts"},
+      {route:"weakness",label:"Weak areas",icon:"target",keywords:"mistakes topics"},
+      {route:"memory",label:"Memory center",icon:"brain",keywords:"retention"},
+      {route:"readiness",label:"Exam readiness",icon:"gauge",keywords:"readiness estimate"},
+      {route:"reports",label:"Weekly reports",icon:"report",keywords:"summary export"}
+    ]},
+    { id:"rewards",label:"Personal achievements",icon:"award",items:[
+      {route:"quests",label:"Daily goals",icon:"check-circle",keywords:"quests"},
+      {route:"achievements",label:"Achievements",icon:"award",keywords:"badges"},
+      {route:"challenges",label:"Personal challenges",icon:"swords",keywords:"weekly goals"},
+      {route:"store",label:"Profile rewards",icon:"bag",keywords:"gems avatar"},
+      {route:"groups",label:"Personal study goals",icon:"users",keywords:"private groups"}
+    ]}
   ];
   R.ACCOUNT = [
     { route: "profile", label: "Profile", icon: "user", keywords: "me avatar" },
@@ -50,9 +54,9 @@
   ];
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.
   const TABS = [
-    { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard"] },
+    { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard", "subjects"] },
     { id: "library", label: "Library", icon: "archive", route: "library", covers: ["library"] },
-    { id: "practice", label: "Practice", icon: "cards", route: "review", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
+    { id: "practice", label: "Practice", icon: "cards", route: "pastq", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
     { id: "tutor", label: "AI Tutor", icon: "sparkles", route: "tutor", covers: ["tutor", "summaries"] },
   ];
   const navItem = (route) => { for (const g of R.NAV) for (const it of g.items) if (it.route === route) return { ...it, group: g }; const a = R.ACCOUNT.find((x) => x.route === route); return a ? { ...a, group: { id: "account", label: "Account" } } : null; };
@@ -148,7 +152,7 @@
   const navLink = (it) => `<a class="nav-link" href="#/app/${it.route}" data-route="${it.route}" data-label="${esc(it.label)}">${icon(it.icon)}<span class="nav-label">${it.label}</span>${it.badge ? `<span class="nav-badge" data-badge="${it.badge}" hidden></span>` : ""}</a>`;
   function navMarkup() {
     return R.NAV.map((g) => {
-      if (g.id === "overview") return `<div class="nav-group nav-group-flat">${g.items.map(navLink).join("")}</div>`;
+      if (g.id === "overview") return `<div class="nav-group nav-group-flat"><span class="nav-section-label">Workspace</span>${g.items.map(navLink).join("")}</div>`;
       return `<div class="nav-group" data-group="${g.id}">
         <button type="button" class="nav-group-head" aria-expanded="false" aria-controls="ng-${g.id}" data-label="${esc(g.label)}">${icon(g.icon, "ng-ic")}<span class="ng-label">${g.label}</span>${icon("chevron-down", "ng-chev")}</button>
         <div class="nav-group-items" id="ng-${g.id}"><div>${g.items.map(navLink).join("")}</div></div></div>`;
@@ -308,7 +312,7 @@
   function openHub() {
     const lv = R.levelInfo(), st = R.streak(), cur = R.currentRoute()?.page;
     const tile = (it) => `<a class="hub-tile ${it.route === cur ? "is-active" : ""}" href="#/app/${it.route}" data-close ${it.route === cur ? 'aria-current="page"' : ""}><span class="hub-ic">${icon(it.icon)}</span><span>${it.label}</span>${it.badge ? `<i class="hub-badge" data-badge="${it.badge}" hidden></i>` : ""}</a>`;
-    const groups = R.NAV.filter((g) => g.id !== "overview");
+    const groups = R.NAV;
     const body = `
       <div class="hub-search">${icon("search")}<input type="search" placeholder="Find a feature" aria-label="Find a feature" autocomplete="off"></div>
       <a class="hub-me" href="#/app/profile" data-close>${R.ui.avatar(46)}<span><b>${esc(R.displayName())}</b><small>Level ${lv.level} · ${R.fmt(lv.xp)} XP · ${st.current}-day streak</small>${R.ui.progress(lv.pct, { size: "thin", label: "Progress to next level" })}</span>${icon("chevron-right")}</a>
@@ -317,7 +321,7 @@
         <div class="hub-row"><span>Theme</span>${R.ui.segmented("theme", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]], R.getTheme())}</div>
         <button type="button" class="hub-signout" data-signout>${icon("logout")}Sign out</button></section>
       <p class="hub-empty" hidden>No features match.</p>`;
-    R.sheet({ title: "Everything in Recalro", body, variant: "full", cls: "hub-sheet", onOpen(d, close) {
+    R.sheet({ title: "Your workspace", body, variant: "full", cls: "hub-sheet", onOpen(d, close) {
       R.$("#tabMore").setAttribute("aria-expanded", "true");
       R.updateChips();
       R.$$("[data-badge='due']", d).forEach((b) => { const n = R.dueCards().length; b.hidden = !n; b.textContent = n > 99 ? "99+" : n; });

@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="app/pastq.css" />
   <link rel="stylesheet" href="app/workspace-modern.css" />
   <link rel="stylesheet" href="app/craft-motion.css" />
+  <link rel="stylesheet" href="app/polish.css" />
 </head>
 <body>
   <!-- ThemeProvider bootstrap: resolve Light / Dark / System before anything paints. -->
@@ -76,12 +77,12 @@
       <div class="mk-wrap mk-hero-grid">
         <div class="mk-hero-copy">
           <h1 id="heroTitle" data-animate-headline>Study smarter.<br><em>Remember more.</em></h1>
-          <p class="mk-lead">Understand your lessons, remember what matters and feel more prepared for exams. Bring your notes, AI tutor, flashcards and practice together in one place.</p>
+          <p class="mk-lead">Organise your course notes, ask the AI tutor, revise with flashcards and practise past questions — all in one learning workspace.</p>
           <div class="mk-hero-actions">
             <button class="mk-btn mk-btn-primary mk-btn-lg" id="heroStart" type="button">Start learning free <span>↗</span></button>
             <button class="mk-btn mk-btn-glass mk-btn-lg" id="heroTour" type="button"><span class="mk-play" aria-hidden="true"></span>Take the tour</button>
           </div>
-          <p class="mk-hero-note">No complicated setup. Start learning in minutes.</p>
+          <p class="mk-hero-note">Free to get started. Built for independent learning.</p>
           <div class="mk-hero-proof">
             <div class="mk-proof-icons" aria-hidden="true"><img src="assets/notebook-3d.webp" alt=""><img src="assets/computer-3d.webp" alt=""><img src="assets/target-3d.webp" alt=""><img src="assets/trophy-3d.webp" alt=""></div>
             <span>One workspace. Every part of your learning journey.</span>
@@ -98,7 +99,7 @@
             <header class="mk-live-bar">
               <span class="mk-live-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span id="heroLiveTitle">Review · <b id="heroDeck">History</b></span>
-              <span class="mk-live-tag">Try it</span>
+              <span class="mk-live-tag">Sample session</span>
             </header>
             <div class="mk-live-progress" aria-hidden="true"><i id="heroProgress"></i></div>
             <div class="mk-live-count" id="heroCount" aria-live="polite">Card 1 of 3</div>
@@ -216,7 +217,7 @@
             <li class="mk-story-step" id="story-2">
               <span class="mk-story-num">02</span>
               <h3>AI organises the material</h3>
-              <p>Pages become topics and a short summary of the key ideas, so you can see the shape of the week before you start.</p>
+              <p>Ask the tutor for a summary or study guide. Review the result alongside your original notes.</p>
               <div class="mk-scene sc-organise">
                 <div class="sc-lines"><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:81%"></i></div>
                 <div class="sc-chips"><span style="--i:0">Ancient Egypt</span><span style="--i:1">Silk Roads</span><span style="--i:2">Moon landing</span><span style="--i:3">Berlin Wall</span></div>
@@ -246,7 +247,7 @@
             <li class="mk-story-step" id="story-5">
               <span class="mk-story-num">05</span>
               <h3>Weaknesses are identified</h3>
-              <p>Recalro notices which topics you keep missing and flags them before they cost you marks.</p>
+              <p>Review recorded practice results to identify topics that need more attention.</p>
               <div class="mk-scene sc-weak">
                 <span class="sc-topic"><b>Ancient worlds</b><span class="sc-track"><i style="--w:88%"></i></span><em>88%</em></span>
                 <span class="sc-topic"><b>Trade routes</b><span class="sc-track"><i style="--w:76%"></i></span><em>76%</em></span>
@@ -262,7 +263,7 @@
                 <span class="sc-topic"><b>Ancient worlds</b><span class="sc-track"><i style="--w:90%"></i></span><em>90%</em></span>
                 <span class="sc-topic"><b>Trade routes</b><span class="sc-track"><i style="--w:81%"></i></span><em>81%</em></span>
                 <span class="sc-topic is-up"><b>Modern events</b><span class="sc-track"><i style="--w:82%"></i></span><em>82%</em></span>
-                <span class="sc-flag sc-flag-up">+28 points in 6 days</span>
+                <span class="sc-flag sc-flag-up">Illustrative improvement</span>
               </div>
             </li>
             <li class="mk-story-step" id="story-7">
@@ -305,8 +306,8 @@
         <div class="mk-community-copy">
           <div class="mk-kicker">YOUR OWN STUDY WORKSPACE</div>
           <h2>Build a study routine <span class="mk-teal">that fits you.</span></h2>
-          <p>Organize subjects, set personal study goals and track your own activity. Your study goals stay private to your account; shared groups and peer collaboration are coming later.</p>
-          <button class="mk-btn mk-btn-primary" type="button" data-page="Study Groups" data-open-app>Explore study tools <span>↗</span></button>
+          <p>Set personal study goals, find past papers and track your own progress. Keep private notes in your Library and discover moderated resources shared by other students.</p>
+          <button class="mk-btn mk-btn-primary" type="button" data-page="Subjects" data-open-app>Explore study tools <span>↗</span></button>
         </div>
         <div class="mk-community-media">
           <img src="assets/community-study.jpg" alt="Students collaborating over study materials in a library" width="1200" height="800" loading="lazy">
@@ -315,6 +316,14 @@
       </div>
     </section>
 
+    <section class="mk-section mk-wrap mk-editorial" aria-labelledby="mk-blog-title">
+      <div class="mk-section-head"><div class="mk-kicker">THE RECALRO JOURNAL</div><h2 id="mk-blog-title">Study with a clearer plan.</h2><p>Practical guides to help you turn lecture notes into meaningful revision.</p></div>
+      <div class="mk-editorial-grid">
+      <a href="/blog/prepare-with-past-questions.html"><img src="/assets/feature-exam-readiness.jpg" alt="" loading="lazy"><span class="mk-editorial-copy"><small>EXAM PREPARATION</small><b>How to use past questions effectively</b><span>Read guide ↗</span></span></a>
+      <a href="/blog/active-recall.html"><img src="/assets/feature-spaced-repetition.jpg" alt="" loading="lazy"><span class="mk-editorial-copy"><small>STUDY METHODS</small><b>Make active recall part of your routine</b><span>Read guide ↗</span></span></a>
+      <a href="/blog/get-started.html"><img src="/assets/feature-tutor.jpg" alt="" loading="lazy"><span class="mk-editorial-copy"><small>PRODUCT GUIDE</small><b>Set up your first Recalro workspace</b><span>Read guide ↗</span></span></a>
+      </div><div class="mk-editorial-foot"><a class="mk-btn mk-btn-primary" href="/blog/">Explore all articles ↗</a></div>
+    </section>
     <footer class="mk-footer">
       <div class="mk-wrap">
         <div class="mk-footer-top">
@@ -322,10 +331,7 @@
             <a class="mk-brand" href="/" aria-label="Recalro home"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span>recal<span class="mk-orange">ro</span></span></a>
             <p>Learn with purpose. Remember for life. Recalro helps you understand more, remember longer and prepare smarter.</p>
           </div>
-          <section class="mk-newsletter" aria-labelledby="footer-newsletter-title">
-            <h2 id="footer-newsletter-title">Product updates are coming soon.</h2>
-            <p>Email updates are not open yet, so this page does not collect newsletter addresses.</p>
-          </section>
+          <section class="mk-newsletter" aria-labelledby="footer-newsletter-title"><h2 id="footer-newsletter-title">Learn beyond the classroom.</h2><p>Practical revision strategies and guidance for using Recalro.</p><a class="mk-btn mk-btn-outline" href="/blog/">Read the blog <span>↗</span></a></section>
         </div>
 
         <nav class="mk-footer-nav" aria-label="Footer navigation">
@@ -347,14 +353,14 @@
             <div class="mk-footer-links">
               <a href="#how">How It Works</a>
               <a href="#features">Learning Features</a>
-              <span>More learning resources <small>Coming soon</small></span>
+              <a href="/blog/">Recalro blog</a><a href="/blog/prepare-with-past-questions.html">Past-question guide</a>
             </div>
           </details>
           <details class="mk-footer-group" open>
             <summary>Company</summary>
             <div class="mk-footer-links">
               <a href="mailto:info@recalro.com">Contact Recalro</a>
-              <span>More about Recalro <small>Coming soon</small></span>
+              <a href="/blog/get-started.html">Getting started</a>
             </div>
           </details>
           <details class="mk-footer-group" open>

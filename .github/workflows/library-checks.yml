@@ -1,7 +1,7 @@
 name: Recalro library checks
 on:
   push:
-    branches: [main, feature/library-pdf-workspace, feature/api-consolidation, feature/admin-dashboard, feature/standalone-admin, feature/admin-operations, feature/beta-hardening, feature/public-boundary, feature/beta-browser-checks]
+    branches: [main, feature/library-pdf-workspace, feature/api-consolidation, feature/admin-dashboard, feature/standalone-admin, feature/admin-operations, feature/beta-hardening, feature/public-boundary, feature/beta-browser-checks, feature/workspace-ui-polish]
   pull_request:
 permissions:
   contents: read
