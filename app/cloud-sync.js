@@ -40,9 +40,10 @@
     }
   }
 
+  function snapshot() { const state=JSON.parse(JSON.stringify(window.R.state)); state.materials=(state.materials||[]).filter(f=>f.storage!=="cloud"); return state; }
   function schedule() {
     if (!activeUserId || !window.R) return;
-    pending = { user_id: activeUserId, state: JSON.parse(JSON.stringify(window.R.state)), updated_at: new Date().toISOString() };
+    pending = { user_id: activeUserId, state: snapshot(), updated_at: new Date().toISOString() };
     clearTimeout(timer);
     timer = setTimeout(() => void writePending(), 700);
   }
@@ -50,7 +51,7 @@
   async function flush() {
     clearTimeout(timer);
     if (activeUserId && window.R) {
-      pending = { user_id: activeUserId, state: JSON.parse(JSON.stringify(window.R.state)), updated_at: new Date().toISOString() };
+      pending = { user_id: activeUserId, state: snapshot(), updated_at: new Date().toISOString() };
       if (!await writePending()) throw new Error("Learning progress could not sync. Check your connection and try again before switching accounts.");
     }
   }
@@ -77,6 +78,7 @@
     }
     local(() => localStorage.setItem(OWNER_KEY, userId));
     activeUserId = userId;
+    try { await window.R.refreshCloudMaterials?.(); } catch(error) { console.warn("Library sync unavailable",error); }
     if (!data || !Object.keys(data.state || {}).length) await flush();
   }
 

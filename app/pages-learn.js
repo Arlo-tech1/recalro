@@ -159,7 +159,7 @@
             <a href="#/app/readiness?subject=${s.id}" class="action-tile">${icon("gauge")}<b>Readiness</b><small>${R.pct(R.readiness(s.id).score)} estimated</small></a>
             <a href="#/app/roadmap?subject=${s.id}" class="action-tile">${icon("map")}<b>Roadmap</b><small>See your path</small></a></div>`, { title: "Study this subject", icon: "zap", cls: "span-4" })}</div>`;
     if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, images, TXT or Markdown (up to 25 MB)</small></label>
-        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved privately on this device. Export Word or PowerPoint documents to PDF before uploading. OCR and cloud file storage are not yet connected.</span></p>
+        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved to your private cloud Library. Keep the original file; Recalro stores only the branded copy. Export Word or PowerPoint documents to PDF first.</span></p>
         ${mats.length ? `<ul class="materials">${mats.map((f) => `<li><span class="file-ic">${icon(f.text ? "note" : "file")}</span><div><b>${esc(f.name)}</b><small>${(f.size / 1024).toFixed(0)} KB · added ${R.relTime(f.addedAt)}</small></div>
           ${f.branded ? ui.pill("Branded PDF", "teal", "check") : f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Re-upload to process", "neutral", "clock")}
           <div class="row-actions">${f.branded ? ui.btn("Download PDF", {tone:"soft",size:"sm",attrs:`data-material-download="${esc(f.id)}"`}) : ""}${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
@@ -177,7 +177,7 @@
       if (e.target.closest("[data-generate-cards]")) generateStudyDialog(s, "cards");
       if (e.target.closest("[data-generate-pdf]")) generateStudyDialog(s, "pdf");
       if (e.target.closest("[data-addmod]")) R.formDialog({ title: "Add a module", fields: [{ name: "name", label: "Module name", required: true, maxLength: 60 }], submitLabel: "Add module", onSubmit: (v) => { R.update(() => s.modules.push({ id: "m-" + R.uid(), name: v.name.trim() })); R.refresh(); } });
-      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); try{if(f?.branded) await R.deleteMaterialPdf(f.id);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
+      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); try{if(f?.branded) await R.deleteMaterialPdf(f);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
       const sum = e.target.closest("[data-summarize]"); if (sum) { const f = R.state.materials.find((x) => x.id === sum.dataset.summarize); sessionStorage.setItem("recalro-summary-source", JSON.stringify({ title: f.name.replace(/\.[^.]+$/, ""), text: f.text, subject: s.id })); R.go("summaries?from=material"); }
     });
     const fileIn = R.$("#fileIn", view), drop = R.$("#drop", view);
@@ -190,8 +190,8 @@
             try{
               R.toast("Preparing "+file.name+"…",{icon:"upload"});
               const rec=await R.prepareMaterialPdf(file,s);
-              R.update(st=>st.materials.push(rec));
-              R.toast(file.name+" saved as a branded PDF.");
+              R.update(st=>{st.materials=st.materials.filter(x=>x.id!==rec.id);st.materials.push(rec);});
+              R.toast(file.name+" is ready in your private Library.");
             }catch(error){R.toast(file.name+": "+error.message,{icon:"info"});}
           }
         }finally{fileIn.disabled=false;drop.removeAttribute("aria-busy");if(view.isConnected)R.refresh();}
