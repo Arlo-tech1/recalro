@@ -286,11 +286,11 @@
     view.classList.add("view-pastq");
     view.innerHTML = `${ui.header({ eyebrow:"Resources", title:"Library", desc:"Find past examination papers and your own study materials by course, year and semester.", actions:ui.link("My subjects", "subjects", { icon:"book", tone:"soft" }) })}<div class="pq-panel"></div>`;
     const panel = R.$(".pq-panel", view);
-    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"},{id:"shared",label:"Shared Library",route:"library/shared",icon:"book"},{id:"review",label:"Moderation",route:"library/review",icon:"shield"}];
-    const tab = ["mine","shared","review"].includes(ctx.sub[0]) ? ctx.sub[0] : "papers";
-    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs.filter(t=>t.id!=="review"||tab==="review"),tab,"Library sections"));
-    R.librarySession?.().then(session=>{if(session.moderator&&panel.isConnected){if(tab!=="review"){const old=panel.previousElementSibling;old?.insertAdjacentHTML("afterend",ui.tabs(tabs,tab,"Library sections"));old?.remove();}panel.insertAdjacentHTML("beforebegin",'<div style="margin:8px 0"><a class="btn btn-primary btn-sm" href="#/app/admin">Administration dashboard</a></div>');}}).catch(()=>{});
-    if(tab === "mine") PersonalLibrary(panel,ctx.query); else if(tab==="shared"||tab==="review") SharedLibrary(panel,tab==="review"); else PdfPaperLibrary(panel,view,ctx.query);
+    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"},{id:"shared",label:"Shared Library",route:"library/shared",icon:"book"}];
+    if(ctx.sub[0]==="review"){location.replace("/admin.html#library");return;}
+    const tab=["mine","shared"].includes(ctx.sub[0])?ctx.sub[0]:"papers";
+    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs,tab,"Library sections"));
+    if(tab==="mine")PersonalLibrary(panel,ctx.query);else if(tab==="shared")SharedLibrary(panel,false);else PdfPaperLibrary(panel,view,ctx.query);
   } });
 
   function PersonalLibrary(panel,query={}) {
