@@ -233,13 +233,15 @@
       title:"Review AI transcription",
       size:"lg",
       body:`<div class="pq-paper-review"><p>Generate one paper, then compare and edit the text before saving. Diagrams and unclear text need checking against the original.</p><a href="${esc(paper.file)}" target="_blank" rel="noopener">Open original PDF</a><p><button type="button" class="btn btn-soft" data-paper-generate>${draft ? "Generate again" : "Generate transcription"}</button></p><p data-paper-status role="status"></p><label for="paper-draft-${esc(paper.id)}">Transcription</label><textarea id="paper-draft-${esc(paper.id)}" data-paper-draft rows="16" placeholder="Your transcription will appear here."></textarea></div>`,
-      actions:[{ label:"Close" }, { label:"Save as PDF", tone:"primary", onClick:(dialog) => {
+      actions:[{ label:"Close" }, { label:"Download PDF", tone:"primary", onClick:async (dialog) => {
         const text = dialog.querySelector('[data-paper-draft]').value.trim();
         if (!text) { R.toast("Generate or enter a transcription first.", { icon:"info" }); return true; }
-        const printWindow = window.open("", "_blank");
-        if (!printWindow) { R.toast("Allow pop-ups to save the PDF.", { icon:"info" }); return true; }
-        R.printBrandedDocument(printWindow, { title:`${paper.code} — ${paper.title}`, subtitle:[paper.session, paper.level ? `${paper.level} level` : ""].filter(Boolean).join(" · "), text }).catch(() => { printWindow.close(); R.toast("The PDF could not be prepared. Please try again.", { icon:"info" }); });
-        R.toast("Choose Save as PDF in the print dialog.");
+        const button = dialog.querySelector('.r-dialog-actions .btn-primary');
+        if (button?.disabled) return true;
+        if (button) { button.disabled = true; button.textContent = 'Preparing…'; }
+        try { await R.downloadExamPdf({ title:`${paper.code} — ${paper.title}`, text }); R.toast('Your PDF has been downloaded.'); }
+        catch (error) { R.toast(error.message || 'The PDF could not be prepared. Please try again.', { icon:'info' }); }
+        finally { if (button) { button.disabled = false; button.textContent = 'Download PDF'; } }
         return true;
       } }],
       onOpen:(dialog) => {

@@ -8,8 +8,8 @@
     const style = doc.createElement('style');
     style.textContent = `
       @page { size: A4; margin: 20mm 17mm 24mm;
-        @top-left { content: "RECALRO"; font: bold 10pt Arial, sans-serif; color: #09243b; padding-left: 11mm; background: url("${new URL('/assets/recalro-mark-2026.png', window.location.href).href}") left center / 9mm 9mm no-repeat; }
-        @bottom-left { content: "RECALRO"; font: bold 7pt Arial, sans-serif; color: #09243b; padding-left: 9mm; background: url("${new URL('/assets/recalro-mark-2026.png', window.location.href).href}") left center / 7mm 7mm no-repeat; }
+        @top-left { content: "RECALRO"; font: 800 14pt Arial, sans-serif; color: #09243b; padding-left: 11mm; background: url("${new URL('/assets/recalro-mark-2026.png', window.location.href).href}") left center / 9mm 9mm no-repeat; }
+        @bottom-left { content: "RECALRO"; font: 800 14pt Arial, sans-serif; color: #09243b; padding-left: 9mm; background: url("${new URL('/assets/recalro-mark-2026.png', window.location.href).href}") left center / 7mm 7mm no-repeat; }
         @bottom-center { content: "OLAMILEKAN DEY FOR YOU"; font: 800 14pt Arial, sans-serif; white-space: nowrap; color: #09243b; }
         @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Arial, sans-serif; color: #18324a; }
       }
