@@ -5,6 +5,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const { cleanAcademicOutput } = require('./lib/academic-text');
+const { resolveApiPath } = require('./lib/api-routes');
 
 const PORT = Number(process.env.PORT || 8000);
 const PUBLIC_DIR = __dirname;
@@ -189,15 +190,17 @@ function logOpenAiUsage(route, model, result) {
 async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   try {
-    if (req.method === 'GET' && url.pathname === '/api/config') {
+    const apiPath=resolveApiPath(url);
+    if(apiPath===null)return json(res,404,{error:'Unknown API operation.'});
+    if (req.method === 'GET' && apiPath === '/api/config') {
       const config = supabaseConfig();
       return json(res, 200, { supabaseUrl:config.url, supabaseKey:config.key });
     }
-    if (req.method === 'GET' && url.pathname === '/api/health') {
+    if (req.method === 'GET' && apiPath === '/api/health') {
       const config = supabaseConfig();
       return json(res, 200, { ok:true, aiConfigured:/^sk-/.test(process.env.OPENAI_API_KEY?.trim() || ''), supabaseConfigured:Boolean(config.url && config.key) });
     }
-    if (req.method === 'GET' && url.pathname === '/api/institutions') {
+    if (req.method === 'GET' && apiPath === '/api/institutions') {
       const q = String(url.searchParams.get('q') || '').trim().replace(/[+\-=!(){}\[\]^"~*?:\\/|<>]/g, ' ').replace(/\s+/g, ' ').slice(0, 80);
       const country = String(url.searchParams.get('country') || '').trim().slice(0, 60);
       if (q.length < 3) return json(res, 200, { items:[] });
@@ -224,7 +227,7 @@ async function handleRequest(req, res) {
       institutionCache.set(key, { items, until:Date.now() + 5*60*1000 });
       return json(res, 200, { items });
     }
-    if (req.method === 'POST' && url.pathname === '/api/gemini-voice') {
+    if (req.method === 'POST' && apiPath === '/api/gemini-voice') {
       if (!await requireSupabaseUser(req, res)) return;
       const key = await geminiKeyForUser(req, res); if (!key) return;
       if (!await consumeGeminiQuota(req, res, 'voice_session')) return;
@@ -238,7 +241,7 @@ async function handleRequest(req, res) {
       if (!token.name) throw new Error('Could not start the Gemini voice session.');
       return json(res,200,{ token:token.name, model });
     }
-    if (req.method === 'POST' && url.pathname === '/api/gemini-paper') {
+    if (req.method === 'POST' && apiPath === '/api/gemini-paper') {
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req);
       const paperId = String(body.paperId || '');
@@ -261,7 +264,7 @@ async function handleRequest(req, res) {
       if (!text) return json(res,502,{error:'Gemini returned no transcription. Please try again.'});
       return json(res,200,{ text });
     }
-    if (req.method === 'POST' && url.pathname === '/api/library-extract') {
+    if (req.method === 'POST' && apiPath === '/api/library-extract') {
       if (!await requireSupabaseUser(req,res)) return;
       const body=await readBody(req), kind=String(body.kind||'');
       if(!['docx','pptx','ocr'].includes(kind))return json(res,400,{error:'Unsupported document extraction.'});
@@ -282,7 +285,7 @@ async function handleRequest(req, res) {
       if(!text||candidate.finishReason&&candidate.finishReason!=='STOP'||Buffer.byteLength(text)>300*1024)return json(res,422,{error:'Transcription incomplete. Try a shorter document or standard upload.'});
       return json(res,200,{text,method:'ocr'});
     }
-    if (req.method === 'POST' && url.pathname === '/api/gemini-study') {
+    if (req.method === 'POST' && apiPath === '/api/gemini-study') {
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req);
       const topic = String(body.topic || '').trim().slice(0,4000);
@@ -304,7 +307,7 @@ async function handleRequest(req, res) {
       if (!cards.length) throw new Error('Gemini returned no usable flashcards. Please try again.');
       return json(res,200,{ cards });
     }
-    if (req.method === 'POST' && url.pathname === '/api/tutor') {
+    if (req.method === 'POST' && apiPath === '/api/tutor') {
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req);
       const subject = String(body.subject || 'your subject').slice(0,120);
@@ -348,7 +351,7 @@ async function handleRequest(req, res) {
       if (!answer) throw new Error('The AI returned an empty response. Please try again.');
       return json(res,200,{answer,follow:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']});
     }
-    if (req.method === 'POST' && url.pathname === '/api/voice-session') {
+    if (req.method === 'POST' && apiPath === '/api/voice-session') {
       if (!requireKey(res)) return;
       const user = await requireSupabaseUser(req, res);
       if (!user) return;
@@ -383,7 +386,7 @@ async function handleRequest(req, res) {
       res.writeHead(200,{'Content-Type':'application/sdp','Cache-Control':'no-store'});
       return res.end(answer);
     }
-    if (req.method === 'POST' && url.pathname === '/api/voice-usage') {
+    if (req.method === 'POST' && apiPath === '/api/voice-usage') {
       const user = await requireSupabaseUser(req, res);
       if (!user) return;
       const body = await readBody(req);
@@ -397,7 +400,7 @@ async function handleRequest(req, res) {
       console.info(JSON.stringify({ event:'recalro_openai_usage', route:'realtime_voice', model:process.env.OPENAI_REALTIME_MODEL || 'gpt-realtime-2.1-mini', ...usage }));
       return json(res,200,{ok:true});
     }
-    if (req.method === 'POST' && url.pathname === '/api/transcribe') {
+    if (req.method === 'POST' && apiPath === '/api/transcribe') {
       if (!requireKey(res)) return;
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req); const audio = Buffer.from(String(body.audio || ''),'base64');
@@ -407,7 +410,7 @@ async function handleRequest(req, res) {
       const result = await openai('audio/transcriptions',{method:'POST',body:form});
       return json(res,200,{text:result.text || ''});
     }
-    if (req.method === 'POST' && url.pathname === '/api/speech') {
+    if (req.method === 'POST' && apiPath === '/api/speech') {
       if (!requireKey(res)) return;
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req); const text = String(body.text || '').slice(0,4000);

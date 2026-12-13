@@ -1,13 +1,57 @@
 {
   "functions": {
-    "api/gemini-paper.js": {
+    "api/library.js": {
       "includeFiles": "past-papers/**"
     }
   },
   "rewrites": [
     {
+      "source": "/api/gemini-study",
+      "destination": "/api/study?_recalro_action=generate"
+    },
+    {
+      "source": "/api/gemini-paper",
+      "destination": "/api/library?_recalro_action=paper"
+    },
+    {
       "source": "/api/library-extract",
-      "destination": "/api/gemini-study"
+      "destination": "/api/library?_recalro_action=extract"
+    },
+    {
+      "source": "/api/gemini-voice",
+      "destination": "/api/voice?_recalro_action=live"
+    },
+    {
+      "source": "/api/voice-session",
+      "destination": "/api/voice?_recalro_action=session"
+    },
+    {
+      "source": "/api/voice-usage",
+      "destination": "/api/voice?_recalro_action=usage"
+    },
+    {
+      "source": "/api/transcribe",
+      "destination": "/api/voice?_recalro_action=transcribe"
+    },
+    {
+      "source": "/api/speech",
+      "destination": "/api/voice?_recalro_action=speech"
+    },
+    {
+      "source": "/api/config",
+      "destination": "/api/system?_recalro_action=config"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/system?_recalro_action=health"
+    },
+    {
+      "source": "/api/institutions",
+      "destination": "/api/system?_recalro_action=institutions"
+    },
+    {
+      "source": "/api/account/delete",
+      "destination": "/api/account?_recalro_action=delete"
     }
   ]
 }
