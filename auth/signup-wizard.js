@@ -37,6 +37,7 @@
   const allInstitutions = () => [...new Set(Object.values(D.INSTITUTIONS).flat())].sort();
   const institutionsFor = (country) => country === "Other" ? [] : (country && D.INSTITUTIONS[country]) || allInstitutions();
   const countryName = (a) => a.country === "Other" ? (a.countryOther || "").trim() : a.country || "";
+  const isEksu = (value) => /\bekiti state university\b|\beksu\b/i.test(String(value || ""));
   const firstName = () => (S.account.name.trim().split(/\s+/)[0] || "Learner");
 
   /* ---------- Shared bits of markup ---------- */
@@ -161,8 +162,14 @@
           ${countryField(k)}
           ${institutionField(k)}
           <div class="sw-row">
-            ${UI.FormField({ id: "sw-faculty", label: "Faculty or school", bind: b("faculty"), value: a.faculty || "", placeholder: "e.g. Faculty of Engineering" })}
-            ${UI.FormField({ id: "sw-dept", label: "Department / course of study", bind: b("department"), value: a.department || "", placeholder: "e.g. Mechanical Engineering" })}
+            ${UI.FormField({ id: "sw-faculty", label: "Faculty or school", bind: b("faculty"), value: a.faculty || "", placeholder: "e.g. Faculty of Engineering", attrs: 'list="eksu-faculties"' })}
+            ${UI.FormField({ id: "sw-dept", label: "Department / course of study", bind: b("department"), value: a.department || "", placeholder: "e.g. Mechanical Engineering", attrs: 'list="eksu-departments"' })}
+          </div>
+          <datalist id="eksu-faculties"></datalist><datalist id="eksu-departments"></datalist><datalist id="eksu-programmes"></datalist>
+          <div data-eksu-details ${isEksu(a.institution || a.institutionCustom) ? "" : "hidden"}>
+            ${UI.SelectField({ id:"sw-eksu-mode", label:"Study mode", bind:b("studyMode"), value:a.studyMode || "", options:["Full-time", "Part-time"], placeholder:"Select study mode", optional:true })}
+            ${UI.FormField({ id:"sw-eksu-programme", label:"Undergraduate programme", bind:b("programme"), value:a.programme || "", placeholder:"Choose or type your programme", attrs:'list="eksu-programmes"', optional:true, hint:"Directory reviewed 12 December 2026. You can type a programme that is not listed." })}
+            <p class="sw-hint" data-eksu-evidence></p>
           </div>
           ${UI.ChoiceGroup({ id: "sw-level", legend: "Current academic level", hint: a.country === "Nigeria" ? "" : !a.country ? "Choose your country to see the right levels." : "", content: chips("radio", "sw-level", b("level"), levels, a.level) })}
           <div class="sw-reveal" data-reveal="level" ${a.level === "Other" ? "" : "hidden"}>${UI.FormField({ id: "sw-level-other", label: "Your level", bind: b("levelOther"), value: a.levelOther || "", placeholder: "e.g. Direct entry, Foundation year" })}</div>`;
@@ -200,6 +207,32 @@
       const input = el.querySelector("#sw-inst");
       if (!input) return;
       const a = A();
+      const refreshEksu = () => {
+        const box = el.querySelector("[data-eksu-details]");
+        if (!box) return;
+        const enabled = isEksu(a.notListed ? el.querySelector("#sw-inst-custom")?.value : a.institution);
+        box.hidden = !enabled;
+        const directory = window.RecalroEksu || { programmes:[], departments:[], partTime:[], futureIntake:[] };
+        const faculty = el.querySelector("#sw-faculty")?.value.trim() || "";
+        const department = el.querySelector("#sw-dept")?.value.trim() || "";
+        const mode = el.querySelector("#sw-eksu-mode")?.value || "";
+        const matches = (source, value) => !value || source.toLowerCase().includes(value.toLowerCase().replace(/^faculty of\s+/, ""));
+        const setOptions = (selector, values) => { const list = el.querySelector(selector); if (list) list.innerHTML = enabled ? [...new Set(values.filter(Boolean))].sort().map(value => `<option value="${esc(value)}"></option>`).join("") : ""; };
+        setOptions("#eksu-faculties", directory.departments.map(row => row.Faculty));
+        const departments = directory.departments.filter(row => matches(row.Faculty, faculty));
+        setOptions("#eksu-departments", (departments.length ? departments : directory.departments).map(row => row["Department or institute"]));
+        const options = directory.programmes.filter(row => matches(row.Faculty, faculty) && matches(row["Department or teaching unit"], department));
+        const partTime = (directory.partTime || []).filter(row => matches(row["Host department"] || "", department));
+        const choices = mode === "Part-time" ? partTime.map(row => row.Programme) : [...options.map(row => row["Undergraduate programme"]), ...(directory.futureIntake || []).map(row => row.Programme)];
+        setOptions("#eksu-programmes", choices);
+        const value = el.querySelector("#sw-eksu-programme")?.value;
+        const chosen = directory.programmes.find(row => row["Undergraduate programme"] === value && matches(row.Faculty, faculty));
+        const future = (directory.futureIntake || []).find(row => row.Programme === value);
+        const part = (directory.partTime || []).find(row => row.Programme === value);
+        el.querySelector("[data-eksu-evidence]").textContent = mode === "Part-time" && part ? [`Advertised for ${part.Session}`, part["Advertised options"]].filter(Boolean).join(" · ") : future ? [`First admission: ${future["First admission session"]}`, future["Administrative placement"]].filter(Boolean).join(" · ") : chosen ? [chosen.Evidence, chosen["Notes and options"]].filter(Boolean).join(" · ") : "";
+      };
+      ["#sw-faculty", "#sw-dept", "#sw-eksu-mode", "#sw-eksu-programme", "#sw-inst-custom"].forEach(selector => el.querySelector(selector)?.addEventListener("input", refreshEksu));
+      refreshEksu();
       let remote = [], queryId = 0, timer = 0;
       const search = UI.InstitutionSearch(input, el.querySelector("#sw-inst-list"), {
         getOptions: () => [...new Set([...institutionsFor(A().country), ...remote.map((item) => item.name)])],
@@ -217,6 +250,7 @@
             if (!a.institutionCustom && value) { a.institutionCustom = value; el.querySelector("#sw-inst-custom").value = value; }
             el.querySelector("#sw-inst-custom").focus();
           } else { a.institution = value; a.institutionRor = remote.find((item) => item.name === value)?.id || ""; }
+          refreshEksu();
         },
       });
       input.addEventListener("input", () => {
@@ -276,7 +310,7 @@
     const a = A(), rows = [];
     const add = (k, v) => { if (v && (!Array.isArray(v) || v.length)) rows.push([k, Array.isArray(v) ? v.join(", ") : v]); };
     const inst = a.notListed ? a.institutionCustom : a.institution;
-    if (S.path === "university") { add("Country", countryName(a)); add("Institution", inst); add("Faculty or school", a.faculty); add("Department / course", a.department); add("Level", a.level === "Other" ? a.levelOther : a.level); }
+    if (S.path === "university") { add("Country", countryName(a)); add("Institution", inst); add("Faculty or school", a.faculty); add("Department / course", a.department); if (isEksu(inst)) { add("Study mode", a.studyMode); add("Programme", a.programme); } add("Level", a.level === "Other" ? a.levelOther : a.level); }
     if (S.path === "secondary") { add("Country", countryName(a)); add("School", a.school); add("Class or grade", a.grade); add("Exams", a.exams); }
     if (S.path === "postgraduate") { add("Country", countryName(a)); add("Institution", inst); add("Field of study", a.field); add("Programme", a.programme); add("Stage", a.stage); }
     if (S.path === "professional") { add("Country", countryName(a)); add("Certification", a.cert === "Other" ? a.certOther : a.cert); add("Professional field", a.proField); add("Exam date", a.examDate && new Date(a.examDate + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })); }
@@ -343,7 +377,7 @@
       const mins = D.MINUTES.find((m) => m.v === S.minutes);
       if (S.verify.confirmationPending) return `
         <div class="sw-welcome">
-          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo.png" alt="" width="1254" height="1254"></div>
+          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-mark-2026.png" alt="" width="1254" height="1254"></div>
           <span class="sw-kicker">One last step</span>
           <h1 id="sw-title-7" tabindex="-1">Check your email to finish.</h1>
           <p class="sw-greet">We sent a confirmation link to <b>${esc(S.account.email)}</b>. Open it to verify your address, then sign in to continue.</p>
@@ -351,7 +385,7 @@
         </div>`;
       return `
         <div class="sw-welcome">
-          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo.png" alt="" width="1254" height="1254"></div>
+          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-mark-2026.png" alt="" width="1254" height="1254"></div>
           <span class="sw-kicker">Welcome to Recalro</span>
           <h1 id="sw-title-7" tabindex="-1">Your next chapter starts here.</h1>
           <p class="sw-greet">Welcome, <b>${esc(firstName())}</b>. ${where ? `Your learning space for <b>${esc(where)}</b> is ready.` : "Your learning space is ready."}${mins ? ` We'll aim for <b>${esc(mins.label)}</b> a day.` : ""}</p>

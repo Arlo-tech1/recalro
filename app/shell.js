@@ -159,7 +159,7 @@
       <a class="skip-link" href="#view">Skip to content</a>
       <aside class="sidebar" id="sidebar" aria-label="Main navigation">
         <div class="sb-top">
-          <a class="sb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span class="sb-word">recal<b>ro</b></span></a>
+          <a class="sb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span class="sb-word">recal<b>ro</b></span></a>
           <button type="button" class="icon-btn sb-collapse" id="sbCollapse" aria-pressed="false">${icon("sidebar")}</button>
         </div>
         <button type="button" class="sb-search" data-cmd data-label="Search">${icon("search")}<span>Search</span><kbd class="sb-kbd">${/Mac|iP/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd></button>
@@ -169,7 +169,7 @@
       </aside>
       <div class="main">
         <header class="topbar">
-          <a class="tb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span class="tb-brand-word">Recalro</span></a>
+          <a class="tb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span class="tb-brand-word">Recalro</span></a>
           <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
           <p class="tb-title" id="tbTitle" aria-hidden="true"></p>
           <div class="tb-right">

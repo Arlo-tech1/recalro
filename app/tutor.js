@@ -152,6 +152,7 @@
         out.push(`<div class="md-table"><table><thead><tr>${headRow.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         continue;
       }
+      if (isTable(line)) { out.push(`<p>${inline(line)}</p>`); i++; continue; }
       if (line.startsWith(">!")) { // reveal-on-tap answer (used by quizzes)
         out.push(`<details class="md-reveal"><summary>Show answer</summary><div>${inline(line.slice(2).trim())}</div></details>`); i++; continue;
       }
@@ -487,7 +488,7 @@
     voiceScreen = document.createElement("section");
     voiceScreen.className = "tw-voice-screen"; voiceScreen.hidden = true; voiceScreen.setAttribute("aria-label", "Voice conversation");
     voiceScreen.innerHTML = `<header class="tw-voice-head"><button type="button" class="icon-btn" data-voice-exit aria-label="Close voice chat">${icon("chevron-left")}</button><span>Voice chat</span><button type="button" class="icon-btn" data-voice-options aria-label="Tutor options">${icon("more")}</button></header>
-      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb><span><img src="assets/recalro-logo.png" alt="Recalro"></span></div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
+      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb><span><img src="assets/recalro-mark-2026.png" alt="Recalro"></span></div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
       <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Finish speaking">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
     root.append(voiceScreen);
 

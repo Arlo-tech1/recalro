@@ -238,14 +238,7 @@
         if (!text) { R.toast("Generate or enter a transcription first.", { icon:"info" }); return true; }
         const printWindow = window.open("", "_blank");
         if (!printWindow) { R.toast("Allow pop-ups to save the PDF.", { icon:"info" }); return true; }
-        printWindow.document.title = `${paper.code} ${paper.title} - Recalro`;
-        const style = printWindow.document.createElement("style");
-        style.textContent = '@page { margin: 22mm 18mm; } body { font: 12pt/1.55 sans-serif; color: #111; } h1 { font-size: 18pt; } .watermark { position: fixed; top: 45%; left: 15%; transform: rotate(-35deg); color: rgba(0, 80, 75, .15); font: bold 42pt sans-serif; pointer-events: none; } .paper-text { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; }';
-        const watermark = printWindow.document.createElement("div"); watermark.className = "watermark"; watermark.textContent = "recalro.com";
-        const heading = printWindow.document.createElement("h1"); heading.textContent = `${paper.code} — ${paper.title}`;
-        const content = printWindow.document.createElement("div"); content.className = "paper-text"; content.textContent = text;
-        printWindow.document.head.append(style); printWindow.document.body.append(watermark, heading, content);
-        printWindow.focus(); printWindow.print();
+        R.printBrandedDocument(printWindow, { title:`${paper.code} — ${paper.title}`, subtitle:[paper.session, paper.level ? `${paper.level} level` : ""].filter(Boolean).join(" · "), text }).catch(() => { printWindow.close(); R.toast("The PDF could not be prepared. Please try again.", { icon:"info" }); });
         R.toast("Choose Save as PDF in the print dialog.");
         return true;
       } }],
@@ -295,14 +288,24 @@
       count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
       list.innerHTML = rows.length ? rows.map((p) => {
         const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
-        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><a class="btn btn-ghost btn-sm" href="${esc(p.file)}" download>Download</a><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Download AI perfected version</button></div></li>`;
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><button type="button" class="btn btn-ghost btn-sm" data-paper-download="${esc(p.id)}">Download</button><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Download AI perfected version</button></div></li>`;
       }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
     };
     input.addEventListener("input", () => {
       const papers = panel._pqPapers;
       if (papers) draw(papers);
     });
-    list.addEventListener("click", (event) => {
+    list.addEventListener("click", async (event) => {
+      const download = event.target.closest('[data-paper-download]');
+      if (download) {
+        const paper = panel._pqPapers?.find(item => item.id === download.dataset.paperDownload);
+        if (!paper || download.disabled) return;
+        download.disabled = true; download.textContent = 'Preparing…';
+        try { await R.downloadBrandedPaper(paper); R.toast('Your branded paper is ready.'); }
+        catch (error) { R.toast(error.message || 'Could not prepare this PDF. Open the original to view it.', { icon:'info' }); }
+        finally { download.disabled = false; download.textContent = 'Download'; }
+        return;
+      }
       const button = event.target.closest('[data-paper-perfect]');
       const paper = panel._pqPapers?.find(item => item.id === button?.dataset.paperPerfect);
       if (paper) openPaperTranscription(paper);

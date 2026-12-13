@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F1619" />
   <meta name="color-scheme" content="light dark" />
-  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=2" />
-  <link rel="shortcut icon" href="/assets/favicon.png?v=2" />
-  <link rel="apple-touch-icon" href="/assets/recalro-logo.png?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/recalro-mark-2026.png?v=3" />
+  <link rel="shortcut icon" href="/assets/recalro-mark-2026.png?v=3" />
+  <link rel="apple-touch-icon" href="/assets/recalro-mark-2026.png?v=2" />
   <!-- Critical paint: the first frame matches the hero, so no white flash or band appears
        before the stylesheets load. app.js keeps the canvas colour in sync afterwards. -->
   <style>html{background:#0F1619}body{margin:0;background:transparent}</style>
@@ -43,11 +43,12 @@
   <link rel="stylesheet" href="app/review.css" />
   <link rel="stylesheet" href="app/pastq.css" />
   <link rel="stylesheet" href="app/workspace-modern.css" />
+  <link rel="stylesheet" href="app/craft-motion.css" />
 </head>
 <body>
   <!-- ThemeProvider bootstrap: resolve Light / Dark / System before anything paints. -->
   <script>(function(){var t="light";try{t=localStorage.getItem("recalro-theme")||"light"}catch(e){}var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.add(d?"dark":"theme-light");document.documentElement.style.colorScheme=d?"dark":"light"})();</script>
-  <div id="workspaceBoot" role="status" aria-live="polite"><div class="workspace-boot-inner"><img class="workspace-boot-logo" src="/assets/recalro-logo.png" alt=""><span class="workspace-boot-spinner" aria-hidden="true"></span><span>Opening your learning space…</span></div></div>
+  <div id="workspaceBoot" role="status" aria-live="polite"><div class="workspace-boot-inner"><img class="workspace-boot-logo" src="/assets/recalro-mark-2026.png" alt=""><span class="workspace-boot-spinner" aria-hidden="true"></span><span>Opening your learning space…</span></div></div>
   <div id="marketing" class="mk">
     <a class="mk-skip" href="#platform">Skip to content</a>
     <!-- MarketingNavbar (marketing/nav.js) renders the desktop bar, mega-menu and mobile sheet here. -->
@@ -309,7 +310,7 @@
       <div class="mk-wrap">
         <div class="mk-footer-top">
           <div class="mk-footer-brand">
-            <a class="mk-brand" href="/" aria-label="Recalro home"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span>recal<span class="mk-orange">ro</span></span></a>
+            <a class="mk-brand" href="/" aria-label="Recalro home"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span>recal<span class="mk-orange">ro</span></span></a>
             <p>Learn with purpose. Remember for life. Recalro helps you understand more, remember longer and prepare smarter.</p>
           </div>
           <section class="mk-newsletter" aria-labelledby="footer-newsletter-title">
@@ -375,7 +376,7 @@
   <div id="auth" class="au hidden">
     <aside class="au-side" aria-hidden="true">
       <div class="au-side-glow"></div>
-      <span class="au-brand"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span>recal<span class="au-orange">ro</span></span></span>
+      <span class="au-brand"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span>recal<span class="au-orange">ro</span></span></span>
       <div class="au-side-copy">
         <h2>Study smarter.<br><em>Remember more.</em></h2>
         <p>Your notes, AI tutor, smart revision and exam practice in one focused learning space.</p>
@@ -398,7 +399,7 @@
     <main class="au-main">
       <div class="au-topbar">
         <button class="au-back" type="button" id="authBack"><span aria-hidden="true">←</span> Back to home</button>
-        <span class="au-brand au-brand-mobile"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span>recal<span class="au-orange">ro</span></span></span>
+        <span class="au-brand au-brand-mobile"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span>recal<span class="au-orange">ro</span></span></span>
       </div>
 
       <div class="au-card">
@@ -481,6 +482,8 @@
   <script src="app/ui.js"></script>
   <script src="app/sheets.js"></script>
   <script src="app/shell.js"></script>
+  <script src="app/pdf-export.js"></script>
+  <script src="app/pdf-download.js"></script>
   <script src="app/pages-home.js"></script>
   <script src="app/dashboard-modern.js"></script>
   <script src="app/pages-learn.js"></script>
@@ -490,9 +493,11 @@
   <script src="app/pastq.js"></script>
   <script src="app/pages-social.js"></script>
   <script src="marketing/motion.js"></script>
+  <script src="app/craft-motion.js"></script>
   <script src="marketing/nav.js"></script>
   <script src="marketing/story.js"></script>
   <script src="marketing/demos.js"></script>
+  <script src="auth/eksu-directory.js"></script>
   <script src="auth/signup-data.js"></script>
   <script src="auth/signup-components.js"></script>
   <script src="auth/signup-wizard.js"></script>

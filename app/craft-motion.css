@@ -1,0 +1,48 @@
+/* Small, reusable interaction details across marketing, onboarding and workspace. */
+.eksu-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.eksu-filters label, .eksu-search { display: grid; gap: 6px; font-size: 12px; font-weight: 700; }
+.eksu-filters select, .eksu-search input { width: 100%; min-width: 0; padding: 10px; border: 1px solid #cddbdc; border-radius: 9px; background: var(--paper, #fff); color: inherit; font: inherit; }
+.eksu-search { margin: 14px 0; } .eksu-course-list { list-style: none; padding: 0; max-height: 44vh; overflow: auto; }
+.eksu-dialog .r-dialog-head { position: sticky; top: 0; z-index: 2; padding-bottom: 12px; background: var(--surface, #fff); }
+.eksu-course-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line, #e2e9e9); }
+.eksu-course-list li > div { display: grid; gap: 3px; min-width: 0; } .eksu-course-list li small { color: var(--muted, #667879); line-height: 1.4; }
+@media (max-width: 600px) { .eksu-filters { grid-template-columns: 1fr; } .eksu-course-list { max-height: 38vh; } }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mk-brand, .sb-brand, .au-brand) img { transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s; }
+  :is(.mk-brand, .sb-brand, .au-brand):hover img { transform: rotate(-5deg) scale(1.08); filter: drop-shadow(0 5px 9px #00a9a433); }
+  :is(.subject-card, .mk-feature, .sw-tile) { transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease; }
+  @media (hover: hover) and (pointer: fine) { :is(.subject-card, .mk-feature):hover { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px); } }
+  :is(.btn, .mk-btn, .sw-next, .icon-btn) { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease; }
+  :is(.btn, .mk-btn, .sw-next, .icon-btn):active { transform: scale(.96); }
+  :is(.btn, .mk-btn, .sw-next) svg { transition: transform .2s ease; }
+  :is(.btn, .mk-btn, .sw-next):hover svg { transform: translateX(2px); }
+  :is([data-add], [data-addcard], [data-addms]):hover svg { transform: rotate(90deg) scale(1.08); }
+  .sw-field.has-error { animation: recalro-shake .32s ease both; }
+  :is(.sw-check input, .sw-chip input, input[type=checkbox]) { accent-color: #0da5a2; }
+  :is(.sw-check input, input[type=checkbox]):checked { animation: recalro-check .28s cubic-bezier(.2,1.6,.4,1); }
+  .sw-match.ok svg, .sw-verified svg { animation: recalro-check .35s cubic-bezier(.2,1.6,.4,1) both; }
+  .nav-group-head svg, .sw-select svg { transition: transform .25s ease; }
+  .nav-group-head[aria-expanded=true] .ng-chev { transform: rotate(180deg); }
+  :is(.sw-reveal, [data-eksu-details]):not([hidden]) { animation: recalro-reveal .25s ease both; }
+  :is(.av-stack, .avatar-group):hover .avatar:nth-child(odd) { transform: translate(-2px, -4px) rotate(-4deg); }
+  :is(.av-stack, .avatar-group):hover .avatar:nth-child(even) { transform: translate(2px, -3px) rotate(4deg); }
+  :is(.deck-stack, .rv-stack) i { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  :is(.deck, .rv-pile):hover :is(.deck-stack, .rv-stack) i:first-child { transform: translate(-4px,-3px) rotate(-5deg); }
+  :is(.deck, .rv-pile):hover :is(.deck-stack, .rv-stack) i:last-child { transform: translate(4px,-2px) rotate(5deg); }
+  .pq-skel { background: linear-gradient(110deg, #e4eded 20%, #f6fafa 45%, #e4eded 70%); background-size: 220% 100%; animation: recalro-shimmer 1.4s ease-in-out infinite; }
+  :is(.check-btn, [data-like])[aria-pressed=true] svg { animation: recalro-check .3s cubic-bezier(.2,1.5,.3,1); }
+  :is(.sw-link, .link-btn):hover { text-decoration: underline; text-underline-offset: 4px; }
+  .eksu-course-list li { animation: recalro-reveal .22s ease both; }
+  .eksu-course-list li button:disabled { animation: recalro-check .3s ease both; }
+  .eksu-course-list li strong { color: #087b7c; }
+  :is(.avatar, .avatar-emoji) { transition: transform .22s ease; } :is(.avatar, .avatar-emoji):hover { transform: translateY(-3px); }
+  .recalro-pop { animation: recalro-pop .42s cubic-bezier(.2,1.5,.3,1) both; }
+  .recalro-state-swap { animation: recalro-reveal .24s ease both; }
+  .recalro-input-clear { animation: recalro-clear .28s ease both; }
+  @keyframes recalro-pop { from { opacity: 0; transform: translateY(5px) scale(.88); } to { opacity: 1; transform: none; } }
+  @keyframes recalro-check { 0% { transform: scale(.75); } 65% { transform: scale(1.16); } 100% { transform: scale(1); } }
+  @keyframes recalro-shake { 0%, 100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 65% { transform: translateX(4px); } }
+  @keyframes recalro-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @keyframes recalro-shimmer { to { background-position: -220% 0; } }
+  @keyframes recalro-clear { 0% { opacity: .55; } 100% { opacity: 1; } }
+}

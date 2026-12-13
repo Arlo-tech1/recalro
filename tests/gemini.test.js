@@ -13,10 +13,13 @@ const requests = [];
 let quotaAllowed = true;
 let paperFinishReason = 'STOP';
 let geminiErrorStatus = 0;
+let groupSlot = 1;
+let groupUnavailable = false;
 global.fetch = async (url, options) => {
   requests.push({ url:String(url), options });
   if (String(url).includes('/auth/v1/user')) return Response.json({ id:'learner' });
   if (String(url).includes('/rpc/consume_ai_daily_quota')) return Response.json([{ allowed:quotaAllowed }]);
+  if (String(url).includes('/rpc/get_ai_provider_group')) return groupUnavailable ? new Response('', { status:503 }) : Response.json(groupSlot);
   if (String(url).includes('/auth_tokens')) return Response.json({ name:'short-lived-token' });
   if (geminiErrorStatus) return Response.json({ error:{ status:'NOT_FOUND', message:'provider details' } }, { status:geminiErrorStatus });
   if (options?.body && JSON.parse(options.body)?.contents?.[0]?.parts?.some(part => part.inlineData)) return Response.json({ candidates:[{ finishReason:paperFinishReason, content:{ parts:[{ text:'1. Explain the cell.' }] } }] });
@@ -99,4 +102,58 @@ test('a truncated paper transcription is not returned as complete', async () => 
   assert.equal(response.status, 502);
   assert.match((await response.json()).error, /could not be completed/);
   paperFinishReason = 'STOP';
+});
+
+test('tutor uses Gemma with conversation history and does not call OpenAI', async () => {
+  requests.length = 0;
+  const response = await post('/api/tutor', { message:'Explain this', subject:'biology', history:[{ role:'user', content:'We studied cells' }, { role:'assistant', content:'Cells are alive' }] });
+  assert.equal(response.status, 200);
+  assert.ok((await response.json()).answer);
+  const request = requests.find(item => item.url.includes(':generateContent'));
+  assert.match(request.url, /gemma-4-26b-a4b-it/);
+  const prompt = JSON.parse(request.options.body).contents[0].parts[0].text;
+  assert.match(prompt, /We studied cells/);
+  assert.match(prompt, /Cells are alive/);
+  assert.ok(!requests.some(item => item.url.includes('api.openai.com')));
+});
+
+test('tutor uses the multimodal model for an image attachment', async () => {
+  requests.length = 0;
+  const response = await post('/api/tutor', { message:'Explain this', attachment:{ name:'page.png', data:'data:image/png;base64,aGVsbG8=' } });
+  assert.equal(response.status, 200);
+  const request = requests.find(item => item.url.includes(':generateContent'));
+  assert.match(request.url, /gemini-3\.5-flash-lite/);
+  assert.equal(JSON.parse(request.options.body).contents[0].parts[1].inlineData.mimeType, 'image/png');
+});
+
+test('assigned groups use the same connection across tutor, study and voice', async () => {
+  process.env.GEMINI_API_KEY_2 = 'second-key';
+  process.env.GEMINI_API_KEY_3 = 'third-key';
+  try {
+    for (const slot of [1, 2, 3]) {
+      groupSlot = slot;
+      requests.length = 0;
+      assert.equal((await post('/api/tutor', { message:'Hello' })).status, 200);
+      assert.equal((await post('/api/gemini-study', { kind:'cards', topic:'cells' })).status, 200);
+      assert.equal((await post('/api/gemini-voice', {})).status, 200);
+      const paperId = require('../data/pastq/paper-library.json').papers[0].id;
+      assert.equal((await post('/api/gemini-paper', { paperId })).status, 200);
+      const calls = requests.filter(item => item.url.includes('generativelanguage.googleapis.com'));
+      assert.equal(calls.length, 4);
+      assert.ok(calls.every(item => item.options.headers['x-goog-api-key'] === ['test-key','second-key','third-key'][slot-1]));
+    }
+    delete process.env.GEMINI_API_KEY_3;
+    groupSlot = 3;
+    requests.length = 0;
+    assert.equal((await post('/api/tutor', { message:'Hello' })).status, 200);
+    assert.equal(requests.find(item => item.url.includes(':generateContent')).options.headers['x-goog-api-key'], 'test-key');
+    groupUnavailable = true;
+    requests.length = 0;
+    assert.equal((await post('/api/tutor', { message:'Hello' })).status, 503);
+    assert.ok(!requests.some(item => item.url.includes('generativelanguage.googleapis.com')));
+  } finally {
+    delete process.env.GEMINI_API_KEY_2;
+    delete process.env.GEMINI_API_KEY_3;
+    groupUnavailable = false;
+  }
 });

@@ -41,7 +41,7 @@
   ];
   const itemHref = (it) => it.href || `#demo-${it.demo}`;
   const itemAttrs = (it) => `href="${itemHref(it)}" data-nav-target${it.demo ? ` data-demo="${it.demo}"` : ""}`;
-  const brand = `<a class="mk-brand" href="#top" data-nav-target aria-label="Recalro home"><img src="assets/recalro-logo.png" width="1254" height="1254" alt=""><span>recal<span class="mk-orange">ro</span></span></a>`;
+  const brand = `<a class="mk-brand" href="#top" data-nav-target aria-label="Recalro home"><img src="assets/recalro-mark-2026.png" width="1254" height="1254" alt=""><span>recal<span class="mk-orange">ro</span></span></a>`;
 
   /* ---------- Markup ---------- */
   const megaMenu = () => `

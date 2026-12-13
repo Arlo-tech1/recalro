@@ -77,8 +77,21 @@ async function consumeGeminiQuota(req, res, feature) {
   return true;
 }
 async function openai(pathname, options) { const r = await fetch(`https://api.openai.com/v1/${pathname}`, { ...options, headers: { Authorization:`Bearer ${process.env.OPENAI_API_KEY}`, ...(options.headers || {}) } }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error?.message || `OpenAI request failed (${r.status}).`); return data; }
-async function gemini(pathname, body) {
-  const key = process.env.GEMINI_API_KEY?.trim();
+async function geminiKeyForUser(req, res) {
+  const primary = process.env.GEMINI_API_KEY?.trim();
+  if (!primary) { json(res, 503, { error:'Gemini is not configured. Please contact support.' }); return null; }
+  // Until additional keys are configured, existing deployments need no new RPC.
+  if (!process.env.GEMINI_API_KEY_2?.trim() && !process.env.GEMINI_API_KEY_3?.trim()) return primary;
+  const config = supabaseConfig();
+  const response = await fetch(`${config.url}/rest/v1/rpc/get_ai_provider_group`, {
+    method:'POST', headers:{ apikey:config.key, Authorization:req.headers.authorization, 'Content-Type':'application/json' }, body:'{}'
+  });
+  if (!response.ok) { json(res, 503, { error:'AI connection assignment is unavailable. Please try again later.' }); return null; }
+  const slot = await response.json();
+  if (![1, 2, 3].includes(slot)) { json(res, 503, { error:'AI connection assignment is unavailable. Please try again later.' }); return null; }
+  return (slot === 2 ? process.env.GEMINI_API_KEY_2?.trim() : slot === 3 ? process.env.GEMINI_API_KEY_3?.trim() : primary) || primary;
+}
+async function gemini(pathname, body, key) {
   if (!key) throw Object.assign(new Error('Gemini is not configured. Add GEMINI_API_KEY to the server environment.'), { status:503 });
   const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/${pathname}`, { method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key':key }, body:JSON.stringify(body), signal:AbortSignal.timeout(60000) });
   const data = await response.json().catch(() => ({}));
@@ -212,7 +225,7 @@ async function handleRequest(req, res) {
     }
     if (req.method === 'POST' && url.pathname === '/api/gemini-voice') {
       if (!await requireSupabaseUser(req, res)) return;
-      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      const key = await geminiKeyForUser(req, res); if (!key) return;
       if (!await consumeGeminiQuota(req, res, 'voice_session')) return;
       const body = await readBody(req);
       const model = process.env.GEMINI_LIVE_MODEL || 'gemini-2.5-flash-native-audio-preview-12-2025';
@@ -220,7 +233,7 @@ async function handleRequest(req, res) {
       const subject = String(body.subject || 'general learning').slice(0,120).replace(/[\r\n]/g,' ');
       const instruction = `You are Recalro, a helpful academic tutor having a spoken conversation about ${subject}. Be accurate, brief and conversational. Admit uncertainty. Recent conversation:\n${history}`;
       const setup = { model:`models/${model}`, generationConfig:{ responseModalities:['AUDIO'] }, systemInstruction:{ parts:[{ text:instruction }] }, inputAudioTranscription:{}, outputAudioTranscription:{} };
-      const token = await gemini('auth_tokens', { uses:1, expireTime:new Date(Date.now() + 15*60*1000).toISOString(), newSessionExpireTime:new Date(Date.now() + 60*1000).toISOString(), bidiGenerateContentSetup:setup });
+      const token = await gemini('auth_tokens', { uses:1, expireTime:new Date(Date.now() + 15*60*1000).toISOString(), newSessionExpireTime:new Date(Date.now() + 60*1000).toISOString(), bidiGenerateContentSetup:setup }, key);
       if (!token.name) throw new Error('Could not start the Gemini voice session.');
       return json(res,200,{ token:token.name, model });
     }
@@ -236,11 +249,11 @@ async function handleRequest(req, res) {
       try { file = await fs.promises.readFile(path.join(__dirname, 'past-papers', `${paperId}.pdf`)); }
       catch { return json(res,503,{error:'The original paper is temporarily unavailable.'}); }
       if (!file.subarray(0, 1024).includes(Buffer.from('%PDF-'))) return json(res,422,{error:'This file is not a readable PDF.'});
-      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      const key = await geminiKeyForUser(req, res); if (!key) return;
       if (!await consumeGeminiQuota(req, res, 'tutor')) return;
       const prompt = 'Transcribe this entire past examination paper faithfully into clean, readable plain text. Preserve every question, numbering, answer choice, instruction, formula, and page order. Do not answer questions, summarize, add, or invent anything. Mark illegible text as [unclear] and describe missing diagrams as [diagram: describe from original]. Preserve mathematical notation where possible.';
       const model = process.env.GEMINI_PAPER_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite';
-      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }, { inlineData:{ mimeType:'application/pdf', data:file.toString('base64') } }] }], generationConfig:{ maxOutputTokens:16384 } });
+      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }, { inlineData:{ mimeType:'application/pdf', data:file.toString('base64') } }] }], generationConfig:{ maxOutputTokens:16384 } }, key);
       const candidate = result.candidates?.[0];
       if (candidate?.finishReason && candidate.finishReason !== 'STOP') return json(res,502,{error:'The transcription could not be completed. Please try a shorter paper.'});
       const text = candidate?.content?.parts?.map(part => part.text || '').join('').trim();
@@ -253,12 +266,12 @@ async function handleRequest(req, res) {
       const topic = String(body.topic || '').trim().slice(0,4000);
       const subject = String(body.subject || '').trim().slice(0,120);
       if (!topic || !['cards','pdf'].includes(body.kind)) return json(res,400,{error:'Enter a topic to generate study material.'});
-      if (!process.env.GEMINI_API_KEY?.trim()) return json(res,503,{error:'Gemini is not configured. Add GEMINI_API_KEY to the server environment.'});
+      const key = await geminiKeyForUser(req, res); if (!key) return;
       if (!await consumeGeminiQuota(req, res, 'tutor')) return;
       const prompt = body.kind === 'cards' ? `Create 8 accurate study flashcards for ${subject} about ${topic}. Return only a JSON array of objects with string properties front and back.` : `Write a clear, accurate study guide for ${subject} about ${topic}. Use headings, explanations and examples. Use plain text.`;
       const model = process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite';
       const generationConfig = body.kind === 'cards' ? { responseMimeType:'application/json' } : {};
-      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }] }], generationConfig });
+      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ parts:[{ text:prompt }] }], generationConfig }, key);
       const text = result.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('').trim();
       if (!text) throw new Error('Gemini returned no study material. Please try again.');
       if (body.kind === 'pdf') return json(res,200,{ text });
@@ -270,47 +283,46 @@ async function handleRequest(req, res) {
       return json(res,200,{ cards });
     }
     if (req.method === 'POST' && url.pathname === '/api/tutor') {
-      if (!requireKey(res)) return;
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req);
       const subject = String(body.subject || 'your subject').slice(0,120);
       const modePrompts = { ask:'Answer clearly and conversationally.', simple:'Explain in plain, beginner-friendly language. Define unfamiliar terms and use a relatable everyday example.', notes:'Use the supplied study material as the primary source. Distinguish what the material says from any extra explanation.', summary:'Create a well-organized, concise summary with key ideas, definitions and takeaways.', quiz:'Act as an active-recall tutor. Ask one question at a time and wait for the student to answer; do not reveal the answer immediately.', steps:'Break the solution into numbered steps, show reasoning and check units or assumptions where relevant.' };
       const message = String(body.message || 'Please help me study.').slice(0,12000);
       const instructions = `You are Recalro, a careful and encouraging academic tutor. The student's selected subject is ${subject}. ${modePrompts[body.mode] || modePrompts.ask} Give the shortest complete answer that meets the learning mode; add detail whenever the learner asks or the problem requires it. Adapt examples to the student's discipline; do not assume engineering. Explain accurately, show required calculation steps, and never invent facts, citations, or claims about uploaded documents. If a question is ambiguous, state your assumption. If the uploaded material does not answer it, say so and label any general knowledge. Use readable Markdown and LaTeX for equations. Help the student learn rather than simply doing graded work for them.`;
-      const input = selectTutorHistory(body.history, message).map(m => ({ role:m.role, content:m.content }));
-      const content = [{ type:'input_text', text:message }];
+      const history = selectTutorHistory(body.history, message).map(m => `${m.role === 'assistant' ? 'Tutor' : 'Student'}: ${m.content}`).join('\n');
+      const content = [{ text:`${instructions}\n\nRecent conversation:\n${history || '(none)'}\n\nStudent: ${message}` }];
+      let hasMedia = false;
       if (body.attachment?.data) {
         const a = body.attachment, parts = dataUrlParts(a.data);
         if (parts.buffer.length > 12*1024*1024) return json(res,413,{error:'Attachment exceeds the 12 MB limit.'});
-        if (parts.mime.startsWith('image/')) content.push({ type:'input_image', image_url:a.data, detail:'high' });
-        else if (parts.mime === 'application/pdf') content.push({ type:'input_file', filename:String(a.name || 'study-material.pdf'), file_data:a.data });
+        if (parts.mime.startsWith('image/') || parts.mime === 'application/pdf') {
+          hasMedia = true;
+          content.push({ inlineData:{ mimeType:parts.mime, data:parts.buffer.toString('base64') } });
+        }
         else if (parts.mime.startsWith('text/') || /\.(txt|md)$/i.test(a.name || '')) {
           const fileName = String(a.name || 'study-material.txt').replace(/[\r\n]/g,' ').slice(0,120);
           const excerpts = relevantExcerpts(parts.buffer.toString('utf8').slice(0,50000), message);
-          content.push({ type:'input_text', text:`\n\nRelevant excerpts from uploaded text (${fileName}):\n${excerpts}` });
+          content.push({ text:`\n\nRelevant excerpts from uploaded text (${fileName}):\n${excerpts}` });
         }
         else if (/\.docx$/i.test(a.name || '') || parts.mime.includes('wordprocessingml')) {
           const fileName = String(a.name || 'study-material.docx').replace(/[\r\n]/g,' ').slice(0,120);
           const excerpts = relevantExcerpts(extractDocxText(parts.buffer).slice(0,50000), message);
-          content.push({ type:'input_text', text:`\n\nRelevant excerpts from uploaded DOCX (${fileName}):\n${excerpts}` });
+          content.push({ text:`\n\nRelevant excerpts from uploaded DOCX (${fileName}):\n${excerpts}` });
         }
         else return json(res,415,{error:'Unsupported attachment. Use an image, PDF, TXT or Markdown file.'});
       }
-      input.push({ role:'user', content });
-      const model = process.env.OPENAI_TUTOR_MODEL || 'gpt-4.1-mini';
+      const key = await geminiKeyForUser(req, res); if (!key) return;
+      if (!await consumeGeminiQuota(req, res, 'tutor')) return;
+      // Gemma's text model has a larger free allowance. PDFs/images use a multimodal Gemini model.
+      const model = hasMedia ? (process.env.GEMINI_TUTOR_MEDIA_MODEL || process.env.GEMINI_STUDY_MODEL || 'gemini-3.5-flash-lite') : (process.env.GEMINI_TUTOR_MODEL || 'gemma-4-26b-a4b-it');
       const mode = ['ask','simple','notes','summary','quiz','steps'].includes(body.mode) ? body.mode : 'ask';
       const detailedRequest = /\b(detailed|in depth|in-depth|comprehensive|step by step|step-by-step|show your work|show all workings|full explanation)\b/i.test(message);
       const outputLimits = { ask:900, simple:900, notes:1200, summary:1200, quiz:700, steps:1800 };
-      let outputLimit = detailedRequest ? 1800 : outputLimits[mode];
-      const request = (maxOutputTokens) => openai('responses', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ model, instructions, input, max_output_tokens:maxOutputTokens }) });
-      let result = await request(outputLimit);
-      logOpenAiUsage('tutor', model, result);
-      if (result.status === 'incomplete' && result.incomplete_details?.reason === 'max_output_tokens' && outputLimit < 1800) {
-        outputLimit = 1800;
-        result = await request(outputLimit);
-        logOpenAiUsage('tutor_quality_retry', model, result);
-      }
-      const answer = result.output?.flatMap(o => o.content || []).filter(c => c.type === 'output_text').map(c => c.text).join('\n').trim();
+      const outputLimit = detailedRequest ? 1800 : outputLimits[mode];
+      const result = await gemini(`models/${encodeURIComponent(model)}:generateContent`, { contents:[{ role:'user', parts:content }], generationConfig:{ maxOutputTokens:outputLimit } }, key);
+      const candidate = result.candidates?.[0];
+      if (candidate?.finishReason && candidate.finishReason !== 'STOP') return json(res,502,{error:'The answer could not be completed. Please try a shorter question.'});
+      const answer = candidate?.content?.parts?.filter(part => !part.thought).map(part => part.text || '').join('\n').trim();
       if (!answer) throw new Error('The AI returned an empty response. Please try again.');
       return json(res,200,{answer,follow:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']});
     }
