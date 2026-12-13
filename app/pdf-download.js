@@ -190,7 +190,7 @@
   }
   let cataloguePromise;
   function catalogue(){
-    if(!cataloguePromise)cataloguePromise=fetch("/data/eksu/catalogue.json").then(r=>{if(!r.ok)throw new Error("Catalogue unavailable");return r.json();}).then(d=>d.courses?.["Named courses"]||[]).catch(()=>{cataloguePromise=null;return [];});
+    if(!cataloguePromise)cataloguePromise=fetch("/data/eksu/courses.json").then(r=>{if(!r.ok)throw new Error("Catalogue unavailable");return r.json();}).then(d=>d.courses?.["Named courses"]||[]).catch(()=>{cataloguePromise=null;return [];});
     return cataloguePromise.then(async entries=>[...entries,...(await R.publishedCourses?.() || [])]);
   }
   const normalizeCode=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -341,6 +341,7 @@
     const [, input, logo, qr] = await Promise.all([loadTools(), getBytes(paper.file), getBytes('/assets/recalro-mark-2026.png'), getBytes('/assets/recalro-qr.png')]);
     return window.RecalroBrandPdf.brandPdf(input, { logo, qr });
   }
+  window.R.brandedPaperBlob=async paper=>new Blob([await brandedPaperBytes(paper)],{type:'application/pdf'});
   window.R.previewBrandedPaper = async (paper) => {
     const target = window.open("", "_blank");
     if (!target) throw new Error("Allow pop-ups to open a branded preview.");

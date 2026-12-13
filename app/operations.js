@@ -3,6 +3,7 @@
 "use strict";
 const R=window.R,esc=R.esc,ui=R.ui;
 R.opsStudent=async(action,data={})=>{const db=await window.RecalroSupabase?.ready;if(!db)throw new Error("Sign in to use this service.");const r=await db.rpc("recalro_ops_student",{p_action:action,p_data:data});if(r.error)throw new Error(r.error.message);return r.data;};
+R.archiveCorrections=async()=>{try{const db=await window.RecalroSupabase?.ready;if(!db)return [];const {data,error}=await db.rpc("recalro_archive_corrections");return error?[]:data||[];}catch{return [];}};
 R.publishedCourses=async()=>{try{return await R.opsStudent("courses")||[];}catch{return [];}};
 R.page("support",{title:"Support & notices",render(view){
  view.innerHTML=ui.header({eyebrow:"Recalro support",title:"Support & notices",desc:"Read platform updates or contact the Recalro team."})+'<section class="pq-docs"><div class="pq-docs-head"><h2>Announcements</h2></div><ul class="pq-doc-list" data-notices><li>Loading...</li></ul></section><section class="pq-docs" style="margin-top:18px"><div class="pq-docs-head"><h2>My support requests</h2><p>Submit a bug, feature suggestion, privacy request or appeal. Never include passwords.</p><button class="btn btn-primary btn-sm" data-new-ticket>New request</button> <button class="btn btn-soft btn-sm" data-deletion-request>Request account deletion</button> <button class="btn btn-soft btn-sm" data-recovery hidden>Export unsynced recovery copy</button></div><ul class="pq-doc-list" data-tickets><li>Loading...</li></ul></section>';

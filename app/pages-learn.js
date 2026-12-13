@@ -11,7 +11,7 @@
     R.dialog({ title:"EKSU course directory", size:"lg", cls:"eksu-dialog", body:`<div class="eksu-catalogue"><p>Browse the documented EKSU course entries and add the ones you study. This list is partial and is not a confirmed current registration timetable.</p><div class="eksu-filters"><label>Programme<select data-eksu-programme data-native><option value="">All programmes</option></select></label><label>Level<select data-eksu-level data-native><option value="">All levels</option></select></label><label>Semester<select data-eksu-semester data-native><option value="">Both semesters</option><option>First</option><option>Second</option></select></label></div><label class="eksu-search">Search course <input type="search" data-eksu-search placeholder="Course code or title"></label><p data-eksu-count role="status">Loading course directory…</p><ul class="eksu-course-list" data-eksu-list></ul></div>`, actions:[{ label:"Close" }], onOpen:async dialog => {
       const list = dialog.querySelector("[data-eksu-list]"), status = dialog.querySelector("[data-eksu-count]");
       try {
-        const response = await fetch("/data/eksu/catalogue.json");
+        const response = await fetch("/data/eksu/courses.json");
         if (!response.ok) throw new Error("Course directory unavailable.");
         const data = await response.json(), entries = [...(data.courses["Named courses"] || []), ...(await R.publishedCourses?.() || [])];
         const programme = dialog.querySelector("[data-eksu-programme]"), level = dialog.querySelector("[data-eksu-level]"), semester = dialog.querySelector("[data-eksu-semester]"), search = dialog.querySelector("[data-eksu-search]");

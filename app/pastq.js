@@ -219,6 +219,7 @@
 
   /* ---------- Original past-paper PDFs ---------- */
   let paperLibraryPromise = null;
+  async function archiveWithCorrections(data){const rows=await R.archiveCorrections?.()||[];const map=new Map(rows.map(r=>[r.id,r]));return {...data,papers:(data.papers||[]).map(p=>({...p,...(map.get(p.id)||{})}))};}
   const paperTranscriptions = new Map();
   const paperDrafts = new Map();
   function openPaperTranscription(paper) {
@@ -384,7 +385,7 @@
         if (!paper || download.disabled) return;
         download.disabled = true; download.textContent = 'Preparing…';
         try { await R.downloadBrandedPaper(paper); R.toast('Your branded paper is ready.'); }
-        catch (error) { R.toast(error.message || 'Could not prepare this PDF. Open the original to view it.', { icon:'info' }); }
+        catch (error) { R.toast(error.message || 'Could not prepare this PDF. Try again or use the branded preview.', { icon:'info' }); }
         finally { download.disabled = false; download.textContent = 'Download'; }
         return;
       }
@@ -393,7 +394,7 @@
       if (paper) openPaperTranscription(paper);
     });
     if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
-    paperLibraryPromise.then((data) => {
+    paperLibraryPromise.then(archiveWithCorrections).then((data) => {
       if (!panel.isConnected) return;
       panel._pqPapers = data.papers || [];
       const populate = (select, values) => values.forEach(value => { const option = document.createElement("option"); option.value = value; option.textContent = value === "unknown" ? "Not recorded" : value; select.append(option); });
@@ -413,17 +414,21 @@
     const render = (papers) => {
       const p = papers.find((x) => x.id === id);
       if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "library") }); return; }
-      const key = `recalro_written_paper_${p.id}`;
+      const owner=window.RecalroAuth?.currentUser()?.id;if(!owner){view.textContent="Sign in to save written practice.";return;}
+      const key = `recalro_written_paper_${owner}_${p.id}`;
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch { saved = {}; }
       const answers = Array.isArray(saved.answers) && saved.answers.length ? saved.answers : [{ question: 1, response: "" }];
       const answerRows = () => answers.map((a, i) => `<section class="pq-written-answer-row"><label>Question <input type="number" min="1" max="999" value="${esc(a.question || i + 1)}" data-answer-number aria-label="Question number"></label><textarea rows="5" data-answer-text aria-label="Answer for question ${esc(a.question || i + 1)}" placeholder="Write your answer here">${esc(a.response || "")}</textarea><button type="button" class="link-btn" data-remove-answer ${answers.length < 2 ? "hidden" : ""}>Remove answer</button></section>`).join("");
       view.innerHTML = `
         <a class="pq-back" href="#/app/library">${icon("arrow-left")}Back to PDF Papers</a>
-        <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><a class="btn btn-soft" href="${esc(p.file)}" target="_blank" rel="noopener">Open PDF separately</a></header>
+        <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><button type="button" class="btn btn-soft" data-written-preview>Open branded PDF separately</button></header>
         <div class="pq-written-note">${icon("info")}<p>This is a written paper. Read each question in the PDF, enter your response on the answer sheet, then review your work against your course materials. Recalro does not auto-mark these answers.</p></div>
-        <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><iframe src="${esc(p.file)}#view=FitH" title="${esc(p.code)} past paper PDF"></iframe></section>
+        <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><p data-written-pdf-status role="status">Preparing branded PDF…</p><iframe src="about:blank" title="${esc(p.code)} past paper PDF" hidden></iframe></section>
           <form class="pq-written-answer" data-written-form><h2>Your answer sheet</h2><p>Add a response for each question you attempt. You can save and return to your answers on this device.</p><div class="pq-written-answers">${answerRows()}</div><button type="button" class="btn btn-soft" data-add-answer>${icon("plus")}Add question response</button><div class="pq-written-actions"><span class="pq-written-state" role="status">${saved.completedAt ? `Completed ${esc(new Date(saved.completedAt).toLocaleDateString())}` : saved.updatedAt ? "Draft saved on this device" : "Draft saves on this device"}</span><button type="submit" class="btn btn-primary">${saved.completedAt ? "Update answer sheet" : "Mark practice complete"}</button></div><small>Your responses stay in this browser and are not included in the automatic score.</small></form></div>`;
+      const frame=view.querySelector(".pq-written-source iframe"), pdfStatus=view.querySelector("[data-written-pdf-status]");
+      view.querySelector("[data-written-preview]").onclick=()=>R.previewBrandedPaper(p).catch(e=>R.toast(e.message,{icon:"info"}));
+      R.brandedPaperBlob(p).then(blob=>{if(!frame.isConnected)return;const url=URL.createObjectURL(blob);frame.src=url;frame.hidden=false;pdfStatus.hidden=true;const observer=new MutationObserver(()=>{if(!frame.isConnected){URL.revokeObjectURL(url);observer.disconnect();}});observer.observe(document.body,{childList:true,subtree:true});}).catch(()=>{if(pdfStatus.isConnected)pdfStatus.textContent="Preview unavailable. Try opening the branded PDF separately.";});
       const form = R.$("[data-written-form]", view), rows = R.$(".pq-written-answers", form), state = R.$(".pq-written-state", form);
       let saveTimer;
       const saveDraft = () => {
@@ -464,7 +469,7 @@
       });
     };
     if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
-    paperLibraryPromise.then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
+    paperLibraryPromise.then(archiveWithCorrections).then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
       if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "library") });
     });
   }
