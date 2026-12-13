@@ -238,7 +238,7 @@
     let chat = mode === "chat" && !ctx.query.new ? st.chats.find((c) => c.id === ctx.query.chat) || null : null;
     let subject = ctx.query.subject || chat?.subject || R.subjects()[0]?.id || "";
     if (!R.subject(subject)) subject = R.subjects()[0]?.id || "";
-    let streaming = null, attachment = null, learningMode = "ask", voiceSession = false, voiceConnecting = false, voiceScreen = null;
+    let streaming = null, request = null, disposed = false, attachment = null, learningMode = "ask", voiceSession = false, voiceConnecting = false, voiceScreen = null;
     let voicePeer = null, voiceChannel = null, voiceStream = null, voiceAudio = null, voiceAudioBlocked = false;
     let geminiSocket = null, geminiAudio = null, geminiProcessor = null, geminiPlaybackTime = 0, geminiSources = new Set(), geminiUserText = "", geminiAssistantText = "", geminiGeneration = 0;
     let voiceLevelContext = null, voiceLevelAnalyser = null, voiceLevelFrame = 0, voiceMicMuted = false;
@@ -262,7 +262,7 @@
         </section>
       </div>`;
     const root = R.$(".tw", view), body = R.$(".tw-body", view);
-    const drawSubject = () => { const s = R.subject(subject), button = R.$("[data-subject]", view); button.innerHTML = s ? `${ui.subjectDot(subject)}<span>${esc(s.name)}</span>${icon("chevron-down")}` : `<span>General learning</span>${icon("chevron-down")}`; button.setAttribute("aria-label", s ? `Subject: ${s.name}. Change subject` : "Choose a subject"); };
+    const drawSubject = () => { const s = R.subject(subject), button = R.$("[data-subject]", view); button.innerHTML = s ? `${ui.subjectDot(subject)}<span class="tw-subject-label"><b>Recalro AI</b><small>${esc(s.name)}</small></span>${icon("chevron-down")}` : `<span class="tw-subject-label"><b>Recalro AI</b><small>General learning</small></span>${icon("chevron-down")}`; button.setAttribute("aria-label", s ? `Subject: ${s.name}. Change subject` : "Choose a subject"); };
     drawSubject();
 
     /* ---------- SubjectSelector ---------- */
@@ -275,32 +275,33 @@
 
     /* ---------- ConversationHistory ---------- */
     const bucket = (iso) => { const d = (R.startOfDay() - R.startOfDay(new Date(iso))) / 86400000; return d <= 0 ? "Today" : d <= 7 ? "Previous 7 days" : "Older"; };
-    function historyMarkup(q = "") {
-      const list = [...st.chats].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).filter((c) => !q || `${c.title} ${c.messages.map((m) => m.text || "").join(" ")}`.toLowerCase().includes(q.toLowerCase()));
-      let last = "";
-      return list.length ? list.map((c) => { const b = bucket(c.updatedAt), h = b !== last ? `<p class="tw-hgroup">${b}</p>` : ""; last = b;
-        return `${h}<div class="tw-hrow ${chat && c.id === chat.id ? "is-active" : ""}"><a href="#/app/tutor?chat=${c.id}" ${chat && c.id === chat.id ? 'aria-current="page"' : ""}>${ui.subjectDot(c.subject)}<span>${esc(c.title)}</span></a><button type="button" class="icon-btn sm" data-delchat="${c.id}" aria-label="Delete “${esc(c.title)}”">${icon("trash")}</button></div>`; }).join("")
-        : `<p class="tw-hempty">${q ? "No conversations match." : "Your conversations will appear here."}</p>`;
+    let showArchived=false;
+    const chatTitle=c=>String(c.title||"").trim().replace(/^[\s.!?]+$/,"")||"Untitled conversation";
+    function historyMarkup(q=""){
+      const query=q.trim().toLowerCase();
+      const list=[...st.chats].filter(c=>!!c.archived===showArchived).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))).filter(c=>!query||[chatTitle(c),R.subject(c.subject)?.name,...(c.messages||[]).map(m=>m.text||m.md||"")].join(" ").toLowerCase().includes(query));
+      let last="";
+      return list.length?list.map(c=>{const group=c.pinned&&!showArchived?"Pinned":bucket(c.updatedAt),heading=group!==last?'<p class="tw-hgroup">'+esc(group)+'</p>':"";last=group;const active=chat?.id===c.id;
+      return heading+'<div class="tw-hrow '+(active?"is-active":"")+'"><a href="#/app/tutor?chat='+encodeURIComponent(c.id)+'" '+(active?'aria-current="page"':'')+'>'+icon(c.pinned?"bookmark":"message")+'<span class="tw-htitle"><b>'+esc(chatTitle(c))+'</b>'+(R.subject(c.subject)?'<small>'+esc(R.subject(c.subject).name)+'</small>':"")+'</span></a><button type="button" class="icon-btn sm" data-chat-menu="'+esc(c.id)+'" aria-label="Manage '+esc(chatTitle(c))+'">'+icon("more")+'</button></div>';}).join(""):'<p class="tw-hempty">'+(query?"No matching conversations.":showArchived?"No archived conversations.":"Your conversations will appear here.")+'</p>';
     }
-    const historyPanel = () => `<div class="tw-hhead"><button type="button" class="btn btn-soft btn-block" data-newchat>${icon("plus")}<span>New chat</span></button><div class="tw-hsearch">${icon("search")}<input type="search" placeholder="Search chats" aria-label="Search conversations" data-hsearch></div></div><nav class="tw-hlist" aria-label="Conversations">${historyMarkup()}</nav>`;
-    const drawHistory = () => { const h = R.$(".tw-history", view); const q = h.querySelector("[data-hsearch]")?.value || ""; if (!h.firstChild) h.innerHTML = historyPanel(); h.querySelector(".tw-hlist").innerHTML = historyMarkup(q); };
-    async function deleteChat(id, anchor) {
-      const c = st.chats.find((x) => x.id === id); if (!c) return;
-      const ok = await R.confirm({ title: "Delete this conversation?", body: `“${esc(c.title)}” will be removed from this browser.`, confirmLabel: "Delete", tone: "danger" });
-      if (!ok) { anchor?.focus(); return; }
-      st.chats = st.chats.filter((x) => x.id !== id); R.save();
-      if (chat?.id === id) { chat = null; R.replaceRoute("tutor?new=1"); if (mode === "chat") drawThread(); }
-      drawHistory(); R.toast("Conversation deleted.", { icon: "trash" });
+    const historyPanel=()=>'<div class="tw-hhead"><div class="tw-hbrand"><img src="/assets/recalro-mark-2026.png" alt=""><b>Recalro AI</b></div><button type="button" class="btn btn-primary btn-block" data-newchat>'+icon("edit")+'<span>New conversation</span></button><div class="tw-hsearch">'+icon("search")+'<input type="search" placeholder="Search conversations" aria-label="Search conversations" data-hsearch></div><div class="tw-hfilters"><button type="button" data-harchive="false" aria-pressed="'+!showArchived+'">Recent</button><button type="button" data-harchive="true" aria-pressed="'+showArchived+'">Archived</button></div></div><nav class="tw-hlist" aria-label="Conversations">'+historyMarkup()+'</nav><div class="tw-hfooter"><a href="#/app/profile">'+ui.avatar(32)+'<span><b>'+esc(R.displayName())+'</b><small>My learning profile</small></span>'+icon("chevron-right")+'</a></div>';
+    const updateHistory=(h)=>{if(!h)return;const q=h.querySelector("[data-hsearch]")?.value||"";const list=h.querySelector(".tw-hlist");if(list)list.innerHTML=historyMarkup(q);h.querySelectorAll("[data-harchive]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.harchive==="true")===showArchived)));};
+    const drawHistory=()=>{const h=R.$(".tw-history",view);if(!h.firstChild)h.innerHTML=historyPanel();updateHistory(h);document.querySelectorAll(".tw-history-sheet[open]").forEach(updateHistory);};
+    async function deleteChat(id,anchor){const c=st.chats.find(x=>x.id===id);if(!c)return;
+      const ok=await R.confirm({title:"Delete this conversation?",body:'“'+esc(chatTitle(c))+'” will be removed from your chat history when saved.',confirmLabel:"Delete",tone:"danger"});
+      if(!ok){anchor?.focus();return;}if(chat?.id===id){stopStream();chat=null;R.replaceRoute("tutor?new=1");if(mode==="chat")drawThread();}
+      st.chats=st.chats.filter(x=>x.id!==id);R.save();drawHistory();R.toast("Conversation deleted.",{icon:"trash"});
     }
-    const openHistorySheet = () => R.sheet({ title: "Chats", variant: "full", body: historyPanel(), cls: "tw-history-sheet", onOpen(d, close) {
-      d.addEventListener("input", (e) => { if (e.target.matches("[data-hsearch]")) d.querySelector(".tw-hlist").innerHTML = historyMarkup(e.target.value); });
-      d.addEventListener("click", (e) => {
-        if (e.target.closest("a")) close();
-        if (e.target.closest("[data-newchat]")) { close(); newChat(); }
-        const del = e.target.closest("[data-delchat]"); if (del) deleteChat(del.dataset.delchat).then(() => (d.querySelector(".tw-hlist").innerHTML = historyMarkup()));
-      });
-    } });
-
+    function manageChat(id,anchor){const c=st.chats.find(x=>x.id===id);if(!c)return;
+      R.sheet({title:"Conversation options",body:'<div class="tw-more-menu"><button class="menu-item" data-chat-action="rename">'+icon("edit")+' Rename</button><button class="menu-item" data-chat-action="pin">'+icon("bookmark")+' '+(c.pinned?"Unpin":"Pin conversation")+'</button><button class="menu-item" data-chat-action="archive">'+icon("archive")+' '+(c.archived?"Restore to recent":"Archive")+'</button><button class="menu-item" data-chat-action="delete">'+icon("trash")+' Delete</button></div>',onOpen(d,close){d.addEventListener("click",e=>{const b=e.target.closest("[data-chat-action]");if(!b)return;close();const action=b.dataset.chatAction;
+      if(action==="rename"){R.formDialog({title:"Rename conversation",fields:[{name:"title",label:"Conversation title",required:true,maxLength:100,value:chatTitle(c)}],submitLabel:"Save",onSubmit:v=>{if(!v.title.trim())return;c.title=v.title.trim().slice(0,100);R.save();drawHistory();}});return;}
+      if(action==="delete"){deleteChat(id,anchor);return;}
+      if(action==="pin")c.pinned=!c.pinned;if(action==="archive"){c.archived=!c.archived;if(c.archived)c.pinned=false;}R.save();drawHistory();});}});
+    }
+    const openHistorySheet=()=>R.sheet({title:"Conversations",variant:"full",body:historyPanel(),cls:"tw-history-sheet",onOpen(d,close){
+      d.addEventListener("input",e=>{if(e.target.matches("[data-hsearch]"))updateHistory(d);});
+      d.addEventListener("click",e=>{if(e.target.closest("a"))close();if(e.target.closest("[data-newchat]")){close();newChat();}const a=e.target.closest("[data-harchive]");if(a){showArchived=a.dataset.harchive==="true";drawHistory();}const b=e.target.closest("[data-chat-menu]");if(b)manageChat(b.dataset.chatMenu,b);});
+    }});
     const openMoreMenu = () => R.sheet({ title: "Tutor options", body: `<nav class="tw-more-menu" aria-label="Tutor options">
       <a class="menu-item" href="#/app/tutor">${icon("sparkles")}<span>Chat</span></a>
       <a class="menu-item" href="#/app/tutor/explain">${icon("quote")}<span>Explain it to me</span></a>
@@ -332,7 +333,8 @@
         if (phone()) openHistorySheet();
         else { const closed = root.classList.toggle("is-history-closed"); setHistoryOpen(!closed); }
       }
-      const del = e.target.closest(".tw-history [data-delchat]"); if (del) deleteChat(del.dataset.delchat, del);
+      const manage=e.target.closest(".tw-history [data-chat-menu]");if(manage)manageChat(manage.dataset.chatMenu,manage);
+      const archive=e.target.closest(".tw-history [data-harchive]");if(archive){showArchived=archive.dataset.harchive==="true";drawHistory();}
     });
     view.addEventListener("input", (e) => { if (e.target.matches(".tw-history [data-hsearch]")) drawHistory(); });
     drawHistory();
@@ -364,10 +366,10 @@
       ];
       return `<div class="tw-empty">
         <div class="tw-orb" aria-hidden="true">${icon("sparkles")}</div>
-        <h1>Hi ${esc(R.firstName())}! What are we learning today?</h1>
-        <p>${hasSubject ? `Studying <b>${esc(s.name)}</b>${mod ? ` · currently on <b>${esc(mod.name)}</b>` : ""}` : "Ask about any topic, or add a subject to organise your learning."}</p>
-        <div class="tw-starters">${starters.map((x, i) => `<button type="button" class="tw-starter" data-send="${esc(x.p)}" style="--i:${i}"><span class="tw-st-ic">${icon(x.ic)}</span><span><b>${x.t}</b><small>${esc(x.sub)}</small></span></button>`).join("")}</div>
-        <p class="tw-local">${icon("sparkles")}Ask a question, attach your notes, or choose a learning mode to get started.</p>
+        <h1>What are we studying today?</h1>
+        <p>Understand more. Learn at your own pace.</p>
+        <div class="tw-starters">${starters.map((x, i) => `<button type="button" class="tw-starter" data-send="${esc(x.p)}" style="--i:${i}"><span class="tw-st-ic">${icon(x.ic)}</span><span><b>${x.t.replace("a difficult concept","a concept").replace("Give me a worked example","Worked example").replace("Quiz me on this subject","Test my knowledge").replace("Summarize a topic","Summarize notes")}</b></span></button>`).join("")}</div>
+
       </div>`;
     }
 
@@ -376,7 +378,7 @@
       if (m.role === "user") return `<div class="tw-msg tw-user" data-idx="${idx}"><div class="tw-bubble">${m.image ? `<img src="${m.image}" alt="Attached image" class="tw-img">` : m.imageName ? `<span class="pill pill-neutral">${icon("image")}${esc(m.imageName)}</span>` : ""}${m.text ? `<p>${esc(m.text).replace(/\n/g, "<br>")}</p>` : ""}</div></div>`;
       if (m.error) return `<div class="tw-msg tw-ai is-error" data-idx="${idx}"><span class="tw-av">${icon("info")}</span><div class="tw-ai-body"><p>${esc(m.errorMessage || "That answer didn't come through. Please try again.")}</p><button type="button" class="btn btn-soft btn-sm" data-retry>${icon("refresh")}<span>Retry</span></button></div></div>`;
       const content = m.md != null ? (m.stopped != null ? stoppedHTML(m) : R.md(m.md)) : m.html || esc(m.text || "");
-      return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>
+      return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>${!m.stopped&&m.interaction?R.tutorInteractionMarkup(m,idx):""}
         ${m.stopped ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : ""}
         <div class="tw-actions" role="group" aria-label="Response actions">
           <button type="button" class="tw-act" data-copy aria-label="Copy response" data-tip="Copy">${icon("copy")}</button>
@@ -401,45 +403,49 @@
 
     /* Streaming: reveal the rendered answer block by block (provider output would stream the same way). */
     async function revealAnswer(el, m) {
-      const md = el.querySelector(".tw-md"), blocks = [...md.children];
+      const target=chat,md = el.querySelector(".tw-md"), blocks = [...md.children];
       md.innerHTML = "";
       const token = (streaming = { stop: false, msg: m });
       composer.setStreaming(true);
       for (let i = 0; i < blocks.length; i++) {
-        if (token.stop) { m.stopped = i; break; }
+        if (token.stop||disposed||chat!==target) { m.stopped = i; break; }
         md.append(blocks[i]);
         R.animate(blocks[i], [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 240 });
         toBottom();
         await wait(blocks[i].textContent.length > 120 ? 420 : 260);
       }
       if (m.stopped != null) R.save();
-      streaming = null; composer.setStreaming(false);
-      el.outerHTML = messageHTML(m, chat.messages.indexOf(m), true);
+      if(streaming===token)streaming = null; composer.setStreaming(false);
+      if(disposed||chat!==target||!el.isConnected)return;
+      el.outerHTML = messageHTML(m, target.messages.indexOf(m), true);
       drawFollow(); toBottom();
     }
     // A stopped answer keeps only the blocks that had arrived; "Continue" shows the rest.
     const stoppedHTML = (m) => { const tmp = document.createElement("div"); tmp.innerHTML = R.md(m.md); return [...tmp.children].slice(0, m.stopped).map((n) => n.outerHTML).join(""); };
-    function stopStream() { if (streaming) streaming.stop = true; }
+    function stopStream() { if(request){request.abort();request=null;composer?.setStreaming(false);} if(streaming)streaming.stop=true; }
 
     async function respond(prompt, replaceIdx) {
+      if(request||streaming||disposed||!chat)return;
+      const target=chat,controller=new AbortController();request=controller;
       const typing = document.createElement("div");
       typing.className = "tw-msg tw-ai is-typing";
-      typing.innerHTML = `<span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><span class="tw-thinking"><i></i><i></i><i></i><span>Thinking through your question…</span></span></div>`;
+      typing.innerHTML = `<span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body">${R.reasoningMarkup()}</div>`;
       if (replaceIdx != null) thread.querySelector(`[data-idx="${replaceIdx}"]`)?.replaceWith(typing); else thread.append(typing);
       toBottom(true);
       composer.setStreaming(true);
-      await wait(250);
+      const stopReasoning=R.startReasoning(typing);
       let m;
       try {
         const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
         const subjectName = R.subject(subject)?.name || "General learning";
         const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null };
-        const response = await fetch("/api/tutor", { method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify(payload) });
+        const response = await fetch("/api/tutor", { signal:controller.signal, method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify(payload) });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "The tutor could not respond. Please try again.");
-        m = { role: "assistant", md: data.answer, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
-      } catch (err) { console.error("Recalro tutor request failed", err); m = { role: "assistant", error: true, prompt, errorMessage: err.message }; }
-      if (replaceIdx != null) chat.messages[replaceIdx] = m; else chat.messages.push(m);
+        m = { role: "assistant", md: data.answer, interaction:data.interaction||null, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
+      } catch (err) { if(!controller.signal.aborted)m = { role: "assistant", error: true, prompt, errorMessage: err.message }; } finally {stopReasoning();if(request===controller)request=null;}
+      if(controller.signal.aborted||disposed||chat!==target){typing.remove();if(!request&&!streaming)composer.setStreaming(false);return;}
+      if (replaceIdx != null) target.messages[replaceIdx] = m; else target.messages.push(m);
       chat.updatedAt = new Date().toISOString(); R.save();
       const idx = chat.messages.indexOf(m);
       // Earlier answers lose their Regenerate button.
@@ -455,7 +461,7 @@
     }
     async function send(text) {
       text = (text || "").trim();
-      if ((!text && !attachment) || streaming) return;
+      if ((!text && !attachment) || streaming || request || disposed) return;
       if (!chat) { chat = { id: R.uid(), title: (text || "Image question").slice(0, 60), subject, messages: [], updatedAt: new Date().toISOString() }; st.chats.push(chat); R.replaceRoute(`tutor?chat=${chat.id}`); }
       if (!chat.messages.length) thread.innerHTML = "";
       root.classList.remove("is-empty");
@@ -474,7 +480,7 @@
 
     /* MessageComposer + AttachmentPreview */
     const composer = MessageComposer(R.$("#twComposer", view), {
-      placeholder: () => R.subject(subject) ? `Ask about ${R.subject(subject).name}…` : "Ask your tutor anything…",
+      placeholder: () => "Ask anything about your subject…",
       onSend: (t) => send(t), onStop: stopStream,
       onAttach: (a) => { attachment = a; }, onUnattach: () => { attachment = null; },
       onModeChange: (m) => { learningMode = m; },
@@ -488,7 +494,7 @@
     voiceScreen = document.createElement("section");
     voiceScreen.className = "tw-voice-screen"; voiceScreen.hidden = true; voiceScreen.setAttribute("aria-label", "Voice conversation");
     voiceScreen.innerHTML = `<header class="tw-voice-head"><button type="button" class="icon-btn" data-voice-exit aria-label="Close voice chat">${icon("chevron-left")}</button><span>Voice chat</span><button type="button" class="icon-btn" data-voice-options aria-label="Tutor options">${icon("more")}</button></header>
-      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb><span><img src="assets/recalro-mark-2026.png" alt="Recalro"></span></div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
+      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb>${R.voiceVisualizerMarkup()}</div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
       <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Finish speaking">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
     root.append(voiceScreen);
 
@@ -506,7 +512,7 @@
       const labels = { connecting: "Starting voice chat…", listening: "Listening…", thinking: "Thinking it through…", speaking: "Recalro is speaking", muted: "Microphone muted", error: "Voice chat couldn't connect" };
       if (changed) status.textContent = labels[state] || "Voice chat";
       if (caption !== undefined) { const cap = voiceScreen.querySelector("[data-voice-caption]"); if (cap.textContent !== caption) cap.textContent = caption; }
-      orb.style.setProperty("--voice-scale", (1 + Math.min(1, Math.max(0, level)) * .14).toFixed(3));
+      R.updateVoiceVisualizer(orb,state,level);
       if (changed) {
         mic.disabled = state === "connecting";
         mic.setAttribute("aria-label", state === "speaking" ? "Interrupt Recalro" : state === "error" ? "Retry voice chat" : voiceMicMuted ? "Unmute microphone" : "Mute microphone");
@@ -617,7 +623,7 @@
           if (!voiceLevelAnalyser || !voiceSession) return;
           voiceLevelAnalyser.getByteTimeDomainData(samples);
           const rms = Math.sqrt(samples.reduce((sum, value) => sum + ((value - 128) / 128) ** 2, 0) / samples.length);
-          if (!voiceMicMuted && voiceScreen.dataset.state === "listening") voiceScreen.querySelector("[data-voice-orb]")?.style.setProperty("--voice-scale", (1 + Math.min(1, rms * 5) * .14).toFixed(3));
+          if (!voiceMicMuted && voiceScreen.dataset.state === "listening") R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));
           voiceLevelFrame = requestAnimationFrame(sample);
         };
         void voiceLevelContext.resume().then(() => { voiceLevelFrame = requestAnimationFrame(sample); }).catch(() => {});
@@ -664,6 +670,8 @@
         if (!voiceSession || generation !== geminiGeneration) return;
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         geminiAudio = new AudioContextClass(); await geminiAudio.resume();
+        const playbackMeter=geminiAudio.createAnalyser();playbackMeter.fftSize=256;playbackMeter.connect(geminiAudio.destination);
+        const outputSamples=new Uint8Array(playbackMeter.fftSize);const outputTick=()=>{if(!voiceSession||generation!==geminiGeneration)return;if(geminiSources.size&&geminiPlaybackTime>geminiAudio.currentTime){playbackMeter.getByteTimeDomainData(outputSamples);const rms=Math.sqrt(outputSamples.reduce((sum,v)=>sum+((v-128)/128)**2,0)/outputSamples.length);if(voiceScreen.dataset.state!=="muted")voiceState("speaking",Math.min(1,rms*5));}requestAnimationFrame(outputTick);};requestAnimationFrame(outputTick);
         geminiSocket = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(data.token)}`);
         const socket = geminiSocket;
         socket.onopen = () => socket.send(JSON.stringify({ setup:{ model:`models/${data.model}` } }));
@@ -678,6 +686,7 @@
             geminiProcessor.onaudioprocess = (audioEvent) => {
               if (socket.readyState !== WebSocket.OPEN || voiceMicMuted) return;
               const inputSamples = audioEvent.inputBuffer.getChannelData(0), ratio = geminiAudio.sampleRate / 16000;
+              if(voiceScreen.dataset.state==="listening"){const rms=Math.sqrt(inputSamples.reduce((sum,v)=>sum+v*v,0)/inputSamples.length);R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));}
               const pcm = new Int16Array(Math.floor(inputSamples.length / ratio));
               for (let i = 0; i < pcm.length; i++) { const sample = Math.max(-1, Math.min(1, inputSamples[Math.floor(i * ratio)])); pcm[i] = sample < 0 ? sample * 32768 : sample * 32767; }
               const bytes = new Uint8Array(pcm.buffer); let binary = "";
@@ -696,10 +705,10 @@
             const binary = atob(part.inlineData.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
             const samples = new Int16Array(bytes.buffer), buffer = geminiAudio.createBuffer(1, samples.length, 24000), channel = buffer.getChannelData(0);
             for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
-            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(geminiAudio.destination); geminiSources.add(source); source.onended = () => geminiSources.delete(source);
+            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(playbackMeter); geminiSources.add(source); source.onended = () => {geminiSources.delete(source);if(!geminiSources.size&&voiceSession&&generation===geminiGeneration&&!voiceMicMuted)voiceState("listening",0,"Your turn. I’m listening.");};
             geminiPlaybackTime = Math.max(geminiAudio.currentTime, geminiPlaybackTime); source.start(geminiPlaybackTime); geminiPlaybackTime += buffer.duration;
           }
-          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; voiceState("listening", 0, "Your turn. I'm listening."); }
+          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; if(!geminiSources.size)voiceState("listening", 0, "Your turn. I'm listening."); }
         };
         socket.onerror = () => { if (generation === geminiGeneration) voiceState("error", 0, "The voice connection failed. Tap the microphone to retry."); };
         socket.onclose = () => { if (generation === geminiGeneration && voiceSession) { voiceConnecting = false; voiceState("error", 0, "Voice session ended. Tap the microphone to reconnect."); } };
@@ -787,11 +796,14 @@
       if (e.target.closest("[data-voice-options]")) openMoreMenu();
     });
 
+    thread.addEventListener("change",e=>{if(e.target.matches(".tw-iq input[type=radio]")){const card=e.target.closest(".tw-iq");card.querySelector("[data-iq-check]").disabled=false;}});
     thread.addEventListener("click", async (e) => {
       const s = e.target.closest("[data-send]"); if (s) { send(s.dataset.send); return; }
       const msgEl = e.target.closest(".tw-msg"), idx = msgEl ? Number(msgEl.dataset.idx) : -1, m = chat?.messages[idx];
       if (e.target.closest("[data-copy-code]")) { copy(e.target.closest(".md-code").querySelector("code").textContent, e.target.closest("button")); return; }
       if (!m) return;
+      if(e.target.closest("[data-iq-next]")){if(!streaming&&!request)send("Give me another knowledge check on this topic.");return;}
+      if(e.target.closest("[data-iq-check]")){if(streaming||request||m.interactionResult!=null)return;const card=e.target.closest(".tw-iq"),selected=card.querySelector("input:checked");if(!selected)return;const i=Number(selected.value),q=m.interaction;if(!q||!Number.isInteger(i)||i<0||i>=q.options.length)return;m.interactionResult=i;R.save();card.outerHTML=R.tutorInteractionMarkup(m,idx);if(q.kind==="choice")await send(q.options[i]);return;}
       if (e.target.closest("[data-copy]")) copy(m.md ?? msgEl.querySelector(".tw-md").innerText, e.target.closest("button"));
       if (e.target.closest("[data-speak]")) speakText(msgEl.querySelector(".tw-md")?.innerText || "");
       const fb = e.target.closest("[data-fb]");
@@ -801,7 +813,7 @@
         if (m.feedback) { R.animate(fb, [{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }], { duration: 320, easing: "cubic-bezier(.3,1.6,.5,1)" }); R.toast("Thanks. Feedback is kept in this browser until a provider is connected.", { icon: "check-circle" }); }
       }
       if (e.target.closest("[data-regen]") || e.target.closest("[data-retry]")) {
-        if (streaming) return;
+        if (streaming||request) return;
         const prompt = [...chat.messages.slice(0, idx)].reverse().find((x) => x.role === "user")?.text || m.prompt || "";
         await respond(prompt, idx);
       }
@@ -825,7 +837,7 @@
     if (ctx.query.ask) composer.setValue(String(ctx.query.ask).slice(0, 1500)); // prefilled from Past Questions; the learner reviews it before sending
     else if (ctx.query.topic) composer.setValue(`Help me understand ${ctx.query.topic}`);
     if (!phone()) composer.focus();
-    return () => { closeVoiceMode(); composer.stopDictation(); stopStream(); document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", flushVoiceUsageOnPageHide); };
+    return () => { disposed=true; closeVoiceMode(); composer.stopDictation(); stopStream(); document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", flushVoiceUsageOnPageHide); };
   }
   let explainWs = null;
 
@@ -834,8 +846,9 @@
     el.innerHTML = `<form class="tw-form" novalidate>
         <div class="tw-attach" hidden></div>
         <div class="tw-input">
-          <label class="tw-tool" data-tip="Attach an image or document"><input type="file" accept="image/*,.pdf,.txt,.md,.docx" class="sr-only" aria-label="Attach an image or document">${icon("plus")}</label>
           <textarea rows="1" aria-label="Message the tutor" enterkeyhint="send"></textarea>
+          <label class="tw-tool" data-tip="Attach an image or document"><input type="file" accept="image/*,.pdf,.txt,.md,.docx" class="sr-only" aria-label="Attach an image or document">${icon("plus")}</label>
+          <button type="button" class="tw-tool" data-mode-select aria-label="Choose learning mode" title="Learning mode">${icon("sliders")}</button>
           <button type="button" class="tw-tool" data-mic aria-label="Dictate a message" title="Dictate a message">${icon("mic")}</button>
           <button type="submit" class="tw-send" aria-label="Send message" disabled>${icon("arrow-up")}</button>
         </div>
@@ -866,6 +879,7 @@
         if (!on) sync();
       },
     };
+    el.querySelector("[data-mode-select]").onclick=()=>R.picker({title:"Learning mode",options:[["ask","Ask anything"],["simple","Explain simply"],["notes","Study my notes"],["summary","Summarize"],["quiz","Interactive knowledge check"],["steps","Step-by-step"]].map(([value,label])=>({value,label})),onSelect:v=>{api.setMode(v);el.querySelector("[data-mode-select]").setAttribute("title","Learning mode: "+v);}});
     api.setPlaceholder();
     sync();
     ta.addEventListener("input", () => { grow(); sync(); });
@@ -906,7 +920,7 @@
           const blob = new Blob(chunks, { type: recorder.mimeType || recordStream?.getAudioTracks()[0]?.getSettings?.().mimeType || "audio/webm" });
           recordStream?.getTracks().forEach((track) => track.stop()); recordStream = null;
           if (discardRecording) { discardRecording = false; return; }
-          onVoice?.(blob);
+          micBtn.classList.remove("is-recording");micBtn.setAttribute("aria-label","Dictate a message");onVoice?.(blob);
         };
         recorder.start();
         stopTimer = setTimeout(() => stopRecording(), 30000);

@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const {parseTutorInteraction}=require('../lib/tutor-interactions');
+const fence=x=>'Try this.\n\x60\x60\x60recalro-interaction\n'+JSON.stringify(x)+'\n\x60\x60\x60';
+test('valid quiz is separated from tutor prose',()=>{const r=parseTutorInteraction(fence({kind:'quiz',question:'2 + 2?',options:['3','4'],correct:1,explanation:'Two plus two equals four.'}));assert.equal(r.answer,'Try this.');assert.equal(r.interaction.correct,1);});
+test('rejects duplicate options and invalid answers',()=>{for(const data of [{kind:'quiz',question:'Q',options:['A','B'],correct:4,explanation:'X'},{kind:'choice',question:'Q',options:['A','a']},{kind:'quiz',question:'Q',options:['A','B'],correct:1}])assert.equal(parseTutorInteraction(fence(data)).interaction,null);});
+test('choice does not expose a model supplied score',()=>{const r=parseTutorInteraction(fence({kind:'choice',question:'How?',options:['Example','Formula'],correct:1}));assert.equal(r.interaction.kind,'choice');assert.equal('correct' in r.interaction,false);});
+test('normal answers remain intact',()=>assert.deepEqual(parseTutorInteraction('Normal answer.'),{answer:'Normal answer.',interaction:null}));
