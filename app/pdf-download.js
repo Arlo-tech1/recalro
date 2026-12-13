@@ -191,7 +191,7 @@
   let cataloguePromise;
   function catalogue(){
     if(!cataloguePromise)cataloguePromise=fetch("/data/eksu/catalogue.json").then(r=>{if(!r.ok)throw new Error("Catalogue unavailable");return r.json();}).then(d=>d.courses?.["Named courses"]||[]).catch(()=>{cataloguePromise=null;return [];});
-    return cataloguePromise;
+    return cataloguePromise.then(async entries=>[...entries,...(await R.publishedCourses?.() || [])]);
   }
   const normalizeCode=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   async function detectCourse(file,subject,text){

@@ -13,7 +13,7 @@
       try {
         const response = await fetch("/data/eksu/catalogue.json");
         if (!response.ok) throw new Error("Course directory unavailable.");
-        const data = await response.json(), entries = data.courses["Named courses"] || [];
+        const data = await response.json(), entries = [...(data.courses["Named courses"] || []), ...(await R.publishedCourses?.() || [])];
         const programme = dialog.querySelector("[data-eksu-programme]"), level = dialog.querySelector("[data-eksu-level]"), semester = dialog.querySelector("[data-eksu-semester]"), search = dialog.querySelector("[data-eksu-search]");
         const options = (select, values) => values.filter(Boolean).sort().forEach(value => { const option = document.createElement("option"); option.value = value; option.textContent = value; select.append(option); });
         options(programme, [...new Set([...(window.RecalroEksu?.programmes || []).map(row => row["Undergraduate programme"]), ...entries.map(row => row.Programme)])]);

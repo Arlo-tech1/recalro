@@ -1,0 +1,5 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('new admin actions and student RPC integrations present',()=>{const a=read('admin/portal.js'),s=read('app/operations.js');for(const page of ['controls','academic','announcements','tickets','audit'])assert.match(a,new RegExp('page==="\\b'+page+'\\b"'));assert.match(a,/recalro_ops_admin/);assert.match(s,/recalro_ops_student/);assert.match(read('app/pages-learn.js'),/R\.publishedCourses/);assert.match(read('app/pdf-download.js'),/R\.publishedCourses/);});
+test('all paid audio request routes apply existing quota RPC before upstream call',()=>{const s=read('server.js');for(const [route,feature] of [['voice-session','voice_session'],['transcribe','transcribe'],['speech','speech']]){const start=s.indexOf("apiPath === '/api/"+route+"'");assert.ok(start>0);const end=s.indexOf("if (req.method",start+1);assert.match(s.slice(start,end<0?undefined:end),new RegExp("consumeGeminiQuota\\(req,res,'"+feature+"'\\)"));}});

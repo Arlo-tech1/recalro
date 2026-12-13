@@ -1,0 +1,14 @@
+/* Student notices, support and published academic additions. */
+(()=>{
+"use strict";
+const R=window.R,esc=R.esc,ui=R.ui;
+R.opsStudent=async(action,data={})=>{const db=await window.RecalroSupabase?.ready;if(!db)throw new Error("Sign in to use this service.");const r=await db.rpc("recalro_ops_student",{p_action:action,p_data:data});if(r.error)throw new Error(r.error.message);return r.data;};
+R.publishedCourses=async()=>{try{return await R.opsStudent("courses")||[];}catch{return [];}};
+R.page("support",{title:"Support & notices",render(view){
+ view.innerHTML=ui.header({eyebrow:"Recalro support",title:"Support & notices",desc:"Read platform updates or contact the Recalro team."})+'<section class="pq-docs"><div class="pq-docs-head"><h2>Announcements</h2></div><ul class="pq-doc-list" data-notices><li>Loading...</li></ul></section><section class="pq-docs" style="margin-top:18px"><div class="pq-docs-head"><h2>My support requests</h2><p>Submit a bug, feature suggestion, privacy request or appeal. Never include passwords.</p><button class="btn btn-primary btn-sm" data-new-ticket>New request</button></div><ul class="pq-doc-list" data-tickets><li>Loading...</li></ul></section>';
+ const notices=view.querySelector("[data-notices]"),tickets=view.querySelector("[data-tickets]");
+ async function load(){try{const [n,t]=await Promise.all([R.opsStudent("announcements"),R.opsStudent("tickets")]);if(!view.isConnected)return;notices.innerHTML=n.map(x=>'<li class="pq-doc-row"><div class="pq-doc-main"><h3>'+esc(x.title)+'</h3><p style="white-space:pre-wrap">'+esc(x.body)+'</p></div></li>').join("")||'<li class="pq-doc-empty">No current announcements.</li>';tickets.innerHTML=t.map(x=>'<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">'+esc(x.status.replaceAll("_"," "))+'</span><h3>'+esc(x.title)+'</h3><p style="white-space:pre-wrap">'+esc(x.body)+'</p>'+(x.reply?'<p style="white-space:pre-wrap"><strong>Team response:</strong> '+esc(x.reply)+'</p>':"")+'</div></li>').join("")||'<li class="pq-doc-empty">No support requests yet.</li>';}catch(e){if(view.isConnected){notices.textContent=e.message;tickets.textContent="Support is temporarily unavailable.";}}}
+ view.querySelector("[data-new-ticket]").onclick=()=>R.formDialog({title:"New support request",fields:[{name:"category",label:"Category",type:"select",required:true,options:[["support","General support"],["bug","Bug report"],["feature","Feature suggestion"],["privacy","Privacy request"],["appeal","Appeal"]]},{name:"title",label:"Subject",required:true,maxLength:150},{name:"body",label:"Details",type:"textarea",required:true,maxLength:2000}],submitLabel:"Send request",onSubmit:async data=>{try{await R.opsStudent("ticket",data);R.toast("Request submitted.",{icon:"check-circle"});load();}catch(e){R.toast(e.message,{icon:"info"});}}});
+ load();
+}});
+})();

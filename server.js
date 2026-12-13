@@ -358,6 +358,7 @@ async function handleRequest(req, res) {
       const body = await readBody(req);
       const sdp = String(body.sdp || '');
       if (!sdp.trim() || sdp.length > 64*1024) return json(res,400,{error:'A valid voice connection offer is required.'});
+      if (!await consumeGeminiQuota(req,res,'voice_session')) return;
       const subject = String(body.subject || 'general learning').slice(0,120).replace(/[\r\n]/g,' ');
       const history = selectTutorHistory(body.history, '', { maxMessages:6, maxChars:6600, perMessage:1100, recentCount:6 }).map(m => `${m.role === 'assistant' ? 'Recalro' : 'Learner'}: ${m.content}`).join('\n');
       const instructions = `You are Recalro, a warm, accurate academic tutor in a natural spoken conversation. The learner is studying ${subject}. Keep each first response brief and conversational (usually 2–4 short sentences), then let the learner guide the depth. Use the language the learner speaks. Explain clearly, ask a helpful follow-up when useful, and preserve context across turns. Do not use Markdown, stage directions, or announce that you are an AI. Never invent facts or claim to have searched the web. If an idea is uncertain, say so plainly.${history ? `\\n\\nRecent conversation for context:\\n${history}` : ''}`;
@@ -405,6 +406,7 @@ async function handleRequest(req, res) {
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req); const audio = Buffer.from(String(body.audio || ''),'base64');
       if (!audio.length || audio.length > 12*1024*1024) return json(res,400,{error:'Audio is empty or exceeds the upload limit.'});
+      if (!await consumeGeminiQuota(req,res,'transcribe')) return;
       const mime = String(body.mimeType || 'audio/webm').split(';')[0]; const ext = mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : mime.includes('wav') ? 'wav' : 'webm';
       const form = new FormData(); form.append('file', new Blob([audio],{type:mime}),`voice.${ext}`); form.append('model',process.env.OPENAI_TRANSCRIBE_MODEL || 'gpt-4o-mini-transcribe');
       const result = await openai('audio/transcriptions',{method:'POST',body:form});
@@ -415,6 +417,7 @@ async function handleRequest(req, res) {
       if (!await requireSupabaseUser(req, res)) return;
       const body = await readBody(req); const text = String(body.text || '').slice(0,4000);
       if (!text.trim()) return json(res,400,{error:'There is no text to read aloud.'});
+      if (!await consumeGeminiQuota(req,res,'speech')) return;
       const speech = await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{Authorization:`Bearer ${process.env.OPENAI_API_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({model:process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts',voice:'alloy',input:text,response_format:'mp3'})});
       if (!speech.ok) { const e=await speech.json().catch(()=>({})); throw new Error(e.error?.message || `Speech request failed (${speech.status}).`); }
       const audio = Buffer.from(await speech.arrayBuffer()); res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'}); return res.end(audio);
