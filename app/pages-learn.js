@@ -177,7 +177,7 @@
       if (e.target.closest("[data-generate-cards]")) generateStudyDialog(s, "cards");
       if (e.target.closest("[data-generate-pdf]")) generateStudyDialog(s, "pdf");
       if (e.target.closest("[data-addmod]")) R.formDialog({ title: "Add a module", fields: [{ name: "name", label: "Module name", required: true, maxLength: 60 }], submitLabel: "Add module", onSubmit: (v) => { R.update(() => s.modules.push({ id: "m-" + R.uid(), name: v.name.trim() })); R.refresh(); } });
-      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); try{if(f?.branded) await R.deleteMaterialPdf(f);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
+      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); if(!await R.confirm({title:"Delete material?",body:"This removes the PDF from your Library and withdraws any shared listing. Keep your original.",confirmLabel:"Delete",tone:"danger"}))return; try{if(f?.branded) await R.deleteMaterialPdf(f);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
       const sum = e.target.closest("[data-summarize]"); if (sum) { const f = R.state.materials.find((x) => x.id === sum.dataset.summarize); sessionStorage.setItem("recalro-summary-source", JSON.stringify({ title: f.name.replace(/\.[^.]+$/, ""), text: f.text, subject: s.id })); R.go("summaries?from=material"); }
     });
     const fileIn = R.$("#fileIn", view), drop = R.$("#drop", view);

@@ -286,24 +286,69 @@
     view.classList.add("view-pastq");
     view.innerHTML = `${ui.header({ eyebrow:"Resources", title:"Library", desc:"Find past examination papers and your own study materials by course, year and semester.", actions:ui.link("My subjects", "subjects", { icon:"book", tone:"soft" }) })}<div class="pq-panel"></div>`;
     const panel = R.$(".pq-panel", view);
-    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"}];
-    const tab = ctx.sub[0] === "mine" ? "mine" : "papers";
-    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs,tab,"Library sections"));
-    if(tab === "mine") PersonalLibrary(panel,ctx.query); else PdfPaperLibrary(panel,view,ctx.query);
+    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"},{id:"shared",label:"Shared Library",route:"library/shared",icon:"book"},{id:"review",label:"Moderation",route:"library/review",icon:"shield"}];
+    const tab = ["mine","shared","review"].includes(ctx.sub[0]) ? ctx.sub[0] : "papers";
+    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs.filter(t=>t.id!=="review"||tab==="review"),tab,"Library sections"));
+    R.librarySession?.().then(session=>{if(session.moderator&&panel.isConnected&&tab!=="review"){const old=panel.previousElementSibling;old?.insertAdjacentHTML("afterend",ui.tabs(tabs,tab,"Library sections"));old?.remove();}}).catch(()=>{});
+    if(tab === "mine") PersonalLibrary(panel,ctx.query); else if(tab==="shared"||tab==="review") SharedLibrary(panel,tab==="review"); else PdfPaperLibrary(panel,view,ctx.query);
   } });
+
   function PersonalLibrary(panel,query={}) {
-    panel.innerHTML = '<section class="pq-docs"><div class="pq-docs-head"><h2>My uploads</h2><p>Private branded PDFs available across devices. Upload from a subject’s Materials tab.</p><a class="btn btn-primary btn-sm" href="#/app/subjects">Upload study material</a></div><label class="pq-doc-search"><span class="sr-only">Search uploads</span><input type="search" placeholder="Search course, title, filename or text"></label><ul class="pq-doc-list"></ul></section>';
-    const input=panel.querySelector("input"), list=panel.querySelector("ul");
+    panel.innerHTML = '<section class="pq-docs"><div class="pq-docs-head"><h2>My uploads</h2><p>Private PDFs available across devices. Share only material you have permission to distribute.</p><p data-personal-stats></p><a class="btn btn-primary btn-sm" href="#/app/subjects">Upload study material</a></div><label class="pq-doc-search"><span class="sr-only">Search uploads</span><input type="search" placeholder="Search course, title, filename, year or text"></label><ul class="pq-doc-list"></ul></section>';
+    const input=panel.querySelector("input"), list=panel.querySelector("ul"), stats=panel.querySelector("[data-personal-stats]");
+    let shares=[];
     input.value=query.q||"";
     const draw=()=>{
-      const q=input.value.trim().toLowerCase();
-      const rows=R.state.materials.filter(f=>f.branded && [f.name,f.courseCode,f.courseTitle,R.subject(f.subject)?.name,f.text].filter(Boolean).join(" ").toLowerCase().includes(q));
-      list.innerHTML=rows.map(f=>`<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(f.courseCode||"Personal material")}</span><h3>${esc(f.name)}</h3><p>${esc([f.courseTitle,f.level && f.level+" Level",f.semester===1?"First semester":f.semester===2?"Second semester":"", f.storage==="cloud"?"Private · Cloud storage":"Private · Legacy device storage"].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-personal-download="${esc(f.id)}">Download branded PDF</button></div></li>`).join("")||'<li class="pq-doc-empty">No matching uploads. Add materials from My Subjects.</li>';
+      const q=input.value.trim().toLowerCase(), documents=R.state.materials.filter(f=>f.branded);
+      const cloud=documents.filter(f=>f.storage==="cloud"), source=cloud.reduce((sum,f)=>sum+(f.size||0),0), stored=cloud.reduce((sum,f)=>sum+(f.pdfSize||0),0);
+      stats.textContent=cloud.length+" cloud PDFs · "+(stored/1048576).toFixed(2)+" MiB stored · "+(source>stored?((source-stored)/1048576).toFixed(2)+" MiB smaller than sources":"original layout retained");
+      const rows=documents.filter(f=>[f.name,f.courseCode,f.courseTitle,R.subject(f.subject)?.name,f.session,f.text].filter(Boolean).join(" ").toLowerCase().includes(q));
+      list.innerHTML=rows.map(f=>{
+        const share=shares.find(s=>s.document_id===f.id);
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(f.courseCode||"Personal material")}</span><h3>${esc(f.name)}</h3><p>${esc([f.courseTitle,f.level&&f.level+" Level",f.semester===1?"First semester":f.semester===2?"Second semester":"",f.session,f.storage==="cloud"?"Private cloud":"Legacy device storage",share&&"Sharing: "+share.status].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-personal-download="${esc(f.id)}">Download PDF</button>${f.storage==="cloud"?`<button type="button" class="btn btn-soft btn-sm" data-personal-share="${esc(f.id)}">${share?"Withdraw submission":"Submit for sharing"}</button>`:""}</div></li>`;
+      }).join("")||'<li class="pq-doc-empty">No matching uploads. Add materials from My Subjects.</li>';
     };
     input.addEventListener("input",draw);
-    list.addEventListener("click",async e=>{ const b=e.target.closest("[data-personal-download]"); if(!b||b.disabled)return; const f=R.state.materials.find(x=>x.id===b.dataset.personalDownload); if(!f)return; b.disabled=true; try {await R.downloadMaterialPdf(f);}catch(error){R.toast(error.message,{icon:"info"});}finally{b.disabled=false;} });
+    list.addEventListener("click",async e=>{
+      const b=e.target.closest("[data-personal-download],[data-personal-share]");if(!b||b.disabled)return;
+      const f=R.state.materials.find(x=>x.id===(b.dataset.personalDownload||b.dataset.personalShare));if(!f)return;b.disabled=true;
+      try{
+        if(b.dataset.personalDownload)await R.downloadMaterialPdf(f);
+        else{const share=shares.find(s=>s.document_id===f.id);const changed=share?await R.withdrawLibraryShare(f.id):await R.submitLibraryShare(f);if(changed){shares=await R.libraryShares({mine:true});draw();}}
+      }catch(error){R.toast(error.message||"Library action failed",{icon:"info"});}finally{b.disabled=false;}
+    });
     draw();
-    R.refreshCloudMaterials?.().then(()=>{if(panel.isConnected)draw();}).catch(error=>{if(panel.isConnected)R.toast(error.message||"Could not sync Library",{icon:"info"});});
+    Promise.all([R.refreshCloudMaterials(),R.libraryShares({mine:true})]).then(([,data])=>{shares=data;if(panel.isConnected)draw();}).catch(error=>{if(panel.isConnected)R.toast(error.message||"Could not sync Library",{icon:"info"});});
+  }
+  async function SharedLibrary(panel,review=false){
+    panel.innerHTML='<section class="pq-docs"><div class="pq-docs-head"><h2></h2><p data-shared-stats></p></div><label class="pq-doc-search"><span class="sr-only">Search shared materials</span><input type="search" placeholder="Search course, title, session or semester"></label><label data-saved-only><input type="checkbox"> Saved documents only</label><ul class="pq-doc-list"><li>Loading…</li></ul></section>';
+    const title=panel.querySelector("h2"),stats=panel.querySelector("[data-shared-stats]"),input=panel.querySelector("input[type=search]"),saved=panel.querySelector("[data-saved-only] input"),list=panel.querySelector("ul");
+    title.textContent=review?"Library moderation":"Shared Library";
+    if(review)saved.parentElement.hidden=true;
+    let rows=[],bookmarks=new Set();
+    function draw(){
+      const term=input.value.trim().toLowerCase();
+      list.innerHTML=rows.filter(s=>(!saved.checked||bookmarks.has(s.document_id))&&[s.title,s.course_code,s.course_title,s.academic_session,s.semester===1?"first semester":s.semester===2?"second semester":""].filter(Boolean).join(" ").toLowerCase().includes(term)).map(s=>`<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(s.course_code||"Study material")}</span><h3>${esc(s.title)}</h3><p>${esc([s.course_title,s.level&&s.level+" Level",s.academic_session,s.semester===1?"First semester":s.semester===2?"Second semester":"Semester not recorded"].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-shared-action="download" data-shared-id="${esc(s.document_id)}">Download PDF</button>${review?`<button class="btn btn-soft btn-sm" data-shared-action="approved" data-shared-id="${esc(s.document_id)}">Approve</button><button class="btn btn-ghost btn-sm" data-shared-action="rejected" data-shared-id="${esc(s.document_id)}">Reject</button>`:`<button class="btn btn-soft btn-sm" data-shared-action="bookmark" data-shared-id="${esc(s.document_id)}">${bookmarks.has(s.document_id)?"Remove saved":"Save reference"}</button>`}</div></li>`).join("")||'<li class="pq-doc-empty">No matching resources.</li>';
+    }
+    input.addEventListener("input",draw);saved.addEventListener("change",draw);
+    list.addEventListener("click",async e=>{
+      const b=e.target.closest("[data-shared-action]");if(!b||b.disabled)return;const s=rows.find(x=>x.document_id===b.dataset.sharedId);if(!s)return;b.disabled=true;
+      try{
+        if(b.dataset.sharedAction==="download")await R.downloadSharedPdf(s);
+        else if(b.dataset.sharedAction==="bookmark"){const yes=await R.toggleLibraryBookmark(s.document_id,bookmarks.has(s.document_id));if(yes)bookmarks.add(s.document_id);else bookmarks.delete(s.document_id);draw();}
+        else if(await R.reviewLibraryShare(s.document_id,b.dataset.sharedAction)){rows=await R.libraryShares({review:true});draw();}
+      }catch(error){R.toast(error.message||"Action failed",{icon:"info"});}finally{b.disabled=false;}
+    });
+    try{
+      const session=await R.librarySession();
+      if(review&&!session.moderator)throw new Error("Library moderator access is required.");
+      rows=await R.libraryShares({review});
+      if(review){
+        const m=await R.libraryStorageStats(), mb=n=>(Number(n||0)/1048576).toFixed(2)+" MiB";
+        stats.textContent="Stored: "+mb(m.actual_object_bytes)+" · "+m.documents+" ready · "+m.pending+" pending · "+m.approved+" approved · "+m.orphan_objects+" orphan objects · "+m.unique_hashes+" unique hashes · sources "+mb(m.source_bytes)+" / branded "+mb(m.pdf_bytes);
+      }else{bookmarks=new Set(await R.libraryBookmarks());stats.textContent="Approved community resources. Saving a reference does not create a new PDF copy.";}
+      if(panel.isConnected)draw();
+    }catch(error){if(panel.isConnected)list.textContent=error.message||"Could not load Library.";}
   }
   function PdfPaperLibrary(panel, view, query = {}) {
     panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or year" autocomplete="off"></label><div class="toolbar" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0"><label>Academic session / year <select data-paper-session data-native><option value="">All years</option></select></label><label>Semester <select data-paper-semester data-native><option value="">All semesters</option><option value="1">First semester</option><option value="2">Second semester</option><option value="unknown">Not recorded</option></select></label><label>Level <select data-paper-level data-native><option value="">All levels</option></select></label></div><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;

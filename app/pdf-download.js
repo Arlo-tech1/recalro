@@ -73,6 +73,7 @@
   async function sha256(file){return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer())),b=>b.toString(16).padStart(2,"0")).join("");}
   window.R.refreshCloudMaterials=async()=>{
     const {owner,db}=await cloudContext();
+    try{await window.R.cleanupLibraryPending();}catch(error){console.warn("Pending Library cleanup unavailable",error);}
     const all=[];
     for(let offset=0;;offset+=100){
       const {data,error}=await db.from(TABLE).select("*").eq("user_id",owner).eq("status","ready").order("id").range(offset,offset+99);
@@ -84,6 +85,94 @@
     window.R.state.materials=[...window.R.state.materials.filter(f=>f.storage!=="cloud"),...all.map(rowMaterial)];
     window.R.save({localOnly:true});
     return all.length;
+  };
+  const SHARES="recalro_library_shares", BOOKMARKS="recalro_library_bookmarks";
+  window.R.librarySession=async()=>{
+    const {owner,db}=await cloudContext(), {data,error}=await db.auth.getUser();
+    if(error||data?.user?.id!==owner)throw new Error("Sign in again.");
+    return {owner,moderator:data.user.app_metadata?.recalro_library_admin===true||data.user.app_metadata?.recalro_library_admin==="true"};
+  };
+  window.R.libraryShares=async({mine=false,review=false}={})=>{
+    const {owner,db}=await cloudContext(), rows=[];
+    for(let offset=0;;offset+=100){
+      let q=db.from(SHARES).select("*");
+      if(mine)q=q.eq("user_id",owner);else if(review)q=q.eq("status","pending");else q=q.eq("status","approved");
+      const {data,error}=await q.order("document_id").range(offset,offset+99);
+      if(error)throw error;
+      rows.push(...data);if(data.length<100)break;
+    }
+    await checkOwner(owner);return rows;
+  };
+  window.R.submitLibraryShare=async material=>{
+    const {owner,db}=await cloudContext();
+    const ok=await R.confirm({title:"Submit to shared Library?",body:"Only submit material you have permission to distribute. A moderator will inspect the branded PDF and its academic details. Approved copies become available to other signed-in students.",confirmLabel:"Submit for review"});
+    if(!ok)return false;
+    await checkOwner(owner);
+    const {error}=await db.from(SHARES).insert({document_id:material.id,user_id:owner});
+    if(error)throw error;return true;
+  };
+  window.R.withdrawLibraryShare=async id=>{
+    const {owner,db}=await cloudContext();
+    const ok=await R.confirm({title:"Withdraw shared material?",body:"This removes the shared listing and its bookmarks for other students. Your private PDF remains available.",confirmLabel:"Withdraw"});
+    if(!ok)return false;
+    await checkOwner(owner);
+    const {error}=await db.from(SHARES).delete().eq("document_id",id).eq("user_id",owner);
+    if(error)throw error;return true;
+  };
+  window.R.reviewLibraryShare=async(id,status)=>{
+    if(!["approved","rejected"].includes(status))throw new Error("Invalid review decision.");
+    const {owner,db}=await cloudContext();
+    const ok=await R.confirm({title:status==="approved"?"Approve this resource?":"Reject this resource?",body:status==="approved"?"Confirm you reviewed the document for academic quality, copyright and private information.":"This material will remain private.",confirmLabel:status==="approved"?"Approve":"Reject"});
+    if(!ok)return false;
+    await checkOwner(owner);
+    const result=await db.from(SHARES).update({status}).eq("document_id",id).eq("status","pending").select("document_id").single();
+    if(result.error)throw new Error(result.error.code==="23505"?"An approved copy of this source already exists. Reject this duplicate and use the existing listing.":result.error.message);
+    return true;
+  };
+  window.R.libraryBookmarks=async()=>{
+    const {owner,db}=await cloudContext(), rows=[];
+    for(let offset=0;;offset+=100){
+      const {data,error}=await db.from(BOOKMARKS).select("document_id").eq("user_id",owner).order("document_id").range(offset,offset+99);
+      if(error)throw error;rows.push(...data);if(data.length<100)break;
+    }
+    await checkOwner(owner);return rows.map(r=>r.document_id);
+  };
+  window.R.toggleLibraryBookmark=async(id,saved)=>{
+    const {owner,db}=await cloudContext();
+    const r=saved?await db.from(BOOKMARKS).delete().eq("user_id",owner).eq("document_id",id):await db.from(BOOKMARKS).insert({user_id:owner,document_id:id});
+    if(r.error&&r.error.code!=="23505")throw r.error;return !saved;
+  };
+  window.R.downloadSharedPdf=async share=>{
+    const {owner,bucket}=await cloudContext();
+    const result=await bucket.download(objectPath(share.user_id,share.document_id));
+    if(result.error)throw result.error;
+    await checkOwner(owner);
+    const url=URL.createObjectURL(result.data), a=document.createElement("a");
+    a.href=url;a.download=share.title.replace(/\.[^.]+$/,"")+"-recalro.pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  window.R.libraryStorageStats=async()=>{
+    const {db}=await cloudContext(),{data,error}=await db.rpc("recalro_library_storage_stats");
+    if(error)throw error;return data;
+  };
+  window.R.cleanupLibraryPending=async()=>{
+    const {owner,db,bucket}=await cloudContext();
+    const cutoff=new Date(Date.now()-24*60*60*1000).toISOString();
+    const {data,error}=await db.from(TABLE).select("*").eq("user_id",owner).eq("status","pending").lt("created_at",cutoff).limit(30);
+    if(error)throw error;
+    let recovered=0,cleared=0;
+    for(const row of data){
+      await checkOwner(owner);
+      const object=await bucket.download(objectPath(owner,row.id));
+      if(object.data?.size===row.pdf_bytes){
+        const result=await db.from(TABLE).update({status:"ready"}).eq("id",row.id).eq("user_id",owner).eq("status","pending").select("id");
+        if(!result.error)recovered+=result.data.length;
+      }else if(object.error&&["404","not_found","notfound","nosuchkey"].includes(String(object.error.statusCode||object.error.status||object.error.code||object.error.name||"").toLowerCase())){
+        // A confirmed missing object can be retried. Ambiguous failures are preserved.
+        const result=await db.from(TABLE).delete().eq("id",row.id).eq("user_id",owner).eq("status","pending").lt("created_at",cutoff).select("id");
+        if(!result.error)cleared+=result.data.length;
+      }
+    }
+    return {recovered,cleared};
   };
   async function lookup(db,owner,subject,hash,version=VERSION){
     const {data,error}=await db.from(TABLE).select("*").eq("user_id",owner).eq("subject_id",subject).eq("source_sha256",hash).eq("template_version",version).maybeSingle();
@@ -123,7 +212,7 @@
     const suggestion={...subject,courseCode:subject.courseCode||(titles.length===1?chosen[0]["Course code"]:""),name:subject.name,level:subject.level||(levels.length===1?levels[0]:null),semester:detectedSemester||subject.semester||(semesters.length===1?({First:1,Second:2}[semesters[0]]||null):null),session:session||subject.session||null};
     if(!subject.courseCode&&titles.length===1)suggestion.name=titles[0];
     const details=[suggestion.courseCode,suggestion.name,suggestion.level&&suggestion.level+" Level",suggestion.semester===1?"First semester":suggestion.semester===2?"Second semester":"Semester not recorded",suggestion.session||"Academic session not recorded"].filter(Boolean).join(" · ");
-    const ok=await window.R.confirm({title:"Confirm document information",body:details+(keys.length>1?" — Multiple course codes detected; verify the selected subject.":""),confirmLabel:"Confirm and save",cancelLabel:"Cancel"});
+    const ok=await window.R.confirm({title:"Confirm document information",body:window.R.esc(details)+(keys.length>1?" — Multiple course codes detected; verify the selected subject.":""),confirmLabel:"Confirm and save",cancelLabel:"Cancel"});
     if(!ok)throw new Error("Upload cancelled. Choose the correct subject or update its details.");
     return suggestion;
   }
@@ -238,6 +327,8 @@
   window.R.deleteMaterialPdf=async material=>{
     const {owner,db,bucket}=await cloudContext();
     if(material.storage!=="cloud")return materialStore(owner,material.id,"readwrite",(store,key)=>store.delete(key));
+    const withdrawn=await db.from(SHARES).delete().eq("document_id",material.id).eq("user_id",owner);
+    if(withdrawn.error)throw withdrawn.error;
     const result=await bucket.remove([objectPath(owner,material.id)]);
     if(result.error)throw result.error;
     await checkOwner(owner);
