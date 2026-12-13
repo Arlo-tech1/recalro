@@ -36,7 +36,7 @@
           const row = visible[Number(button.dataset.eksuAdd)]; if (!row) return;
           const code = row["Course code"] || "", title = row["Course title"] || code;
           if (R.state.subjects.some(subject => subject.courseCode === code && code)) { R.toast("This course is already in your subjects.", { icon:"info" }); return; }
-          R.update(state => state.subjects.push({ id:"s-" + R.uid(), name:title, field:row.Programme || "EKSU", courseCode:code, modules:[{ id:"m-" + R.uid(), name:"General" }] }));
+          R.update(state => state.subjects.push({ id:"s-" + R.uid(), name:title, field:row.Programme || "EKSU", courseCode:code, level:row.Level || null, semester:row.Semester === "First" ? 1 : row.Semester === "Second" ? 2 : null, modules:[{ id:"m-" + R.uid(), name:"General" }] }));
           button.textContent = "Added"; button.disabled = true; R.toast(`${code || title} added to your subjects.`);
         });
         render();
@@ -158,11 +158,11 @@
             <a href="#/app/tutor?subject=${s.id}" class="action-tile">${icon("sparkles")}<b>Ask the tutor</b><small>Subject context</small></a>
             <a href="#/app/readiness?subject=${s.id}" class="action-tile">${icon("gauge")}<b>Readiness</b><small>${R.pct(R.readiness(s.id).score)} estimated</small></a>
             <a href="#/app/roadmap?subject=${s.id}" class="action-tile">${icon("map")}<b>Roadmap</b><small>See your path</small></a></div>`, { title: "Study this subject", icon: "zap", cls: "span-4" })}</div>`;
-    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx,image/*" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, Word, PowerPoint, images, or plain-text notes</small></label>
-        <p class="note-info">${icon("info")}<span>Plain-text and Markdown files are read here in your browser so you can summarise them right away. PDFs, Word documents and images need the document-processing service, which isn't connected in this prototype.</span></p>
+    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.txt,.md,.png,.jpg,.jpeg,.webp" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, images, TXT or Markdown (up to 25 MB)</small></label>
+        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved privately on this device. Export Word or PowerPoint documents to PDF before uploading. OCR and cloud file storage are not yet connected.</span></p>
         ${mats.length ? `<ul class="materials">${mats.map((f) => `<li><span class="file-ic">${icon(f.text ? "note" : "file")}</span><div><b>${esc(f.name)}</b><small>${(f.size / 1024).toFixed(0)} KB · added ${R.relTime(f.addedAt)}</small></div>
-          ${f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Awaiting processing service", "neutral", "clock")}
-          <div class="row-actions">${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
+          ${f.branded ? ui.pill("Branded PDF", "teal", "check") : f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Re-upload to process", "neutral", "clock")}
+          <div class="row-actions">${f.branded ? ui.btn("Download PDF", {tone:"soft",size:"sm",attrs:`data-material-download="${esc(f.id)}"`}) : ""}${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
     if (tab === "cards") body = ui.card(`<div class="hero-actions">${ui.btn("Generate flashcards", { tone:"soft", size:"sm", attrs:"data-generate-cards" })}${ui.btn("Create study guide PDF", { tone:"soft", size:"sm", attrs:"data-generate-pdf" })}</div><ul class="card-table">${cards.map((c) => { const st = R.state.cards[c.id]; return `<li><div><b>${esc(c.front)}</b><small>${esc(c.back)}</small></div><span class="ct-meta">${R.module(c.module)?.name ? `<small>${esc(R.module(c.module).name)}</small>` : ""}${st ? ui.pill(R.isDue(c.id) ? "Due" : `Next ${R.inDays(st.due)}`, R.isDue(c.id) ? "teal" : "neutral") : ui.pill("New", "orange")}</span></li>`; }).join("")}</ul>`, { title: `${R.plural(cards.length, "card")}`, icon: "cards", action: ui.btn("Add card", { size: "sm", icon: "plus", attrs: "data-addcard" }) });
 
     view.innerHTML = `<div class="subject-hero" style="--sc:${sc(s.id)}"><div><a class="back-link" href="#/app/subjects">${icon("arrow-left")}All subjects</a><div class="eyebrow">${esc(s.field || "Subject")} ${s.sample ? ui.sample("Sample course") : ""}</div><h1>${esc(s.name)}</h1>
@@ -170,26 +170,31 @@
         ${ui.ring(m, { size: 104, stroke: 10, tone: "subject", label: R.pct(m), sub: "mastery" })}</div>
       ${ui.tabs(tabs, tab, "Subject sections")}${body}`;
 
-    view.addEventListener("click", (e) => {
+    view.addEventListener("click", async (e) => {
+      const dl = e.target.closest("[data-material-download]");
+      if (dl) { const f=R.state.materials.find(x=>x.id===dl.dataset.materialDownload); if(f&&!dl.disabled){dl.disabled=true;try{await R.downloadMaterialPdf(f);}catch(error){R.toast(error.message,{icon:"info"});}finally{dl.disabled=false;}} return; }
       if (e.target.closest("[data-addcard]")) addCardDialog(s.id);
       if (e.target.closest("[data-generate-cards]")) generateStudyDialog(s, "cards");
       if (e.target.closest("[data-generate-pdf]")) generateStudyDialog(s, "pdf");
       if (e.target.closest("[data-addmod]")) R.formDialog({ title: "Add a module", fields: [{ name: "name", label: "Module name", required: true, maxLength: 60 }], submitLabel: "Add module", onSubmit: (v) => { R.update(() => s.modules.push({ id: "m-" + R.uid(), name: v.name.trim() })); R.refresh(); } });
-      const del = e.target.closest("[data-delfile]"); if (del) { R.update((st) => (st.materials = st.materials.filter((f) => f.id !== del.dataset.delfile))); R.refresh(); }
+      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); try{if(f?.branded) await R.deleteMaterialPdf(f.id);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
       const sum = e.target.closest("[data-summarize]"); if (sum) { const f = R.state.materials.find((x) => x.id === sum.dataset.summarize); sessionStorage.setItem("recalro-summary-source", JSON.stringify({ title: f.name.replace(/\.[^.]+$/, ""), text: f.text, subject: s.id })); R.go("summaries?from=material"); }
     });
     const fileIn = R.$("#fileIn", view), drop = R.$("#drop", view);
     if (fileIn) {
       const handle = async (files) => {
-        for (const file of files) {
-          const rec = { id: R.uid(), subject: s.id, name: file.name, size: file.size, type: file.type, addedAt: new Date().toISOString(), text: null };
-          if (/\.(txt|md)$/i.test(file.name) || file.type.startsWith("text/")) {
-            if (file.size > 300 * 1024) R.toast(`${file.name} is over 300 KB; only the first part was kept.`, { icon: "info" });
-            rec.text = (await file.text()).slice(0, 300 * 1024);
+        if (fileIn.disabled) return;
+        fileIn.disabled=true; drop.setAttribute("aria-busy","true");
+        try{
+          for(const file of files){
+            try{
+              R.toast("Preparing "+file.name+"…",{icon:"upload"});
+              const rec=await R.prepareMaterialPdf(file,s);
+              R.update(st=>st.materials.push(rec));
+              R.toast(file.name+" saved as a branded PDF.");
+            }catch(error){R.toast(file.name+": "+error.message,{icon:"info"});}
           }
-          R.state.materials.push(rec);
-        }
-        R.save(); R.emit("change"); R.toast(`${R.plural(files.length, "file")} added to ${s.name}.`, { icon: "upload" }); R.refresh();
+        }finally{fileIn.disabled=false;drop.removeAttribute("aria-busy");if(view.isConnected)R.refresh();}
       };
       fileIn.addEventListener("change", () => handle([...fileIn.files]));
       ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));
