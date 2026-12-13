@@ -1,0 +1,7 @@
+# Administration release notes
+
+Open `#/app/admin` after signing in as a verified administrator (also linked in Library). The existing `recalro_library_admin` app_metadata flag is used. Do not grant the flag from client code. Confirm the intended account before assigning it via trusted Supabase administration; refresh the session afterwards. No account is assigned by the migration.
+
+Dashboard RPCs check current auth.users app metadata, not a client-provided claim. Student directory is read-only; it exposes no passwords, emails, private notes or study history. AI requests reflect tracked quota counters, not billing. The health panel checks configuration and database availability, not actual provider uptime. Reports are one per resource per account, up to ten per day; only approved resources may be reported. Review actions can remove a shared listing while retaining the private file.
+
+Smoke tests: verify ordinary users cannot open admin or call RPCs; verify authorized user can browse students and stats; submit a report from a test student for an approved test document; review/dismiss/remove as admin; confirm private file remains; test mobile and desktop layout. No provider secrets are needed in the client.

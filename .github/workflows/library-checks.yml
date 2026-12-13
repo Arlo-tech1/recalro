@@ -1,7 +1,7 @@
 name: Recalro library checks
 on:
   push:
-    branches: [main, feature/library-pdf-workspace, feature/api-consolidation]
+    branches: [main, feature/library-pdf-workspace, feature/api-consolidation, feature/admin-dashboard]
   pull_request:
 permissions:
   contents: read
