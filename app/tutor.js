@@ -15,6 +15,16 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, R.reducedMotion() ? 0 : ms));
   const blobToBase64 = (blob) => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.onerror = reject; reader.readAsDataURL(blob); });
   async function apiAuthHeaders() { await window.RecalroAuth?.ready; const token = window.RecalroAuth?.accessToken?.(); if (!token) throw new Error("Sign in to use Recalro AI."); return { Authorization:`Bearer ${token}` }; }
+  const tutorFormat=R.tutorResponseFormat;
+  function cleanAssistantMessage(m){
+    if(m?.role!=="assistant"||typeof m.md!=="string")return false;
+    const parsed=tutorFormat.inspect(m.md);
+    if(!parsed.removed)return false;
+    m.md=parsed.answer.trim()||(parsed.interaction?"Choose how you would like to continue.":"The answer was incomplete. Please continue or retry.");
+    if(parsed.interaction&&!m.interaction)m.interaction=parsed.interaction;
+    if(parsed.incomplete&&!m.interrupted&&m.stopped==null)m.interrupted="connection";
+    return true;
+  }
   // New clients opt into NDJSON; older servers and non-streaming responses still use JSON.
   async function readTutorResponse(response,onDelta){
     if(!response.ok||!response.headers.get("content-type")?.includes("application/x-ndjson"))return response.json();
@@ -407,6 +417,7 @@
     const thumb = (up) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="${up ? "" : "transform:rotate(180deg)"}"><path d="M7 10v11H4V10h3zm0 0 4-7c1.7 0 2.6 1.3 2.2 3L12.5 10H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 21H7"/></svg>`;
     function drawThread() {
       const msgs = chat?.messages || [];
+      let cleaned=false;for(const m of msgs)if(cleanAssistantMessage(m))cleaned=true;if(cleaned)R.save();
       const lastAi = msgs.map((m) => m.role).lastIndexOf("assistant");
       thread.innerHTML = msgs.length ? msgs.map((m, i) => messageHTML(m, i, i === lastAi)).join("") : emptyState();
       root.classList.toggle("is-empty", !msgs.length);
@@ -431,10 +442,11 @@
       toBottom(true);
       composer.setStreaming(true);
       let stopReasoning=R.startReasoning(typing);
-      let m,partial="",preview=null;
-      const showDelta=delta=>{if(controller.signal.aborted||disposed||chat!==target)return;if(!preview){stopReasoning();typing.classList.remove("is-typing");preview=document.createElement("div");preview.className="tw-md tw-live-draft";typing.querySelector(".tw-ai-body").replaceChildren(preview);}partial+=delta;preview.textContent=partial;toBottom();};
+      let m,partial="",rawPartial="",preview=null;
+      const showDelta=delta=>{if(controller.signal.aborted||disposed||chat!==target)return;rawPartial+=delta;partial=tutorFormat.visibleTutorPrefix(rawPartial);if(!partial.trim())return;if(!preview){stopReasoning();typing.classList.remove("is-typing");preview=document.createElement("div");preview.className="tw-md tw-live-draft";typing.querySelector(".tw-ai-body").replaceChildren(preview);}preview.textContent=partial;toBottom();};
       try {
-        const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
+        const messages=chat?.messages||[];const prior=replaceIdx==null?messages.slice(0,-1):messages.slice(0,Math.max(0,replaceIdx-1));
+        const history=prior.filter(x=>x.role==="user"||x.role==="assistant").slice(-12).map(x=>{cleanAssistantMessage(x);return {role:x.role,content:x.role==="assistant"?(x.md||x.text||""):(x.text||"")};});
         const subjectName = R.subject(subject)?.name || "General learning";
         const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null,stream:true };
         const headers={"Content-Type":"application/json",...(await apiAuthHeaders())};
@@ -451,8 +463,8 @@
           break;
         }
         if (!response.ok) throw new Error(data.error || "The tutor could not respond. Please try again.");
-        m = { role: "assistant", md: data.answer, interaction:data.interaction||null, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
-      } catch (err) { if(partial.trim())m={role:"assistant",md:partial,interrupted:controller.signal.aborted?"stopped":"connection",follow:[],at:new Date().toISOString()};else if(!controller.signal.aborted)m={role:"assistant",error:true,prompt,errorMessage:err.message}; } finally {stopReasoning();if(request===controller)request=null;}
+        m = { role: "assistant", md: data.answer, interaction:data.interaction||null, ...(data.interrupted?{interrupted:"connection"}:{}), follow: data.interrupted?[]:data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };cleanAssistantMessage(m);
+      } catch (err) { if(partial.trim())m={role:"assistant",md:partial.trimEnd(),interrupted:controller.signal.aborted?"stopped":"connection",follow:[],at:new Date().toISOString()};else if(!controller.signal.aborted)m={role:"assistant",error:true,prompt,errorMessage:err.message}; } finally {stopReasoning();if(request===controller)request=null;}
       if(disposed||chat!==target||!m){typing.remove();if(!request&&!streaming)composer.setStreaming(false);return;}
       if (replaceIdx != null) target.messages[replaceIdx] = m; else target.messages.push(m);
       chat.updatedAt = new Date().toISOString(); R.save();
@@ -813,7 +825,7 @@
       if (e.target.closest("[data-voice-options]")) openMoreMenu();
     });
 
-    thread.addEventListener("change",e=>{if(e.target.matches(".tw-iq input[type=radio]")){const card=e.target.closest(".tw-iq");card.querySelector("[data-iq-check]").disabled=false;}});
+    thread.addEventListener("change",e=>{if(e.target.matches(".tw-iq input[type=radio]")){const card=e.target.closest(".tw-iq"),check=card?.querySelector("[data-iq-check]");if(check)check.disabled=false;}});
     thread.addEventListener("click", async (e) => {
       const s = e.target.closest("[data-send]"); if (s) { send(s.dataset.send); return; }
       const msgEl = e.target.closest(".tw-msg"), idx = msgEl ? Number(msgEl.dataset.idx) : -1, m = chat?.messages[idx];

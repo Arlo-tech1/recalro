@@ -6,7 +6,8 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { cleanAcademicOutput } = require('./lib/academic-text');
 const { resolveApiPath } = require('./lib/api-routes');
-const { greetingReply,simpleTutorQuestion,tutorGenerationConfig,stripIncompleteInteraction,streamTutorProvider } = require('./lib/tutor-speed');
+const { greetingReply,simpleTutorQuestion,tutorGenerationConfig,streamTutorProvider } = require('./lib/tutor-speed');
+const tutorFormat = require('./lib/tutor-interactions');
 
 const PORT = Number(process.env.PORT || 8000);
 const PUBLIC_DIR = __dirname;
@@ -344,7 +345,7 @@ async function handleRequest(req, res) {
       const message = String(body.message || 'Please help me study.').slice(0,12000);
       const interactive = body.mode==='quiz'||body.interactive===true||/\b(quiz me|multiple[- ]choice|test my (?:knowledge|understanding)|knowledge check)\b/i.test(message);
       const interactiveInstruction = interactive ? '\nWhen a knowledge check is appropriate, append exactly one fenced block labelled recalro-interaction containing valid JSON with kind "quiz", question, options (2–5 distinct short strings), correct (zero-based integer), and explanation. Do not reveal the correct choice in the visible prose. If asking a preference rather than a factual quiz, use kind "choice", question and options, with no correct or explanation. If you cannot construct a reliable question, answer normally without a block.' : '\nWhen a genuine clarification or learning preference is needed, you may append one fenced block labelled recalro-interaction containing valid JSON with kind "choice", question and 2–5 distinct short option strings. Otherwise answer normally.';
-      const instructions = `You are Recalro, a careful and encouraging academic tutor. The student's selected subject is ${subject}. ${modePrompts[body.mode] || modePrompts.ask} Give the shortest complete answer that meets the learning mode; add detail whenever the learner asks or the problem requires it. Adapt examples to the student's discipline; do not assume engineering. Explain accurately, show required calculation steps, and never invent facts, citations, or claims about uploaded documents. If a question is ambiguous, state your assumption. If the uploaded material does not answer it, say so and label any general knowledge. Use readable Markdown and LaTeX for equations. Help the student learn rather than simply doing graded work for them.${interactiveInstruction}`;
+      const instructions = `You are Recalro, a careful and encouraging academic tutor. The student's selected subject is ${subject}. ${modePrompts[body.mode] || modePrompts.ask} Give the shortest complete answer that meets the learning mode; add detail whenever the learner asks or the problem requires it. Adapt examples to the student's discipline; do not assume engineering. Explain accurately, show required calculation steps, and never invent facts, citations, or claims about uploaded documents. If a question is ambiguous, state your assumption. If the uploaded material does not answer it, say so and label any general knowledge. Use readable Markdown and LaTeX for equations. Help the student learn rather than simply doing graded work for them. Interaction blocks are hidden UI metadata: use the exact opening fence label recalro-interaction, not json, and a closing fence. Keep the options concise, reserve room to finish the JSON, and do not emit a second interactive block. Ordinary programming examples may still use normal code fences. If the student asks to continue an interrupted response, finish only the missing content and recreate any unfinished interaction as a complete new block.${interactiveInstruction}`;
       const history = selectTutorHistory(body.history, message).map(m => `${m.role === 'assistant' ? 'Tutor' : 'Student'}: ${m.content}`).join('\n');
       const content = [{ text:`${instructions}\n\nRecent conversation:\n${history || '(none)'}\n\nStudent: ${message}` }];
       let hasMedia = false;
@@ -388,7 +389,7 @@ async function handleRequest(req, res) {
         res.write(JSON.stringify(event)+'\n');
       };
       const onDelta=text=>{if(!text)return;if(!delivered){delivered=true;perf.first_text_ms=Date.now()-perf.started;}sendEvent({type:'delta',text});};
-      let raw,usage={},failure;const providerStarted=Date.now();
+      let raw,usage={},failure,finishReason;const providerStarted=Date.now();
       try{
         for(let index=0;index<models.length;index++){
           const current=models[index];perf.model=current;perf.attempts=index+1;
@@ -397,12 +398,12 @@ async function handleRequest(req, res) {
           try{
             const timeoutMs=simple?20000:55000;
             if(body.stream===true){
-              const result=await streamTutorProvider({model:current,body:payload,key,signal:disconnect.signal,onDelta,timeoutMs});raw=result.raw;usage=result.usage;
+              const result=await streamTutorProvider({model:current,body:payload,key,signal:disconnect.signal,onDelta,timeoutMs});raw=result.raw;usage=result.usage;finishReason=result.finishReason;
             }else{
               const result=await gemini('models/'+encodeURIComponent(current)+':generateContent',payload,key,timeoutMs);
               const candidate=result.candidates?.[0];
-              if(candidate?.finishReason&&candidate.finishReason!=='STOP')throw Object.assign(new Error('The answer could not be completed. Please try a shorter question.'),{status:502});
-              raw=stripIncompleteInteraction((candidate?.content?.parts||[]).filter(part=>!part.thought).map(part=>part.text||'').join('\n').trim());usage=result.usageMetadata||{};
+              finishReason=candidate?.finishReason;if(finishReason&&!['STOP','MAX_TOKENS'].includes(finishReason))throw Object.assign(new Error('The answer could not be completed. Please try a shorter question.'),{status:502});
+              raw=(candidate?.content?.parts||[]).filter(part=>!part.thought).map(part=>part.text||'').join('\n').trim();usage=result.usageMetadata||{};
               if(!raw)throw Object.assign(new Error('The AI returned an empty response. Please try again.'),{status:502});
             }
             failure=null;break;
@@ -417,8 +418,10 @@ async function handleRequest(req, res) {
         if(failure)throw failure;
         if(!raw?.trim())throw Object.assign(new Error('The AI returned an empty response. Please try again.'),{status:502});
         perf.input_tokens=Number(usage.promptTokenCount)||0;perf.output_tokens=Number(usage.candidatesTokenCount)||0;perf.thought_tokens=Number(usage.thoughtsTokenCount)||0;perf.total_tokens=Number(usage.totalTokenCount)||0;
-        const parsed=require('./lib/tutor-interactions').parseTutorInteraction(raw);
-        const result={...parsed,follow:parsed.interaction?[]:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']};
+        const inspected=tutorFormat.inspect(raw),parsed=tutorFormat.parseTutorInteraction(raw);
+        const interrupted=finishReason==='MAX_TOKENS'||inspected.incomplete;
+        if(interrupted&&!inspected.answer.trim()&&!parsed.interaction)throw Object.assign(new Error('The answer was incomplete. Please try again.'),{status:502});
+        const result={...parsed,...(interrupted?{interrupted:'connection'}:{}),follow:parsed.interaction||interrupted?[]:['Give me a practical example','Quiz me on this topic','Explain that in simpler terms']};
         if(body.stream!==true)return await finishAI(req,res,200,result);
         const releaseStarted=Date.now();await releaseAI(req);perf.release_ms=Date.now()-releaseStarted;tutorTiming(req,disconnect.signal.aborted?499:200);
         if(!disconnect.signal.aborted&&!res.destroyed){sendEvent({type:'done',...result});res.end();}
