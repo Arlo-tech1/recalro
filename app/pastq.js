@@ -285,8 +285,25 @@
   R.page("library", { title:"Library", render(view, ctx) {
     view.classList.add("view-pastq");
     view.innerHTML = `${ui.header({ eyebrow:"Resources", title:"Library", desc:"Find past examination papers and your own study materials by course, year and semester.", actions:ui.link("My subjects", "subjects", { icon:"book", tone:"soft" }) })}<div class="pq-panel"></div>`;
-    PdfPaperLibrary(R.$(".pq-panel", view), view, ctx.query);
+    const panel = R.$(".pq-panel", view);
+    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"}];
+    const tab = ctx.sub[0] === "mine" ? "mine" : "papers";
+    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs,tab,"Library sections"));
+    if(tab === "mine") PersonalLibrary(panel,ctx.query); else PdfPaperLibrary(panel,view,ctx.query);
   } });
+  function PersonalLibrary(panel,query={}) {
+    panel.innerHTML = '<section class="pq-docs"><div class="pq-docs-head"><h2>My uploads</h2><p>Private branded materials stored on this device. Upload from a subject’s Materials tab.</p><a class="btn btn-primary btn-sm" href="#/app/subjects">Upload study material</a></div><label class="pq-doc-search"><span class="sr-only">Search uploads</span><input type="search" placeholder="Search course, title, filename or text"></label><ul class="pq-doc-list"></ul></section>';
+    const input=panel.querySelector("input"), list=panel.querySelector("ul");
+    input.value=query.q||"";
+    const draw=()=>{
+      const q=input.value.trim().toLowerCase();
+      const rows=R.state.materials.filter(f=>f.branded && [f.name,f.courseCode,f.courseTitle,R.subject(f.subject)?.name,f.text].filter(Boolean).join(" ").toLowerCase().includes(q));
+      list.innerHTML=rows.map(f=>`<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(f.courseCode||"Personal material")}</span><h3>${esc(f.name)}</h3><p>${esc([f.courseTitle,f.level && f.level+" Level",f.semester===1?"First semester":f.semester===2?"Second semester":"", "Private · Device storage"].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-personal-download="${esc(f.id)}">Download branded PDF</button></div></li>`).join("")||'<li class="pq-doc-empty">No matching uploads. Add materials from My Subjects.</li>';
+    };
+    input.addEventListener("input",draw);
+    list.addEventListener("click",async e=>{ const b=e.target.closest("[data-personal-download]"); if(!b||b.disabled)return; const f=R.state.materials.find(x=>x.id===b.dataset.personalDownload); if(!f)return; b.disabled=true; try {await R.downloadMaterialPdf(f);}catch(error){R.toast(error.message,{icon:"info"});}finally{b.disabled=false;} });
+    draw();
+  }
   function PdfPaperLibrary(panel, view, query = {}) {
     panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or year" autocomplete="off"></label><div class="toolbar" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0"><label>Academic session / year <select data-paper-session data-native><option value="">All years</option></select></label><label>Semester <select data-paper-semester data-native><option value="">All semesters</option><option value="1">First semester</option><option value="2">Second semester</option><option value="unknown">Not recorded</option></select></label><label>Level <select data-paper-level data-native><option value="">All levels</option></select></label></div><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
     const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
