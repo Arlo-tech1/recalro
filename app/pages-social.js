@@ -116,27 +116,15 @@
   } });
 
   /* ======================= LEADERBOARDS ======================= */
-  R.page("leaderboards", { title: "Leaderboards", render(view, ctx) {
-    const tab = ctx.query.tab || "league";
-    const { lg, weekly, board } = R.league(), hasPeers = R.content.peers.length > 0;
-    const leagues = R.content.leagues, li = leagues.findIndex((l) => l.id === lg.id), next = leagues[li + 1], total = R.totalXP();
-    const name = (b) => (b.me ? (R.state.settings.leaderboardPrivate ? "You" : `${R.displayName()} (you)`) : b.name);
-    let body;
-    if (tab === "league") body = `<div class="grid-12">
-      ${ui.card(hasPeers ? `<ol class="board">${board.map((b, i) => `<li class="${b.me ? "is-me" : ""} ${i < 3 ? "promo" : ""}"><span class="rank r${i + 1}">${i < 3 ? icon("trophy") : i + 1}</span>${b.me ? ui.avatar(32) : peerAv(b.name)}<span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)} XP</b></li>`).join("")}</ol>` : ui.empty({ icon: "trophy", title: "Your weekly progress", body: "Your own study activity earns experience points. Shared study circles are available without competitive rankings." }), { title: `Week of ${R.fmtDate(R.startOfWeek())}`, icon: "trophy", cls: "span-8", sub: hasPeers ? "Top 3 are in the promotion zone" : "Your weekly study activity" })}
-      <div class="span-4 stack">
-        ${ui.card(`<div class="league-badge league-${lg.id}">${icon("shield")}<b>${lg.name}</b></div><p class="center">${next ? `${R.fmt(next.min - total)} XP to <b>${next.name}</b>` : "Top league reached!"}</p>${next ? ui.progress(((total - lg.min) / (next.min - lg.min)) * 100, { tone: "orange", label: "League progress" }) : ""}
-          <ol class="tiers">${leagues.map((l, i) => `<li class="${i < li ? "past" : i === li ? "now" : ""}"><span>${icon(i <= li ? "shield" : "lock")}</span>${l.name}<small>${R.fmt(l.min)}+ XP</small></li>`).join("")}</ol>`, { title: "Your league", icon: "shield" })}
-        ${ui.card(`<ul class="mini-list"><li>${icon("arrow-up-right")}<span>Build experience through regular practice</span></li><li>${icon("gem")}<span>Earn personal rewards through milestones</span></li><li>${icon("shield")}<span>Community rankings are not enabled</span></li></ul><p class="muted small">Gems are virtual in-app rewards, not money.</p>`, { title: "Rewards", icon: "gem" })}
-      </div></div>`;
-    else body = hasPeers ? `<div class="grid-12">${R.subjects().map((s) => {
-      const mine = R.sum(R.activitySince(R.startOfWeek()).filter((a) => a.subject === s.id), (a) => a.xp);
-      const rows = [...R.content.peers.slice(0, 5).map(([n]) => ({ name: n, xp: R.hash(n + s.id) % 220 })), { name: R.displayName(), xp: mine, me: true }].sort((a, b) => b.xp - a.xp);
-      return ui.card(`<ol class="board compact">${rows.map((b, i) => `<li class="${b.me ? "is-me" : ""}"><span class="rank">${i + 1}</span><span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)}</b></li>`).join("")}</ol>`, { title: s.name, icon: "book", cls: "span-4", sub: "XP this week" });
-    }).join("")}</div>` : ui.empty({ icon: "book", title: "Subject rankings aren't available yet", body: "Your subject progress is available in analytics. Shared rankings will appear here when community results can be shared." });
-    view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Learning tiers", desc: "Track your personal experience points and learning milestones. Competitive rankings are not yet verified.", meta: `${ui.pill(`${lg.name} tier`, "orange", "shield")} ${ui.pill(`${R.fmt(weekly)} XP this week`, "neutral", "bolt")}` })}
-      ${ui.tabs([{ id: "league", label: "Weekly league", route: "leaderboards", icon: "trophy" }, { id: "subjects", label: "By subject", route: "leaderboards?tab=subjects", icon: "book" }], tab, "Leaderboard views")}${body}`;
-  } });
+  R.page("leaderboards", {title:"Learning tiers",render(view){
+    const lv=R.levelInfo(), total=R.totalXP(), weekly=R.activitySince(R.startOfWeek()), xp=R.sum(weekly,a=>a.xp), tiers=R.content.leagues, tier=[...tiers].reverse().find(t=>total>=t.min)||tiers[0], next=tiers[tiers.indexOf(tier)+1];
+    const subjects=R.subjects().map(subject=>({subject,xp:R.sum(weekly.filter(a=>a.subject===subject.id),a=>a.xp)})).sort((a,b)=>b.xp-a.xp);
+    view.innerHTML=ui.header({eyebrow:"Rewards",title:"Learning tiers",desc:"Your own learning milestones, based on recorded study activity. Shared competitive rankings are not enabled."})+
+      '<section class="card tier-hero"><div><span class="eyebrow">CURRENT TIER</span><h2>'+esc(tier.name)+'</h2><p class="muted">'+R.fmt(total)+' lifetime XP</p></div><div><b>'+R.fmt(xp)+' XP this week</b><p class="muted small">Level '+lv.level+'</p>'+(next?ui.progress(Math.min(100,(total-tier.min)/(next.min-tier.min)*100),{label:"Progress to next tier"}):"")+'<p class="muted small">'+(next?R.fmt(Math.max(0,next.min-total))+' XP to '+esc(next.name):"Highest current tier reached")+'</p></div></section><div class="grid-12">'+
+      ui.card('<ol class="tiers">'+tiers.map(t=>'<li class="'+(t===tier?"now":total>=t.min?"past":"")+'"><span>'+icon(total>=t.min?"shield":"lock")+'</span>'+esc(t.name)+'<small>'+R.fmt(t.min)+' XP</small></li>').join("")+'</ol>',{title:"Milestones",cls:"span-6",icon:"award"})+
+      ui.card(subjects.length?'<div class="circle-members">'+subjects.map(x=>'<div class="circle-member"><b>'+esc(x.subject.name)+'</b><strong>'+R.fmt(x.xp)+' XP</strong></div>').join("")+'</div>':ui.empty({icon:"book",title:"No subjects yet",body:"Add a subject and study to build your personal progress.",action:ui.link("My subjects","subjects",{tone:"soft"})}),{title:"Subject activity this week",cls:"span-6",icon:"book"})+'</div>'+
+      '<section class="card"><h2>Keep building momentum</h2><p class="muted small">Experience points and gems are personal virtual rewards. Shared study circles track voluntary weekly review counts separately.</p><div class="circle-actions">'+ui.link("Achievements","achievements",{tone:"soft"})+ui.link("Weekly challenges","challenges",{tone:"soft"})+ui.link("Study circles","circles",{tone:"soft"})+'</div></section>';
+  }});
 
   /* ======================= DAILY QUESTS ======================= */
   R.page("quests", { title: "Daily Quests", render(view) {
@@ -219,13 +207,13 @@
     const kind = ctx.query.kind || "all";
     const items = R.content.store.filter((i) => kind === "all" || i.kind === kind);
     const preview = (i) => i.kind === "frame" ? `<span class="avatar frame-${i.value}" style="--av:64px">${R.state.equipped.avatar ? `<span class="avatar-emoji">${R.state.equipped.avatar}</span>` : esc(R.initials())}</span>` : i.kind === "avatar" ? `<span class="avatar ${R.state.equipped.frame ? "frame-" + R.state.equipped.frame : ""}" style="--av:64px"><span class="avatar-emoji">${i.value}</span></span>` : `<span class="banner-prev banner-${i.value}"></span>`;
-    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Avatar & reward store", desc: "Personalise your space with cosmetic rewards earned through learning." })}
+    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Profile rewards", desc: "Unlock and equip cosmetic items using gems earned through learning. No real-money purchases." })}
       <section class="store-hero"><div class="sh-balance">${icon("gem")}<div><b id="gemBal">${R.fmt(R.state.gems)}</b><span>gems</span></div></div><div class="sh-earn"><span>${icon("check-circle")}+5 per daily quest</span><span>${icon("award")}Achievements</span><span>${icon("arrow-up-right")}+15 per level up</span><span>${icon("swords")}Weekly challenges</span></div></section>
       ${ui.tabs([["all", "All"], ["frame", "Frames"], ["avatar", "Avatars"], ["banner", "Banners"]].map(([id, label]) => ({ id, label, route: `store${id === "all" ? "" : `?kind=${id}`}` })), kind, "Item type")}
       <div class="store-grid">${items.map((i) => {
         const owned = R.state.purchases.includes(i.id), equipped = R.state.equipped[i.kind] === i.value, afford = R.state.gems >= i.cost;
         return `<article class="store-item ${equipped ? "is-equipped" : ""}"><div class="si-prev">${preview(i)}</div><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p>
-          ${owned ? ui.btn(equipped ? "Equipped" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "", attrs: `data-equip="${i.id}"` }) : `<button type="button" class="btn ${afford ? "btn-gem" : "btn-ghost"} btn-sm" data-buy="${i.id}" ${afford ? "" : `aria-disabled="true" data-tip="You need ${R.fmt(i.cost - R.state.gems)} more gems"`}>${icon("gem")}<span>${R.fmt(i.cost)}</span></button>`}
+          ${owned ? ui.btn(equipped ? "Unequip" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "", attrs: `data-equip="${i.id}"` }) : `<button type="button" class="btn ${afford ? "btn-gem" : "btn-ghost"} btn-sm" data-buy="${i.id}" ${afford ? "" : `aria-disabled="true" data-tip="You need ${R.fmt(i.cost - R.state.gems)} more gems"`}>${icon("gem")}<span>${R.fmt(i.cost)}</span></button>`}
         </article>`; }).join("")}</div>
       <p class="muted small">${icon("info")} Gems are in-app study rewards and have no cash value.</p>`;
     view.addEventListener("click", async (e) => {
@@ -233,8 +221,9 @@
       if (b) {
         const i = R.content.store.find((x) => x.id === b.dataset.buy);
         if (R.state.gems < i.cost) { R.toast(`You need ${R.fmt(i.cost - R.state.gems)} more gems for ${i.name}.`, { icon: "gem" }); return; }
-        const ok = await R.confirm({ title: `Get ${esc(i.name)}?`, body: `This costs <b>${R.fmt(i.cost)} gems</b>. You'll have ${R.fmt(R.state.gems - i.cost)} left.`, confirmLabel: "Buy & equip" });
+        const ok = await R.confirm({ title: `Get ${esc(i.name)}?`, body: `This costs <b>${R.fmt(i.cost)} gems</b>. You'll have ${R.fmt(R.state.gems - i.cost)} left.`, confirmLabel: "Unlock & equip" });
         if (!ok) return;
+        if(R.state.purchases.includes(i.id)||R.state.gems<i.cost){R.toast("Your reward balance changed. Try again.",{icon:"info"});R.refresh();return;}
         R.update((st) => { st.gems -= i.cost; st.purchases.push(i.id); st.equipped[i.kind] = i.value; });
         R.celebrate({ eyebrow: "New reward", title: i.name, subtitle: "Unlocked and equipped. Check out your new look.", emoji: i.kind === "avatar" ? i.value : null, icon: "bag", tone: "orange", onCta: () => R.refresh() });
       }
