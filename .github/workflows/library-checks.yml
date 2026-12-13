@@ -1,7 +1,7 @@
 name: Recalro library checks
 on:
   push:
-    branches: [main, feature/library-pdf-workspace, feature/api-consolidation, feature/admin-dashboard, feature/standalone-admin, feature/admin-operations, feature/beta-hardening, feature/public-boundary]
+    branches: [main, feature/library-pdf-workspace, feature/api-consolidation, feature/admin-dashboard, feature/standalone-admin, feature/admin-operations, feature/beta-hardening, feature/public-boundary, feature/beta-browser-checks]
   pull_request:
 permissions:
   contents: read
@@ -18,3 +18,16 @@ jobs:
       - run: find app admin lib api tests -name '*.js' -print0 | xargs -0 -n1 node --check
       - run: node --check server.js
       - run: node --test tests/*.test.js
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/browser-smoke.cjs
