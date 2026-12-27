@@ -175,6 +175,7 @@
       return R.confirm({ title: "Leave this exam?", body: "Your answers are saved, but the exam timer keeps running while you're away. You can resume from Past Questions › Continue.", confirmLabel: "Leave exam", cancelLabel: "Keep going" });
     },
     render(view, ctx) {
+      R.library?.load().catch(() => {}); // so feedback can link to the lesson for a concept
       view.classList.add("view-pastq");
       const [sub, arg] = ctx.sub;
       if (sub === "run") return CBTWorkspace(view);
@@ -462,6 +463,7 @@
         <button type="button" class="btn btn-primary btn-sm" data-retry-q="${q.id}">${icon("refresh")}<span>Retry</span></button>
         ${hasSim ? `<button type="button" class="btn btn-soft btn-sm" data-sim-q="${q.id}">${icon("target")}<span>Similar questions</span></button>` : ""}
         <a class="btn btn-ghost btn-sm" href="${tutorLink(q, m.lastChosen)}">${icon("sparkles")}<span>Ask the tutor</span></a>
+        ${(R.learn?.pastqLink(q.course, q.concept) || "").replace('class="btn btn-soft"', 'class="btn btn-soft btn-sm"')}
       </div></li>`;
   }
   function startMistakeRun(qids, label = "My Mistakes") {
@@ -751,7 +753,7 @@
     }
     function feedbackHTML(q, chosen) {
       const correct = chosen === q.answer;
-      const tutorBtn = `<a class="btn btn-ghost" href="${tutorLink(q, chosen)}">${icon("sparkles")}<span>Ask the AI tutor</span></a>`;
+      const tutorBtn = `${R.learn?.pastqLink(q.course, q.concept) || ""}<a class="btn btn-ghost" href="${tutorLink(q, chosen)}">${icon("sparkles")}<span>Ask the AI tutor</span></a>`;
       if (correct) return `<section class="cfb cfb-good" role="status">
           <h3>${icon("check-circle")}<span>Correct!</span>${xpChip(q)}</h3>
           <p class="cfb-lead">${KEYS[q.answer]}. ${esc(q.options[q.answer])}</p>
@@ -938,6 +940,7 @@
       <p class="pq-ra ${ok ? "good" : "bad"}">Your answer: ${none ? "<i>Not answered</i>" : `<b>${KEYS[chosen]}</b> ${esc(q.options[chosen])}`}${flagged ? ` <span class="pq-rflag">${icon("flag")}Flagged</span>` : ""}</p>
       ${ok ? "" : `<p class="pq-ra good">Correct answer: <b>${KEYS[q.answer]}</b> ${esc(q.options[q.answer])}</p>`}
       <details class="cfb-why" ${ok ? "" : "open"}><summary>Explanation</summary>${ExplanationPanel(q, chosen)}</details>
+      ${ok ? "" : (R.learn?.pastqLink(q.course, q.concept) || "").replace('class="btn btn-soft"', 'class="btn btn-soft btn-sm"')}
       <p class="cbt-src">${sourceLine(q)}</p></li>`;
   }
 

@@ -8,3 +8,6 @@ node_modules/
 /Recalro-EKSU-Materials/
 .DS_Store
 /private-content/
+
+# Library preview build: includes unreviewed AI drafts. Local only, never deploy.
+data/library-preview/

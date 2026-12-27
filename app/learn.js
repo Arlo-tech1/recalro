@@ -1,0 +1,802 @@
+/* ==========================================================================
+   Learn: library home, learning search, subject roadmaps, course maps, topic
+   pages, the guided lesson player and AI "Teach me" sessions.
+
+   Routes  #/app/learn                      home + search box
+           #/app/learn/search?q=…           grouped results + best topic
+           #/app/learn/subject/<id>         subject roadmap
+           #/app/learn/course/<id>          course map (e.g. GST 118)
+           #/app/learn/topic/<id>           topic overview + progress
+           #/app/learn/lesson/<id>[?step=n|block=n|item=id]   guided lesson
+           #/app/learn/ai/<id>              AI-generated session (same player)
+
+   Progress lives in R.state.learn (sessions, AI lessons) and in the activity log:
+     {t:"lesson", kind:"start"|"complete"|"assess", topic, …}
+     {t:"learn",  kind:"check"|"practice"|"assess", topic, item, concepts, correct, assisted, repeat}
+   Understanding and mastery are DERIVED from answers, never from reading or clicking.
+   ========================================================================== */
+(function () {
+  "use strict";
+  const R = window.R, ui = R.ui, esc = R.esc, icon = R.icon, C = R.content;
+  C.minutes.learn = 1.5; C.minutes.lesson = 0;
+  const HOUR = 36e5, DAY = 864e5, RETAIN_GAP = 20 * HOUR, PASS = 0.8;
+  const KEYS = ["A", "B", "C", "D", "E", "F"];
+  const now = () => new Date().toISOString();
+  const L = () => { const s = (R.state.learn = R.state.learn || {}); s.sessions = s.sessions || {}; s.ai = s.ai || {}; return s; };
+  const shuffle = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+  /* Markdown + maths. mdi() is the inline variant for prompts, options and short strings. */
+  const md = (s) => (s ? R.md(String(s)) : "");
+  const mdi = (s) => { const h = md(s).trim(); const m = h.match(/^<p>([\s\S]*)<\/p>$/); return m && !m[1].includes("<p>") ? m[1] : h; };
+  const searchBox = (value = "", { big = false, id = "learnQ", autofocus = false } = {}) => `<form class="lx-search ${big ? "is-big" : ""}" data-search role="search">
+      <label class="sr-only" for="${id}">Search topics, concepts, formulas and course codes</label>
+      ${icon("search")}<input id="${id}" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="What do you want to learn? e.g. Newton's second law" value="${esc(value)}" ${autofocus ? "autofocus" : ""}>
+      <button type="submit" class="btn btn-primary">Search</button></form>`;
+  const reviewBadge = (t) => {
+    const st = t?.review?.state || "published";
+    if (t?.ai) return `<span class="lx-badge is-ai">${icon("sparkles")}AI-generated · not reviewed</span>`;
+    if (st === "published") return `<span class="lx-badge is-ok">${icon("check-circle")}Reviewed lesson</span>`;
+    return `<span class="lx-badge is-draft" data-tip="Visible only in the local preview build. Not shown to students until an academic reviewer approves it.">${icon("info")}${esc(R.library.reviewLabel(st))}</span>`;
+  };
+  const tutorHref = (ask) => `#/app/tutor?new=1&ask=${encodeURIComponent(ask)}`;
+  const libraryLoading = () => `<div class="pq-loading" role="status"><span class="pq-skel"></span><span class="pq-skel"></span><span class="pq-skel short"></span><span class="sr-only">Loading the library…</span></div>`;
+
+  /* ---------------- Topic access (library lessons and saved AI sessions) ---------------- */
+  async function getTopic(kind, id) {
+    if (kind === "ai") { const a = L().ai[id]; return a ? a.topic : null; }
+    return R.library.topic(id);
+  }
+  const topicTitle = (id) => L().ai[id]?.title || R.library.topicSummary(id)?.title || id;
+  const topicRoute = (id) => (L().ai[id] ? `learn/ai/${id}` : `learn/topic/${id}`);
+  const lessonRoute = (id) => (L().ai[id] ? `learn/ai/${id}` : `learn/lesson/${id}`);
+
+  /* ---------------- Evidence and derived progress ---------------- */
+  const evidence = (topicId) => R.state.activity.filter((a) => (a.t === "learn" || a.t === "lesson") && a.topic === topicId);
+  function conceptStats(conceptId, list = R.state.activity) {
+    const tries = list.filter((a) => a.t === "learn" && (a.concepts || []).includes(conceptId));
+    const recent = tries.slice(-8), errors = recent.filter((a) => !a.correct).length;
+    const last = recent[recent.length - 1];
+    const weak = recent.length >= 1 && errors >= 1 && (errors / recent.length >= 0.5 || (last && !last.correct && errors / recent.length >= 0.34));
+    const independent = tries.filter((a) => a.correct && !a.assisted).length;
+    return { attempts: tries.length, recent: recent.length, errors, weak, independent, last };
+  }
+  /* Stages, strongest last:
+       new → viewed (opened) → completed (worked through) → understood (passed the mastery
+       check, ≥80%, no hints) → retained (correct, unassisted answers on a later day) →
+       mastered (passed the mastery check on two days ≥20h apart, latest pass, no weak concept).
+     Reading or clicking alone never goes past "completed". */
+  function topicProgress(topicId, topic) {
+    const ev = evidence(topicId), sess = L().sessions[topicId];
+    const assessments = ev.filter((a) => a.t === "lesson" && a.kind === "assess");
+    const passes = assessments.filter((a) => a.passed);
+    const firstPass = passes[0] ? Date.parse(passes[0].at) : null;
+    const later = firstPass ? ev.filter((a) => a.t === "learn" && Date.parse(a.at) - firstPass >= RETAIN_GAP) : [];
+    const laterOk = later.filter((a) => a.correct && !a.assisted).length;
+    const retained = !!firstPass && ((later.length >= 3 && laterOk / later.length >= 0.7) || passes.some((p) => Date.parse(p.at) - firstPass >= RETAIN_GAP));
+    const conceptIds = topic ? topic.concepts.map((c) => c.id) : [...new Set(ev.flatMap((a) => a.concepts || []))];
+    const weak = conceptIds.filter((c) => conceptStats(c, ev).weak);
+    const lastAssess = assessments[assessments.length - 1] || null;
+    const passDays = passes.length >= 2 && Date.parse(passes[passes.length - 1].at) - firstPass >= RETAIN_GAP;
+    const mastered = passDays && lastAssess?.passed && !weak.length;
+    const lastAt = ev.length ? ev[ev.length - 1].at : sess?.updatedAt || null;
+    const state = mastered ? "mastered" : retained ? "retained" : passes.length ? "understood" : sess?.completedAt ? "completed" : sess ? "viewed" : "new";
+    const stale = (state === "mastered" || state === "retained") && lastAt && Date.now() - Date.parse(lastAt) > 30 * DAY;
+    const best = assessments.length ? Math.max(...assessments.map((a) => a.score / a.total)) : null;
+    return { state, assessments, passes, lastAssess, best, weak, sess, lastAt, stale, answered: ev.filter((a) => a.t === "learn").length };
+  }
+  const STATE = {
+    new: { label: "Not started", tone: "neutral", icon: "book", next: "Start the lesson to begin." },
+    viewed: { label: "In progress", tone: "teal", icon: "play", next: "Continue where you left off." },
+    completed: { label: "Completed", tone: "teal", icon: "check", next: "Take the mastery check to show you understand it." },
+    understood: { label: "Understood", tone: "good", icon: "bulb", next: "Come back tomorrow: answering correctly on a later day shows it has stuck." },
+    retained: { label: "Retained", tone: "good", icon: "brain", next: "Pass the mastery check again on another day to master it." },
+    mastered: { label: "Mastered", tone: "good", icon: "award", next: "Keep it fresh with your flashcard reviews." },
+  };
+  const statePill = (p) => `<span class="lx-state is-${p.state}">${icon(STATE[p.state].icon)}${STATE[p.state].label}${p.stale ? " · due for review" : ""}</span>`;
+
+  function weakConcepts() {
+    const ids = new Set();
+    R.state.activity.forEach((a) => { if (a.t === "learn") (a.concepts || []).forEach((c) => ids.add(c)); });
+    const out = [];
+    ids.forEach((id) => {
+      const st = conceptStats(id);
+      if (!st.weak) return;
+      const last = st.last, topicId = last?.topic, meta = R.library.index()?.concepts?.[id];
+      const aiTopic = L().ai[topicId]?.topic, aiConcept = aiTopic?.concepts.find((c) => c.id === id);
+      if (!meta && !aiConcept) return;
+      out.push({ id, title: meta?.title || aiConcept?.title || id, topic: topicId, topicTitle: topicTitle(topicId), errors: st.errors, attempts: st.recent, at: last.at });
+    });
+    return out.sort((a, b) => b.at.localeCompare(a.at));
+  }
+  function continueList() {
+    return Object.values(L().sessions).filter((s) => L().ai[s.key] || R.library.topicSummary(s.key))
+      .map((s) => ({ s, p: topicProgress(s.key) })).filter((x) => x.p.state !== "mastered").sort((a, b) => (b.s.updatedAt || "").localeCompare(a.s.updatedAt || ""));
+  }
+
+  /* ---------------- Session state ---------------- */
+  function getSession(topic, create) {
+    const all = L().sessions;
+    if (all[topic.id] || !create) return all[topic.id] || null;
+    const s = { key: topic.id, kind: topic.ai ? "ai" : "lesson", step: 0, level: "standard", answers: {}, similar: {}, assess: null, history: [], startedAt: now(), updatedAt: now() };
+    all[topic.id] = s;
+    R.record({ t: "lesson", kind: "start", topic: topic.id, libSubject: topic.subject, ai: !!topic.ai, xp: 0 });
+    return s;
+  }
+  const touch = (s) => { s.updatedAt = now(); R.save(); };
+
+  /* ---------------- Grading ---------------- */
+  const parseNum = (v) => { const m = String(v ?? "").replace(/,/g, "").replace(/\s+/g, "").replace(/[×x]10\^?(-?\d+)/i, "e$1").match(/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?/i); return m ? Number(m[0]) : null; };
+  const normText = (v) => String(v ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  function grade(item, value) {
+    if (value === null || value === undefined || value === "") return null;
+    if (item.type === "mcq") return Number(value) === item.answer;
+    if (item.type === "truefalse") return (value === true || value === "true") === item.answer;
+    if (item.type === "numeric") { const x = parseNum(value); if (x === null || !Number.isFinite(x)) return null; const tol = item.tolerance ?? Math.max(1e-9, Math.abs(item.answer) * 0.01); return Math.abs(x - item.answer) <= tol + 1e-9; }
+    if (item.type === "text") { const n = normText(value); return n ? (item.accept || []).some((a) => normText(a) === n) : null; }
+    return null;
+  }
+  const answerText = (item, value) => {
+    if (item.type === "mcq") return item.options[Number(value)] != null ? `<b>${KEYS[Number(value)]}</b> ${mdi(item.options[Number(value)])}` : "—";
+    if (item.type === "truefalse") return value === true || value === "true" ? "True" : "False";
+    return `${esc(String(value))}${item.unit ? ` ${esc(item.unit)}` : ""}`;
+  };
+  const correctText = (item) => item.type === "mcq" ? `<b>${KEYS[item.answer]}</b> ${mdi(item.options[item.answer])}` : item.type === "truefalse" ? (item.answer ? "True" : "False") : item.type === "numeric" ? `${mdi(String(item.answer))}${item.unit ? ` ${esc(item.unit)}` : ""}` : esc(item.accept[0]);
+
+  function recordAnswer(topic, sess, item, value, kind, anchor) {
+    const correct = grade(item, value) === true;
+    const st = (sess.answers[item.id] = sess.answers[item.id] || { tries: [], hint: false });
+    const assisted = !!st.hint;
+    const repeat = R.state.activity.some((a) => a.t === "learn" && a.item === item.id && R.dayKey(a.at) === R.dayKey());
+    const xp = repeat ? 0 : correct ? (assisted ? 5 : C.xp.answerCorrect) : C.xp.answerWrong;
+    st.tries.push({ value, correct, assisted, at: now() });
+    sess.updatedAt = now();
+    return R.record({ t: "learn", kind, topic: topic.id, item: item.id, concepts: item.concepts, correct, assisted, repeat, xp, libSubject: topic.subject, ai: !!topic.ai }, anchor);
+  }
+
+  /* ---------------- Lesson structure ---------------- */
+  const STAGES = [["intro", "Intro"], ["learn", "Learn"], ["worked", "Examples"], ["practice", "Practice"], ["assess", "Mastery"], ["revise", "Revise"]];
+  const stageOf = (type) => (type === "intro" || type === "prereq" ? "intro" : type === "explain" || type === "check" ? "learn" : type);
+  function buildSteps(topic) {
+    const items = new Map(topic.items.map((i) => [i.id, i])), out = [];
+    topic.lesson.blocks.forEach((b, bi) => {
+      if (b.type === "practice") { const ids = (b.items || []).filter((id) => items.has(id)); ids.forEach((id, k) => out.push({ type: "practice", block: bi, item: id, label: `Practice ${k + 1} of ${ids.length}` })); }
+      else if (b.type === "prereq" && !(topic.prerequisites || []).length && !b.note) return;
+      else out.push({ type: b.type, block: bi, item: b.item, label: b.type === "intro" ? "Introduction" : b.type === "prereq" ? "Before you start" : b.type === "check" ? "Quick check" : b.type === "assess" ? "Mastery check" : b.type === "revise" ? "Revise and save" : b.title || (b.type === "worked" ? "Worked example" : "Explanation") });
+    });
+    return out;
+  }
+
+  /* ---------------- Item card ---------------- */
+  function itemHTML(item, st, { mode = "learn", picked } = {}) {
+    const tries = st?.tries || [], done = mode === "learn" && tries.length > 0, last = tries[tries.length - 1];
+    const choice = done ? last.value : picked;
+    let input = "";
+    if (item.type === "mcq" || item.type === "truefalse") {
+      const opts = item.type === "mcq" ? item.options.map((o, i) => [String(i), `<b class="lx-key">${KEYS[i]}</b><span>${mdi(o)}</span>`]) : [["true", "<span>True</span>"], ["false", "<span>False</span>"]];
+      input = `<div class="lx-opts ${item.type === "truefalse" ? "is-tf" : ""}" role="radiogroup" aria-label="Answer options">${opts.map(([v, html]) => {
+        const isPicked = choice !== undefined && String(choice) === v;
+        const isRight = done && (item.type === "mcq" ? Number(v) === item.answer : (v === "true") === item.answer);
+        const cls = done ? (isRight ? "is-right" : isPicked ? "is-wrong" : "is-dim") : isPicked ? "is-picked" : "";
+        return `<button type="button" class="lx-opt ${cls}" role="radio" aria-checked="${isPicked}" data-opt="${v}" ${done ? "disabled" : ""}>${html}${done && isRight ? icon("check") : done && isPicked ? icon("x") : ""}</button>`;
+      }).join("")}</div>`;
+    } else {
+      input = `<div class="lx-free"><input class="lx-input" data-free type="text" ${item.type === "numeric" ? 'inputmode="decimal"' : 'autocapitalize="off"'} autocomplete="off" aria-label="Your answer" placeholder="${item.type === "numeric" ? "Enter a number" : "Type your answer"}" value="${esc(choice ?? "")}" ${done ? "disabled" : ""}>${item.unit ? `<span class="lx-unit">${esc(item.unit)}</span>` : ""}</div>`;
+    }
+    const hintOpen = st?.hint && item.hint;
+    let foot = "";
+    if (mode === "learn" && !done) foot = `<div class="lx-item-actions"><button type="button" class="btn btn-primary" data-check>${icon("check")}<span>Check answer</span></button>${item.hint ? `<button type="button" class="btn btn-ghost" data-hint ${hintOpen ? "disabled" : ""}>${icon("bulb")}<span>${hintOpen ? "Hint shown" : "Hint"}</span></button>` : ""}</div>`;
+    let fb = "";
+    if (done) {
+      const ok = last.correct;
+      fb = `<div class="lx-fb ${ok ? "is-good" : "is-bad"}" role="status">
+        <h4>${icon(ok ? "check-circle" : "bulb")}<span>${ok ? (last.assisted ? "Correct, with a hint" : "Correct!") : "Not quite. Here's why."}</span></h4>
+        ${ok ? "" : `<dl class="lx-cmp"><div><dt>Your answer</dt><dd>${answerText(item, last.value)}</dd></div><div class="is-right"><dt>Correct answer</dt><dd>${correctText(item)}</dd></div></dl>`}
+        <div class="lx-expl">${md(item.explanation)}</div>
+        ${ok && last.assisted ? `<p class="lx-note">${icon("info")}Hinted answers count as practice, not as independent evidence of understanding.</p>` : ""}
+      </div>`;
+    }
+    return `<div class="lx-item" data-item="${esc(item.id)}">
+      <div class="lx-prompt">${md(item.prompt)}</div>${input}
+      ${hintOpen ? `<p class="lx-hint">${icon("bulb")}<span>${mdi(item.hint)}</span></p>` : ""}
+      <p class="lx-err" data-err hidden></p>${foot}${fb}</div>`;
+  }
+  const readValue = (box, item) => {
+    if (item.type === "mcq" || item.type === "truefalse") { const p = box.querySelector(".lx-opt[aria-checked='true']"); return p ? (item.type === "mcq" ? Number(p.dataset.opt) : p.dataset.opt === "true") : null; }
+    const v = box.querySelector("[data-free]")?.value.trim();
+    return v ? v : null;
+  };
+
+  /* Similar question after a wrong answer: same concept, not yet used in this session.
+     Check/practice items first; assessment items only if the pool can spare them. */
+  function similarFor(topic, sess, item) {
+    const used = new Set([...Object.keys(sess.answers), ...Object.values(sess.similar || {})]);
+    const share = (x) => x.concepts.some((c) => item.concepts.includes(c));
+    const fresh = topic.items.filter((x) => x.id !== item.id && !used.has(x.id));
+    const assessBlock = topic.lesson.blocks.find((b) => b.type === "assess");
+    const assessFree = topic.items.filter((x) => x.use === "assess").length - (assessBlock?.count || 0);
+    const usedAssess = Object.values(sess.similar || {}).filter((id) => topic.items.find((x) => x.id === id)?.use === "assess").length;
+    const pick = fresh.find((x) => x.use !== "assess" && share(x)) || (assessFree - usedAssess > 0 ? fresh.find((x) => x.use === "assess" && share(x)) : null);
+    return pick || null;
+  }
+
+  /* ---------------- Flashcards and vault ---------------- */
+  const VAULT_MAP = { formula: "formula", law: "law", principle: "law", definition: "definition", date: "date", constant: "formula", unit: "definition" };
+  function ensureUserSubject(topic) {
+    const libId = topic.ai ? "ai-lessons" : topic.subject;
+    const libS = topic.ai ? null : R.library.subject(topic.subject);
+    let s = R.state.subjects.find((x) => x.librarySubject === libId);
+    if (!s) { s = { id: `s-lib-${libId}`, name: topic.ai ? "AI lessons" : libS?.title || topic.subject, field: "Recalro Library", librarySubject: libId, modules: [] }; R.state.subjects.push(s); }
+    const modKey = topic.ai ? topic.id : topic.module;
+    let m = s.modules.find((x) => x.libraryModule === modKey);
+    if (!m) { const libM = libS?.modules.find((x) => x.id === topic.module); m = { id: `m-lib-${modKey.replace(/[^a-z0-9]+/gi, "-")}`, name: topic.ai ? topic.title.slice(0, 60) : libM?.title || topic.title, libraryModule: modKey }; s.modules.push(m); }
+    return { subject: s.id, module: m.id };
+  }
+  const cardsSaved = (topic) => (topic.flashcards || []).filter((c) => R.state.customCards.some((x) => x.id === `lib-${c.id}`)).length;
+  const vaultSaved = (topic) => (topic.vault || []).filter((v) => R.state.savedVault.some((x) => x.id === `lib-${v.id}`)).length;
+  function saveCards(topic, anchor) {
+    const target = ensureUserSubject(topic);
+    let added = 0;
+    for (const c of topic.flashcards || []) {
+      if (R.state.customCards.some((x) => x.id === `lib-${c.id}`)) continue;
+      R.state.customCards.push({ id: `lib-${c.id}`, subject: target.subject, module: target.module, front: c.front, back: c.back, source: topic.ai ? "ai-lesson" : "library", topic: topic.id, concept: c.concept });
+      added++;
+    }
+    R.save(); R.emit("change");
+    R.toast(added ? `${R.plural(added, "flashcard")} added to your review deck.` : "These flashcards are already in your deck.", { icon: "cards" });
+    if (added && anchor) R.burst?.(anchor, { count: 10, spread: 50 });
+    return added;
+  }
+  function saveVault(topic, anchor) {
+    let added = 0;
+    for (const v of topic.vault || []) {
+      if (R.state.savedVault.some((x) => x.id === `lib-${v.id}`)) continue;
+      R.state.savedVault.push({ id: `lib-${v.id}`, title: v.name, category: VAULT_MAP[v.category] || "note", detail: `${v.formula ? `$${v.formula}$\n` : ""}${v.explanation}${v.example ? `\nExample: ${v.example}` : ""}`, subject: "", source: topic.ai ? "ai-lesson" : "library", topic: topic.id });
+      added++;
+    }
+    if (added) R.record({ t: "vault", xp: C.xp.vault, topic: topic.id }, anchor);
+    else R.save();
+    R.toast(added ? `${R.plural(added, "entry", "entries")} saved to your Knowledge Vault.` : "Already in your Knowledge Vault.", { icon: "bookmark" });
+    return added;
+  }
+
+  /* ---------------- AI "Teach me" ---------------- */
+  async function authHeaders() { await window.RecalroAuth?.ready; const token = window.RecalroAuth?.accessToken?.(); if (!token) throw Object.assign(new Error("Sign in to use Recalro AI."), { status: 401 }); return { Authorization: `Bearer ${token}` }; }
+  const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "core";
+  /* Convert the /api/teach response into the same topic shape reviewed lessons use. */
+  function fromAI(id, query, raw, level) {
+    const concepts = new Map();
+    const cid = (name) => { const k = slug(name || raw.title); if (!concepts.has(k)) concepts.set(k, { id: `${id}.c.${k}`, title: String(name || raw.title).slice(0, 80), definition: "" }); return concepts.get(k).id; };
+    const okItem = (it) => it && typeof it.prompt === "string" && Array.isArray(it.options) && it.options.length >= 2 && it.options.length <= 6 && Number.isInteger(it.answer) && it.answer >= 0 && it.answer < it.options.length;
+    const mk = (use) => (it, i) => ({ id: `${id}.${use}${i + 1}`, use, type: "mcq", concepts: [cid(it.concept)], prompt: it.prompt, options: it.options, answer: it.answer, explanation: it.explanation || "", hint: use === "assess" ? "" : it.hint || "" });
+    const checks = (raw.checks || []).filter(okItem).map(mk("check")), practice = (raw.practice || []).filter(okItem).map(mk("practice")), assess = (raw.assessment || []).filter(okItem).map(mk("assess"));
+    const firstConcept = [...concepts.values()][0]?.id || cid(raw.title);
+    const explainMd = `${raw.explanation || ""}${(raw.keyPoints || []).length ? `\n\n**Key points**\n\n${raw.keyPoints.map((k) => `- ${k}`).join("\n")}` : ""}`;
+    const blocks = [{ type: "intro", ...raw.intro }];
+    if ((raw.prerequisites || []).length) blocks.push({ type: "prereq", note: "" });
+    blocks.push({ type: "explain", title: "Explanation", md: explainMd });
+    if (checks[0]) blocks.push({ type: "check", item: checks[0].id });
+    (raw.examples || []).forEach((ex) => blocks.push({ type: "worked", title: ex.title || "Worked example", problem: ex.problem, steps: ex.steps || [], answer: ex.answer, pitfalls: ex.pitfall ? [ex.pitfall] : [] }));
+    checks.slice(1).forEach((c) => blocks.push({ type: "check", item: c.id }));
+    if (practice.length) blocks.push({ type: "practice", items: practice.map((p) => p.id) });
+    if (assess.length) blocks.push({ type: "assess", count: Math.min(5, assess.length) });
+    blocks.push({ type: "revise" });
+    return {
+      schema: "recalro.topic/1", id, ai: true, query, level, subject: "ai-lessons", subjectTitle: raw.subject || "", module: id, title: raw.title || query, summary: raw.intro?.what || "", uncertainty: raw.uncertainty || "",
+      prerequisites: (raw.prerequisites || []).map((p) => ({ title: p.title, why: p.why })), concepts: [...concepts.values()], review: { state: "ai-generated" }, furtherReading: [],
+      lesson: { blocks }, items: [...checks, ...practice, ...assess],
+      flashcards: (raw.flashcards || []).filter((f) => f.front && f.back).map((f, i) => ({ id: `${id}.f${i + 1}`, concept: firstConcept, front: f.front, back: f.back })),
+      vault: (raw.vault || []).filter((v) => v.name && v.detail).map((v, i) => ({ id: `${id}.v${i + 1}`, category: v.category, name: v.name, explanation: v.detail })),
+    };
+  }
+  async function generateAI(query, level, btn) {
+    const headers = await authHeaders();
+    const res = await fetch("/api/teach", { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify({ topic: query, level }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = res.status === 401 ? "Sign in to use Recalro AI." : res.status === 429 ? "You've reached today's Recalro AI limit. It resets tomorrow; reviewed lessons and past questions are still available." : data.error || (res.status >= 500 ? "Recalro AI isn't available right now. Try again in a moment." : "Recalro couldn't build that lesson.");
+      throw Object.assign(new Error(msg), { status: res.status });
+    }
+    const id = "ai-" + R.uid(), topic = fromAI(id, query, data.lesson, level);
+    if (!topic.items.some((i) => i.use === "check") || topic.items.filter((i) => i.use === "assess").length < 3) throw new Error("Recalro AI returned an incomplete lesson. Try rephrasing your topic.");
+    const all = L().ai;
+    all[id] = { id, query, level, title: topic.title, subject: data.lesson.subject || "", topic, createdAt: now(), updatedAt: now() };
+    // Keep stored AI lessons bounded (they sync with your account). Progress in the activity log is kept.
+    const ids = Object.values(all).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || "")).map((a) => a.id);
+    ids.slice(12).forEach((old) => { delete all[old]; delete L().sessions[old]; });
+    R.save();
+    return id;
+  }
+  function teachCardHTML(query, { prominent }) {
+    return `<section class="lx-teach ${prominent ? "is-prominent" : ""}" data-teach-card>
+      <div class="lx-teach-head"><span class="lx-teach-ic">${icon("sparkles")}</span><div>
+        <h3>${prominent ? `No reviewed lesson on “${esc(query)}” yet` : "Want it explained another way?"}</h3>
+        <p>${prominent ? "Recalro AI can build an interactive lesson for you now: explanation, worked example, quick checks, practice and a mastery check." : "Generate a separate AI lesson on this topic."}</p></div></div>
+      <p class="lx-ai-note">${icon("info")}<span><b>AI-generated, not reviewed by an academic.</b> It can contain mistakes; check important facts against your course materials. Uses one of your daily Recalro AI requests.</span></p>
+      <div class="lx-teach-row">${ui.segmented("teachLevel", [["simple", "Simpler"], ["standard", "Standard"], ["deeper", "Deeper"]], "standard")}
+        <button type="button" class="btn ${prominent ? "btn-primary" : "btn-soft"}" data-teach="${esc(query)}">${icon("sparkles")}<span>Teach me with AI</span></button></div>
+      <p class="lx-err" data-teach-err hidden></p></section>`;
+  }
+  function wireTeach(view) {
+    view.addEventListener("click", async (e) => {
+      const seg = e.target.closest("[data-seg='teachLevel']");
+      if (seg) { const card = seg.closest("[data-teach-card]"); R.$$("[data-seg='teachLevel']", card).forEach((b) => { const on = b === seg; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-checked", String(on)); }); card.dataset.level = seg.dataset.value; return; }
+      const btn = e.target.closest("[data-teach]");
+      if (!btn || btn.disabled) return;
+      const card = btn.closest("[data-teach-card]"), err = R.$("[data-teach-err]", card);
+      btn.disabled = true; err.hidden = true;
+      const label = btn.querySelector("span"), was = label.textContent;
+      label.textContent = "Building your lesson…"; btn.classList.add("is-loading");
+      try { const id = await generateAI(btn.dataset.teach, card.dataset.level || "standard", btn); R.go(`learn/ai/${id}`); }
+      catch (error) {
+        err.hidden = false; err.innerHTML = `${esc(error.message || "Something went wrong.")}${error.status === 401 ? ` <a href="#/app/settings">Account</a>` : ""}`;
+        btn.disabled = false; label.textContent = was; btn.classList.remove("is-loading");
+      }
+    });
+  }
+
+  /* ======================= Pages ======================= */
+  R.page("learn", {
+    title: "Learn",
+    crumb: (ctx) => ({ search: "Search", subject: "Subject", course: "Course", topic: "Topic", lesson: "Lesson", ai: "AI lesson" }[ctx.sub[0]] || null),
+    render(view, ctx) {
+      const [kind, id] = ctx.sub;
+      view.classList.add("lx");
+      wireSearch(view);
+      wireTeach(view);
+      if (kind === "ai") return renderPlayer(view, ctx, "ai", id);
+      view.innerHTML = libraryLoading();
+      const draw = () => {
+        if (!view.isConnected) return;
+        if (kind === "search") return renderSearch(view, ctx);
+        if (kind === "subject") return renderSubject(view, id);
+        if (kind === "course") return renderCourse(view, id);
+        if (kind === "topic") return renderTopic(view, id);
+        if (kind === "lesson") return renderPlayer(view, ctx, "lesson", id);
+        return renderHome(view);
+      };
+      R.library.load().then(draw).catch(() => { if (!view.isConnected) return; if (kind === "search" || !kind) draw(); else view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load the library", body: "Check your connection and try again.", action: ui.btn("Try again", { icon: "refresh", attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+    },
+  });
+  function wireSearch(view) {
+    view.addEventListener("submit", (e) => {
+      const f = e.target.closest("[data-search]"); if (!f) return;
+      e.preventDefault();
+      const q = new FormData(f).get("q").trim();
+      if (q) R.go(`learn/search?q=${encodeURIComponent(q)}`);
+    });
+  }
+
+  /* ---------- Home ---------- */
+  function renderHome(view) {
+    const ready = R.library.ready(), subjects = ready ? R.library.subjectsWithLessons() : [], courses = ready ? (R.library.index().courses || []).filter((c) => c.units.some((u) => u.topics.length)) : [];
+    const cont = continueList().slice(0, 4), weak = weakConcepts().slice(0, 4), ai = Object.values(L().ai).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 4);
+    const preview = R.library.mode() === "preview";
+    view.innerHTML = `
+      <section class="lx-hero">
+        <p class="eyebrow">Recalro Library</p>
+        <h1>What do you want to learn today?</h1>
+        <p>Search a topic, concept, formula or course code. Learn it step by step, check your understanding, then keep it with spaced repetition.</p>
+        ${searchBox("", { big: true })}
+        <div class="lx-try">Try: ${["Newton's second law", "What is differentiation?", "GST 118", "scientific method"].map((q) => `<a href="#/app/learn/search?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join("")}</div>
+      </section>
+      ${preview ? `<p class="lx-preview">${icon("info")}<span><b>Local preview.</b> ${esc(R.library.notice())} Students on the live site only see reviewed lessons.</span></p>` : ""}
+      ${cont.length ? `<section class="lx-section"><h2>Continue learning</h2><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div></section>` : ""}
+      ${weak.length ? `<section class="lx-section"><h2>Concepts to revisit</h2><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)} · missed ${w.errors} of your last ${w.attempts}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul></section>` : ""}
+      <section class="lx-section"><h2>Subjects</h2>
+        ${subjects.length ? `<div class="lx-subjects">${subjects.map((s) => { const n = R.library.lessonCount(s.id); return `<a class="lx-subject" href="#/app/learn/subject/${s.id}"><span class="lx-subject-ic">${icon(s.icon || "book")}</span><b>${esc(s.title)}</b><small>${R.plural(n, "lesson")}</small></a>`; }).join("")}</div>`
+          : `<div class="lx-empty-lib">${icon("book")}<div><b>Reviewed lessons are on their way</b><p>Recalro's own lessons appear here once an academic reviewer has approved them. Meanwhile, search any topic for an AI-generated lesson (clearly labelled), or practise verified past questions.</p><a class="btn btn-soft btn-sm" href="#/app/pastq">${icon("cap")}<span>Past questions</span></a></div></div>`}
+      </section>
+      ${courses.length ? `<section class="lx-section"><h2>Courses</h2><div class="lx-courses">${courses.map(courseCard).join("")}</div></section>` : ""}
+      ${ai.length ? `<section class="lx-section"><h2>Your AI lessons</h2><div class="lx-cont">${ai.map((a) => { const p = topicProgress(a.id, a.topic); return `<a class="lx-ccard" href="#/app/learn/ai/${a.id}"><span class="lx-badge is-ai">${icon("sparkles")}AI</span><b>${esc(a.title)}</b><small>${statePill(p)} · ${R.relTime(a.updatedAt)}</small></a>`; }).join("")}</div></section>` : ""}
+      <section class="lx-section lx-uploads"><p>${icon("upload")}<span>Studying from your own notes? <a href="#/app/subjects">Add a subject and upload materials</a>.</span></p></section>`;
+  }
+  function continueCard(s, p) {
+    const t = R.library.topicSummary(s.key) || { title: L().ai[s.key]?.title };
+    const steps = s.stepCount || null;
+    return `<a class="lx-ccard" href="#/app/${lessonRoute(s.key)}">${L().ai[s.key] ? `<span class="lx-badge is-ai">${icon("sparkles")}AI</span>` : ""}<b>${esc(t.title)}</b>
+      ${steps ? ui.progress(Math.round(((s.step + 1) / steps) * 100), { label: `${t.title}: step ${s.step + 1} of ${steps}` }) : ""}
+      <small>${statePill(p)} · ${R.relTime(s.updatedAt)}</small></a>`;
+  }
+  function courseCard(c) {
+    const withLessons = c.units.filter((u) => u.topics.length).length;
+    return `<a class="lx-course" href="#/app/learn/course/${c.id}"><span class="lx-course-code">${esc(c.code)}</span><b>${esc(c.title)}</b><small>${esc(c.institutionName || "")} · ${withLessons} of ${c.units.length} units have lessons</small></a>`;
+  }
+
+  /* ---------- Search ---------- */
+  function renderSearch(view, ctx) {
+    const q = (ctx.query.q || "").trim();
+    const res = R.library.ready() ? R.library.search(q) : null;
+    const best = res?.best ? R.library.topicSummary(res.best) : null;
+    const fixes = (res?.corrections || []).filter(([a, b]) => a !== b);
+    const shown = res ? res.groups.filter((g) => !(best && g.kind === "lesson" && g.items.length === 1 && g.items[0].topic === res.best)) : [];
+    view.innerHTML = `
+      <div class="lx-searchbar">${searchBox(q, { id: "learnQ2" })}</div>
+      ${!res ? `<p class="lx-preview">${icon("info")}<span>The library couldn't be loaded, so only AI lessons are available right now.</span></p>` : ""}
+      ${fixes.length ? `<p class="lx-fix">${icon("search")}<span>Showing results for <b>${esc(fixes.map(([, b]) => b).join(", "))}</b> (you typed ${esc(fixes.map(([a]) => a).join(", "))})</span></p>` : ""}
+      ${res?.course ? courseHero(res.course) : ""}
+      ${best ? `<div data-best="${esc(res.best)}">${bestSkeleton(best)}</div>` : ""}
+      ${res && !best && !res.course && !shown.length ? `<div class="lx-none"><h2>Nothing in the library matches “${esc(q)}”</h2><p>Recalro is adding reviewed lessons subject by subject. Try different words, or let Recalro AI teach it.</p></div>` : ""}
+      ${!best ? teachCardHTML(q, { prominent: true }) : ""}
+      ${shown.map(groupHTML).join("")}
+      ${best ? teachCardHTML(q, { prominent: false }) : ""}
+      <p class="lx-tutor-line">${icon("sparkles")}<span>Have a specific question? <a href="${tutorHref(q)}">Ask the AI Tutor</a></span></p>`;
+    if (best) R.library.topic(res.best).then((t) => { const box = R.$(`[data-best]`, view); if (box && t) box.innerHTML = bestHTML(t, res); }).catch(() => {});
+    R.$("#learnQ2", view)?.focus({ preventScroll: true });
+  }
+  const bestSkeleton = (s) => `<section class="lx-best"><div class="lx-best-top"><h2>${esc(s.title)}</h2></div><p>${esc(s.summary)}</p>${libraryLoading()}</section>`;
+  function bestHTML(t, res) {
+    const p = topicProgress(t.id, t), sess = p.sess, steps = buildSteps(t);
+    // Feature a concept's definition only when that concept is the single best match.
+    const top = res.results[0]?.doc;
+    const concept = top && top.kind === "concept" && top.topic === t.id ? t.concepts.find((c) => `concept:${c.id}` === top.id) : null;
+    const firstWorked = steps.findIndex((s) => s.type === "worked"), firstPractice = steps.findIndex((s) => s.type === "practice");
+    const chapters = R.library.chapterLinks(t.id);
+    const subj = R.library.subject(t.subject), mod = subj?.modules.find((m) => m.id === t.module);
+    const related = (mod?.topics || []).filter((x) => x !== t.id).slice(0, 3);
+    const intro = t.lesson.blocks.find((b) => b.type === "intro");
+    return `<section class="lx-best">
+      <div class="lx-best-top"><span class="lx-crumb">${esc(subj?.title || "")}${mod ? ` · ${esc(mod.title)}` : ""}</span>${reviewBadge(t)}</div>
+      <h2><a href="#/app/learn/topic/${t.id}">${esc(t.title)}</a></h2>
+      ${concept ? `<div class="lx-def"><b>${esc(concept.title)}</b>${md(concept.definition)}</div>` : `<div class="lx-def">${md(intro?.what || t.summary)}</div>`}
+      <div class="lx-best-meta">${statePill(p)}<span>${icon("clock")}${t.estMinutes} min</span><span>${icon("edit")}${R.plural(steps.filter((s) => s.type === "worked").length, "worked example")}</span><span>${icon("zap")}${R.plural(t.items.length, "question")}</span><span>${icon("cards")}${R.plural((t.flashcards || []).length, "flashcard")}</span></div>
+      ${(t.prerequisites || []).length ? `<p class="lx-prereq-line">${icon("map")}<span>Helps to know first: ${t.prerequisites.map((x) => typeof x === "string" ? `<a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a>` : `<a href="#/app/learn/search?q=${encodeURIComponent(x.title)}">${esc(x.title)}</a>`).join(", ")}</span></p>` : ""}
+      <div class="lx-best-actions">
+        <a class="btn btn-primary" href="#/app/learn/lesson/${t.id}">${icon("play")}<span>${sess ? "Continue lesson" : "Start learning"}</span></a>
+        ${firstWorked >= 0 ? `<a class="btn btn-soft" href="#/app/learn/lesson/${t.id}?step=${firstWorked}">${icon("edit")}<span>Worked examples</span></a>` : ""}
+        ${firstPractice >= 0 ? `<a class="btn btn-soft" href="#/app/learn/lesson/${t.id}?step=${firstPractice}">${icon("zap")}<span>Practice</span></a>` : ""}
+        <a class="btn btn-ghost" href="${tutorHref(`Help me understand ${t.title}.`)}">${icon("sparkles")}<span>Ask the tutor</span></a>
+      </div>
+      ${chapters.length ? `<div class="lx-reading"><b>Read more (external textbooks)</b>${chapters.map(readingLink).join("")}</div>` : ""}
+      ${related.length ? `<p class="lx-related">Related: ${related.map((x) => `<a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a>`).join(" · ")}</p>` : ""}
+    </section>`;
+  }
+  const readingLink = (d) => `<a class="lx-ext" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${icon("arrow-up-right")}<span><b>${esc(d.title)}</b><small>${esc(d.snippet)}</small></span></a>`;
+  function courseHero(doc) {
+    const c = R.library.course(doc.course);
+    if (!c) return "";
+    return `<section class="lx-best is-course"><div class="lx-best-top"><span class="lx-course-code">${esc(c.code)}</span><span class="lx-crumb">${esc(c.institutionName || "")}</span></div>
+      <h2><a href="#/app/learn/course/${c.id}">${esc(c.title)}</a></h2>
+      <p class="muted small">${esc(c.outlineNote || "")}</p>
+      <div class="lx-best-actions"><a class="btn btn-primary" href="#/app/learn/course/${c.id}">${icon("map")}<span>Course map</span></a>${c.pastqCourse ? `<a class="btn btn-soft" href="#/app/pastq/course/${c.pastqCourse}">${icon("clipboard")}<span>Past questions</span></a>` : ""}</div></section>`;
+  }
+  function groupHTML(g) {
+    return `<section class="lx-group"><h3>${icon(g.icon)}${esc(g.label)}</h3><ul>${g.items.map((d) => {
+      const steps = d.topic && R.library.topicSummary(d.topic);
+      let href = "#", ext = false, body = d.snippet ? `<small>${R.texText(d.snippet)}</small>` : "";
+      if (d.kind === "lesson") href = `#/app/learn/topic/${d.topic}`;
+      else if (d.kind === "concept") href = `#/app/learn/topic/${d.topic}`;
+      else if (d.kind === "formula") { href = `#/app/learn/topic/${d.topic}`; body = d.formula ? `<small class="lx-formula">${R.texText(`$${d.formula}$`)}</small>` : body; }
+      else if (d.kind === "example") href = `#/app/learn/lesson/${d.topic}?block=${d.block}`;
+      else if (d.kind === "practice") href = `#/app/learn/lesson/${d.topic}?item=${encodeURIComponent(d.item)}`;
+      else if (d.kind === "course") href = `#/app/learn/course/${d.course}`;
+      else if (d.kind === "pastq") href = `#/app/pastq/course/${d.pastqCourse}`;
+      else if (d.kind === "reading") { href = d.url || "#"; ext = true; }
+      const where = steps && d.kind !== "lesson" ? `<em>${esc(steps.title)}</em>` : "";
+      return `<li><a href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ""}><span><b>${R.texText(d.title)}</b>${body}${where}</span>${icon(ext ? "arrow-up-right" : "chevron-right")}</a></li>`;
+    }).join("")}</ul></section>`;
+  }
+
+  /* ---------- Subject roadmap ---------- */
+  function renderSubject(view, id) {
+    const s = R.library.subject(id);
+    if (!s || !R.library.lessonCount(id)) { view.innerHTML = ui.empty({ icon: "book", title: "No lessons in this subject yet", body: "Search for a topic instead, or ask Recalro AI to teach it.", action: ui.link("Back to Learn", "learn") }); return; }
+    view.innerHTML = `${ui.header({ eyebrow: "Learn", title: s.title, desc: s.description || "" })}
+      <div class="lx-road">${s.modules.filter((m) => m.topics.length).map((m) => `<section class="lx-road-mod"><h2>${esc(m.title)}</h2><ol>${m.topics.map((tid, i) => {
+        const t = R.library.topicSummary(tid), p = topicProgress(tid);
+        return `<li class="lx-road-item is-${p.state}"><span class="lx-road-dot">${p.state === "mastered" ? icon("award") : i + 1}</span><a href="#/app/learn/topic/${tid}"><b>${esc(t.title)}</b><small>${esc(t.summary)}</small><span class="lx-road-meta">${statePill(p)}<span>${t.estMinutes} min</span>${t.review.state !== "published" ? reviewBadge(t) : ""}</span></a></li>`;
+      }).join("")}</ol></section>`).join("")}</div>`;
+  }
+
+  /* ---------- Course map ---------- */
+  function renderCourse(view, id) {
+    const c = R.library.course(id);
+    if (!c) { view.innerHTML = ui.empty({ icon: "cap", title: "Course not found", action: ui.link("Back to Learn", "learn") }); return; }
+    view.innerHTML = `${ui.header({ eyebrow: `${c.institutionName || ""} · ${c.level ? `${c.level} level` : ""}`, title: `${c.code} · ${c.title}`, desc: c.outlineNote || "" })}
+      ${c.pastqCourse ? `<p><a class="btn btn-soft" href="#/app/pastq/course/${c.pastqCourse}">${icon("clipboard")}<span>Practise ${esc(c.code)} past questions</span></a></p>` : ""}
+      <ol class="lx-units">${c.units.map((u, i) => `<li><span class="lx-unit-n">${i + 1}</span><div><b>${esc(u.title)}</b>
+        ${u.topics.length ? `<ul>${u.topics.map((tid) => { const p = topicProgress(tid); return `<li><a href="#/app/learn/topic/${tid}">${esc(topicTitle(tid))}</a> ${statePill(p)}</li>`; }).join("")}</ul>`
+          : `<p class="muted small">No Recalro lesson for this unit yet. <a href="#/app/learn/search?q=${encodeURIComponent(u.title)}">Search or ask AI to teach it</a>.</p>`}</div></li>`).join("")}</ol>`;
+  }
+
+  /* ---------- Topic overview ---------- */
+  function renderTopic(view, id) {
+    R.library.topic(id).then((t) => {
+      if (!view.isConnected) return;
+      if (!t) { view.innerHTML = ui.empty({ icon: "book", title: "This lesson isn't available", body: "It may not have been published yet.", action: ui.link("Search the library", "learn") }); return; }
+      const p = topicProgress(t.id, t), steps = buildSteps(t), sess = p.sess;
+      const subj = R.library.subject(t.subject), mod = subj?.modules.find((m) => m.id === t.module);
+      const intro = t.lesson.blocks.find((b) => b.type === "intro") || {};
+      const chapters = R.library.chapterLinks(t.id), related = (mod?.topics || []).filter((x) => x !== t.id);
+      const ev = evidence(t.id);
+      view.innerHTML = `
+        <section class="lx-topic-head">
+          <div class="lx-best-top"><a class="lx-crumb" href="#/app/learn/subject/${t.subject}">${esc(subj?.title || "")}${mod ? ` · ${esc(mod.title)}` : ""}</a>${reviewBadge(t)}</div>
+          <h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p>
+          <div class="lx-best-meta">${statePill(p)}<span>${icon("clock")}${t.estMinutes} min</span>${p.best != null ? `<span>${icon("target")}Best mastery check ${Math.round(p.best * 100)}%</span>` : ""}</div>
+          <p class="lx-next">${icon("info")}<span>${STATE[p.state].next}</span></p>
+          <div class="lx-best-actions"><a class="btn btn-primary btn-lg" href="#/app/learn/lesson/${t.id}">${icon("play")}<span>${!sess ? "Start learning" : sess.completedAt ? "Review the lesson" : `Continue · step ${Math.min(sess.step + 1, steps.length)} of ${steps.length}`}</span></a>
+            ${sess?.completedAt ? `<a class="btn btn-soft btn-lg" href="#/app/learn/lesson/${t.id}?step=${steps.findIndex((s) => s.type === "assess")}">${icon("target")}<span>Mastery check</span></a>` : ""}</div>
+        </section>
+        <div class="lx-topic-grid">
+          <section class="card lx-card"><h2>What you'll learn</h2><ul class="lx-list">${(intro.outcomes || []).map((o) => `<li>${mdi(o)}</li>`).join("")}</ul>
+            <div class="lx-why"><b>Why it matters</b>${md(intro.why)}</div></section>
+          <section class="card lx-card"><h2>Concepts</h2><ul class="lx-concepts">${t.concepts.map((c) => { const st = conceptStats(c.id, ev); return `<li><div><b>${esc(c.title)}</b><small>${mdi(c.definition)}</small></div><span class="lx-cstate ${st.weak ? "is-weak" : st.independent >= 2 ? "is-ok" : ""}">${st.weak ? "Needs work" : st.independent >= 2 ? "Answering well" : st.attempts ? "Practising" : "Not tried"}</span></li>`; }).join("")}</ul></section>
+          ${(t.prerequisites || []).length ? `<section class="card lx-card"><h2>Before you start</h2><ul class="lx-list">${t.prerequisites.map((x) => typeof x === "string" ? `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>` : `<li>${esc(x.title)} <a class="muted small" href="#/app/learn/search?q=${encodeURIComponent(x.title)}">find</a></li>`).join("")}</ul></section>` : ""}
+          <section class="card lx-card"><h2>In this lesson</h2><ul class="lx-includes"><li>${icon("book")}${R.plural(steps.filter((s) => s.type === "explain").length, "explanation")}</li><li>${icon("edit")}${R.plural(steps.filter((s) => s.type === "worked").length, "worked example")}</li><li>${icon("zap")}${R.plural(t.items.filter((i) => i.use !== "assess").length, "check and practice question", "checks and practice questions")}</li><li>${icon("target")}Mastery check (${t.lesson.blocks.find((b) => b.type === "assess")?.count || 0} questions)</li><li>${icon("cards")}${R.plural((t.flashcards || []).length, "flashcard")}</li><li>${icon("archive")}${R.plural((t.vault || []).length, "vault entry", "vault entries")}</li></ul></section>
+          ${chapters.length ? `<section class="card lx-card"><h2>Further reading</h2><p class="muted small">External textbooks, opened on the publisher's site.</p><div class="lx-reading">${chapters.map(readingLink).join("")}</div></section>` : ""}
+          ${related.length ? `<section class="card lx-card"><h2>Related topics</h2><ul class="lx-list">${related.map((x) => `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>`).join("")}</ul></section>` : ""}
+        </div>`;
+    }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this lesson", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+  }
+
+  /* ======================= Lesson player ======================= */
+  function renderPlayer(view, ctx, kind, id) {
+    view.innerHTML = libraryLoading();
+    getTopic(kind, id).then((topic) => {
+      if (!view.isConnected) return;
+      if (!topic) { view.innerHTML = ui.empty({ icon: "book", title: kind === "ai" ? "This AI lesson isn't saved on this device" : "This lesson isn't available", body: kind === "ai" ? "AI lessons are kept for your 12 most recent topics." : "It may not have been published yet.", action: ui.link("Back to Learn", "learn") }); return; }
+      Player(view, ctx, topic);
+    }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this lesson", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+  }
+
+  function Player(view, ctx, topic) {
+    const steps = buildSteps(topic), items = new Map(topic.items.map((i) => [i.id, i]));
+    const sess = getSession(topic, true);
+    sess.stepCount = steps.length;
+    const q = ctx.query;
+    if (q.step != null && steps[+q.step]) sess.step = +q.step;
+    else if (q.block != null) { const i = steps.findIndex((s) => s.block === +q.block); if (i >= 0) sess.step = i; }
+    else if (q.item) { const i = steps.findIndex((s) => s.item === q.item); if (i >= 0) sess.step = i; }
+    sess.step = Math.max(0, Math.min(steps.length - 1, sess.step || 0));
+    touch(sess);
+    const picked = {}; // transient selections before "Check answer"
+
+    function draw(focusTop = true) {
+      const step = steps[sess.step], block = topic.lesson.blocks[step.block], stage = stageOf(step.type);
+      const stageIdx = STAGES.findIndex(([s]) => s === stage);
+      view.innerHTML = `
+        <div class="lx-player">
+          <header class="lx-ph">
+            <a class="lx-back" href="#/app/${topic.ai ? "learn" : `learn/topic/${topic.id}`}">${icon("chevron-left")}<span>${esc(topic.title)}</span></a>
+            ${reviewBadge(topic)}
+          </header>
+          ${topic.ai ? `<p class="lx-ai-note is-banner">${icon("sparkles")}<span><b>AI-generated lesson.</b> Not reviewed by an academic, so it may contain mistakes. Check important facts against your course materials.${topic.uncertainty ? ` <em>Note from Recalro AI: ${esc(topic.uncertainty)}</em>` : ""}</span></p>` : ""}
+          <nav class="lx-stages" aria-label="Lesson stages">${STAGES.filter(([s]) => steps.some((x) => stageOf(x.type) === s)).map(([s, label]) => { const i = STAGES.findIndex(([x]) => x === s); return `<button type="button" class="lx-stage ${s === stage ? "is-on" : i < stageIdx ? "is-past" : ""}" data-stage="${s}" ${s === stage ? 'aria-current="step"' : ""}>${label}</button>`; }).join("")}</nav>
+          ${ui.progress(Math.round(((sess.step + 1) / steps.length) * 100), { label: `Step ${sess.step + 1} of ${steps.length}` })}
+          <p class="lx-stepno">Step ${sess.step + 1} of ${steps.length} · ${esc(step.label)}</p>
+          <article class="lx-step lx-step-${step.type}" id="lxStep" tabindex="-1">${stepHTML(step, block)}</article>
+          <footer class="lx-nav">
+            <button type="button" class="btn btn-ghost" data-prev ${sess.step === 0 ? "disabled" : ""}>${icon("arrow-left")}<span>Back</span></button>
+            ${navNext(step)}
+          </footer>
+        </div>`;
+      if (focusTop) { window.scrollTo(0, 0); R.$("#lxStep", view)?.focus({ preventScroll: true }); }
+    }
+    function navNext(step) {
+      if (step.type === "revise") return `<a class="btn btn-primary" href="#/app/${topic.ai ? "learn" : `learn/topic/${topic.id}`}">${icon("check")}<span>Finish</span></a>`;
+      if (step.type === "assess" && sess.assess && !sess.assess.finishedAt) return "";
+      const blocked = (step.type === "check" || step.type === "practice") && !sess.answers[step.item]?.tries?.length;
+      return `<button type="button" class="btn ${blocked ? "btn-soft" : "btn-primary"}" data-next>${blocked ? "Skip" : "Next"}${icon("arrow-right")}</button>`;
+    }
+
+    function stepHTML(step, b) {
+      if (step.type === "intro") return `<h1>${esc(topic.title)}</h1>
+        <div class="lx-intro"><h2>What it is</h2>${md(b.what)}<h2>Why it matters</h2>${md(b.why)}
+        ${(b.applications || []).length ? `<h2>Where it's used</h2><ul class="lx-list">${b.applications.map((a) => `<li>${mdi(a)}</li>`).join("")}</ul>` : ""}
+        ${(b.outcomes || []).length ? `<h2>By the end you'll be able to</h2><ul class="lx-list is-check">${b.outcomes.map((a) => `<li>${mdi(a)}</li>`).join("")}</ul>` : ""}</div>`;
+      if (step.type === "prereq") return `<h2>Before you start</h2>${b.note ? md(b.note) : ""}
+        ${(topic.prerequisites || []).length ? `<ul class="lx-list">${topic.prerequisites.map((x) => typeof x === "string" ? `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>` : `<li><b>${esc(x.title)}</b>${x.why ? ` · ${esc(x.why)}` : ""} <a class="small" href="#/app/learn/search?q=${encodeURIComponent(x.title)}">Learn this</a></li>`).join("")}</ul>` : ""}
+        <p class="muted small">Not sure about these? You can still continue; each idea is explained as you go.</p>`;
+      if (step.type === "explain") {
+        const lv = sess.level || "standard", has = { simpler: !!b.simpler, deeper: !!b.deeper };
+        const body = lv === "simple" && b.simpler ? b.simpler : lv === "deeper" && b.deeper ? `${b.md}\n\n**Going deeper**\n\n${b.deeper}` : b.md;
+        return `<h2>${esc(b.title || "Explanation")}</h2>
+          ${has.simpler || has.deeper ? `<div class="lx-level">${ui.segmented("lxLevel", [["simple", "Simpler"], ["standard", "Standard"], ["deeper", "Deeper"]].filter(([v]) => v === "standard" || (v === "simple" ? has.simpler : has.deeper)), lv)}</div>` : ""}
+          <div class="lx-md">${md(body)}</div>
+          <p class="lx-ask"><a href="${tutorHref(`I'm learning "${topic.title}" (${b.title || "explanation"}). Can you explain this part another way, with a different example?`)}">${icon("sparkles")}Still unclear? Ask the tutor about this step</a></p>`;
+      }
+      if (step.type === "check" || step.type === "practice") {
+        const item = items.get(step.item), st = sess.answers[item.id];
+        const simId = sess.similar?.[item.id], sim = simId && items.get(simId);
+        const wrong = st?.tries?.length && !st.tries[st.tries.length - 1].correct;
+        const candidate = wrong && !sim ? similarFor(topic, sess, item) : null;
+        return `<h2>${step.type === "check" ? "Quick check" : esc(step.label)}</h2>
+          ${step.type === "check" ? `<p class="muted small">A quick question to check the idea before moving on.</p>` : ""}
+          ${itemHTML(item, st, { picked: picked[item.id] })}
+          ${wrong ? `<div class="lx-after">${candidate ? `<button type="button" class="btn btn-primary" data-similar="${esc(item.id)}">${icon("target")}<span>Try a similar question</span></button>` : ""}
+            <a class="btn btn-ghost" href="${tutorHref(`I'm learning "${topic.title}". I answered this question wrong:\n${item.prompt}\nMy answer: ${String(st.tries[st.tries.length - 1].value)}. The correct answer: ${item.type === "mcq" ? item.options[item.answer] : item.type === "truefalse" ? String(item.answer) : item.type === "numeric" ? item.answer : item.accept[0]}.\nPlease explain the idea behind it simply, then give me one more example.`)}">${icon("sparkles")}<span>Ask the tutor</span></a></div>` : ""}
+          ${sim ? `<div class="lx-similar"><h3>${icon("target")}Similar question</h3>${itemHTML(sim, sess.answers[sim.id], { picked: picked[sim.id] })}</div>` : ""}`;
+      }
+      if (step.type === "worked") {
+        const shown = Math.min(sess.revealed?.[step.block] ?? 0, b.steps.length), all = shown >= b.steps.length;
+        return `<h2>${esc(b.title || "Worked example")}</h2>
+          <div class="lx-problem"><b>Problem</b>${md(b.problem)}</div>
+          ${(b.given || []).length || b.find || b.formula ? `<dl class="lx-given">${(b.given || []).length ? `<div><dt>Given</dt><dd>${b.given.map(mdi).join("<br>")}</dd></div>` : ""}${b.find ? `<div><dt>Find</dt><dd>${mdi(b.find)}</dd></div>` : ""}${b.formula ? `<div><dt>Use</dt><dd>${mdi(b.formula)}</dd></div>` : ""}</dl>` : ""}
+          <p class="muted small">Try it yourself first, then reveal one step at a time.</p>
+          <ol class="lx-wsteps">${b.steps.slice(0, shown).map((s) => `<li>${mdi(s)}</li>`).join("")}</ol>
+          ${all ? `<div class="lx-answer"><b>Answer</b>${md(b.answer)}</div>${(b.pitfalls || []).length ? `<div class="lx-pitfall"><b>${icon("info")}Common mistake</b><ul>${b.pitfalls.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul></div>` : ""}`
+            : `<div class="lx-reveal"><button type="button" class="btn btn-soft" data-reveal>${icon("eye")}<span>${shown ? "Next step" : "Show the first step"}</span></button><button type="button" class="btn btn-ghost btn-sm" data-reveal-all>Show full solution</button></div>`}`;
+      }
+      if (step.type === "assess") return assessHTML(b);
+      if (step.type === "revise") return reviseHTML();
+      return "";
+    }
+
+    /* ---------- Mastery check ---------- */
+    function startAssess() {
+      const b = topic.lesson.blocks.find((x) => x.type === "assess");
+      const usedAsSimilar = new Set(Object.values(sess.similar || {}));
+      let pool = topic.items.filter((i) => i.use === "assess");
+      if (pool.filter((i) => !usedAsSimilar.has(i.id)).length >= b.count) pool = pool.filter((i) => !usedAsSimilar.has(i.id));
+      sess.assess = { ids: shuffle(pool).slice(0, b.count).map((i) => i.id), answers: {}, index: 0, startedAt: now(), finishedAt: null };
+      touch(sess); draw();
+    }
+    function assessHTML(b) {
+      const a = sess.assess;
+      const p = topicProgress(topic.id, topic);
+      if (!a) return `<h2>Mastery check</h2>
+        <p>${b.count} questions on everything in this lesson. No hints, and you'll see the answers at the end.</p>
+        <ul class="lx-list"><li>Score 80% or more to show you <b>understand</b> this topic.</li><li>Pass again on a later day to <b>master</b> it.</li></ul>
+        ${p.assessments.length ? `<p class="muted small">Previous attempts: ${p.assessments.slice(-3).map((x) => `${x.score}/${x.total}`).join(", ")}</p>` : ""}
+        <button type="button" class="btn btn-primary btn-lg" data-assess-start>${icon("target")}<span>Start the mastery check</span></button>`;
+      if (!a.finishedAt) {
+        const item = items.get(a.ids[a.index]), val = a.answers[item.id];
+        const all = a.ids.every((id) => a.answers[id] !== undefined && a.answers[id] !== "");
+        return `<h2>Mastery check <span class="lx-qn">${a.index + 1} / ${a.ids.length}</span></h2>
+          <div class="lx-dots">${a.ids.map((id, i) => `<button type="button" class="lx-dot ${i === a.index ? "is-on" : ""} ${a.answers[id] !== undefined ? "is-done" : ""}" data-goto="${i}" aria-label="Question ${i + 1}${a.answers[id] !== undefined ? ", answered" : ""}"></button>`).join("")}</div>
+          ${itemHTML(item, null, { mode: "assess", picked: val })}
+          <div class="lx-assess-nav"><button type="button" class="btn btn-ghost" data-aprev ${a.index === 0 ? "disabled" : ""}>${icon("arrow-left")}<span>Previous</span></button>
+          ${a.index < a.ids.length - 1 ? `<button type="button" class="btn btn-primary" data-anext>Next${icon("arrow-right")}</button>` : `<button type="button" class="btn btn-primary" data-asubmit ${all ? "" : 'aria-disabled="true"'}>${icon("check")}<span>Submit answers</span></button>`}</div>`;
+      }
+      const res = a.results, pct = Math.round((a.score / a.total) * 100), passed = a.score / a.total >= PASS;
+      const weakIds = [...new Set(res.filter((r) => !r.correct).flatMap((r) => items.get(r.id)?.concepts || []))];
+      return `<div class="lx-result ${passed ? "is-pass" : "is-fail"}">${ui.ring(pct, { size: 96, stroke: 9, label: `${pct}%`, aria: `Score ${pct}%` })}
+          <div><h2>${passed ? "You've shown you understand this." : "Not there yet, and that's useful to know."}</h2><p>${a.score} of ${a.total} correct. ${passed ? "Come back on another day and pass again to master it." : "Review the parts below, then try a fresh set of questions."}</p></div></div>
+        ${weakIds.length ? `<div class="lx-weakbox"><b>Focus on:</b> ${weakIds.map((c) => esc(topic.concepts.find((x) => x.id === c)?.title || c)).join(", ")}</div>` : ""}
+        <ol class="lx-review">${res.map((r) => { const it = items.get(r.id); return `<li class="${r.correct ? "is-ok" : "is-bad"}"><div class="lx-prompt">${md(it.prompt)}</div><p>${icon(r.correct ? "check-circle" : "x")}Your answer: ${r.value === undefined || r.value === "" ? "<i>Not answered</i>" : answerText(it, r.value)}</p>${r.correct ? "" : `<p class="lx-right">Correct: ${correctText(it)}</p>`}<details ${r.correct ? "" : "open"}><summary>Explanation</summary>${md(it.explanation)}</details></li>`; }).join("")}</ol>
+        <div class="lx-after"><button type="button" class="btn btn-soft" data-assess-start>${icon("refresh")}<span>Try a new set</span></button>${passed ? "" : `<button type="button" class="btn btn-ghost" data-goto-learn>${icon("book")}<span>Review the lesson</span></button>`}</div>`;
+    }
+    function submitAssess(anchor) {
+      const a = sess.assess;
+      const results = a.ids.map((id) => { const it = items.get(id), value = a.answers[id]; return { id, value, correct: grade(it, value) === true }; });
+      const score = results.filter((r) => r.correct).length, total = results.length, passed = score / total >= PASS;
+      const repeatToday = (id) => R.state.activity.some((x) => x.t === "learn" && x.item === id && R.dayKey(x.at) === R.dayKey());
+      const passedToday = R.state.activity.some((x) => x.t === "lesson" && x.kind === "assess" && x.topic === topic.id && x.passed && R.dayKey(x.at) === R.dayKey());
+      const entries = results.map((r) => ({ t: "learn", kind: "assess", topic: topic.id, item: r.id, concepts: items.get(r.id).concepts, correct: r.correct, assisted: false, repeat: repeatToday(r.id), xp: 0, libSubject: topic.subject, ai: !!topic.ai }));
+      entries.push({ t: "lesson", kind: "assess", topic: topic.id, score, total, passed, xp: passed && !passedToday ? 25 : 0, libSubject: topic.subject, ai: !!topic.ai });
+      Object.assign(a, { results, score, total, finishedAt: now() });
+      sess.history = [...(sess.history || []), { at: a.finishedAt, score, total }].slice(-10);
+      sess.updatedAt = now();
+      R.record(entries, anchor);
+      if (passed) { R.toast(`Mastery check passed: ${score}/${total}`, { icon: "award" }); R.burst?.(anchor, { count: 16, spread: 70 }); }
+      draw();
+    }
+
+    /* ---------- Revise ---------- */
+    function reviseHTML() {
+      if (!sess.completedAt) {
+        sess.completedAt = now();
+        const before = R.state.activity.some((a) => a.t === "lesson" && a.kind === "complete" && a.topic === topic.id);
+        R.record({ t: "lesson", kind: "complete", topic: topic.id, libSubject: topic.subject, ai: !!topic.ai, xp: before ? 0 : 20 });
+      }
+      const p = topicProgress(topic.id, topic), nc = (topic.flashcards || []).length, nv = (topic.vault || []).length, sc = cardsSaved(topic), sv = vaultSaved(topic);
+      const chapters = topic.ai ? [] : R.library.chapterLinks(topic.id);
+      const next = (() => { if (topic.ai) return null; const s = R.library.subject(topic.subject); const m = s?.modules.find((x) => x.id === topic.module); const i = m ? m.topics.indexOf(topic.id) : -1; return m && i >= 0 ? m.topics[i + 1] : null; })();
+      return `<h2>Revise and save</h2>
+        <div class="lx-progress-card">${statePill(p)}<p>${STATE[p.state].next}</p>${p.state === "completed" || p.state === "viewed" ? `<button type="button" class="btn btn-primary btn-sm" data-goto-assess>${icon("target")}<span>Take the mastery check</span></button>` : ""}</div>
+        <h3>Key ideas</h3>
+        <ul class="lx-concepts">${topic.concepts.filter((c) => c.definition).map((c) => `<li><div><b>${esc(c.title)}</b><small>${mdi(c.definition)}</small></div></li>`).join("") || topic.lesson.blocks.filter((b) => b.type === "intro").map((b) => `<li><div>${mdi(b.what)}</div></li>`).join("")}</ul>
+        ${nc ? `<section class="lx-save"><div><h3>${icon("cards")}Flashcards (${nc})</h3><p>Add them to your review deck. Recalro schedules each card with spaced repetition so you see it just before you'd forget it.</p>
+          <ul class="lx-cardlist">${topic.flashcards.map((c) => `<li><b>${mdi(c.front)}</b><span>${mdi(c.back)}</span></li>`).join("")}</ul></div>
+          ${sc >= nc ? `<a class="btn btn-soft" href="#/app/review">${icon("check")}<span>In your deck · Review now</span></a>` : `<button type="button" class="btn btn-primary" data-save-cards>${icon("plus")}<span>Add ${nc - sc} flashcard${nc - sc === 1 ? "" : "s"} to my reviews</span></button>`}</section>` : ""}
+        ${nv ? `<section class="lx-save"><div><h3>${icon("archive")}Formulas and definitions (${nv})</h3><ul class="lx-cardlist">${topic.vault.map((v) => `<li><b>${esc(v.name)}</b><span>${v.formula ? R.texText(`$${v.formula}$`) + " · " : ""}${mdi(v.explanation)}</span></li>`).join("")}</ul></div>
+          ${sv >= nv ? `<a class="btn btn-soft" href="#/app/vault">${icon("check")}<span>Saved · Open vault</span></a>` : `<button type="button" class="btn btn-soft" data-save-vault>${icon("bookmark")}<span>Save to Knowledge Vault</span></button>`}</section>` : ""}
+        ${chapters.length ? `<section><h3>Read more</h3><div class="lx-reading">${chapters.map(readingLink).join("")}</div></section>` : ""}
+        <div class="lx-after"><a class="btn btn-ghost" href="${tutorHref(`I've just studied "${topic.title}". Quiz me with three short questions, one at a time, and tell me what to revise.`)}">${icon("sparkles")}<span>Get quizzed by the tutor</span></a>${next ? `<a class="btn btn-soft" href="#/app/learn/topic/${next}">${icon("arrow-right")}<span>Next: ${esc(topicTitle(next))}</span></a>` : ""}</div>`;
+    }
+
+    /* ---------- Events ---------- */
+    const go = (i) => { sess.step = Math.max(0, Math.min(steps.length - 1, i)); touch(sess); draw(); };
+    view.addEventListener("click", (e) => {
+      const t = e.target;
+      if (t.closest("[data-next]")) return go(sess.step + 1);
+      if (t.closest("[data-prev]")) return go(sess.step - 1);
+      const stage = t.closest("[data-stage]"); if (stage) return go(steps.findIndex((s) => stageOf(s.type) === stage.dataset.stage));
+      const lvl = t.closest("[data-seg='lxLevel']"); if (lvl) { sess.level = lvl.dataset.value; touch(sess); return draw(false); }
+      if (t.closest("[data-reveal]")) { const b = steps[sess.step].block; sess.revealed = { ...(sess.revealed || {}), [b]: (sess.revealed?.[b] || 0) + 1 }; touch(sess); return draw(false); }
+      if (t.closest("[data-reveal-all]")) { const b = steps[sess.step].block; sess.revealed = { ...(sess.revealed || {}), [b]: 99 }; touch(sess); return draw(false); }
+      const opt = t.closest(".lx-opt");
+      if (opt && !opt.disabled) {
+        const box = opt.closest("[data-item]"), itemId = box.dataset.item, item = items.get(itemId);
+        const value = item.type === "mcq" ? Number(opt.dataset.opt) : opt.dataset.opt === "true";
+        if (sess.assess && !sess.assess.finishedAt && steps[sess.step].type === "assess") { sess.assess.answers[itemId] = value; touch(sess); return draw(false); }
+        picked[itemId] = value;
+        R.$$(".lx-opt", box).forEach((b) => { const on = b === opt; b.classList.toggle("is-picked", on); b.setAttribute("aria-checked", String(on)); });
+        R.$("[data-err]", box).hidden = true;
+        return;
+      }
+      const hint = t.closest("[data-hint]");
+      if (hint) { const id = hint.closest("[data-item]").dataset.item; const st = (sess.answers[id] = sess.answers[id] || { tries: [], hint: false }); st.hint = true; touch(sess); return draw(false); }
+      const check = t.closest("[data-check]");
+      if (check) {
+        const box = check.closest("[data-item]"), item = items.get(box.dataset.item), value = readValue(box, item);
+        const err = R.$("[data-err]", box);
+        if (value === null) { err.hidden = false; err.textContent = item.type === "mcq" || item.type === "truefalse" ? "Choose an answer first." : "Type an answer first."; return; }
+        if (item.type === "numeric" && parseNum(value) === null) { err.hidden = false; err.textContent = "Enter a number, for example 12.5"; return; }
+        delete picked[item.id];
+        recordAnswer(topic, sess, item, value, steps[sess.step].type === "check" ? "check" : "practice", check);
+        R.save();
+        draw(false);
+        R.$(`[data-item="${CSS.escape(item.id)}"] .lx-fb`, view)?.scrollIntoView({ block: "nearest", behavior: R.reducedMotion?.() ? "auto" : "smooth" });
+        return;
+      }
+      const simBtn = t.closest("[data-similar]");
+      if (simBtn) { const item = items.get(simBtn.dataset.similar), sim = similarFor(topic, sess, item); if (sim) { sess.similar = { ...(sess.similar || {}), [item.id]: sim.id }; touch(sess); draw(false); R.$(".lx-similar", view)?.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
+      if (t.closest("[data-assess-start]")) return startAssess();
+      const dot = t.closest("[data-goto]"); if (dot && sess.assess) { sess.assess.index = +dot.dataset.goto; touch(sess); return draw(false); }
+      if (t.closest("[data-anext]")) { const a = sess.assess, box = R.$("[data-item]", view), item = items.get(box.dataset.item); const v = readValue(box, item); if (v !== null) a.answers[item.id] = v; a.index = Math.min(a.ids.length - 1, a.index + 1); touch(sess); return draw(false); }
+      if (t.closest("[data-aprev]")) { const a = sess.assess, box = R.$("[data-item]", view), item = items.get(box.dataset.item); const v = readValue(box, item); if (v !== null) a.answers[item.id] = v; a.index = Math.max(0, a.index - 1); touch(sess); return draw(false); }
+      const sub = t.closest("[data-asubmit]");
+      if (sub) {
+        const a = sess.assess, box = R.$("[data-item]", view), item = items.get(box.dataset.item); const v = readValue(box, item); if (v !== null) a.answers[item.id] = v;
+        const blank = a.ids.filter((id) => a.answers[id] === undefined || a.answers[id] === "").length;
+        if (blank) R.confirm({ title: `${R.plural(blank, "question")} unanswered`, body: "Unanswered questions count as incorrect. Submit anyway?", confirmLabel: "Submit" }).then((ok) => { if (ok) submitAssess(sub); else { a.index = a.ids.findIndex((id) => a.answers[id] === undefined || a.answers[id] === ""); touch(sess); draw(false); } });
+        else submitAssess(sub);
+        return;
+      }
+      if (t.closest("[data-goto-learn]")) return go(steps.findIndex((s) => s.type === "explain"));
+      if (t.closest("[data-goto-assess]")) return go(steps.findIndex((s) => s.type === "assess"));
+      if (t.closest("[data-save-cards]")) { saveCards(topic, t.closest("[data-save-cards]")); return draw(false); }
+      if (t.closest("[data-save-vault]")) { saveVault(topic, t.closest("[data-save-vault]")); return draw(false); }
+    });
+    // Free-text answers in the mastery check are kept as you type.
+    view.addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-free]");
+      if (!inp || !sess.assess || sess.assess.finishedAt || steps[sess.step].type !== "assess") return;
+      sess.assess.answers[inp.closest("[data-item]").dataset.item] = inp.value.trim();
+      clearTimeout(view._t); view._t = setTimeout(() => touch(sess), 400);
+    });
+    view.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.closest("[data-free]")) { e.preventDefault(); const box = e.target.closest("[data-item]"); (R.$("[data-check]", box) || R.$("[data-anext]", view) || R.$("[data-asubmit]", view))?.click(); }
+    });
+    draw();
+  }
+
+  /* ======================= Dashboard + cross-feature hooks ======================= */
+  function dashboardHTML() {
+    return `<section class="card dash-section lx-dash" id="lxDash" aria-labelledby="lxDashTitle">
+      <div class="card-head"><div class="card-title"><h2 id="lxDashTitle">Learn something new</h2><p>Search any topic, or pick up where you left off.</p></div>${ui.link("Library", "learn", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
+      ${searchBox("", { id: "dashLearnQ" })}
+      <div id="lxDashBody">${libraryLoading()}</div></section>`;
+  }
+  function attachDashboard(view) {
+    wireSearch(view);
+    const fill = () => {
+      const box = R.$("#lxDashBody", view); if (!box) return;
+      const cont = continueList().slice(0, 2), weak = weakConcepts().slice(0, 2), subjects = R.library.ready() ? R.library.subjectsWithLessons().slice(0, 6) : [];
+      const courses = R.library.ready() ? (R.library.index().courses || []).filter((c) => c.units.some((u) => u.topics.length)).slice(0, 2) : [];
+      const popular = R.library.ready() ? Object.values(R.library.index().topics).slice(0, 4) : [];
+      box.innerHTML = `
+        ${cont.length ? `<h3 class="lx-dash-h">Continue learning</h3><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div>` : ""}
+        ${weak.length ? `<h3 class="lx-dash-h">Revisit</h3><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul>` : ""}
+        ${subjects.length ? `<h3 class="lx-dash-h">Subjects</h3><div class="lx-chips">${subjects.map((s) => `<a class="lx-chip" href="#/app/learn/subject/${s.id}">${icon(s.icon || "book")}${esc(s.title)}</a>`).join("")}</div>` : ""}
+        ${!cont.length && popular.length ? `<h3 class="lx-dash-h">Start with</h3><div class="lx-chips">${popular.map((t) => `<a class="lx-chip" href="#/app/learn/topic/${t.id}">${esc(t.title)}</a>`).join("")}</div>` : ""}
+        ${courses.length ? `<h3 class="lx-dash-h">Courses</h3><div class="lx-courses">${courses.map(courseCard).join("")}</div>` : ""}
+        ${!subjects.length && !cont.length ? `<p class="muted small">Reviewed lessons appear here as they're published. Search any topic to get an AI lesson (clearly labelled), or <a href="#/app/pastq">practise past questions</a>.</p>` : ""}`;
+    };
+    R.library.load().then(fill).catch(() => { const box = R.$("#lxDashBody", view); if (box) box.innerHTML = `<p class="muted small">The library couldn't load. Search still offers AI lessons.</p>`; });
+  }
+  function recommendations() {
+    const recs = [];
+    const c = continueList()[0];
+    if (c) recs.push({ icon: "book", tone: "teal", title: `Continue ${topicTitle(c.s.key)}`, body: STATE[c.p.state].next, action: { label: "Continue", route: lessonRoute(c.s.key) }, reason: "From your lesson progress" });
+    const w = weakConcepts()[0];
+    if (w) recs.push({ icon: "target", tone: "orange", title: `Revisit ${w.title}`, body: `You missed ${w.errors} of your last ${w.attempts} questions on this in ${w.topicTitle}.`, action: { label: "Review lesson", route: lessonRoute(w.topic) }, reason: "From your lesson answers" });
+    return recs;
+  }
+  /* For Past Questions: the library lesson that teaches a question's concept, if any. */
+  function pastqLink(course, concept) {
+    const hit = R.library.ready() ? R.library.forPastq(course, concept) : null;
+    return hit ? `<a class="btn btn-soft" href="#/app/learn/topic/${hit.topic}">${icon("book")}<span>Learn this concept</span></a>` : "";
+  }
+  R.learn = { dashboardHTML, attachDashboard, recommendations, pastqLink, weakConcepts, topicProgress, continueList, _test: { grade, parseNum, normText, fromAI, buildSteps, conceptStats } };
+})();

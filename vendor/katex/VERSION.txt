@@ -1,0 +1,5 @@
+KaTeX 0.19.3 (MIT licence, see LICENSE)
+Source: https://registry.npmjs.org/katex/-/katex-0.19.3.tgz
+sha1 bbcc40471c60862f8c5c80003cb69a8866a8dca4 (verified 2026-12-27)
+Included: dist/katex.min.js, dist/katex.min.css, dist/fonts/*.woff2, dist/contrib/mhchem.min.js
+Loaded on demand by app/math.js only when a page contains maths.

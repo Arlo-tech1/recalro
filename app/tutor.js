@@ -111,11 +111,15 @@
     s = s.replace(new RegExp(`_${group}`, "g"), "<sub>$1</sub>").replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>");
     return s.replace(/[{}]/g, "");
   }
+  // KaTeX (app/math.js) upgrades these spans lazily; mathHTML stays as the instant fallback.
+  const texAttr = (v) => String(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const texSpan = (tex, display, fallback) => `<span class="tex${display ? " tex-display" : ""}" data-tex="${texAttr(tex.trim())}"${display ? ' data-display="1"' : ""}>${fallback}</span>`;
   function inline(t) {
     const slots = [];
     const keep = (html) => `\u0000${slots.push(html) - 1}\u0000`;
     t = t.replace(/`([^`]+)`/g, (_, c) => keep(`<code>${esc(c)}</code>`));
-    t = t.replace(/\$([^$\n]+)\$/g, (_, m) => keep(`<span class="m-inline">${mathHTML(m)}</span>`));
+    t = t.replace(/\\\(([\s\S]+?)\\\)/g, (_, m) => keep(texSpan(m, false, `<span class="m-inline">${mathHTML(m)}</span>`)));
+    t = t.replace(/(^|[^\\$])\$(?!\s)([^$\n]*?[^\s$\\])\$(?!\d)/g, (_, pre, m) => pre + keep(texSpan(m, false, `<span class="m-inline">${mathHTML(m)}</span>`)));
     t = esc(t);
     t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>").replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s.,;:!?)])/g, "$1<em>$2</em>");
     t = t.replace(/\[([^\]]+)\]\((#\/app\/[^)\s]+|https?:\/\/[^)\s]+)\)/g, (_, label, href) => `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`);
@@ -141,7 +145,7 @@
         if (!/\$\$\s*$/.test(line.trim().slice(2))) { i++; while (i < lines.length && !lines[i].includes("$$")) buf.push(lines[i++]); buf.push((lines[i] || "").replace("$$", "")); }
         else buf[0] = buf[0].replace(/\$\$\s*$/, "");
         i++;
-        out.push(`<div class="md-math" role="math">${mathHTML(buf.join(" ").trim())}</div>`);
+        out.push(`<div class="md-math" role="math">${texSpan(buf.join(" ").trim(), true, mathHTML(buf.join(" ").trim()))}</div>`);
         continue;
       }
       if ((m = line.match(/^(#{1,4})\s+(.*)/))) { const lvl = Math.max(2, Math.min(4, m[1].length)); out.push(`<h${lvl}>${inline(m[2])}</h${lvl}>`); i++; continue; }
@@ -491,6 +495,7 @@
     root.append(voiceScreen);
 
     async function transcribeAudio(blob) {
+      if (!blob?.size || blob.size > 3 * 1024 * 1024) throw new Error("Voice recordings must be under 3 MB. Try a shorter recording.");
       const b64 = await blobToBase64(blob);
       const response = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify({ audio: b64, mimeType: blob.type || "audio/webm" }) });
       const data = await response.json(); if (!response.ok) throw new Error(data.error || "Voice transcription failed.");
@@ -800,7 +805,7 @@
       };
       const allowed = f.type.startsWith("image/") || f.type === "application/pdf" || /\.(txt|md|docx)$/i.test(f.name);
       if (!allowed) { R.toast("Choose an image, PDF, DOCX, TXT or Markdown file.", { icon: "info" }); return; }
-      if (f.size > 12 * 1024 * 1024) { R.toast("Please keep attachments under 12 MB.", { icon: "info" }); return; }
+      if (f.size > 3 * 1024 * 1024) { R.toast("Please keep attachments under 3 MB.", { icon: "info" }); return; }
       const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f);
       file.value = "";
     });

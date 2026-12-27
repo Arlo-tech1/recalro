@@ -104,8 +104,8 @@
       const c = R.card(queue[index]), mod = R.module(c.module);
       card.getAnimations?.().forEach((a) => a.cancel());
       flipped = false; card.classList.remove("is-flipped"); busy = false;
-      card.querySelector(".rv-front").innerHTML = `<span class="rv-tag">${ui.subjectDot(c.subject)}${esc(mod?.name || R.subject(c.subject)?.name || "")}</span><span class="rv-kind">Question</span><b>${esc(c.front)}</b><em>${icon("refresh")}Tap to flip</em>`;
-      card.querySelector(".rv-back").innerHTML = `<span class="rv-kind">Answer</span><b>${esc(c.back)}</b><em>How well did you remember it?</em>`;
+      card.querySelector(".rv-front").innerHTML = `<span class="rv-tag">${ui.subjectDot(c.subject)}${esc(mod?.name || R.subject(c.subject)?.name || "")}</span><span class="rv-kind">Question</span><b>${R.texText(c.front)}</b><em>${icon("refresh")}Tap to flip</em>`;
+      card.querySelector(".rv-back").innerHTML = `<span class="rv-kind">Answer</span><b>${R.texText(c.back)}</b><em>How well did you remember it?</em>`;
       card.setAttribute("aria-label", `Question: ${c.front}. Activate to show the answer.`);
       controls.innerHTML = revealBtn();
       setProgress();

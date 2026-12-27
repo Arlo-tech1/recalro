@@ -1,0 +1,323 @@
+{
+  "schema": "recalro.sources/1",
+  "notes": "Licence facts recorded from the publisher's or author's own page on the date shown. 'link-only' sources are shown as external further reading and are never copied, adapted or sent to AI systems. Recheck before changing 'use'.",
+  "sources": [
+    {
+      "id": "openstax.university-physics-1",
+      "title": "University Physics Volume 1",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "1st edition (web)",
+      "subject": "physics",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/university-physics-volume-1/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "University Physics Volume 1 by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; preface states the book may not be used to train or be ingested into LLM/generative-AI offerings without prior written permission.",
+      "chapters": [
+        {
+          "topic": "physics.newtons-second-law",
+          "title": "5.3 Newton's Second Law",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+        },
+        {
+          "topic": "engineering.stress-strain",
+          "title": "12.3 Stress, Strain, and Elastic Modulus",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.calculus-1",
+      "title": "Calculus Volume 1",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "1st edition (web)",
+      "subject": "mathematics",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/calculus-volume-1/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "Calculus Volume 1 by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "mathematics.differentiation-intro",
+          "title": "3.1 Defining the Derivative",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.college-algebra-2e",
+      "title": "College Algebra 2e",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "2nd edition",
+      "subject": "mathematics",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/college-algebra-2e/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "College Algebra 2e by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "mathematics.quadratic-equations",
+          "title": "2.5 Quadratic Equations",
+          "url": "https://openstax.org/books/college-algebra-2e/pages/2-5-quadratic-equations"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.chemistry-2e",
+      "title": "Chemistry 2e",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "2nd edition",
+      "subject": "chemistry",
+      "url": "https://openstax.org/books/chemistry-2e/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/chemistry-2e/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "Chemistry 2e by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "chemistry.mole-concept",
+          "title": "3.1 Formula Mass and the Mole Concept",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.biology-2e",
+      "title": "Biology 2e",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "2nd edition",
+      "subject": "biology",
+      "url": "https://openstax.org/books/biology-2e/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/biology-2e/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "Biology 2e by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "biology.mitosis-meiosis",
+          "title": "10.2 The Cell Cycle",
+          "url": "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+        },
+        {
+          "topic": "biology.mitosis-meiosis",
+          "title": "11.1 The Process of Meiosis",
+          "url": "https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.intro-statistics-2e",
+      "title": "Introductory Statistics 2e",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "2nd edition",
+      "subject": "statistics",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/introductory-statistics-2e/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "Introductory Statistics 2e by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "statistics.central-tendency",
+          "title": "2.5 Measures of the Center of the Data",
+          "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openstax.economics-3e",
+      "title": "Principles of Economics 3e",
+      "authors": [
+        "OpenStax"
+      ],
+      "publisher": "OpenStax (Rice University)",
+      "edition": "3rd edition",
+      "subject": "economics",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/preface",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licenseEvidenceUrl": "https://openstax.org/books/principles-economics-3e/pages/preface",
+      "licenseCheckedOn": "2026-12-26",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": false,
+        "display": false,
+        "adapt": false,
+        "commercial": false,
+        "download": false,
+        "aiProcessing": false
+      },
+      "use": "link-only",
+      "attribution": "Principles of Economics 3e by OpenStax, CC BY-NC-SA 4.0. Read free at openstax.org.",
+      "restrictions": "Non-commercial; AI-processing restriction in preface.",
+      "chapters": [
+        {
+          "topic": "economics.law-of-demand",
+          "title": "3.1 Demand, Supply, and Equilibrium in Markets for Goods and Services",
+          "url": "https://openstax.org/books/principles-economics-3e/pages/3-1-demand-supply-and-equilibrium-in-markets-for-goods-and-services"
+        }
+      ],
+      "authorsNote": "Individual contributing authors are listed on the publisher page; not recorded here because they were not verified at import time."
+    },
+    {
+      "id": "openlogic.forallx-calgary",
+      "title": "forall x: Calgary. An Introduction to Formal Logic",
+      "authors": [
+        "Richard Zach",
+        "Aaron Thomas-Bolduc"
+      ],
+      "publisher": "Open Logic Project",
+      "edition": "Current online version (print: Fall 2025 edition)",
+      "subject": "logic",
+      "url": "https://forallx.openlogicproject.org/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "licenseEvidenceUrl": "https://forallx.openlogicproject.org/",
+      "licenseCheckedOn": "2026-12-27",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": true,
+        "display": true,
+        "adapt": true,
+        "commercial": true,
+        "download": true,
+        "aiProcessing": true
+      },
+      "use": "link-only",
+      "attribution": "forall x: Calgary by Richard Zach and Aaron Thomas-Bolduc, based on work by P. D. Magnus and Tim Button (Open Logic Project), CC BY 4.0.",
+      "restrictions": "None beyond CC BY 4.0 attribution found on the licence page. Pin the exact edition (and recheck third-party figures) before importing into the reader.",
+      "readyToImport": true,
+      "chapters": [],
+      "authorsNote": "Remix of forall x by P. D. Magnus and forall x: Cambridge by Tim Button (both CC BY 4.0), per the project page."
+    },
+    {
+      "id": "openintro.statistics",
+      "title": "OpenIntro Statistics",
+      "authors": [
+        "David Diez",
+        "Mine Çetinkaya-Rundel",
+        "Christopher Barr"
+      ],
+      "publisher": "OpenIntro",
+      "edition": "4th edition",
+      "subject": "statistics",
+      "url": "https://www.openintro.org/book/os/",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "licenseEvidenceUrl": "https://openintro.org/license",
+      "licenseCheckedOn": "2026-12-27",
+      "verification": "verified-publisher",
+      "permissions": {
+        "host": true,
+        "display": true,
+        "adapt": true,
+        "commercial": true,
+        "download": true,
+        "aiProcessing": true
+      },
+      "use": "link-only",
+      "attribution": "OpenIntro Statistics by David Diez, Mine Çetinkaya-Rundel and Christopher Barr, CC BY-SA 3.0.",
+      "restrictions": "ShareAlike: adaptations must be released CC BY-SA. Derivatives may not be printed under the OpenIntro title. Files without a stated licence are not openly licensed.",
+      "readyToImport": true,
+      "chapters": []
+    }
+  ]
+}

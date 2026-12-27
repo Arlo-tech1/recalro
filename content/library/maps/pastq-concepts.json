@@ -1,0 +1,11 @@
+{
+  "schema": "recalro.pastq-concept-map/1",
+  "note": "Keys are <pastq course id>:<question concept>. Each maps a past-question concept to the library topic (and optionally concept) that teaches it.",
+  "concepts": {
+    "eksu-gst118:scientific-method": { "topic": "general-studies.scientific-method", "concept": "gst.sm.stages" },
+    "eksu-gst118:science-vs-technology": { "topic": "general-studies.scientific-method", "concept": "gst.sm.science-vs-technology" },
+    "eksu-gst118:origin-of-life": { "topic": "general-studies.origin-of-life" },
+    "eksu-gst118:solar-system": { "topic": "general-studies.solar-system" },
+    "eksu-gst118:cosmology": { "topic": "general-studies.solar-system", "concept": "gst.ss.cosmology" }
+  }
+}

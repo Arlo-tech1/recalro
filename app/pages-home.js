@@ -107,7 +107,7 @@
       ${ui.card(`<div class="progress-tabs">${ui.segmented("dashchart", [["activity", "Activity"], ["accuracy", "Accuracy"], ["mastery", "Mastery"]], "activity")}</div><div id="dashChart"></div>`, { title: "Learning progress", icon: "chart", cls: "span-8", action: ui.link("Full analytics", "analytics", { tone: "ghost", size: "sm", iconRight: "arrow-right" }) })}
 
       ${ui.card(`<div class="due-hero"><div><strong>${due.length}</strong><span>due now</span></div><div><strong>${fresh.length}</strong><span>new</span></div><div><strong>${R.cards().filter((c) => { const s = R.state.cards[c.id]; return s && s.due && new Date(s.due) > new Date() && new Date(s.due) < R.addDays(new Date(), 7); }).length}</strong><span>next 7 days</span></div></div>
-        ${(() => { const atRisk = R.cards().filter((c) => !R.isNew(c.id)).map((c) => ({ c, r: R.retention(c.id) })).sort((a, b) => a.r - b.r).slice(0, 3); return atRisk.length ? `<ul class="mini-list">${atRisk.map(({ c, r }) => `<li>${ui.subjectDot(c.subject)}<span>${esc(c.front)}</span><b data-tip="Estimated recall probability now">${R.pct(r * 100)}</b></li>`).join("")}</ul>` : `<p class="muted small">Review cards to build your schedule. Recalro will show what's fading here.</p>`; })()}
+        ${(() => { const atRisk = R.cards().filter((c) => !R.isNew(c.id)).map((c) => ({ c, r: R.retention(c.id) })).sort((a, b) => a.r - b.r).slice(0, 3); return atRisk.length ? `<ul class="mini-list">${atRisk.map(({ c, r }) => `<li>${ui.subjectDot(c.subject)}<span>${R.texText(c.front)}</span><b data-tip="Estimated recall probability now">${R.pct(r * 100)}</b></li>`).join("")}</ul>` : `<p class="muted small">Review cards to build your schedule. Recalro will show what's fading here.</p>`; })()}
         ${ui.link(due.length ? "Start review" : "Learn new cards", due.length ? "review" : "flashcards", { size: "block", icon: "play" })}`,
         { title: "Upcoming reviews", icon: "refresh", cls: "span-4" })}
 
@@ -189,6 +189,7 @@
   /* ======================= WEAKNESS DETECTOR ======================= */
   R.page("weakness", { title: "Weakness Detector", render(view) {
     const weak = R.weakTopics(), strong = R.strongTopics().slice(0, 4);
+    const lessonWeak = () => R.learn?.weakConcepts?.() || [];
     const mistakes = R.state.activity.filter((a) => a.t === "answer" && !a.correct && a.qid).slice(-8).reverse().map((a) => ({ a, q: R.content.questions.find((x) => x.id === a.qid) })).filter((m) => m.q);
     const lapsed = R.cards().filter((c) => (R.state.cards[c.id]?.lapses || 0) > 0).sort((a, b) => R.state.cards[b.id].lapses - R.state.cards[a.id].lapses).slice(0, 6);
     view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Weakness detector", desc: "Turns repeated mistakes into clear revision priorities. Topics appear here only after you've attempted them at least twice." })}
@@ -199,12 +200,25 @@
             ${ui.progress(w.rate * 100, { tone: "orange", label: "Error rate" })}<small class="muted">${R.pct(w.rate * 100)} error rate</small></div>
           <div class="weak-actions">${ui.link("Revise cards", `flashcards?module=${w.id}`, { size: "sm", icon: "cards" })}${ui.link("Practice", `practice?subject=${w.module.subject.id}`, { tone: "soft", size: "sm", icon: "zap" })}${ui.link("Ask tutor", `tutor?topic=${encodeURIComponent(w.module.name)}`, { tone: "ghost", size: "sm", icon: "sparkles" })}</div>
         </article>`).join("")}</div>`
-        : ui.card(ui.empty({ icon: "target", title: R.state.activity.length ? "No weak spots detected yet" : "Not enough activity yet", body: R.state.activity.length ? "Nothing has crossed the threshold (a 30%+ miss rate over 2+ attempts). Keep practising and this will update." : "Review flashcards and answer practice questions. Recalro will flag topics you keep missing.", action: ui.link("Take a quick practice", "practice", { icon: "zap" }) }))}
+        : lessonWeak().length ? "" : ui.card(ui.empty({ icon: "target", title: R.state.activity.length ? "No weak spots detected yet" : "Not enough activity yet", body: R.state.activity.length ? "Nothing has crossed the threshold (a 30%+ miss rate over 2+ attempts). Keep practising and this will update." : "Review flashcards and answer practice questions. Recalro will flag topics you keep missing.", action: ui.link("Take a quick practice", "practice", { icon: "zap" }) }))}
+      <div id="lessonWeak"></div>
       <div class="grid-12">
         ${ui.card(mistakes.length ? `<ul class="mistakes">${mistakes.map(({ a, q }) => `<li><p class="mq">${esc(q.prompt)}</p><p class="ma">${icon("x", "bad")}<span>You answered: ${esc(q.answers[a.chosen] ?? "—")}</span></p><p class="ma good">${icon("check")}<span>Correct: ${esc(q.answers[q.correct])}</span></p><small>${esc(q.explanation)}</small></li>`).join("")}</ul>` : ui.empty({ icon: "check-circle", title: "No incorrect answers logged", body: "Wrong answers from practice and exams will be listed here with explanations." }), { title: "Recent mistakes", icon: "x", cls: "span-6" })}
-        ${ui.card(`${lapsed.length ? `<ul class="mini-list">${lapsed.map((c) => `<li>${ui.subjectDot(c.subject)}<span>${esc(c.front)}</span><b>${R.state.cards[c.id].lapses}× forgotten</b></li>`).join("")}</ul>` : `<p class="muted small">Cards you rate “Again” are tracked here.</p>`}
+        ${ui.card(`${lapsed.length ? `<ul class="mini-list">${lapsed.map((c) => `<li>${ui.subjectDot(c.subject)}<span>${R.texText(c.front)}</span><b>${R.state.cards[c.id].lapses}× forgotten</b></li>`).join("")}</ul>` : `<p class="muted small">Cards you rate “Again” are tracked here.</p>`}
           <h3 class="sub-h">Strengths</h3>${strong.length ? R.chart.hbars(strong.map((s) => ({ label: s.module.name, value: s.mastery, color: sc(s.module.subject.id), sub: s.module.subject.name }))) : `<p class="muted small">Modules above 60% mastery will show here.</p>`}`, { title: "Frequently forgotten cards", icon: "brain", cls: "span-6" })}
       </div>`;
+    // Lesson concepts you keep missing (titles come from the library index, loaded on demand).
+    const drawLessonWeak = () => {
+      const box = R.$("#lessonWeak", view), list = lessonWeak();
+      if (!box || !list.length) return;
+      box.innerHTML = `<h2 class="sub-h">From your lessons</h2><div class="weak-list">${list.slice(0, 6).map((w) => `<article class="weak-item">
+          <div class="weak-rank">${icon("book")}</div>
+          <div class="weak-body"><div class="weak-top"><h3>${esc(w.title)}</h3>${ui.pill(w.errors / w.attempts >= 0.6 ? "High focus" : "Review", "orange")}</div>
+            <p>${esc(w.topicTitle)} · missed ${w.errors} of your last ${w.attempts}</p>${ui.progress((w.errors / w.attempts) * 100, { tone: "orange", label: "Error rate" })}</div>
+          <div class="weak-actions"><a class="btn btn-primary btn-sm" href="#/app/${w.topic.startsWith("ai-") ? "learn/ai" : "learn/lesson"}/${w.topic}">${icon("book")}<span>Review lesson</span></a>${ui.link("Ask tutor", `tutor?topic=${encodeURIComponent(w.title)}`, { tone: "ghost", size: "sm", icon: "sparkles" })}</div>
+        </article>`).join("")}</div>`;
+    };
+    R.library?.load().then(drawLessonWeak).catch(drawLessonWeak);
   } });
 
   /* ======================= MEMORY CENTER ======================= */
@@ -229,7 +243,7 @@
       <div class="grid-12">
         ${ui.card(ret.length ? R.chart.line(horizon.map((d) => (d === 0 ? "Now" : `+${d}d`)), [{ name: "Predicted recall", color: "var(--teal)", values: curve }], { max: 100, unit: "%", aria: "Forgetting curve: predicted average recall over the next 14 days without review" }) + `<p class="chart-note">If you stopped reviewing today, this is how average recall is predicted to decay. Each review flattens the curve.</p>` : ui.empty({ icon: "brain", title: "Your forgetting curve appears after your first reviews", body: "Recalro models how quickly each card fades based on your ratings.", action: ui.link("Review cards", "flashcards", { icon: "cards" }) }), { title: "Forgetting curve", icon: "brain", cls: "span-8", sub: "Estimated with a spaced-repetition model" })}
         ${ui.card(R.chart.columns(upcoming, { aria: "Reviews scheduled over the next 7 days", height: 170 }), { title: "Upcoming revision", icon: "calendar", cls: "span-4" })}
-        ${ui.card(atRisk.length ? `<ul class="mini-list risk">${atRisk.slice(0, 8).map(({ c, r }) => `<li>${ui.subjectDot(c.subject)}<span>${esc(c.front)}</span><b class="${r < 0.6 ? "bad" : ""}">${R.pct(r * 100)}</b></li>`).join("")}</ul>${ui.link("Review at-risk cards", "review?mode=risk", { size: "block", icon: "play" })}` : `<p class="muted small">Nothing is at risk right now.</p>`, { title: "At-risk knowledge", icon: "info", cls: "span-6" })}
+        ${ui.card(atRisk.length ? `<ul class="mini-list risk">${atRisk.slice(0, 8).map(({ c, r }) => `<li>${ui.subjectDot(c.subject)}<span>${R.texText(c.front)}</span><b class="${r < 0.6 ? "bad" : ""}">${R.pct(r * 100)}</b></li>`).join("")}</ul>${ui.link("Review at-risk cards", "review?mode=risk", { size: "block", icon: "play" })}` : `<p class="muted small">Nothing is at risk right now.</p>`, { title: "At-risk knowledge", icon: "info", cls: "span-6" })}
         ${ui.card(history.length ? `<ul class="history">${history.map((h) => { const c = R.card(h.cardId); return `<li><span class="rate rate-${(h.rating || "").toLowerCase()}">${esc(h.rating)}</span><span>${esc(c?.front || "Card")}</span><small>${R.relTime(h.at)}</small></li>`; }).join("")}</ul>` : `<p class="muted small">Your review history will appear here.</p>`, { title: "Review history", icon: "clock", cls: "span-6" })}
       </div>`;
   } });

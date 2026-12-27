@@ -15,6 +15,7 @@
   R.NAV = [
     { id: "overview", label: "Overview", icon: "home", items: [{ route: "dashboard", label: "Dashboard", icon: "home", keywords: "home overview command centre" }] },
     { id: "learning", label: "Learning", icon: "book", items: [
+      { route: "learn", label: "Library", icon: "search", keywords: "learn lessons textbook search topics library teach me study gst mathematics physics chemistry biology" },
       { route: "subjects", label: "Subjects", icon: "book", keywords: "courses materials upload documents" },
       { route: "roadmap", label: "Learning Roadmap", icon: "map", keywords: "path modules milestones journey" },
       { route: "planner", label: "Study Planner", icon: "calendar", keywords: "schedule calendar deadlines tasks" },
@@ -49,7 +50,7 @@
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.
   const TABS = [
     { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard"] },
-    { id: "learn", label: "Learn", icon: "book", route: "subjects", covers: ["subjects", "roadmap", "planner", "vault"] },
+    { id: "learn", label: "Learn", icon: "book", route: "learn", covers: ["learn", "subjects", "roadmap", "planner", "vault"] },
     { id: "practice", label: "Practice", icon: "cards", route: "review", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
     { id: "tutor", label: "AI Tutor", icon: "sparkles", route: "tutor", covers: ["tutor", "summaries"] },
   ];

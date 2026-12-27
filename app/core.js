@@ -171,7 +171,7 @@
     { id: "vault-5", name: "Curator", desc: "Save 5 items to your Knowledge Vault.", icon: "archive", gems: 20, metric: (s) => s.vaultSaved, target: 5 },
     { id: "explainer", name: "Teach It Back", desc: "Explain a concept in your own words.", icon: "quote", gems: 15, metric: (s) => s.explanations, target: 1 },
     { id: "module-master", name: "Module Mastered", desc: "Reach 80% mastery in any module.", icon: "map", gems: 30, metric: (s) => s.modulesMastered, target: 1 },
-    { id: "social", name: "Better Together", desc: "Join a study group.", icon: "users", gems: 10, metric: (s) => s.groups, target: 1 },
+    { id: "social", name: "Study Goal Setter", desc: "Create a personal study goal.", icon: "target", gems: 10, metric: (s) => s.groups, target: 1 },
   ];
   // Daily quest pool: progress is counted from today's recorded activity.
   C.questPool = [
@@ -182,7 +182,7 @@
     { id: "vault-1", title: "Save something to your vault", icon: "archive", target: 1, xp: 10, count: (a) => a.filter((x) => x.t === "vault").length, route: "vault" },
     { id: "xp-60", title: "Earn 60 XP from studying", icon: "bolt", target: 60, xp: 15, count: (a) => R.sum(a.filter((x) => x.t !== "quest" && x.t !== "bonus"), (x) => x.xp), route: "flashcards" },
     { id: "explain-1", title: "Explain a concept in your own words", icon: "quote", target: 1, xp: 15, count: (a) => a.filter((x) => x.t === "explain").length, route: "tutor/explain" },
-    { id: "subjects-2", title: "Study two different subjects", icon: "book", target: 2, xp: 15, count: (a) => new Set(a.filter((x) => x.subject && x.t !== "quest").map((x) => x.subject)).size, route: "subjects" },
+    { id: "subjects-2", title: "Study two different subjects", icon: "book", target: 2, xp: 15, count: (a) => new Set(a.filter((x) => (x.subject || x.libSubject) && x.t !== "quest").map((x) => x.subject || `lib:${x.libSubject}`)).size, route: "subjects" },
   ];
   C.challenges = [
     { id: "wk-reviews", title: "Review 100 cards this week", icon: "cards", target: 100, xp: 60, gems: 20, count: (a) => a.filter((x) => x.t === "review").length },
@@ -194,7 +194,7 @@
   C.minutes = { review: 0.5, answer: 1.5, exam: 0, summary: 3, explain: 5, chat: 1, vault: 1, quest: 0, bonus: 0, material: 0 };
   /* Practice answers that count towards quests: classic practice plus past questions,
      except past-question repeats that earned no XP (so retries can't farm quests). */
-  R.isAnswer = (x) => x.t === "answer" || (x.t === "pastq" && x.course && !x.repeat);
+  R.isAnswer = (x) => x.t === "answer" || (x.t === "pastq" && x.course && !x.repeat) || (x.t === "learn" && !x.repeat);
   C.xp = { review: { Again: 4, Hard: 7, Good: 10, Easy: 10 }, answerCorrect: 10, answerWrong: 3, examFinish: 20, summary: 10, explain: 15, chat: 2, vault: 5 };
 
   /* ---------- Local store ---------- */
@@ -368,15 +368,15 @@
   };
   R.series = (n) => Array.from({ length: n }, (_, i) => {
     const day = R.addDays(new Date(), i - n + 1), key = R.dayKey(day), list = R.activityOn(key);
-    const answers = list.filter((a) => a.t === "answer"), reviews = list.filter((a) => a.t === "review");
+    const answers = list.filter((a) => a.t === "answer" || (a.t === "learn" && !a.repeat)), reviews = list.filter((a) => a.t === "review");
     const correct = answers.filter((a) => a.correct).length + reviews.filter((a) => a.rating === "Good" || a.rating === "Easy").length;
     const attempts = answers.length + reviews.length;
     return { day, key, xp: R.sum(list, (a) => a.xp), minutes: R.minutesFor(list), reviews: reviews.length, answers: answers.length, accuracy: attempts ? (correct / attempts) * 100 : null, attempts };
   });
   R.accuracy = (list = R.state.activity) => {
-    const att = list.filter((a) => a.t === "answer" || a.t === "review");
+    const att = list.filter((a) => a.t === "answer" || a.t === "review" || (a.t === "learn" && !a.repeat));
     if (!att.length) return null;
-    return (att.filter((a) => (a.t === "answer" && a.correct) || (a.t === "review" && (a.rating === "Good" || a.rating === "Easy"))).length / att.length) * 100;
+    return (att.filter((a) => ((a.t === "answer" || a.t === "learn") && a.correct) || (a.t === "review" && (a.rating === "Good" || a.rating === "Easy"))).length / att.length) * 100;
   };
   R.stats = () => {
     const a = R.state.activity, st = R.streak();
@@ -522,6 +522,7 @@
   /* Recommendations: every item is backed by a concrete signal in recorded activity. */
   R.recommendations = () => {
     const recs = [], due = R.dueCards(), weak = R.weakTopics(), st = R.streak();
+    recs.push(...(R.learn?.recommendations?.() || []));
     if (st.atRisk && st.current > 0) recs.push({ icon: "flame", tone: "orange", title: `Keep your ${st.current}-day streak alive`, body: "You studied yesterday but not yet today. A five-minute review keeps it going.", action: { label: "Quick review", route: "flashcards" }, reason: "Based on your study days" });
     if (weak[0]) {
       const w = weak[0];
@@ -535,7 +536,7 @@
     if (!R.state.examHistory.length && R.state.activity.length) recs.push({ icon: "clipboard", tone: "teal", title: "Calibrate with a practice exam", body: "You haven't tried a practice exam yet. Five questions show where you stand.", action: { label: "Start practice", route: "practice" }, reason: "No exam attempts recorded" });
     const active = R.subjects().map((s) => ({ s, mod: R.moduleStatus(s).find((m) => m.status === "active") })).find((x) => x.mod && R.lastStudied(x.s.id));
     if (active) recs.push({ icon: "map", tone: "teal", title: `Continue ${active.mod.name}`, body: `You're ${Math.round(active.mod.mastery)}% through this module in ${active.s.name}.`, action: { label: "Continue", route: `flashcards?module=${active.mod.id}` }, reason: "From your roadmap progress" });
-    if (!R.state.activity.length) recs.push({ icon: "book", tone: "teal", title: "Set up your learning space", body: "Add a subject or ask the tutor a question. Your dashboard will build from your own study activity.", action: { label: "Add your first subject", route: "subjects?new=1" }, reason: "Your activity will appear here as you study" });
+    if (!R.state.activity.length) recs.push({ icon: "book", tone: "teal", title: "Start with a lesson", body: "Search any topic in the Recalro Library and learn it step by step. Your dashboard builds from your own study activity.", action: { label: "Open the library", route: "learn" }, reason: "Your activity will appear here as you study" });
     return recs;
   };
 })();

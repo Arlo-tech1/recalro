@@ -1,0 +1,27 @@
+{
+  "schema": "recalro.subjects/1",
+  "subjects": [
+    { "id": "mathematics", "title": "Mathematics", "icon": "sigma", "description": "Algebra, functions and calculus from the foundations up.",
+      "modules": [ { "id": "mathematics.algebra", "title": "Algebra fundamentals" }, { "id": "mathematics.functions", "title": "Functions" }, { "id": "mathematics.calculus", "title": "Differential calculus" }, { "id": "mathematics.integration", "title": "Integral calculus" } ] },
+    { "id": "physics", "title": "Physics", "icon": "bolt", "description": "Mechanics, energy, waves and electricity.",
+      "modules": [ { "id": "physics.mechanics", "title": "Mechanics" }, { "id": "physics.energy", "title": "Work, energy and power" } ] },
+    { "id": "chemistry", "title": "Chemistry", "icon": "flame", "description": "Atoms, bonding, reactions and quantitative chemistry.",
+      "modules": [ { "id": "chemistry.stoichiometry", "title": "Quantitative chemistry" }, { "id": "chemistry.atoms", "title": "Atomic structure" } ] },
+    { "id": "biology", "title": "Biology", "icon": "eye", "description": "Cells, genetics, physiology and ecology.",
+      "modules": [ { "id": "biology.cells", "title": "Cell biology" }, { "id": "biology.genetics", "title": "Genetics" } ] },
+    { "id": "statistics", "title": "Statistics", "icon": "chart", "description": "Describing data, probability and inference.",
+      "modules": [ { "id": "statistics.descriptive", "title": "Describing data" }, { "id": "statistics.probability", "title": "Probability" } ] },
+    { "id": "computer-science", "title": "Computer Science", "icon": "grid", "description": "How computers represent data, and the fundamentals of programming.",
+      "modules": [ { "id": "computer-science.data", "title": "Data representation" }, { "id": "computer-science.programming", "title": "Programming fundamentals" } ] },
+    { "id": "english", "title": "English Language", "icon": "quote", "description": "Grammar, usage and academic communication.",
+      "modules": [ { "id": "english.grammar", "title": "Grammar and usage" }, { "id": "english.writing", "title": "Academic writing" } ] },
+    { "id": "economics", "title": "Economics", "icon": "gauge", "description": "Markets, choices and the economy.",
+      "modules": [ { "id": "economics.micro", "title": "Microeconomics" }, { "id": "economics.macro", "title": "Macroeconomics" } ] },
+    { "id": "engineering", "title": "Engineering Fundamentals", "icon": "settings", "description": "Materials, statics and the core ideas shared by every branch of engineering.",
+      "modules": [ { "id": "engineering.materials", "title": "Mechanics of materials" }, { "id": "engineering.statics", "title": "Statics" } ] },
+    { "id": "logic", "title": "Philosophy and Logic", "icon": "scale", "description": "Arguments, reasoning and the foundations of logic.",
+      "modules": [ { "id": "logic.arguments", "title": "Arguments and validity" }, { "id": "logic.propositional", "title": "Propositional logic" } ] },
+    { "id": "general-studies", "title": "General Studies", "icon": "cap", "description": "History and philosophy of science, study skills and other general-studies topics taught across universities.",
+      "modules": [ { "id": "general-studies.hps", "title": "History and philosophy of science" }, { "id": "general-studies.study-skills", "title": "Library and study skills" } ] }
+  ]
+}

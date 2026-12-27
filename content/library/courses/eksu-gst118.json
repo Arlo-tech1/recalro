@@ -1,0 +1,24 @@
+{
+  "schema": "recalro.course/1",
+  "id": "eksu-gst118",
+  "institution": "eksu",
+  "institutionName": "Ekiti State University",
+  "code": "GST 118",
+  "title": "History and Philosophy of Science",
+  "level": 100,
+  "semester": 2,
+  "outlineSource": "inferred-from-past-papers",
+  "outlineNote": "Units are inferred from the topics that appear in past GST 118 papers. This is not the official course outline; confirm with your department.",
+  "pastqCourse": "eksu-gst118",
+  "units": [
+    { "title": "Scientific method", "topics": ["general-studies.scientific-method"] },
+    { "title": "History of science and technology", "topics": ["general-studies.scientific-method"] },
+    { "title": "Origin of life", "topics": ["general-studies.origin-of-life"] },
+    { "title": "Astronomy and the solar system", "topics": ["general-studies.solar-system"] },
+    { "title": "Biology and life", "topics": [] },
+    { "title": "Chemistry and matter", "topics": [] },
+    { "title": "Health and disease", "topics": [] },
+    { "title": "Environment", "topics": [] },
+    { "title": "Energy", "topics": [] }
+  ]
+}
