@@ -1,0 +1,559 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.periodic-table",
+ "subject": "chemistry",
+ "module": "chemistry.atoms",
+ "order": 2,
+ "title": "The periodic table and periodic trends",
+ "summary": "Groups and periods, metals and non-metals, trends in atomic radius, ionisation energy and electronegativity, and the chemistry of groups 1, 17 and 18.",
+ "aliases": [
+  "periodic table",
+  "periodicity",
+  "periodic trends",
+  "groups and periods",
+  "alkali metals",
+  "halogens",
+  "noble gases",
+  "ionisation energy",
+  "electronegativity"
+ ],
+ "keywords": [
+  "group",
+  "period",
+  "atomic radius",
+  "ionization energy",
+  "shielding",
+  "nuclear charge",
+  "metalloid",
+  "transition metal",
+  "displacement"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "chemistry.atomic-structure"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: atomic radii quoted are approximate textbook values in picometres; confirm group-numbering convention (1–18 or I–VIII) used by the course.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "a551f6214d456b89",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.ptable.layout",
+   "title": "Groups and periods",
+   "definition": "Groups are vertical columns of elements with the same number of outer electrons. Periods are horizontal rows; the period number equals the number of occupied electron shells."
+  },
+  {
+   "id": "chem.ptable.metals",
+   "title": "Metals, non-metals and metalloids",
+   "definition": "Metals are on the left and centre, non-metals on the right, and metalloids (such as silicon) lie along the staircase between them."
+  },
+  {
+   "id": "chem.ptable.radius",
+   "title": "Atomic radius trend",
+   "definition": "Atomic radius decreases across a period (greater nuclear charge, same shell) and increases down a group (more shells)."
+  },
+  {
+   "id": "chem.ptable.ie",
+   "title": "Ionisation energy",
+   "definition": "The energy needed to remove one electron from each atom in a mole of gaseous atoms. It increases across a period and decreases down a group."
+  },
+  {
+   "id": "chem.ptable.en",
+   "title": "Electronegativity",
+   "definition": "An atom's ability to attract the bonding pair of electrons in a covalent bond. Fluorine is the most electronegative element."
+  },
+  {
+   "id": "chem.ptable.families",
+   "title": "Group 1, group 17 and group 18",
+   "definition": "Alkali metals become more reactive down the group; halogens become less reactive down the group; noble gases have full outer shells and are very unreactive."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "The periodic table lists the elements in order of **atomic number**. Elements in the same **group** (column) have the same number of outer electrons, so they behave alike; properties change gradually across each **period** (row).",
+    "why": "With the table you can predict an element's reactions, the formulas of its compounds and how it compares with its neighbours, without memorising each element separately.",
+    "applications": [
+     "Predicting the formula of a compound such as Al₂O₃",
+     "Choosing safe or reactive materials",
+     "Understanding why sodium is stored under oil",
+     "Explaining why argon fills light bulbs"
+    ],
+    "outcomes": [
+     "Locate an element from its electron arrangement",
+     "Describe and explain trends in atomic radius, ionisation energy and electronegativity",
+     "Describe the reactions of group 1 metals and group 17 halogens",
+     "Explain why noble gases are unreactive"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need atomic number and electron arrangement (for example chlorine is 2,8,7) from the atomic structure lesson."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: How the table is organised",
+    "md": "Elements are arranged in order of **atomic number**. (Mendeleev, in 1869, ordered by atomic mass but left gaps for undiscovered elements and correctly predicted their properties.)\n\n- **Groups** are columns. Elements in a group have the **same number of outer electrons**, so similar chemistry. Group 1 elements all have 1 outer electron.\n- **Periods** are rows. The **period number = number of occupied shells**. Sodium (2,8,1) is in period 3.\n- **Metals** are on the left and in the middle; **non-metals** on the right; **metalloids** such as boron and silicon lie between.\n- The block of elements in the middle (groups 3–12) are the **transition metals**.\n\nSo from an electron arrangement you can place an element: 2,8,6 has 3 shells (period 3) and 6 outer electrons (group 16): sulfur."
+   },
+   {
+    "type": "check",
+    "item": "chem.ptable.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Trends across a period and down a group",
+    "md": "Two competing effects explain almost every trend:\n- **Nuclear charge** (more protons) pulls electrons in more strongly.\n- **Shielding and distance** (more inner shells) weaken that pull on the outer electrons.\n\n| Property | Across a period → | Down a group ↓ |\n|---|---|---|\n| atomic radius | decreases | increases |\n| first ionisation energy | increases | decreases |\n| electronegativity | increases | decreases |\n| metallic character | decreases | increases |\n\n**Across a period**, protons are added but electrons go into the **same shell**, so the outer electrons are pulled closer and held more tightly. **Down a group**, each element has an **extra shell**, so outer electrons are further away and more shielded.",
+    "simpler": "Going right along a row, atoms get smaller and hold their electrons tighter. Going down a column, atoms get bigger and lose their outer electrons more easily.",
+    "deeper": "First ionisation energy does not rise perfectly smoothly across a period: it dips from group 2 to group 13 (the electron is removed from a higher-energy p subshell) and from group 15 to group 16 (pairing repulsion in a p orbital)."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: atomic radius across period 3",
+    "intro": "Put the period 3 elements in order of atomic radius, from **largest** to **smallest**. Think about nuclear charge and which shell the outer electrons are in.",
+    "params": {
+     "prompt": "Largest radius at the top. Use the arrows, then check your order.",
+     "items": [
+      {
+       "id": "na",
+       "label": "Sodium (Na)",
+       "detail": "About 186 pm. 11 protons pulling on one outer electron in the third shell."
+      },
+      {
+       "id": "mg",
+       "label": "Magnesium (Mg)",
+       "detail": "About 160 pm. One more proton, same shell: the electrons are pulled closer."
+      },
+      {
+       "id": "al",
+       "label": "Aluminium (Al)",
+       "detail": "About 143 pm."
+      },
+      {
+       "id": "si",
+       "label": "Silicon (Si)",
+       "detail": "About 118 pm."
+      },
+      {
+       "id": "p",
+       "label": "Phosphorus (P)",
+       "detail": "About 110 pm."
+      },
+      {
+       "id": "s",
+       "label": "Sulfur (S)",
+       "detail": "About 104 pm."
+      },
+      {
+       "id": "cl",
+       "label": "Chlorine (Cl)",
+       "detail": "About 99 pm. 17 protons, still only three shells: the smallest atom in the row (argon aside)."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order of atomic radius in period 3, largest to smallest: sodium (about 186 pm), magnesium (160), aluminium (143), silicon (118), phosphorus (110), sulfur (104), chlorine (99). Radius falls because nuclear charge rises while the outer electrons stay in the third shell."
+   },
+   {
+    "type": "check",
+    "item": "chem.ptable.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Three families",
+    "md": "**Group 1: the alkali metals** (Li, Na, K...). Soft metals with one outer electron, which they lose easily to form $1+$ ions. They react with water to give an alkaline hydroxide and hydrogen:\n$$2\\text{Na} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{NaOH} + \\text{H}_2$$\n**Reactivity increases down the group**: the outer electron is further from the nucleus and more shielded, so it is lost more easily. Potassium reacts more violently than sodium.\n\n**Group 17: the halogens** (F, Cl, Br, I). Non-metals that exist as diatomic molecules ($\\text{Cl}_2$). They gain one electron to form $1-$ ions. **Reactivity decreases down the group**: the incoming electron is attracted less strongly. A more reactive halogen **displaces** a less reactive one from its salt:\n$$\\text{Cl}_2 + 2\\text{KBr} \\rightarrow 2\\text{KCl} + \\text{Br}_2$$\n\n**Group 18: the noble gases** (He, Ne, Ar...). Full outer shells, so they are very unreactive and exist as single atoms. Uses: helium in balloons, neon in signs, argon in light bulbs and welding.\n\n**Transition metals** (such as Fe, Cu) form coloured compounds, have more than one possible ion charge, and are often good catalysts."
+   },
+   {
+    "type": "check",
+    "item": "chem.ptable.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: locating an element",
+    "problem": "An element has atomic number 16. Find its group, period and whether it is a metal.",
+    "steps": [
+     "Electron arrangement: 2,8,6.",
+     "Three occupied shells: period 3.",
+     "Six outer electrons: group 16 (group VI).",
+     "It is on the right of the table, so it is a non-metal (sulfur)."
+    ],
+    "answer": "Group 16, period 3, non-metal (sulfur)",
+    "pitfalls": [
+     "Reading the group as the number of shells and the period as the outer electrons."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: explaining a trend",
+    "problem": "Explain why potassium is more reactive than sodium.",
+    "steps": [
+     "Both lose one outer electron when they react.",
+     "Potassium (2,8,8,1) has one more shell than sodium (2,8,1).",
+     "Its outer electron is further from the nucleus and better shielded by inner electrons.",
+     "So less energy is needed to remove it, and potassium reacts more readily."
+    ],
+    "answer": "Potassium's outer electron is further from the nucleus and more shielded, so it is lost more easily.",
+    "pitfalls": [
+     "Saying potassium has 'more protons so it pulls harder'; the extra shell and shielding outweigh the extra charge."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: predicting a displacement",
+    "problem": "Will bromine react with sodium chloride solution? Will chlorine react with sodium bromide solution?",
+    "steps": [
+     "Reactivity of halogens decreases down group 17: chlorine is more reactive than bromine.",
+     "Bromine cannot displace the more reactive chlorine: no reaction with NaCl.",
+     "Chlorine displaces bromine: $\\text{Cl}_2 + 2\\text{NaBr} \\rightarrow 2\\text{NaCl} + \\text{Br}_2$; the solution turns orange-brown."
+    ],
+    "answer": "Bromine + NaCl: no reaction. Chlorine + NaBr: bromine is displaced.",
+    "pitfalls": [
+     "Applying the group 1 trend (more reactive down the group) to the halogens."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.ptable.p1",
+     "chem.ptable.p2",
+     "chem.ptable.p3",
+     "chem.ptable.p4",
+     "chem.ptable.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.ptable.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.layout"
+   ],
+   "prompt": "Elements in the same group of the periodic table have the same:",
+   "options": [
+    "number of outer-shell electrons",
+    "number of shells",
+    "mass number",
+    "number of neutrons"
+   ],
+   "answer": 0,
+   "explanation": "That is why they react in similar ways. The number of shells is the same across a period, not a group.",
+   "hint": "Think about what decides chemical behaviour."
+  },
+  {
+   "id": "chem.ptable.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.radius"
+   ],
+   "prompt": "Going across period 3 from sodium to chlorine, the atomic radius:",
+   "options": [
+    "decreases",
+    "increases",
+    "stays the same",
+    "increases then decreases"
+   ],
+   "answer": 0,
+   "explanation": "Nuclear charge increases while the outer electrons stay in the same shell, so they are pulled closer.",
+   "hint": "More protons, same shell."
+  },
+  {
+   "id": "chem.ptable.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.families"
+   ],
+   "prompt": "Which of these group 1 metals reacts most vigorously with water?",
+   "options": [
+    "Potassium",
+    "Sodium",
+    "Lithium"
+   ],
+   "answer": 0,
+   "explanation": "Reactivity increases down group 1. Potassium is lowest of the three, so its outer electron is lost most easily.",
+   "hint": "Which is furthest down the group?"
+  },
+  {
+   "id": "chem.ptable.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.layout"
+   ],
+   "prompt": "An element has the electron arrangement 2,8,2. Where is it?",
+   "options": [
+    "Group 2, period 3",
+    "Group 3, period 2",
+    "Group 12, period 2",
+    "Group 2, period 2"
+   ],
+   "answer": 0,
+   "explanation": "Three shells (period 3) with 2 outer electrons (group 2): magnesium.",
+   "hint": "Count the shells and the outer electrons."
+  },
+  {
+   "id": "chem.ptable.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.ptable.ie"
+   ],
+   "prompt": "Which of these has the highest first ionisation energy?",
+   "options": [
+    "Lithium",
+    "Sodium",
+    "Potassium",
+    "Rubidium"
+   ],
+   "answer": 0,
+   "explanation": "Ionisation energy decreases down a group. Lithium's outer electron is closest to the nucleus and least shielded.",
+   "hint": "Smallest atom in the group."
+  },
+  {
+   "id": "chem.ptable.p3",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.ptable.en"
+   ],
+   "prompt": "Electronegativity increases going down group 17.",
+   "answer": false,
+   "explanation": "It decreases: fluorine is the most electronegative element. Lower halogens are larger, so the nucleus attracts bonding electrons less strongly.",
+   "hint": "Which element is the most electronegative of all?"
+  },
+  {
+   "id": "chem.ptable.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.ptable.families"
+   ],
+   "prompt": "Which reaction takes place?",
+   "options": [
+    "$\\text{Cl}_2 + 2\\text{KI} \\rightarrow 2\\text{KCl} + \\text{I}_2$",
+    "$\\text{I}_2 + 2\\text{KCl} \\rightarrow 2\\text{KI} + \\text{Cl}_2$",
+    "$\\text{Br}_2 + 2\\text{KCl} \\rightarrow 2\\text{KBr} + \\text{Cl}_2$",
+    "$\\text{I}_2 + 2\\text{KBr} \\rightarrow 2\\text{KI} + \\text{Br}_2$"
+   ],
+   "answer": 0,
+   "explanation": "Only a more reactive halogen displaces a less reactive one. Chlorine is above iodine, so it displaces iodide.",
+   "hint": "Higher in group 17 = more reactive."
+  },
+  {
+   "id": "chem.ptable.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.families"
+   ],
+   "prompt": "Why are noble gases very unreactive?",
+   "options": [
+    "Their outer electron shell is full",
+    "They have no electrons",
+    "They are gases",
+    "Their nuclei have no neutrons"
+   ],
+   "answer": 0,
+   "explanation": "A full outer shell is stable, so there is little tendency to gain, lose or share electrons.",
+   "hint": "Look at the electron arrangement of neon: 2,8."
+  },
+  {
+   "id": "chem.ptable.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.layout"
+   ],
+   "prompt": "The modern periodic table is arranged in order of increasing:",
+   "options": [
+    "atomic number",
+    "atomic mass",
+    "number of neutrons",
+    "reactivity"
+   ],
+   "answer": 0,
+   "explanation": "Ordering by atomic number (protons) removed the anomalies of Mendeleev's mass ordering, such as argon and potassium."
+  },
+  {
+   "id": "chem.ptable.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.layout"
+   ],
+   "prompt": "The period number of an element tells you its number of:",
+   "options": [
+    "occupied electron shells",
+    "outer electrons",
+    "protons",
+    "isotopes"
+   ],
+   "answer": 0,
+   "explanation": "For example, every period 3 element has electrons in three shells."
+  },
+  {
+   "id": "chem.ptable.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.en"
+   ],
+   "prompt": "Which element is the most electronegative?",
+   "options": [
+    "Fluorine",
+    "Chlorine",
+    "Oxygen",
+    "Caesium"
+   ],
+   "answer": 0,
+   "explanation": "Fluorine is small with a high nuclear charge for its size and attracts bonding electrons most strongly."
+  },
+  {
+   "id": "chem.ptable.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.ptable.ie",
+    "chem.ptable.radius"
+   ],
+   "prompt": "Why does first ionisation energy decrease down group 1?",
+   "options": [
+    "The outer electron is further from the nucleus and more shielded",
+    "The nuclear charge decreases",
+    "The atoms have fewer electrons",
+    "The outer shell becomes full"
+   ],
+   "answer": 0,
+   "explanation": "Each element down the group has an extra shell. The nuclear charge actually increases, but distance and shielding outweigh it."
+  },
+  {
+   "id": "chem.ptable.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.metals"
+   ],
+   "prompt": "Metallic character increases from left to right across a period.",
+   "answer": false,
+   "explanation": "It decreases: periods start with reactive metals (group 1) and end with non-metals and a noble gas."
+  },
+  {
+   "id": "chem.ptable.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.ptable.families"
+   ],
+   "prompt": "What are the products when sodium reacts with water?",
+   "options": [
+    "Sodium hydroxide and hydrogen",
+    "Sodium oxide and oxygen",
+    "Sodium hydroxide and oxygen",
+    "Sodium chloride and hydrogen"
+   ],
+   "answer": 0,
+   "explanation": "$2\\text{Na} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{NaOH} + \\text{H}_2$."
+  },
+  {
+   "id": "chem.ptable.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.ptable.layout",
+    "chem.ptable.families"
+   ],
+   "prompt": "Which element is in group 17, period 4?",
+   "options": [
+    "Bromine",
+    "Chlorine",
+    "Iodine",
+    "Krypton"
+   ],
+   "answer": 0,
+   "explanation": "Group 17 is the halogens; period 4 means four shells (2,8,18,7): bromine. Krypton is the noble gas in period 4."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.ptable.f1",
+   "concept": "chem.ptable.layout",
+   "front": "What does the period number tell you?",
+   "back": "The number of occupied electron shells."
+  },
+  {
+   "id": "chem.ptable.f2",
+   "concept": "chem.ptable.radius",
+   "front": "Atomic radius trends",
+   "back": "Decreases across a period; increases down a group."
+  },
+  {
+   "id": "chem.ptable.f3",
+   "concept": "chem.ptable.ie",
+   "front": "First ionisation energy trends",
+   "back": "Increases across a period; decreases down a group."
+  },
+  {
+   "id": "chem.ptable.f4",
+   "concept": "chem.ptable.families",
+   "front": "Reactivity trends in groups 1 and 17",
+   "back": "Group 1: increases down. Group 17: decreases down."
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.periodic-trends",
+   "category": "principle",
+   "name": "Periodic trends",
+   "explanation": "Across a period: radius decreases, ionisation energy and electronegativity increase (more nuclear charge, same shell). Down a group: radius increases, ionisation energy and electronegativity decrease (extra shells, more shielding).",
+   "example": "Na is larger than Cl; K loses its electron more easily than Na."
+  }
+ ]
+}

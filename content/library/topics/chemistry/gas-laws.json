@@ -1,0 +1,595 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.gas-laws",
+ "subject": "chemistry",
+ "module": "chemistry.matter",
+ "order": 1,
+ "title": "States of matter and the gas laws",
+ "summary": "The kinetic particle model of solids, liquids and gases; changes of state and diffusion; Boyle's, Charles's and the pressure law; and the ideal gas equation.",
+ "aliases": [
+  "states of matter",
+  "kinetic theory",
+  "kinetic particle theory",
+  "gas laws",
+  "boyle's law",
+  "charles's law",
+  "charles law",
+  "pressure law",
+  "ideal gas equation",
+  "general gas equation",
+  "diffusion",
+  "graham's law"
+ ],
+ "keywords": [
+  "solid",
+  "liquid",
+  "gas",
+  "melting",
+  "boiling",
+  "sublimation",
+  "kelvin",
+  "absolute zero",
+  "PV = nRT",
+  "molar volume"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.mole-concept"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: standard conditions (273 K, 101.3 kPa) give 22.4 dm³/mol; confirm whether the course uses 100 kPa.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "f1c493bc404e0c7d",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.gas.states",
+   "title": "Solids, liquids and gases",
+   "definition": "Solid particles vibrate in fixed positions; liquid particles are close but move past each other; gas particles are far apart and move rapidly and randomly."
+  },
+  {
+   "id": "chem.gas.changes",
+   "title": "Changes of state",
+   "definition": "Melting, freezing, boiling (evaporation), condensation and sublimation. Temperature stays constant during a change of state while energy overcomes or forms the forces between particles."
+  },
+  {
+   "id": "chem.gas.diffusion",
+   "title": "Diffusion",
+   "definition": "The net spread of particles from high to low concentration by random motion. Lighter gas particles diffuse faster (Graham's law: rate ∝ 1/√M)."
+  },
+  {
+   "id": "chem.gas.kinetic",
+   "title": "Kinetic theory of gases",
+   "definition": "Gas pressure is caused by particles colliding with the walls; the average kinetic energy of the particles is proportional to the absolute (kelvin) temperature."
+  },
+  {
+   "id": "chem.gas.laws",
+   "title": "Gas laws",
+   "definition": "Boyle: PV constant at constant T. Charles: V/T constant at constant P. Pressure law: P/T constant at constant V. Combined: P₁V₁/T₁ = P₂V₂/T₂, with T in kelvin."
+  },
+  {
+   "id": "chem.gas.ideal",
+   "title": "Ideal gas equation",
+   "definition": "PV = nRT, where R = 8.314 J/(mol·K), P in Pa, V in m³ and T in K."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Matter is made of particles in constant motion. How closely packed they are and how strongly they attract decides whether a substance is a **solid, liquid or gas**. For gases, pressure, volume and temperature are linked by simple **gas laws**.",
+    "why": "The gas laws explain tyres, aerosol cans, weather balloons, breathing and car engines, and let chemists calculate amounts of gas from measurements.",
+    "applications": [
+     "Tyre pressure rising after a long drive",
+     "Scuba diving and pressure at depth",
+     "Hot-air balloons",
+     "Measuring gas produced in a reaction"
+    ],
+    "outcomes": [
+     "Describe solids, liquids and gases with the particle model",
+     "Explain changes of state and diffusion",
+     "Use Boyle's law, Charles's law, the pressure law and the combined gas law",
+     "Use PV = nRT with correct units"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need moles and the idea of molar gas volume. Physics' lesson on heat and temperature is helpful but not required."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The particle model of matter",
+    "md": "| | Solid | Liquid | Gas |\n|---|---|---|---|\n| arrangement | regular, closely packed | close, irregular | far apart, random |\n| movement | vibrate in place | slide past each other | fast, random, in all directions |\n| shape and volume | fixed shape and volume | takes container's shape, fixed volume | fills the container |\n| forces between particles | strong | weaker | very weak |\n\n**Changes of state:** melting (s → l), freezing (l → s), boiling and evaporation (l → g), condensation (g → l), **sublimation** (s → g directly, as with dry ice and iodine).\n\nDuring melting or boiling the **temperature stays constant**: the energy supplied goes into overcoming the forces between particles, not into making them move faster.\n\n**Diffusion** is the spreading of particles by random motion. Gases diffuse quickly; **lighter particles diffuse faster**. When ammonia ($M = 17$) and hydrogen chloride ($M = 36.5$) diffuse towards each other along a tube, the white ring of ammonium chloride forms nearer the HCl end.",
+    "simpler": "In solids, particles are packed and just jiggle. In liquids, they are close but slide around. In gases, they fly about freely and far apart.",
+    "deeper": "Evaporation happens below the boiling point because some surface particles have more than average energy. It cools what is left behind, which is why sweating cools you."
+   },
+   {
+    "type": "check",
+    "item": "chem.gas.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The gas laws",
+    "md": "Gas particles hit the walls of their container: these collisions cause **pressure**. Heating makes particles move faster: their average kinetic energy is proportional to the **kelvin temperature**:\n$$T(\\text{K}) = \\theta(°\\text{C}) + 273$$\nAbsolute zero, 0 K or −273 °C, is the lowest possible temperature.\n\n| Law | Held constant | Relationship | Why |\n|---|---|---|---|\n| Boyle's law | temperature | $PV = \\text{constant}$ | halve the volume: particles hit the walls twice as often |\n| Charles's law | pressure | $\\dfrac{V}{T} = \\text{constant}$ | hotter particles need more room to keep the same pressure |\n| pressure law | volume | $\\dfrac{P}{T} = \\text{constant}$ | hotter particles hit harder and more often |\n\nThey combine into one equation, with $T$ **in kelvin**:\n$$\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$$"
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: pressure, volume and temperature together",
+    "intro": "The curve shows the pressure of a gas sample at each volume, from $P = nRT/V$. Change the amount of gas $n$, its temperature $T$ and the volume $V$ you read at.",
+    "params": {
+     "fn": "8.314*n*T/x",
+     "label": "pressure (kPa) against volume (dm³)",
+     "domain": [
+      5,
+      50
+     ],
+     "range": [
+      0,
+      600
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "n",
+       "label": "Amount n (mol)",
+       "min": 0.5,
+       "max": 2,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "key": "T",
+       "label": "Temperature T (K)",
+       "min": 200,
+       "max": 600,
+       "step": 1,
+       "value": 273
+      },
+      {
+       "key": "V",
+       "label": "Volume V (dm³)",
+       "min": 5,
+       "max": 50,
+       "step": 0.1,
+       "value": 22.4
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Pressure P (kPa)",
+       "expr": "8.314*n*T/V",
+       "dp": 1
+      },
+      {
+       "label": "P × V (kPa·dm³)",
+       "expr": "8.314*n*T",
+       "dp": 0
+      },
+      {
+       "label": "Temperature in °C",
+       "expr": "T - 273",
+       "dp": 0
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set n = 1 mol, T = 273 K and V = 22.4 dm³.",
+      "when": {
+       "n": 1,
+       "T": 273,
+       "V": 22.4
+      },
+      "observe": "P ≈ 101.3 kPa, one atmosphere. This is why one mole of gas at 0 °C and 1 atm occupies 22.4 dm³."
+     },
+     {
+      "prompt": "Keep n and T the same and halve the volume to 11.2 dm³.",
+      "when": {
+       "n": 1,
+       "T": 273,
+       "V": 11.2
+      },
+      "observe": "The pressure doubles to about 202.7 kPa, while P × V stays the same: Boyle's law."
+     },
+     {
+      "prompt": "Go back to V = 22.4 dm³ and double the kelvin temperature to 546 K.",
+      "when": {
+       "n": 1,
+       "T": 546,
+       "V": 22.4
+      },
+      "observe": "Pressure doubles again (about 202.7 kPa): the pressure law. In Celsius this is 0 °C to 273 °C, so the law only works with kelvin temperatures."
+     }
+    ],
+    "alt": "Graph of pressure (kPa) against volume (dm³) for an ideal gas, P = nRT/V: a curve falling steeply at small volumes. For 1 mol at 273 K and 22.4 dm³ the pressure is 101.3 kPa. Halving the volume to 11.2 dm³ doubles the pressure to 202.7 kPa (Boyle's law; P × V stays 2270 kPa·dm³). Doubling the kelvin temperature to 546 K at 22.4 dm³ also doubles the pressure (pressure law).",
+    "assumptions": [
+     "The gas is ideal: particles have no volume and no forces between them.",
+     "R = 8.314 J/(mol·K); with V in dm³, nRT/V gives pressure directly in kPa.",
+     "The amount of gas does not change (closed container)."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "chem.gas.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: The ideal gas equation",
+    "md": "Combining all the gas laws with Avogadro's law gives\n$$PV = nRT$$\nwith $R = 8.314\\ \\text{J mol}^{-1}\\,\\text{K}^{-1}$. **Use SI units:** $P$ in pascals, $V$ in m³ ($1\\ \\text{dm}^3 = 10^{-3}\\ \\text{m}^3$), $T$ in kelvin.\n\nCheck: 1 mol at 273 K and 101 325 Pa:\n$$V = \\frac{nRT}{P} = \\frac{1 \\times 8.314 \\times 273}{101\\,325} = 0.0224\\ \\text{m}^3 = 22.4\\ \\text{dm}^3$$\n\n**Real gases** behave most like ideal gases at **low pressure and high temperature**. At high pressure the particles' own volume matters, and at low temperature the attractions between them do: gases eventually liquefy."
+   },
+   {
+    "type": "check",
+    "item": "chem.gas.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: Boyle's law",
+    "problem": "200 cm³ of gas at 100 kPa is compressed to 50 cm³ at constant temperature. What is the new pressure?",
+    "formula": "$P_1V_1 = P_2V_2$",
+    "steps": [
+     "$100 \\times 200 = P_2 \\times 50$.",
+     "$P_2 = \\frac{20\\,000}{50} = 400$ kPa."
+    ],
+    "answer": "400 kPa",
+    "pitfalls": [
+     "Expecting the pressure to fall when the volume falls; they are inversely related."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: Charles's law",
+    "problem": "A gas occupies 300 cm³ at 27 °C. What is its volume at 127 °C, at constant pressure?",
+    "steps": [
+     "Convert to kelvin: $T_1 = 300$ K, $T_2 = 400$ K.",
+     "$\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$, so $V_2 = 300 \\times \\frac{400}{300} = 400$ cm³."
+    ],
+    "answer": "400 cm³",
+    "pitfalls": [
+     "Using Celsius: 300 × 127/27 gives 1411 cm³, which is wrong."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: using PV = nRT",
+    "problem": "How many moles of gas are in a 2.0 dm³ flask at 100 kPa and 300 K?",
+    "given": [
+     "P = 100 000 Pa",
+     "V = 2.0 × 10⁻³ m³",
+     "T = 300 K",
+     "R = 8.314 J/(mol·K)"
+    ],
+    "steps": [
+     "$n = \\dfrac{PV}{RT} = \\dfrac{100\\,000 \\times 2.0 \\times 10^{-3}}{8.314 \\times 300}$.",
+     "$= \\dfrac{200}{2494.2} = 0.0802$ mol."
+    ],
+    "answer": "0.080 mol",
+    "pitfalls": [
+     "Leaving V in dm³ and P in kPa in one place but not the other; keep all units SI (or use kPa with dm³ together)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.gas.p1",
+     "chem.gas.p2",
+     "chem.gas.p3",
+     "chem.gas.p4",
+     "chem.gas.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.gas.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.states"
+   ],
+   "prompt": "Which describes particles in a gas?",
+   "options": [
+    "Far apart, moving quickly and randomly",
+    "Close together, vibrating in fixed positions",
+    "Close together, sliding past each other",
+    "Far apart and not moving"
+   ],
+   "answer": 0,
+   "explanation": "Gas particles have weak forces between them, so they spread out and move fast in all directions.",
+   "hint": "Gases fill any container."
+  },
+  {
+   "id": "chem.gas.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.kinetic"
+   ],
+   "prompt": "Convert 27 °C to kelvin.",
+   "answer": 300,
+   "tolerance": 0,
+   "unit": "K",
+   "explanation": "T = 27 + 273 = 300 K.",
+   "hint": "Add 273."
+  },
+  {
+   "id": "chem.gas.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.laws"
+   ],
+   "prompt": "A gas occupies 4.0 dm³ at 100 kPa. At constant temperature its pressure is raised to 200 kPa. What is its new volume?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "dm³",
+   "explanation": "Boyle: $100 \\times 4.0 = 200 \\times V_2$, so $V_2 = 2.0$ dm³.",
+   "hint": "Pressure doubles, so volume..."
+  },
+  {
+   "id": "chem.gas.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.changes"
+   ],
+   "prompt": "Why does the temperature of ice stay at 0 °C while it melts?",
+   "options": [
+    "The energy is used to overcome forces between particles",
+    "The ice stops absorbing heat",
+    "The particles stop moving",
+    "Heat escapes as fast as it enters"
+   ],
+   "answer": 0,
+   "explanation": "Energy goes into breaking the forces holding the solid together, not into raising the particles' kinetic energy.",
+   "hint": "Where is the energy going?"
+  },
+  {
+   "id": "chem.gas.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.laws"
+   ],
+   "prompt": "A gas occupies 250 cm³ at 250 K. It is heated to 500 K at constant pressure. What is its new volume?",
+   "answer": 500,
+   "tolerance": 0.01,
+   "unit": "cm³",
+   "explanation": "Charles: $V_2 = 250 \\times \\frac{500}{250} = 500$ cm³.",
+   "hint": "V/T is constant."
+  },
+  {
+   "id": "chem.gas.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.diffusion"
+   ],
+   "prompt": "Which gas diffuses fastest at the same temperature?",
+   "options": [
+    "Hydrogen, $\\text{H}_2$",
+    "Oxygen, $\\text{O}_2$",
+    "Carbon dioxide, $\\text{CO}_2$",
+    "Chlorine, $\\text{Cl}_2$"
+   ],
+   "answer": 0,
+   "explanation": "Hydrogen has the smallest molar mass (2 g/mol), and lighter particles move faster at the same temperature.",
+   "hint": "Lightest particles move fastest."
+  },
+  {
+   "id": "chem.gas.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.laws"
+   ],
+   "prompt": "At constant pressure, doubling a gas's Celsius temperature doubles its volume.",
+   "answer": false,
+   "explanation": "Charles's law uses kelvin. From 20 °C to 40 °C is 293 K to 313 K, an increase of only about 7%.",
+   "hint": "Which temperature scale do gas laws use?"
+  },
+  {
+   "id": "chem.gas.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.laws"
+   ],
+   "prompt": "A sealed gas at 100 kPa and 300 K is heated to 450 K at constant volume. What is its new pressure?",
+   "answer": 150,
+   "tolerance": 0.01,
+   "unit": "kPa",
+   "explanation": "Pressure law: $P_2 = 100 \\times \\frac{450}{300} = 150$ kPa.",
+   "hint": "P/T is constant."
+  },
+  {
+   "id": "chem.gas.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.changes"
+   ],
+   "prompt": "What is the change from solid directly to gas called?",
+   "options": [
+    "Sublimation",
+    "Evaporation",
+    "Condensation",
+    "Melting"
+   ],
+   "answer": 0,
+   "explanation": "Dry ice (solid CO₂) and iodine sublime."
+  },
+  {
+   "id": "chem.gas.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.gas.laws"
+   ],
+   "prompt": "1.0 dm³ of gas at 100 kPa and 300 K is changed to 200 kPa and 600 K. What is its new volume?",
+   "answer": 1,
+   "tolerance": 0.01,
+   "unit": "dm³",
+   "explanation": "$V_2 = V_1 \\times \\frac{P_1}{P_2} \\times \\frac{T_2}{T_1} = 1.0 \\times \\frac{100}{200} \\times \\frac{600}{300} = 1.0$ dm³."
+  },
+  {
+   "id": "chem.gas.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.ideal"
+   ],
+   "prompt": "What volume do 2 mol of an ideal gas occupy at 0 °C and 1 atm (molar volume 22.4 dm³/mol)?",
+   "answer": 44.8,
+   "tolerance": 0.01,
+   "unit": "dm³",
+   "explanation": "$2 \\times 22.4 = 44.8$ dm³."
+  },
+  {
+   "id": "chem.gas.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.kinetic"
+   ],
+   "prompt": "Gas pressure is caused by:",
+   "options": [
+    "particles colliding with the walls of the container",
+    "particles attracting the walls",
+    "the weight of the particles",
+    "particles colliding with each other only"
+   ],
+   "answer": 0,
+   "explanation": "Each collision pushes on the wall; many collisions per second produce a steady pressure."
+  },
+  {
+   "id": "chem.gas.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.gas.ideal"
+   ],
+   "prompt": "Calculate the pressure, in kPa, of 1.00 mol of ideal gas in 0.0249 m³ at 300 K. (R = 8.314 J/(mol·K))",
+   "answer": 100,
+   "tolerance": 0.5,
+   "unit": "kPa",
+   "explanation": "$P = \\frac{nRT}{V} = \\frac{8.314 \\times 300}{0.0249} \\approx 100\\,200$ Pa $\\approx 100$ kPa."
+  },
+  {
+   "id": "chem.gas.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.gas.kinetic"
+   ],
+   "prompt": "Absolute zero is:",
+   "options": [
+    "−273 °C (0 K)",
+    "0 °C",
+    "−100 °C",
+    "273 °C"
+   ],
+   "answer": 0,
+   "explanation": "The temperature at which particles have the minimum possible energy; 0 K."
+  },
+  {
+   "id": "chem.gas.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.gas.ideal"
+   ],
+   "prompt": "Real gases behave most like ideal gases at high pressure and low temperature.",
+   "answer": false,
+   "explanation": "The opposite: low pressure (particles far apart, own volume negligible) and high temperature (attractions negligible)."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.gas.f1",
+   "concept": "chem.gas.laws",
+   "front": "Boyle's law",
+   "back": "PV = constant at constant temperature."
+  },
+  {
+   "id": "chem.gas.f2",
+   "concept": "chem.gas.laws",
+   "front": "Combined gas law",
+   "back": "P₁V₁/T₁ = P₂V₂/T₂ (T in kelvin)."
+  },
+  {
+   "id": "chem.gas.f3",
+   "concept": "chem.gas.ideal",
+   "front": "Ideal gas equation",
+   "back": "PV = nRT, R = 8.314 J/(mol·K), SI units."
+  },
+  {
+   "id": "chem.gas.f4",
+   "concept": "chem.gas.changes",
+   "front": "Why is temperature constant during melting?",
+   "back": "Energy is used to overcome forces between particles."
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.ideal-gas-equation",
+   "category": "formula",
+   "name": "Ideal gas equation",
+   "formula": "PV = nRT",
+   "explanation": "P in Pa, V in m³, n in mol, T in K, R = 8.314 J/(mol·K).",
+   "example": "1 mol at 273 K and 101.3 kPa occupies 22.4 dm³."
+  },
+  {
+   "id": "chemistry.vault.combined-gas-law",
+   "category": "law",
+   "name": "Combined gas law",
+   "formula": "\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}",
+   "explanation": "For a fixed amount of gas; temperatures must be in kelvin. Includes Boyle's law, Charles's law and the pressure law.",
+   "example": "300 cm³ at 300 K → 400 cm³ at 400 K (constant P)."
+  }
+ ]
+}

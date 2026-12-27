@@ -1,0 +1,527 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.chemical-equations",
+ "subject": "chemistry",
+ "module": "chemistry.reactions",
+ "order": 1,
+ "title": "Chemical equations and reacting quantities",
+ "summary": "Conservation of mass, balancing equations and state symbols, types of reaction, ionic equations, reacting masses, limiting reactants and percentage yield.",
+ "aliases": [
+  "chemical equations",
+  "balancing equations",
+  "balancing chemical equations",
+  "types of chemical reactions",
+  "ionic equations",
+  "reacting masses",
+  "stoichiometry",
+  "limiting reactant",
+  "percentage yield"
+ ],
+ "keywords": [
+  "coefficient",
+  "state symbol",
+  "conservation of mass",
+  "decomposition",
+  "displacement",
+  "precipitation",
+  "combustion",
+  "spectator ion",
+  "mole ratio"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.mole-concept"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: reaction-type names vary between syllabuses (e.g. 'double decomposition'); confirm terminology.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "be39c6384063a8c1",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.eqn.conservation",
+   "title": "Conservation of mass",
+   "definition": "In a chemical reaction the total mass of the products equals the total mass of the reactants, because atoms are only rearranged."
+  },
+  {
+   "id": "chem.eqn.balancing",
+   "title": "Balancing equations",
+   "definition": "Adding whole-number coefficients in front of formulas so each element has the same number of atoms on both sides. Subscripts in formulas are never changed."
+  },
+  {
+   "id": "chem.eqn.state",
+   "title": "State symbols",
+   "definition": "(s) solid, (l) liquid, (g) gas, (aq) aqueous, meaning dissolved in water."
+  },
+  {
+   "id": "chem.eqn.types",
+   "title": "Types of reaction",
+   "definition": "Combination, decomposition, displacement, double displacement (precipitation), neutralisation and combustion."
+  },
+  {
+   "id": "chem.eqn.ionic",
+   "title": "Ionic equations",
+   "definition": "Equations showing only the ions and substances that change; spectator ions, present but unchanged, are left out."
+  },
+  {
+   "id": "chem.eqn.ratio",
+   "title": "Reacting quantities",
+   "definition": "The coefficients give the mole ratio of reactants and products, used to calculate reacting masses. The reactant that runs out first is the limiting reactant."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A chemical equation shows which substances react and which form, and in what **ratio**. Because atoms are neither created nor destroyed, a correct equation is **balanced**: the same number of each kind of atom on both sides.",
+    "why": "Balanced equations let chemists predict exactly how much product a reaction gives and how much of each reactant to use, which matters for cost, safety and waste.",
+    "applications": [
+     "Calculating how much fuel and oxygen an engine burns",
+     "Scaling up drug manufacture",
+     "Working out the yield of a factory process",
+     "Writing equations for practical work and exams"
+    ],
+    "outcomes": [
+     "Balance symbol equations and add state symbols",
+     "Classify common types of reaction",
+     "Write ionic equations and identify spectator ions",
+     "Calculate reacting masses, identify a limiting reactant and find percentage yield"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to calculate moles from mass (n = m/M) and work out molar masses."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Writing and balancing equations",
+    "md": "A **word equation** names the substances: methane + oxygen → carbon dioxide + water. A **symbol equation** uses formulas, and it must be **balanced**:\n$$\\text{CH}_4(\\text{g}) + 2\\text{O}_2(\\text{g}) \\rightarrow \\text{CO}_2(\\text{g}) + 2\\text{H}_2\\text{O}(\\text{l})$$\n\nCheck: C 1 = 1; H 4 = 4; O 4 = 2 + 2. ✓\n\n**Rules for balancing**\n1. Write correct formulas first; **never change a subscript** (that would make a different substance).\n2. Put numbers (coefficients) in front of formulas.\n3. Balance elements that appear in only one substance on each side first; leave free elements like $\\text{O}_2$ until last.\n4. Recount every element.\n\n**State symbols:** (s) solid, (l) liquid, (g) gas, (aq) dissolved in water.\n\n**Conservation of mass** follows from balancing: the atoms are only rearranged, so total mass is unchanged (in an open container a gas may escape and the mass *seems* to fall).",
+    "simpler": "Count the atoms of each element on both sides. If they don't match, put bigger numbers in front of the formulas, never inside them, until they do.",
+    "deeper": "For complicated redox equations, chemists balance half-equations for oxidation and reduction separately, then combine them so the electrons cancel."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Step through it: balancing the combustion of propane",
+    "intro": "Propane, $\\text{C}_3\\text{H}_8$, burns completely in oxygen to give carbon dioxide and water.",
+    "params": {
+     "steps": [
+      {
+       "math": "\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow \\text{CO}_2 + \\text{H}_2\\text{O}",
+       "why": "Start with correct formulas. Count: C 3 vs 1, H 8 vs 2: not balanced."
+      },
+      {
+       "math": "\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow 3\\text{CO}_2 + \\text{H}_2\\text{O}",
+       "why": "Carbon appears in one substance on each side: put 3 in front of CO₂."
+      },
+      {
+       "math": "\\text{C}_3\\text{H}_8 + \\text{O}_2 \\rightarrow 3\\text{CO}_2 + 4\\text{H}_2\\text{O}",
+       "why": "8 hydrogen atoms make 4 water molecules."
+      },
+      {
+       "math": "\\text{O on the right} = 3(2) + 4(1) = 10 \\;\\Rightarrow\\; 5\\text{O}_2",
+       "why": "Oxygen is a free element, so it goes last: 10 atoms means 5 O₂ molecules."
+      },
+      {
+       "math": "\\text{C}_3\\text{H}_8 + 5\\text{O}_2 \\rightarrow 3\\text{CO}_2 + 4\\text{H}_2\\text{O}",
+       "why": "Final check: C 3 = 3, H 8 = 8, O 10 = 10. ✓"
+      }
+     ]
+    },
+    "alt": "Balancing propane combustion in five steps. Start: C3H8 + O2 → CO2 + H2O. Balance carbon with 3CO2, hydrogen with 4H2O, then count oxygen on the right: 3×2 + 4 = 10 atoms, so 5O2. Balanced: C3H8 + 5O2 → 3CO2 + 4H2O."
+   },
+   {
+    "type": "check",
+    "item": "chem.eqn.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Types of reaction and ionic equations",
+    "md": "| Type | Pattern | Example |\n|---|---|---|\n| combination | A + B → AB | $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$ |\n| decomposition | AB → A + B | $\\text{CaCO}_3 \\rightarrow \\text{CaO} + \\text{CO}_2$ |\n| displacement | A + BC → AC + B | $\\text{Zn} + \\text{CuSO}_4 \\rightarrow \\text{ZnSO}_4 + \\text{Cu}$ |\n| double displacement (precipitation) | AB + CD → AD + CB | $\\text{AgNO}_3 + \\text{NaCl} \\rightarrow \\text{AgCl}(\\text{s}) + \\text{NaNO}_3$ |\n| neutralisation | acid + base → salt + water | $\\text{HCl} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$ |\n| combustion | fuel + oxygen → oxides | $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$ |\n\n**Ionic equations** show only what actually changes. In the silver nitrate reaction, the $\\text{Na}^+$ and $\\text{NO}_3^-$ ions stay dissolved throughout: they are **spectator ions**.\n$$\\text{Ag}^+(\\text{aq}) + \\text{Cl}^-(\\text{aq}) \\rightarrow \\text{AgCl}(\\text{s})$$\nEvery neutralisation between a strong acid and a strong alkali has the same ionic equation: $\\text{H}^+(\\text{aq}) + \\text{OH}^-(\\text{aq}) \\rightarrow \\text{H}_2\\text{O}(\\text{l})$."
+   },
+   {
+    "type": "check",
+    "item": "chem.eqn.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Reacting masses, limiting reactants and yield",
+    "md": "The coefficients give the **mole ratio**. In $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$, 2 mol Mg gives 2 mol MgO.\n\n**Method for reacting masses**\n1. Moles of the substance you know: $n = m/M$.\n2. Use the mole ratio to find moles of the substance you want.\n3. Convert to mass: $m = n \\times M$.\n\n**Limiting reactant.** If one reactant runs out first, it limits how much product forms; the other is **in excess**. Compare the moles you have with the ratio the equation needs.\n\n**Percentage yield.** Real reactions rarely give the full theoretical amount (incomplete reactions, side reactions, losses when separating):\n$$\\text{percentage yield} = \\frac{\\text{actual yield}}{\\text{theoretical yield}} \\times 100\\%$$"
+   },
+   {
+    "type": "check",
+    "item": "chem.eqn.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: balancing",
+    "problem": "Balance: $\\text{Fe} + \\text{O}_2 \\rightarrow \\text{Fe}_2\\text{O}_3$.",
+    "steps": [
+     "Oxygen: 2 on the left, 3 on the right. The lowest common multiple is 6: $3\\text{O}_2$ and $2\\text{Fe}_2\\text{O}_3$.",
+     "Iron: now 4 on the right, so $4\\text{Fe}$.",
+     "Check: Fe 4 = 4; O 6 = 6. ✓"
+    ],
+    "answer": "$4\\text{Fe} + 3\\text{O}_2 \\rightarrow 2\\text{Fe}_2\\text{O}_3$",
+    "pitfalls": [
+     "Writing $\\text{FeO}_3$ or $\\text{Fe}_2\\text{O}_2$ to force a balance."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a reacting mass",
+    "problem": "What mass of carbon dioxide forms when 50 g of calcium carbonate decomposes? $\\text{CaCO}_3 \\rightarrow \\text{CaO} + \\text{CO}_2$",
+    "given": [
+     "M(CaCO₃) = 100 g/mol",
+     "M(CO₂) = 44 g/mol"
+    ],
+    "steps": [
+     "$n(\\text{CaCO}_3) = \\frac{50}{100} = 0.50$ mol.",
+     "Ratio 1 : 1, so 0.50 mol CO₂.",
+     "$m = 0.50 \\times 44 = 22$ g."
+    ],
+    "answer": "22 g",
+    "pitfalls": [
+     "Using the ratio of masses (1 : 1 by mass) instead of the ratio of moles."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: limiting reactant",
+    "problem": "4.0 g of hydrogen reacts with 16 g of oxygen: $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$. Which is limiting, and what mass of water forms?",
+    "steps": [
+     "$n(\\text{H}_2) = \\frac{4.0}{2} = 2.0$ mol; $n(\\text{O}_2) = \\frac{16}{32} = 0.50$ mol.",
+     "0.50 mol $\\text{O}_2$ needs $2 \\times 0.50 = 1.0$ mol $\\text{H}_2$. We have 2.0 mol, so hydrogen is in excess and **oxygen is limiting**.",
+     "Water formed: $2 \\times 0.50 = 1.0$ mol $= 18$ g."
+    ],
+    "answer": "Oxygen is limiting; 18 g of water forms (1.0 mol of hydrogen is left over).",
+    "pitfalls": [
+     "Choosing the reactant with the smaller mass as limiting without converting to moles."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.eqn.p1",
+     "chem.eqn.p2",
+     "chem.eqn.p3",
+     "chem.eqn.p4",
+     "chem.eqn.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.eqn.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.balancing"
+   ],
+   "prompt": "Which equation for the formation of water is balanced?",
+   "options": [
+    "$2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$",
+    "$\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$",
+    "$\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}_2$",
+    "$\\text{H} + \\text{O} \\rightarrow \\text{H}_2\\text{O}$"
+   ],
+   "answer": 0,
+   "explanation": "H: 4 = 4 and O: 2 = 2. The third option changes the product into hydrogen peroxide, which is a different substance.",
+   "hint": "Count H and O on each side."
+  },
+  {
+   "id": "chem.eqn.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.types"
+   ],
+   "prompt": "What type of reaction is $\\text{CaCO}_3 \\rightarrow \\text{CaO} + \\text{CO}_2$?",
+   "options": [
+    "Decomposition",
+    "Combination",
+    "Displacement",
+    "Neutralisation"
+   ],
+   "answer": 0,
+   "explanation": "One compound breaks down into two simpler substances.",
+   "hint": "One reactant, two products."
+  },
+  {
+   "id": "chem.eqn.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.ratio"
+   ],
+   "prompt": "In $\\text{N}_2 + 3\\text{H}_2 \\rightarrow 2\\text{NH}_3$, how many moles of ammonia form from 6 mol of hydrogen (with enough nitrogen)?",
+   "answer": 4,
+   "tolerance": 0,
+   "unit": "mol",
+   "explanation": "Ratio $\\text{H}_2 : \\text{NH}_3 = 3 : 2$, so $6 \\times \\frac23 = 4$ mol.",
+   "hint": "Use the coefficients."
+  },
+  {
+   "id": "chem.eqn.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.balancing"
+   ],
+   "prompt": "Balance $\\text{CH}_4 + \\_\\,\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$. What number goes in front of $\\text{O}_2$?",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "Oxygen atoms on the right: 2 + 2 = 4, so 2 O₂.",
+   "hint": "Count O atoms in CO₂ and 2H₂O."
+  },
+  {
+   "id": "chem.eqn.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.state"
+   ],
+   "prompt": "What does the state symbol (aq) mean?",
+   "options": [
+    "Dissolved in water",
+    "Liquid",
+    "A gas",
+    "A solid"
+   ],
+   "answer": 0,
+   "explanation": "Aqueous: in solution in water. Pure liquid water itself is (l).",
+   "hint": "Latin aqua = water."
+  },
+  {
+   "id": "chem.eqn.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.types"
+   ],
+   "prompt": "What type of reaction is $\\text{Zn} + \\text{CuSO}_4 \\rightarrow \\text{ZnSO}_4 + \\text{Cu}$?",
+   "options": [
+    "Displacement",
+    "Decomposition",
+    "Combustion",
+    "Precipitation"
+   ],
+   "answer": 0,
+   "explanation": "Zinc, the more reactive metal, displaces copper from its compound.",
+   "hint": "One element pushes another out."
+  },
+  {
+   "id": "chem.eqn.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.eqn.ratio"
+   ],
+   "prompt": "What mass of magnesium oxide forms when 12 g of magnesium burns completely? $2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}$ (Mg = 24, O = 16)",
+   "answer": 20,
+   "tolerance": 0.01,
+   "unit": "g",
+   "explanation": "$n(\\text{Mg}) = \\frac{12}{24} = 0.5$ mol → 0.5 mol MgO; $m = 0.5 \\times 40 = 20$ g.",
+   "hint": "Moles of Mg, ratio 2 : 2, then mass of MgO."
+  },
+  {
+   "id": "chem.eqn.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.balancing"
+   ],
+   "prompt": "When balancing an equation you may change the subscripts in a formula.",
+   "answer": false,
+   "explanation": "Changing a subscript changes the substance (H₂O to H₂O₂, for example). Only the coefficients in front may change.",
+   "hint": "What is H₂O₂?"
+  },
+  {
+   "id": "chem.eqn.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.eqn.balancing"
+   ],
+   "prompt": "Balance $\\_\\,\\text{Al} + \\_\\,\\text{O}_2 \\rightarrow \\_\\,\\text{Al}_2\\text{O}_3$ with the smallest whole numbers. What is the coefficient of Al?",
+   "answer": 4,
+   "tolerance": 0,
+   "explanation": "$4\\text{Al} + 3\\text{O}_2 \\rightarrow 2\\text{Al}_2\\text{O}_3$: O 6 = 6, Al 4 = 4."
+  },
+  {
+   "id": "chem.eqn.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.eqn.ionic"
+   ],
+   "prompt": "In $\\text{HCl}(\\text{aq}) + \\text{NaOH}(\\text{aq}) \\rightarrow \\text{NaCl}(\\text{aq}) + \\text{H}_2\\text{O}(\\text{l})$, which are the spectator ions?",
+   "options": [
+    "$\\text{Na}^+$ and $\\text{Cl}^-$",
+    "$\\text{H}^+$ and $\\text{OH}^-$",
+    "$\\text{Na}^+$ and $\\text{OH}^-$",
+    "$\\text{H}^+$ and $\\text{Cl}^-$"
+   ],
+   "answer": 0,
+   "explanation": "Na⁺ and Cl⁻ are dissolved before and after; H⁺ and OH⁻ combine to form water."
+  },
+  {
+   "id": "chem.eqn.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.ratio"
+   ],
+   "prompt": "The theoretical yield of a reaction is 20 g but 15 g of product is obtained. What is the percentage yield?",
+   "answer": 75,
+   "tolerance": 0.01,
+   "unit": "%",
+   "explanation": "$\\frac{15}{20} \\times 100 = 75\\%$."
+  },
+  {
+   "id": "chem.eqn.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.eqn.ionic",
+    "chem.eqn.types"
+   ],
+   "prompt": "Which is the ionic equation for neutralising a strong acid with a strong alkali?",
+   "options": [
+    "$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$",
+    "$\\text{Na}^+ + \\text{Cl}^- \\rightarrow \\text{NaCl}$",
+    "$\\text{H}_2 + \\text{O}_2 \\rightarrow \\text{H}_2\\text{O}$",
+    "$\\text{H}^+ + \\text{Cl}^- \\rightarrow \\text{HCl}$"
+   ],
+   "answer": 0,
+   "explanation": "The ions that actually react are hydrogen ions and hydroxide ions."
+  },
+  {
+   "id": "chem.eqn.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.eqn.ratio"
+   ],
+   "prompt": "What mass of water forms when 8.0 g of methane burns completely? $\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}$ (C = 12, H = 1, O = 16)",
+   "answer": 18,
+   "tolerance": 0.01,
+   "unit": "g",
+   "explanation": "$n(\\text{CH}_4) = \\frac{8.0}{16} = 0.50$ mol → $2 \\times 0.50 = 1.0$ mol water $= 18$ g."
+  },
+  {
+   "id": "chem.eqn.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.eqn.conservation"
+   ],
+   "prompt": "In a closed container, the total mass of the products equals the total mass of the reactants.",
+   "answer": true,
+   "explanation": "Atoms are rearranged, not created or destroyed."
+  },
+  {
+   "id": "chem.eqn.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.eqn.ratio"
+   ],
+   "prompt": "2 mol of $\\text{H}_2$ is mixed with 2 mol of $\\text{O}_2$: $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$. Which reactant is limiting?",
+   "options": [
+    "Hydrogen",
+    "Oxygen",
+    "Neither: they are in the exact ratio",
+    "It cannot be decided"
+   ],
+   "answer": 0,
+   "explanation": "2 mol H₂ needs only 1 mol O₂. Oxygen is in excess (1 mol left over), so hydrogen runs out first."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.eqn.f1",
+   "concept": "chem.eqn.balancing",
+   "front": "Golden rule of balancing",
+   "back": "Change coefficients only, never subscripts."
+  },
+  {
+   "id": "chem.eqn.f2",
+   "concept": "chem.eqn.state",
+   "front": "State symbols",
+   "back": "(s) solid, (l) liquid, (g) gas, (aq) dissolved in water."
+  },
+  {
+   "id": "chem.eqn.f3",
+   "concept": "chem.eqn.ionic",
+   "front": "Spectator ions",
+   "back": "Ions present but unchanged in a reaction; left out of the ionic equation."
+  },
+  {
+   "id": "chem.eqn.f4",
+   "concept": "chem.eqn.ratio",
+   "front": "Percentage yield",
+   "back": "actual ÷ theoretical × 100%"
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.percentage-yield",
+   "category": "formula",
+   "name": "Percentage yield",
+   "formula": "\\%\\ \\text{yield} = \\frac{\\text{actual yield}}{\\text{theoretical yield}} \\times 100",
+   "explanation": "How much of the maximum possible product was obtained.",
+   "example": "15 g obtained of 20 g possible: 75%."
+  },
+  {
+   "id": "chemistry.vault.conservation-of-mass",
+   "category": "law",
+   "name": "Law of conservation of mass",
+   "explanation": "Matter is neither created nor destroyed in a chemical reaction; the total mass of products equals that of reactants.",
+   "example": "2H₂ + O₂ → 2H₂O: 4 g + 32 g → 36 g."
+  }
+ ]
+}

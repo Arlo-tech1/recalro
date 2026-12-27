@@ -1,0 +1,585 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.acids-bases",
+ "subject": "chemistry",
+ "module": "chemistry.reactions",
+ "order": 2,
+ "title": "Acids, bases and pH",
+ "summary": "Arrhenius and Brønsted–Lowry definitions, the pH scale and its logarithm, strong and weak acids, neutralisation, reactions of acids, salts, indicators and titration calculations.",
+ "aliases": [
+  "acids and bases",
+  "acids bases and salts",
+  "ph",
+  "ph scale",
+  "neutralisation",
+  "neutralization",
+  "bronsted lowry",
+  "arrhenius",
+  "strong and weak acids",
+  "titration",
+  "indicators",
+  "salts"
+ ],
+ "keywords": [
+  "hydrogen ion",
+  "hydroxide ion",
+  "proton donor",
+  "alkali",
+  "Kw",
+  "pOH",
+  "litmus",
+  "phenolphthalein",
+  "methyl orange",
+  "conjugate"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.chemical-equations",
+  {
+   "title": "Logarithms (base 10)"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: weak-acid pH in the visual uses the approximation [H⁺] ≈ √(Ka·c) with Ka(ethanoic) = 1.8 × 10⁻⁵; Kw = 1.0 × 10⁻¹⁴ at 25 °C only.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "5521cc86c1b25c92",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.acid.definitions",
+   "title": "Definitions of acids and bases",
+   "definition": "Arrhenius: an acid produces H⁺ ions in water; a base produces OH⁻ ions. Brønsted–Lowry: an acid is a proton (H⁺) donor; a base is a proton acceptor. An alkali is a soluble base."
+  },
+  {
+   "id": "chem.acid.ph",
+   "title": "pH",
+   "definition": "$\\text{pH} = -\\log_{10}[\\text{H}^+]$. At 25 °C, pH 7 is neutral, below 7 acidic, above 7 alkaline. Each pH unit is a tenfold change in [H⁺]."
+  },
+  {
+   "id": "chem.acid.strength",
+   "title": "Strong and weak acids",
+   "definition": "A strong acid ionises completely in water (HCl, HNO₃, H₂SO₄); a weak acid ionises only partly (ethanoic acid). Strength is not the same as concentration."
+  },
+  {
+   "id": "chem.acid.neutralisation",
+   "title": "Neutralisation",
+   "definition": "Acid + base → salt + water; the ionic equation is H⁺ + OH⁻ → H₂O."
+  },
+  {
+   "id": "chem.acid.salts",
+   "title": "Reactions of acids and salts",
+   "definition": "Acid + metal → salt + hydrogen; acid + carbonate → salt + water + carbon dioxide. Hydrochloric acid gives chlorides, sulfuric acid sulfates, nitric acid nitrates."
+  },
+  {
+   "id": "chem.acid.indicators",
+   "title": "Indicators and titration",
+   "definition": "Indicators change colour with pH. A titration finds an unknown concentration by measuring the volume needed for exact neutralisation."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Acids** release hydrogen ions (protons) and **bases** accept them. The **pH scale** measures how acidic or alkaline a solution is, and acids react with bases, metals and carbonates in predictable ways.",
+    "why": "Acids and bases are everywhere: stomach acid, soil pH for crops, antacids, cleaning products, swimming pools and the blood's tightly controlled pH of about 7.4.",
+    "applications": [
+     "Liming acidic soil for farming",
+     "Antacid tablets for indigestion",
+     "Titration in quality control",
+     "Treating acid spills and water"
+    ],
+    "outcomes": [
+     "Define acids and bases (Arrhenius and Brønsted–Lowry)",
+     "Calculate pH from hydrogen or hydroxide ion concentration",
+     "Distinguish strong from concentrated, weak from dilute",
+     "Predict products of reactions of acids and do titration calculations"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need moles and concentration, balanced equations, and the idea that log₁₀(10⁻³) = −3."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What makes an acid or a base?",
+    "md": "**Arrhenius definition.** Acids produce hydrogen ions in water; bases produce hydroxide ions:\n$$\\text{HCl}(\\text{aq}) \\rightarrow \\text{H}^+(\\text{aq}) + \\text{Cl}^-(\\text{aq}) \\qquad \\text{NaOH}(\\text{aq}) \\rightarrow \\text{Na}^+(\\text{aq}) + \\text{OH}^-(\\text{aq})$$\n(In water, $\\text{H}^+$ is really attached to a water molecule as $\\text{H}_3\\text{O}^+$, the oxonium ion.) A base that dissolves in water is an **alkali**.\n\n**Brønsted–Lowry definition** (more general): an **acid is a proton donor** and a **base is a proton acceptor**.\n$$\\text{NH}_3 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{NH}_4^+ + \\text{OH}^-$$\nHere water donates a proton (acts as an acid) and ammonia accepts it (acts as a base). $\\text{NH}_4^+$ and $\\text{NH}_3$ are a **conjugate acid–base pair**.",
+    "simpler": "Acids give away hydrogen ions. Bases take them. Alkalis are bases that dissolve in water.",
+    "deeper": "Water is amphoteric: it acts as a base towards HCl and as an acid towards NH₃. The Lewis definition goes further still, defining acids as electron-pair acceptors."
+   },
+   {
+    "type": "check",
+    "item": "chem.acid.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The pH scale; strong and weak acids",
+    "md": "$$\\text{pH} = -\\log_{10}[\\text{H}^+]$$\n- $[\\text{H}^+] = 10^{-1}$ mol/dm³ → pH 1; $10^{-3}$ → pH 3; $10^{-7}$ → pH 7.\n- **Each pH unit is a factor of 10.** pH 3 has 100 times the $[\\text{H}^+]$ of pH 5.\n\nWater ionises very slightly. At 25 °C, $K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14}$, so $\\text{pH} + \\text{pOH} = 14$. An alkali with $[\\text{OH}^-] = 10^{-2}$ has pOH 2 and **pH 12**.\n\n**Strong acids** ionise completely: $\\text{HCl} \\rightarrow \\text{H}^+ + \\text{Cl}^-$. **Weak acids** ionise only slightly and reach an equilibrium: $\\text{CH}_3\\text{COOH} \\rightleftharpoons \\text{CH}_3\\text{COO}^- + \\text{H}^+$.\n\n> **Strong ≠ concentrated.** *Strong/weak* is about how much the acid ionises; *concentrated/dilute* is about how much acid is in each dm³. You can have a dilute solution of a strong acid."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: pH of a strong and a weak acid",
+    "intro": "Choose a concentration $c$ and compare hydrochloric acid (strong) with ethanoic acid (weak). Switch between the two curves with the menu.",
+    "params": {
+     "functions": [
+      {
+       "label": "Strong acid (HCl): pH = −log c",
+       "fn": "-log(x)"
+      },
+      {
+       "label": "Weak acid (ethanoic): pH ≈ −log√(Ka·c)",
+       "fn": "-log(sqrt(0.000018*x))"
+      }
+     ],
+     "domain": [
+      0.001,
+      0.1
+     ],
+     "range": [
+      0,
+      5
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "c",
+       "label": "Concentration c (mol/dm³)",
+       "min": 0.001,
+       "max": 0.1,
+       "step": 0.001,
+       "value": 0.1
+      }
+     ],
+     "readouts": [
+      {
+       "label": "pH of HCl",
+       "expr": "-log(c)",
+       "dp": 2
+      },
+      {
+       "label": "pH of ethanoic acid",
+       "expr": "-log(sqrt(0.000018*c))",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set c = 0.1 mol/dm³.",
+      "when": {
+       "c": 0.1
+      },
+      "observe": "HCl has pH 1.00; ethanoic acid at the same concentration has pH 2.87. Same concentration, very different [H⁺]: the weak acid has ionised only about 1%."
+     },
+     {
+      "prompt": "Dilute tenfold to c = 0.01 mol/dm³.",
+      "when": {
+       "c": 0.01
+      },
+      "observe": "The strong acid's pH rises by exactly 1 (to 2.00). The weak acid's rises by only 0.5 (to 3.37), because dilution lets it ionise a little more."
+     },
+     {
+      "prompt": "Dilute again to c = 0.001 mol/dm³.",
+      "when": {
+       "c": 0.001
+      },
+      "observe": "HCl: pH 3.00. Ethanoic acid: pH 3.87. A strong acid at 0.001 mol/dm³ is more acidic than a weak acid at 0.01 mol/dm³: strength and concentration are different things."
+     }
+    ],
+    "alt": "Graph of pH against concentration from 0.001 to 0.1 mol/dm³. For hydrochloric acid pH = −log c: 1.00 at 0.1, 2.00 at 0.01, 3.00 at 0.001. For ethanoic acid (Ka = 1.8 × 10⁻⁵) pH is higher at every concentration: 2.87 at 0.1, 3.37 at 0.01, 3.87 at 0.001. Each tenfold dilution raises the strong acid's pH by 1 and the weak acid's by 0.5.",
+    "assumptions": [
+     "Temperature is 25 °C.",
+     "HCl is fully ionised.",
+     "Ethanoic acid uses Ka = 1.8 × 10⁻⁵ and the approximation [H⁺] ≈ √(Ka·c), which assumes only a small fraction ionises.",
+     "Hydrogen ions from water itself are ignored."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "chem.acid.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Reactions of acids, salts, indicators and titration",
+    "md": "| Reaction | General equation | Example |\n|---|---|---|\n| with a metal | acid + metal → salt + hydrogen | $\\text{Zn} + 2\\text{HCl} \\rightarrow \\text{ZnCl}_2 + \\text{H}_2$ |\n| with a base | acid + base → salt + water | $\\text{CuO} + \\text{H}_2\\text{SO}_4 \\rightarrow \\text{CuSO}_4 + \\text{H}_2\\text{O}$ |\n| with a carbonate | acid + carbonate → salt + water + CO₂ | $\\text{CaCO}_3 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{H}_2\\text{O} + \\text{CO}_2$ |\n\n**Naming salts:** hydrochloric acid → chlorides; sulfuric acid → sulfates; nitric acid → nitrates.\n\n**Indicators**\n| Indicator | In acid | In alkali |\n|---|---|---|\n| litmus | red | blue |\n| methyl orange | red | yellow |\n| phenolphthalein | colourless | pink |\n\n**Titration.** Add acid from a burette to a measured volume of alkali (with indicator) until it just changes colour (the **end point**). Then:\n1. moles of the known solution $= c \\times V$ (V in dm³);\n2. use the mole ratio from the equation;\n3. unknown concentration $= n / V$."
+   },
+   {
+    "type": "check",
+    "item": "chem.acid.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: pH of a strong acid",
+    "problem": "Find the pH of 0.010 mol/dm³ hydrochloric acid.",
+    "steps": [
+     "HCl is strong, so $[\\text{H}^+] = 0.010 = 10^{-2}$ mol/dm³.",
+     "$\\text{pH} = -\\log_{10}(10^{-2}) = 2$."
+    ],
+    "answer": "pH 2",
+    "pitfalls": [
+     "Forgetting the minus sign and getting pH −2."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: pH of an alkali",
+    "problem": "Find the pH of 0.0010 mol/dm³ sodium hydroxide at 25 °C.",
+    "steps": [
+     "NaOH is fully ionised: $[\\text{OH}^-] = 10^{-3}$ mol/dm³, so pOH = 3.",
+     "$\\text{pH} = 14 - 3 = 11$."
+    ],
+    "answer": "pH 11",
+    "pitfalls": [
+     "Giving pH 3 by treating [OH⁻] as [H⁺]."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: a titration",
+    "problem": "25.0 cm³ of sodium hydroxide is neutralised by 20.0 cm³ of 0.100 mol/dm³ hydrochloric acid. Find the concentration of the sodium hydroxide.",
+    "steps": [
+     "$n(\\text{HCl}) = 0.100 \\times \\frac{20.0}{1000} = 0.00200$ mol.",
+     "$\\text{HCl} + \\text{NaOH} \\rightarrow \\text{NaCl} + \\text{H}_2\\text{O}$: ratio 1 : 1, so $n(\\text{NaOH}) = 0.00200$ mol.",
+     "$c = \\frac{0.00200}{0.0250} = 0.0800$ mol/dm³."
+    ],
+    "answer": "0.0800 mol/dm³",
+    "pitfalls": [
+     "Leaving volumes in cm³ in c = n/V.",
+     "Ignoring the mole ratio when it is not 1 : 1 (for example with H₂SO₄)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.acid.p1",
+     "chem.acid.p2",
+     "chem.acid.p3",
+     "chem.acid.p4",
+     "chem.acid.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.acid.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.definitions"
+   ],
+   "prompt": "According to Brønsted–Lowry, an acid is a:",
+   "options": [
+    "proton donor",
+    "proton acceptor",
+    "hydroxide ion donor",
+    "electron donor"
+   ],
+   "answer": 0,
+   "explanation": "Acids donate H⁺ (a proton); bases accept them.",
+   "hint": "H⁺ is just a proton."
+  },
+  {
+   "id": "chem.acid.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.ph"
+   ],
+   "prompt": "A solution has $[\\text{H}^+] = 1 \\times 10^{-3}$ mol/dm³. What is its pH?",
+   "answer": 3,
+   "tolerance": 0,
+   "explanation": "$\\text{pH} = -\\log_{10}(10^{-3}) = 3$.",
+   "hint": "pH = −log[H⁺]."
+  },
+  {
+   "id": "chem.acid.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.salts"
+   ],
+   "prompt": "What are the products when an acid reacts with a metal carbonate?",
+   "options": [
+    "A salt, water and carbon dioxide",
+    "A salt and hydrogen",
+    "A salt and water only",
+    "A base and carbon dioxide"
+   ],
+   "answer": 0,
+   "explanation": "For example CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂: the fizzing is carbon dioxide.",
+   "hint": "What gas fizzes off?"
+  },
+  {
+   "id": "chem.acid.p1",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.acid.strength"
+   ],
+   "prompt": "A weak acid is always a dilute solution.",
+   "answer": false,
+   "explanation": "Weak means partly ionised; dilute means little acid per dm³. A concentrated solution of a weak acid is possible.",
+   "hint": "Two different ideas."
+  },
+  {
+   "id": "chem.acid.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.ph"
+   ],
+   "prompt": "What is the pH of 0.1 mol/dm³ hydrochloric acid?",
+   "answer": 1,
+   "tolerance": 0,
+   "explanation": "$[\\text{H}^+] = 0.1 = 10^{-1}$, so pH = 1.",
+   "hint": "HCl is fully ionised."
+  },
+  {
+   "id": "chem.acid.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.acid.ph"
+   ],
+   "prompt": "How many times greater is [H⁺] at pH 3 than at pH 5?",
+   "options": [
+    "100",
+    "2",
+    "20",
+    "1000"
+   ],
+   "answer": 0,
+   "explanation": "Each pH unit is a factor of 10; two units is 10 × 10 = 100.",
+   "hint": "pH is logarithmic."
+  },
+  {
+   "id": "chem.acid.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.salts"
+   ],
+   "prompt": "Which salt forms when sulfuric acid reacts with magnesium oxide?",
+   "options": [
+    "Magnesium sulfate",
+    "Magnesium sulfide",
+    "Magnesium chloride",
+    "Magnesium sulfite"
+   ],
+   "answer": 0,
+   "explanation": "$\\text{MgO} + \\text{H}_2\\text{SO}_4 \\rightarrow \\text{MgSO}_4 + \\text{H}_2\\text{O}$. Sulfuric acid makes sulfates.",
+   "hint": "Sulfuric → sulfate."
+  },
+  {
+   "id": "chem.acid.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.indicators"
+   ],
+   "prompt": "What colour is phenolphthalein in an alkaline solution?",
+   "options": [
+    "Pink",
+    "Colourless",
+    "Red",
+    "Yellow"
+   ],
+   "answer": 0,
+   "explanation": "Phenolphthalein is colourless in acid and pink in alkali.",
+   "hint": "It changes from colourless."
+  },
+  {
+   "id": "chem.acid.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.acid.definitions"
+   ],
+   "prompt": "In $\\text{NH}_3 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{NH}_4^+ + \\text{OH}^-$, water acts as:",
+   "options": [
+    "an acid, because it donates a proton",
+    "a base, because it accepts a proton",
+    "a salt",
+    "a catalyst"
+   ],
+   "answer": 0,
+   "explanation": "Water gives H⁺ to ammonia, leaving OH⁻. Donating a proton makes it a Brønsted–Lowry acid."
+  },
+  {
+   "id": "chem.acid.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.acid.ph"
+   ],
+   "prompt": "At 25 °C, a solution has $[\\text{OH}^-] = 1 \\times 10^{-2}$ mol/dm³. What is its pH?",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "pOH = 2, so pH = 14 − 2 = 12."
+  },
+  {
+   "id": "chem.acid.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.strength"
+   ],
+   "prompt": "Which is a weak acid?",
+   "options": [
+    "Ethanoic acid",
+    "Hydrochloric acid",
+    "Nitric acid",
+    "Sulfuric acid"
+   ],
+   "answer": 0,
+   "explanation": "Ethanoic acid (in vinegar) ionises only slightly. The others are strong acids."
+  },
+  {
+   "id": "chem.acid.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.salts"
+   ],
+   "prompt": "What are the products of zinc reacting with hydrochloric acid?",
+   "options": [
+    "Zinc chloride and hydrogen",
+    "Zinc chloride and water",
+    "Zinc oxide and hydrogen",
+    "Zinc hydroxide and chlorine"
+   ],
+   "answer": 0,
+   "explanation": "$\\text{Zn} + 2\\text{HCl} \\rightarrow \\text{ZnCl}_2 + \\text{H}_2$."
+  },
+  {
+   "id": "chem.acid.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.acid.indicators",
+    "chem.acid.neutralisation"
+   ],
+   "prompt": "25.0 cm³ of hydrochloric acid is neutralised by 20.0 cm³ of 0.200 mol/dm³ sodium hydroxide. What is the concentration of the acid?",
+   "answer": 0.16,
+   "tolerance": 0.001,
+   "unit": "mol/dm³",
+   "explanation": "$n(\\text{NaOH}) = 0.200 \\times 0.0200 = 0.00400$ mol = n(HCl) (1 : 1). $c = \\frac{0.00400}{0.0250} = 0.160$ mol/dm³."
+  },
+  {
+   "id": "chem.acid.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.ph"
+   ],
+   "prompt": "At 25 °C, a solution with pH 7 is:",
+   "options": [
+    "neutral",
+    "weakly acidic",
+    "strongly alkaline",
+    "strongly acidic"
+   ],
+   "answer": 0,
+   "explanation": "pH 7 means [H⁺] = [OH⁻] = 10⁻⁷ mol/dm³."
+  },
+  {
+   "id": "chem.acid.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.acid.strength"
+   ],
+   "prompt": "A strong acid ionises completely in water.",
+   "answer": true,
+   "explanation": "That is the meaning of strong, for example HCl → H⁺ + Cl⁻ with no HCl molecules left."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.acid.f1",
+   "concept": "chem.acid.definitions",
+   "front": "Brønsted–Lowry acid and base",
+   "back": "Acid: proton donor. Base: proton acceptor."
+  },
+  {
+   "id": "chem.acid.f2",
+   "concept": "chem.acid.ph",
+   "front": "pH formula",
+   "back": "pH = −log₁₀[H⁺]; pH + pOH = 14 at 25 °C."
+  },
+  {
+   "id": "chem.acid.f3",
+   "concept": "chem.acid.strength",
+   "front": "Strong vs concentrated",
+   "back": "Strong: fully ionised. Concentrated: lots of acid per dm³."
+  },
+  {
+   "id": "chem.acid.f4",
+   "concept": "chem.acid.salts",
+   "front": "Acid + carbonate →",
+   "back": "salt + water + carbon dioxide"
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.ph",
+   "category": "formula",
+   "name": "pH",
+   "formula": "\\text{pH} = -\\log_{10}[\\text{H}^+]",
+   "explanation": "Lower pH means more acidic; each unit is a tenfold change in [H⁺].",
+   "example": "[H⁺] = 0.01 mol/dm³ → pH 2."
+  },
+  {
+   "id": "chemistry.vault.ionic-product-water",
+   "category": "constant",
+   "name": "Ionic product of water",
+   "formula": "K_w = [\\text{H}^+][\\text{OH}^-] = 1.0 \\times 10^{-14}\\ \\text{at 25 °C}",
+   "explanation": "Links [H⁺] and [OH⁻]; gives pH + pOH = 14 at 25 °C.",
+   "example": "[OH⁻] = 10⁻³ → pH 11."
+  }
+ ]
+}

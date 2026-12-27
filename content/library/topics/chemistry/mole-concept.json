@@ -1,0 +1,588 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.mole-concept",
+ "subject": "chemistry",
+ "module": "chemistry.stoichiometry",
+ "order": 1,
+ "title": "The mole concept",
+ "summary": "The Avogadro constant, relative formula mass and molar mass; converting between mass, moles, particles, solution concentration and gas volume; empirical formulas.",
+ "aliases": [
+  "mole",
+  "mole concept",
+  "moles",
+  "avogadro",
+  "avogadro's number",
+  "avogadro constant",
+  "molar mass",
+  "relative molecular mass",
+  "relative formula mass",
+  "molar volume",
+  "empirical formula"
+ ],
+ "keywords": [
+  "mol",
+  "Mr",
+  "n = m/M",
+  "concentration",
+  "mol/dm3",
+  "molarity",
+  "RTP",
+  "STP",
+  "stoichiometry"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.atomic-structure",
+  {
+   "title": "Standard form"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: molar gas volume is given as 24 dm³ at RTP and 22.4 dm³ at 0 °C and 1 atm. Newer IUPAC STP (100 kPa) gives 22.7 dm³; confirm which the course uses.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "5e07493f74b6365c",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.mole.mole",
+   "title": "The mole",
+   "definition": "The amount of substance containing 6.022 × 10²³ particles (atoms, molecules, ions or electrons)."
+  },
+  {
+   "id": "chem.mole.avogadro",
+   "title": "Avogadro constant",
+   "definition": "$N_A = 6.022 \\times 10^{23}\\ \\text{mol}^{-1}$. Number of particles $N = n \\times N_A$."
+  },
+  {
+   "id": "chem.mole.molar-mass",
+   "title": "Relative formula mass and molar mass",
+   "definition": "Relative formula mass Mr is the sum of the relative atomic masses in a formula. Molar mass M is the mass of one mole, in g/mol, numerically equal to Mr."
+  },
+  {
+   "id": "chem.mole.mass-moles",
+   "title": "Moles from mass",
+   "definition": "$n = \\dfrac{m}{M}$: moles equal mass in grams divided by molar mass in g/mol."
+  },
+  {
+   "id": "chem.mole.conc",
+   "title": "Concentration",
+   "definition": "$c = \\dfrac{n}{V}$, in mol/dm³ when V is in dm³. Mass concentration (g/dm³) = c × M."
+  },
+  {
+   "id": "chem.mole.gas-volume",
+   "title": "Molar gas volume",
+   "definition": "One mole of any gas occupies about 24 dm³ at room temperature and pressure (RTP) and 22.4 dm³ at 0 °C and 1 atm."
+  },
+  {
+   "id": "chem.mole.formula",
+   "title": "Empirical formula",
+   "definition": "The simplest whole-number ratio of atoms of each element in a compound."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **mole** is a counting unit for particles, like a dozen but far larger: one mole is 6.02 × 10²³ particles. Weighing a substance tells you how many moles, and so how many particles, you have.",
+    "why": "Atoms are too small to count, but reactions happen particle by particle. The mole links the masses you can measure to the number of particles that react.",
+    "applications": [
+     "Working out how much reactant a reaction needs",
+     "Making a solution of known concentration",
+     "Calculating drug doses and fertiliser quantities",
+     "Finding the formula of an unknown compound"
+    ],
+    "outcomes": [
+     "Calculate relative formula mass and molar mass",
+     "Convert between mass, moles and number of particles",
+     "Calculate solution concentration and gas volume",
+     "Find an empirical formula from percentage composition"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be able to use standard form (6.02 × 10²³) and know what relative atomic mass means."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What a mole is",
+    "md": "One **mole** of anything contains $6.022 \\times 10^{23}$ particles. This number is the **Avogadro constant**, $N_A$ (since 2019 it is defined as exactly $6.02214076 \\times 10^{23}\\ \\text{mol}^{-1}$).\n$$N = n \\times N_A$$\n\nThe mass of one mole is the **molar mass** $M$, which is the relative formula mass $M_r$ in grams per mole.\n\n| Substance | $M_r$ | Molar mass |\n|---|---|---|\n| $\\text{H}_2\\text{O}$ | $2(1) + 16 = 18$ | 18 g/mol |\n| $\\text{CO}_2$ | $12 + 2(16) = 44$ | 44 g/mol |\n| $\\text{NaCl}$ | $23 + 35.5 = 58.5$ | 58.5 g/mol |\n| $\\text{CaCO}_3$ | $40 + 12 + 3(16) = 100$ | 100 g/mol |\n\nSo 18 g of water and 44 g of carbon dioxide each contain the **same number** of molecules: one mole.",
+    "simpler": "A mole is just a huge, fixed number of particles. One mole of a substance weighs its formula mass in grams.",
+    "deeper": "The mole is one of the seven SI base units. The link between grams and particle counts holds because 1 g/mol × N_A ≈ the atomic mass unit relationship (1 u ≈ 1.6605 × 10⁻²⁴ g)."
+   },
+   {
+    "type": "check",
+    "item": "chem.mole.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Mass and moles",
+    "md": "$$n = \\frac{m}{M} \\qquad\\text{so}\\qquad m = n \\times M \\qquad M = \\frac{m}{n}$$\nwhere $n$ is in mol, $m$ in g and $M$ in g/mol.\n\n- 36 g of water: $n = \\frac{36}{18} = 2$ mol.\n- 0.5 mol of $\\text{CO}_2$: $m = 0.5 \\times 44 = 22$ g.\n\nMass is proportional to moles, and the **molar mass is the gradient** of a mass–moles graph."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: mass is moles × molar mass",
+    "intro": "The line shows mass against amount of substance for a chosen molar mass. Change $M$ to switch substance and $n$ to choose an amount.",
+    "params": {
+     "fn": "M*x",
+     "label": "mass (g) against amount (mol)",
+     "domain": [
+      0,
+      3
+     ],
+     "range": [
+      0,
+      200
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "M",
+       "label": "Molar mass M (g/mol)",
+       "min": 2,
+       "max": 100,
+       "step": 0.5,
+       "value": 18
+      },
+      {
+       "key": "n",
+       "label": "Amount n (mol)",
+       "min": 0.1,
+       "max": 3,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Mass m = n × M (g)",
+       "expr": "n*M",
+       "dp": 2
+      },
+      {
+       "label": "Number of particles (× 10²³)",
+       "expr": "n*6.022",
+       "dp": 3
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Water has M = 18 g/mol. Set n = 2 mol.",
+      "when": {
+       "M": 18,
+       "n": 2
+      },
+      "observe": "$m = 2 \\times 18 = 36$ g, containing about $12.04 \\times 10^{23}$ molecules."
+     },
+     {
+      "prompt": "Switch to carbon dioxide (M = 44) and set n = 0.5 mol.",
+      "when": {
+       "M": 44,
+       "n": 0.5
+      },
+      "observe": "$m = 22$ g. The line is steeper: each mole of $\\text{CO}_2$ is heavier."
+     },
+     {
+      "prompt": "Set M = 100 (calcium carbonate) and find the mass of 0.3 mol.",
+      "when": {
+       "M": 100,
+       "n": 0.3
+      },
+      "observe": "m = 30 g. The particle count, 1.807 × 10²³, depends only on n, not on the substance."
+     }
+    ],
+    "alt": "Straight lines through the origin of mass (g) against amount (mol), with gradient equal to the molar mass M. For water (M = 18), 2 mol has a mass of 36 g. For CO₂ (M = 44), 0.5 mol is 22 g. For CaCO₃ (M = 100), 0.3 mol is 30 g. The number of particles is n × 6.022 × 10²³ whatever the substance.",
+    "assumptions": [
+     "Molar masses use whole or half relative atomic masses (H = 1, C = 12, O = 16, Ca = 40).",
+     "The Avogadro constant is rounded to 6.022 × 10²³ per mole."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "chem.mole.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Solutions, gases and empirical formulas",
+    "md": "**Solutions.** Concentration is moles per volume:\n$$c = \\frac{n}{V}\\qquad (c\\ \\text{in mol/dm}^3,\\ V\\ \\text{in dm}^3)$$\nConvert cm³ to dm³ by dividing by 1000. Mass concentration in g/dm³ $= c \\times M$.\n\n**Gases.** At the same temperature and pressure, equal volumes of gases contain equal numbers of molecules (Avogadro's law). One mole of any gas occupies about **24 dm³ at room temperature and pressure** (RTP), or **22.4 dm³ at 0 °C and 1 atm**:\n$$V = n \\times 24\\ \\text{dm}^3 \\text{ (at RTP)}$$\n\n**Empirical formula** (simplest whole-number ratio):\n1. Take the mass or percentage of each element.\n2. Divide each by its $A_r$ to get moles.\n3. Divide by the smallest number of moles.\n4. Round to whole numbers (multiply through if you get halves).\n\nThe **molecular formula** is a whole-number multiple of the empirical formula: glucose $\\text{C}_6\\text{H}_{12}\\text{O}_6$ has empirical formula $\\text{CH}_2\\text{O}$.\n\nRelative atomic masses: H = 1, C = 12, N = 14, O = 16, Na = 23, Mg = 24, S = 32, Cl = 35.5, Ca = 40."
+   },
+   {
+    "type": "check",
+    "item": "chem.mole.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: moles and particles",
+    "problem": "How many moles, and how many formula units, are in 25 g of calcium carbonate, $\\text{CaCO}_3$?",
+    "given": [
+     "M(CaCO₃) = 100 g/mol"
+    ],
+    "formula": "$n = \\dfrac{m}{M}$, $N = n \\times N_A$",
+    "steps": [
+     "$n = \\frac{25}{100} = 0.25$ mol.",
+     "$N = 0.25 \\times 6.02 \\times 10^{23} = 1.505 \\times 10^{23}$."
+    ],
+    "answer": "0.25 mol, about $1.51 \\times 10^{23}$ formula units",
+    "pitfalls": [
+     "Multiplying the mass (not the moles) by the Avogadro constant."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: making a solution",
+    "problem": "4.0 g of sodium hydroxide (NaOH) is dissolved to make 250 cm³ of solution. Find its concentration.",
+    "given": [
+     "M(NaOH) = 23 + 16 + 1 = 40 g/mol"
+    ],
+    "steps": [
+     "$n = \\frac{4.0}{40} = 0.10$ mol.",
+     "$V = \\frac{250}{1000} = 0.250$ dm³.",
+     "$c = \\frac{0.10}{0.250} = 0.40$ mol/dm³."
+    ],
+    "answer": "0.40 mol/dm³",
+    "pitfalls": [
+     "Dividing by 250 instead of 0.250, giving 0.0004 mol/dm³."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: empirical formula",
+    "problem": "A compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass. Find its empirical formula.",
+    "steps": [
+     "Moles in 100 g: C $\\frac{40.0}{12} = 3.33$; H $\\frac{6.7}{1} = 6.7$; O $\\frac{53.3}{16} = 3.33$.",
+     "Divide by the smallest (3.33): C 1, H 2.0, O 1."
+    ],
+    "answer": "$\\text{CH}_2\\text{O}$",
+    "pitfalls": [
+     "Dividing by the atomic numbers instead of the relative atomic masses."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.mole.p1",
+     "chem.mole.p2",
+     "chem.mole.p3",
+     "chem.mole.p4",
+     "chem.mole.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.mole.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.molar-mass"
+   ],
+   "prompt": "Calculate the relative formula mass of sulfuric acid, $\\text{H}_2\\text{SO}_4$. (H = 1, S = 32, O = 16)",
+   "answer": 98,
+   "tolerance": 0,
+   "explanation": "$2(1) + 32 + 4(16) = 2 + 32 + 64 = 98$.",
+   "hint": "Multiply each Ar by how many atoms there are."
+  },
+  {
+   "id": "chem.mole.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.mass-moles"
+   ],
+   "prompt": "How many moles are in 88 g of carbon dioxide? ($M = 44$ g/mol)",
+   "answer": 2,
+   "tolerance": 0,
+   "unit": "mol",
+   "explanation": "$n = \\frac{88}{44} = 2$ mol.",
+   "hint": "n = m / M."
+  },
+  {
+   "id": "chem.mole.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.gas-volume"
+   ],
+   "prompt": "What volume does 0.5 mol of a gas occupy at room temperature and pressure? (Molar volume 24 dm³/mol)",
+   "answer": 12,
+   "tolerance": 0.01,
+   "unit": "dm³",
+   "explanation": "$V = 0.5 \\times 24 = 12$ dm³.",
+   "hint": "V = n × 24."
+  },
+  {
+   "id": "chem.mole.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.mass-moles"
+   ],
+   "prompt": "What is the mass of 0.2 mol of sodium chloride? (M = 58.5 g/mol)",
+   "answer": 11.7,
+   "tolerance": 0.01,
+   "unit": "g",
+   "explanation": "$m = 0.2 \\times 58.5 = 11.7$ g.",
+   "hint": "m = n × M."
+  },
+  {
+   "id": "chem.mole.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.mole.avogadro"
+   ],
+   "prompt": "How many molecules are in 0.5 mol of water? ($N_A = 6.02 \\times 10^{23}$)",
+   "options": [
+    "$3.01 \\times 10^{23}$",
+    "$6.02 \\times 10^{23}$",
+    "$1.20 \\times 10^{24}$",
+    "$9.0 \\times 10^{23}$"
+   ],
+   "answer": 0,
+   "explanation": "$N = 0.5 \\times 6.02 \\times 10^{23} = 3.01 \\times 10^{23}$.",
+   "hint": "N = n × N_A."
+  },
+  {
+   "id": "chem.mole.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.conc"
+   ],
+   "prompt": "0.5 mol of a solute is dissolved to make 2.0 dm³ of solution. What is the concentration?",
+   "answer": 0.25,
+   "tolerance": 0.001,
+   "unit": "mol/dm³",
+   "explanation": "$c = \\frac{0.5}{2.0} = 0.25$ mol/dm³.",
+   "hint": "c = n / V."
+  },
+  {
+   "id": "chem.mole.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.mole.conc"
+   ],
+   "prompt": "How many moles of NaOH are in 25.0 cm³ of 0.100 mol/dm³ solution?",
+   "answer": 0.0025,
+   "tolerance": 0.00001,
+   "unit": "mol",
+   "explanation": "$V = 0.0250$ dm³, so $n = 0.100 \\times 0.0250 = 0.00250$ mol.",
+   "hint": "Convert cm³ to dm³ first."
+  },
+  {
+   "id": "chem.mole.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.formula"
+   ],
+   "prompt": "What is the empirical formula of glucose, $\\text{C}_6\\text{H}_{12}\\text{O}_6$?",
+   "options": [
+    "$\\text{CH}_2\\text{O}$",
+    "$\\text{C}_6\\text{H}_{12}\\text{O}_6$",
+    "$\\text{C}_3\\text{H}_6\\text{O}_3$",
+    "$\\text{CHO}$"
+   ],
+   "answer": 0,
+   "explanation": "Divide every subscript by 6, the largest common factor: CH₂O.",
+   "hint": "Simplest whole-number ratio."
+  },
+  {
+   "id": "chem.mole.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.molar-mass"
+   ],
+   "prompt": "Calculate the relative formula mass of calcium hydroxide, $\\text{Ca(OH)}_2$. (Ca = 40, O = 16, H = 1)",
+   "answer": 74,
+   "tolerance": 0,
+   "explanation": "$40 + 2(16 + 1) = 40 + 34 = 74$."
+  },
+  {
+   "id": "chem.mole.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.mass-moles"
+   ],
+   "prompt": "What is the mass of 3 mol of oxygen gas, $\\text{O}_2$? (O = 16)",
+   "answer": 96,
+   "tolerance": 0,
+   "unit": "g",
+   "explanation": "$M(\\text{O}_2) = 32$ g/mol, so $m = 3 \\times 32 = 96$ g."
+  },
+  {
+   "id": "chem.mole.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.mole.mass-moles"
+   ],
+   "prompt": "How many moles are in 10 g of calcium carbonate, $\\text{CaCO}_3$? (M = 100 g/mol)",
+   "answer": 0.1,
+   "tolerance": 0.001,
+   "unit": "mol",
+   "explanation": "$n = \\frac{10}{100} = 0.1$ mol."
+  },
+  {
+   "id": "chem.mole.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.mole.gas-volume",
+    "chem.mole.mass-moles"
+   ],
+   "prompt": "What volume does 2.2 g of carbon dioxide occupy at RTP? ($M = 44$ g/mol, molar volume 24 dm³/mol)",
+   "answer": 1.2,
+   "tolerance": 0.01,
+   "unit": "dm³",
+   "explanation": "$n = \\frac{2.2}{44} = 0.05$ mol; $V = 0.05 \\times 24 = 1.2$ dm³."
+  },
+  {
+   "id": "chem.mole.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.mole.conc"
+   ],
+   "prompt": "What is the mass concentration of 0.20 mol/dm³ sodium hydroxide? (M = 40 g/mol)",
+   "answer": 8,
+   "tolerance": 0.01,
+   "unit": "g/dm³",
+   "explanation": "Mass concentration $= c \\times M = 0.20 \\times 40 = 8.0$ g/dm³."
+  },
+  {
+   "id": "chem.mole.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.mole.avogadro"
+   ],
+   "prompt": "How many atoms are in 1 mol of water molecules, $\\text{H}_2\\text{O}$?",
+   "options": [
+    "about $1.81 \\times 10^{24}$",
+    "about $6.02 \\times 10^{23}$",
+    "about $1.20 \\times 10^{24}$",
+    "about $3.01 \\times 10^{23}$"
+   ],
+   "answer": 0,
+   "explanation": "Each molecule has 3 atoms, so $3 \\times 6.02 \\times 10^{23} \\approx 1.81 \\times 10^{24}$ atoms."
+  },
+  {
+   "id": "chem.mole.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.mole.formula"
+   ],
+   "prompt": "A hydrocarbon is 75% carbon and 25% hydrogen by mass. What is its empirical formula? (C = 12, H = 1)",
+   "options": [
+    "$\\text{CH}_4$",
+    "$\\text{C}_3\\text{H}$",
+    "$\\text{CH}_3$",
+    "$\\text{C}_2\\text{H}_6$"
+   ],
+   "answer": 0,
+   "explanation": "C: $\\frac{75}{12} = 6.25$; H: $\\frac{25}{1} = 25$. Ratio $6.25 : 25 = 1 : 4$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.mole.f1",
+   "concept": "chem.mole.avogadro",
+   "front": "Avogadro constant",
+   "back": "6.02 × 10²³ particles per mole."
+  },
+  {
+   "id": "chem.mole.f2",
+   "concept": "chem.mole.mass-moles",
+   "front": "Moles from mass",
+   "back": "n = m / M"
+  },
+  {
+   "id": "chem.mole.f3",
+   "concept": "chem.mole.conc",
+   "front": "Concentration formula",
+   "back": "c = n / V (mol/dm³, with V in dm³)"
+  },
+  {
+   "id": "chem.mole.f4",
+   "concept": "chem.mole.gas-volume",
+   "front": "Molar volume of a gas at RTP",
+   "back": "About 24 dm³/mol (22.4 dm³/mol at 0 °C, 1 atm)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.moles-mass",
+   "category": "formula",
+   "name": "Moles, mass and molar mass",
+   "formula": "n = \\frac{m}{M}",
+   "explanation": "n in mol, m in g, M in g/mol (numerically equal to Mr).",
+   "example": "36 g of water: 36/18 = 2 mol."
+  },
+  {
+   "id": "chemistry.vault.concentration",
+   "category": "formula",
+   "name": "Concentration of a solution",
+   "formula": "c = \\frac{n}{V}",
+   "explanation": "c in mol/dm³, V in dm³ (divide cm³ by 1000).",
+   "example": "0.10 mol in 250 cm³: 0.40 mol/dm³."
+  },
+  {
+   "id": "chemistry.vault.avogadro-constant",
+   "category": "constant",
+   "name": "Avogadro constant",
+   "formula": "N_A = 6.022 \\times 10^{23}\\ \\text{mol}^{-1}",
+   "explanation": "The number of particles in one mole of substance.",
+   "example": "0.5 mol of water contains 3.01 × 10²³ molecules."
+  }
+ ]
+}

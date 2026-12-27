@@ -1,0 +1,529 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.chemical-bonding",
+ "subject": "chemistry",
+ "module": "chemistry.bonding",
+ "order": 1,
+ "title": "Chemical bonding: ionic, covalent and metallic",
+ "summary": "Why atoms bond; ionic, covalent, dative and metallic bonding; polar bonds; and how structure explains melting point, conductivity and solubility.",
+ "aliases": [
+  "chemical bonding",
+  "ionic bonding",
+  "covalent bonding",
+  "metallic bonding",
+  "dative bond",
+  "coordinate bond",
+  "electrovalent bond",
+  "bond polarity"
+ ],
+ "keywords": [
+  "ion",
+  "lattice",
+  "shared pair",
+  "octet",
+  "delocalised electrons",
+  "polar",
+  "giant covalent",
+  "simple molecular",
+  "intermolecular forces"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.atomic-structure",
+  "chemistry.periodic-table"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: the electronegativity-difference guideline (about 1.7) is approximate; confirm the cut-off used in the course.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "d2b3be142802417b",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.bond.octet",
+   "title": "Why atoms bond",
+   "definition": "Atoms bond to reach a stable electron arrangement, usually a full outer shell of 8 electrons (2 for hydrogen)."
+  },
+  {
+   "id": "chem.bond.ionic",
+   "title": "Ionic bonding",
+   "definition": "The electrostatic attraction between oppositely charged ions, formed when a metal transfers electrons to a non-metal; ions pack into a giant lattice."
+  },
+  {
+   "id": "chem.bond.covalent",
+   "title": "Covalent bonding",
+   "definition": "A shared pair of electrons between two non-metal atoms. Double and triple bonds share two and three pairs. In a dative bond both electrons come from one atom."
+  },
+  {
+   "id": "chem.bond.metallic",
+   "title": "Metallic bonding",
+   "definition": "The attraction between a lattice of positive metal ions and a sea of delocalised outer electrons."
+  },
+  {
+   "id": "chem.bond.polarity",
+   "title": "Bond polarity",
+   "definition": "When two atoms differ in electronegativity the shared pair is pulled towards the more electronegative atom, giving partial charges δ+ and δ−."
+  },
+  {
+   "id": "chem.bond.properties",
+   "title": "Structure and properties",
+   "definition": "Giant ionic, giant covalent and metallic structures have high melting points; simple molecular substances have low melting points because only weak forces between molecules must be overcome."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Atoms bond to reach a more stable arrangement, usually a full outer shell. **Ionic** bonds form when electrons are transferred, **covalent** bonds when pairs are shared, and **metallic** bonds when outer electrons are pooled.",
+    "why": "The type of bonding explains why salt melts at 801 °C but wax melts in your hand, why copper conducts and diamond does not, and why sugar dissolves in water.",
+    "applications": [
+     "Choosing materials: metals for wires, ceramics for heat",
+     "Explaining why molten salts conduct in electrolysis",
+     "Understanding why water dissolves salts",
+     "Designing plastics and drugs from molecules"
+    ],
+    "outcomes": [
+     "Explain ionic bonding and work out ionic formulas",
+     "Describe single, double, triple and dative covalent bonds",
+     "Describe metallic bonding",
+     "Use structure to explain physical properties"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need electron arrangements and the idea that metals lose electrons while non-metals gain them."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Ionic bonding: transferring electrons",
+    "md": "Metals have few outer electrons and lose them; non-metals have nearly full shells and gain electrons. When they react, **electrons transfer from metal to non-metal**.\n\nSodium (2,8,1) gives one electron to chlorine (2,8,7):\n$$\\text{Na} \\rightarrow \\text{Na}^+ + e^- \\qquad \\text{Cl} + e^- \\rightarrow \\text{Cl}^-$$\nBoth ions now have full outer shells. The **ionic bond** is the strong electrostatic attraction between the oppositely charged ions, acting in all directions in a **giant ionic lattice**.\n\n**Writing formulas:** the charges must cancel. $\\text{Mg}^{2+}$ and $\\text{Cl}^-$ give $\\text{MgCl}_2$; $\\text{Al}^{3+}$ and $\\text{O}^{2-}$ give $\\text{Al}_2\\text{O}_3$ (total $+6$ and $-6$).",
+    "simpler": "The metal hands its spare electrons to the non-metal. One becomes positive, the other negative, and opposite charges stick together strongly.",
+    "deeper": "Lattice energy grows with ionic charge and shrinks with ionic size, so MgO (2+ and 2−, small ions) melts at about 2850 °C while NaCl (1+ and 1−) melts at 801 °C."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: how sodium chloride forms",
+    "intro": "Put the stages of forming solid sodium chloride from sodium and chlorine atoms in order.",
+    "params": {
+     "prompt": "Earliest stage at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "lose",
+       "label": "A sodium atom (2,8,1) loses its outer electron",
+       "detail": "It becomes Na⁺ with the arrangement 2,8, like neon."
+      },
+      {
+       "id": "gain",
+       "label": "A chlorine atom (2,8,7) gains that electron",
+       "detail": "It becomes Cl⁻ with the arrangement 2,8,8, like argon."
+      },
+      {
+       "id": "attract",
+       "label": "The oppositely charged ions attract",
+       "detail": "This electrostatic attraction is the ionic bond."
+      },
+      {
+       "id": "lattice",
+       "label": "Many ions pack into a giant lattice",
+       "detail": "Each Na⁺ is surrounded by 6 Cl⁻ and each Cl⁻ by 6 Na⁺. There are no separate NaCl molecules."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: a sodium atom (2,8,1) loses its outer electron to become Na⁺ (2,8); a chlorine atom (2,8,7) gains it to become Cl⁻ (2,8,8); the oppositely charged ions attract (the ionic bond); many ions pack into a giant lattice where each ion is surrounded by six of the opposite charge."
+   },
+   {
+    "type": "check",
+    "item": "chem.bond.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Covalent bonding: sharing electrons",
+    "md": "Between two **non-metals**, neither atom gives up electrons, so they **share pairs**. Each shared pair is one covalent bond.\n\n| Molecule | Bonds | Shared pairs |\n|---|---|---|\n| $\\text{H}_2$ | H–H, single | 1 |\n| $\\text{O}_2$ | O=O, double | 2 |\n| $\\text{N}_2$ | N≡N, triple | 3 |\n| $\\text{CH}_4$ | four C–H | 4 |\n\nPairs of outer electrons not used in bonding are **lone pairs** (water's oxygen has two). In a **dative (coordinate) bond**, both shared electrons come from one atom, as when $\\text{NH}_3$ uses its lone pair to bond to $\\text{H}^+$, forming $\\text{NH}_4^+$.\n\n**Polar bonds.** If one atom is more electronegative, it pulls the shared pair towards itself: $\\overset{\\delta+}{\\text{H}}\\!-\\!\\overset{\\delta-}{\\text{Cl}}$. A large electronegativity difference (roughly above 1.7) gives mainly ionic bonding.\n\n**Two kinds of covalent structure:**\n- **Simple molecular** ($\\text{H}_2\\text{O}$, $\\text{CO}_2$): strong bonds inside molecules, but weak forces *between* molecules, so low melting and boiling points. Boiling water separates molecules; it does not break O–H bonds.\n- **Giant covalent** (diamond, graphite, $\\text{SiO}_2$): every atom is bonded to its neighbours, so very high melting points."
+   },
+   {
+    "type": "check",
+    "item": "chem.bond.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Metallic bonding, and structure explains properties",
+    "md": "In a metal, atoms give up their outer electrons to a shared **sea of delocalised electrons**. The positive ions are held in a lattice by their attraction to this sea.\n- Metals **conduct** electricity and heat: the delocalised electrons move.\n- Metals are **malleable and ductile**: layers of ions slide without breaking the bonding.\n\n| Structure | Example | Melting point | Conducts? |\n|---|---|---|---|\n| giant ionic | NaCl | high | only when molten or dissolved (ions free to move) |\n| simple molecular | $\\text{CH}_4$, $\\text{I}_2$ | low | no |\n| giant covalent | diamond, $\\text{SiO}_2$ | very high | no (graphite is the exception) |\n| metallic | Cu, Fe | usually high | yes, as a solid |\n\nGraphite conducts because each carbon bonds to only three others, leaving one delocalised electron per atom."
+   },
+   {
+    "type": "check",
+    "item": "chem.bond.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: an ionic formula",
+    "problem": "Work out the formula of aluminium oxide.",
+    "steps": [
+     "Aluminium is in group 13: it forms $\\text{Al}^{3+}$. Oxygen is in group 16: it forms $\\text{O}^{2-}$.",
+     "Find the lowest common multiple of 3 and 2: 6.",
+     "Two $\\text{Al}^{3+}$ give $+6$; three $\\text{O}^{2-}$ give $-6$."
+    ],
+    "answer": "$\\text{Al}_2\\text{O}_3$",
+    "pitfalls": [
+     "Writing $\\text{AlO}$ or $\\text{Al}_3\\text{O}_2$ by not balancing the charges."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: bonds in carbon dioxide",
+    "problem": "Describe the bonding in $\\text{CO}_2$.",
+    "steps": [
+     "Carbon (2,4) needs 4 more electrons; each oxygen (2,6) needs 2.",
+     "Carbon shares two pairs with each oxygen: two C=O double bonds, 4 shared pairs in total.",
+     "Each oxygen keeps two lone pairs.",
+     "The C=O bonds are polar, but the molecule is linear, so the dipoles cancel and the molecule is non-polar."
+    ],
+    "answer": "O=C=O: two double covalent bonds; a simple molecular substance with a low boiling point.",
+    "pitfalls": [
+     "Concluding that a molecule with polar bonds must be polar; shape matters."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: identify the structure",
+    "problem": "Substance X melts at 801 °C. It does not conduct when solid but conducts when molten or dissolved in water. What type of structure does it have?",
+    "steps": [
+     "A high melting point rules out simple molecular.",
+     "It conducts only when molten or dissolved: charged particles become free to move then.",
+     "Metals would conduct when solid; giant covalent substances (except graphite) would not conduct at all."
+    ],
+    "answer": "Giant ionic lattice (sodium chloride fits this data).",
+    "pitfalls": [
+     "Thinking ionic solids conduct because they contain ions: the ions must be able to move."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.bond.p1",
+     "chem.bond.p2",
+     "chem.bond.p3",
+     "chem.bond.p4",
+     "chem.bond.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.bond.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.ionic"
+   ],
+   "prompt": "When magnesium reacts with oxygen, each magnesium atom:",
+   "options": [
+    "loses two electrons to form $\\text{Mg}^{2+}$",
+    "gains two electrons to form $\\text{Mg}^{2-}$",
+    "shares two pairs of electrons with oxygen",
+    "loses one electron to form $\\text{Mg}^{+}$"
+   ],
+   "answer": 0,
+   "explanation": "Magnesium (2,8,2) is in group 2: it loses its two outer electrons to oxygen, which becomes O²⁻.",
+   "hint": "Metals lose electrons."
+  },
+  {
+   "id": "chem.bond.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.covalent"
+   ],
+   "prompt": "How many shared pairs of electrons are in the triple bond of an $\\text{N}_2$ molecule?",
+   "answer": 3,
+   "tolerance": 0,
+   "explanation": "A triple bond is three shared pairs (six electrons). Each nitrogen (2,5) needs three more electrons.",
+   "hint": "Single = 1 pair, double = 2, triple = ?"
+  },
+  {
+   "id": "chem.bond.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.metallic"
+   ],
+   "prompt": "Why do metals conduct electricity?",
+   "options": [
+    "They have delocalised electrons that can move",
+    "Their ions can move through the solid",
+    "They contain shared pairs of electrons",
+    "They have high melting points"
+   ],
+   "answer": 0,
+   "explanation": "The sea of delocalised electrons carries charge through the metal. The ions stay fixed in the lattice.",
+   "hint": "What is free to move in a solid metal?"
+  },
+  {
+   "id": "chem.bond.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.ionic"
+   ],
+   "prompt": "What is the formula of calcium chloride?",
+   "options": [
+    "$\\text{CaCl}_2$",
+    "$\\text{CaCl}$",
+    "$\\text{Ca}_2\\text{Cl}$",
+    "$\\text{CaCl}_3$"
+   ],
+   "answer": 0,
+   "explanation": "Ca²⁺ needs two Cl⁻ ions to balance the charge.",
+   "hint": "Calcium is in group 2."
+  },
+  {
+   "id": "chem.bond.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.covalent"
+   ],
+   "prompt": "Which substance has covalent bonding?",
+   "options": [
+    "$\\text{CH}_4$",
+    "NaCl",
+    "MgO",
+    "KBr"
+   ],
+   "answer": 0,
+   "explanation": "Methane contains only non-metals (carbon and hydrogen), which share electrons. The others are metal + non-metal compounds, so ionic.",
+   "hint": "Look for a compound of non-metals only."
+  },
+  {
+   "id": "chem.bond.p3",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.properties"
+   ],
+   "prompt": "When water boils, its O–H covalent bonds break.",
+   "answer": false,
+   "explanation": "Boiling separates whole molecules by overcoming the weak forces between them. The O–H bonds inside each molecule stay intact; steam is still H₂O.",
+   "hint": "Is steam still water?"
+  },
+  {
+   "id": "chem.bond.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.properties",
+    "chem.bond.covalent"
+   ],
+   "prompt": "Graphite conducts electricity because:",
+   "options": [
+    "each carbon bonds to three others, leaving one delocalised electron",
+    "it contains carbon ions that move",
+    "it is a metal",
+    "its layers are held by strong covalent bonds"
+   ],
+   "answer": 0,
+   "explanation": "Three of carbon's four outer electrons form bonds; the fourth is delocalised along the layers and carries charge.",
+   "hint": "How many bonds does each carbon make in graphite?"
+  },
+  {
+   "id": "chem.bond.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.covalent"
+   ],
+   "prompt": "How many electrons in total are shared in one double covalent bond?",
+   "answer": 4,
+   "tolerance": 0,
+   "explanation": "A double bond is two shared pairs: 2 × 2 = 4 electrons.",
+   "hint": "Count electrons, not pairs."
+  },
+  {
+   "id": "chem.bond.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.ionic"
+   ],
+   "prompt": "An ionic bond is:",
+   "options": [
+    "the electrostatic attraction between oppositely charged ions",
+    "a shared pair of electrons",
+    "the attraction between positive ions and delocalised electrons",
+    "a weak force between molecules"
+   ],
+   "answer": 0,
+   "explanation": "That is the definition. The other options describe covalent bonding, metallic bonding and intermolecular forces."
+  },
+  {
+   "id": "chem.bond.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.ionic"
+   ],
+   "prompt": "What is the formula of sodium oxide?",
+   "options": [
+    "$\\text{Na}_2\\text{O}$",
+    "$\\text{NaO}$",
+    "$\\text{NaO}_2$",
+    "$\\text{Na}_2\\text{O}_3$"
+   ],
+   "answer": 0,
+   "explanation": "Two Na⁺ balance one O²⁻."
+  },
+  {
+   "id": "chem.bond.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.properties"
+   ],
+   "prompt": "A substance melts at −23 °C and does not conduct electricity when solid or liquid. Its structure is most likely:",
+   "options": [
+    "simple molecular",
+    "giant ionic",
+    "giant covalent",
+    "metallic"
+   ],
+   "answer": 0,
+   "explanation": "A low melting point means only weak forces between molecules; no free ions or electrons means no conduction."
+  },
+  {
+   "id": "chem.bond.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.polarity"
+   ],
+   "prompt": "Which bond is the most polar?",
+   "options": [
+    "H–F",
+    "H–H",
+    "C–H",
+    "Cl–Cl"
+   ],
+   "answer": 0,
+   "explanation": "Fluorine is the most electronegative element, so the difference between H and F is largest. H–H and Cl–Cl are non-polar."
+  },
+  {
+   "id": "chem.bond.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.bond.covalent"
+   ],
+   "prompt": "In which species is there a dative (coordinate) covalent bond?",
+   "options": [
+    "$\\text{NH}_4^+$",
+    "$\\text{CH}_4$",
+    "$\\text{H}_2\\text{O}$",
+    "$\\text{Cl}_2$"
+   ],
+   "answer": 0,
+   "explanation": "In NH₄⁺, the nitrogen's lone pair provides both electrons of the bond to H⁺."
+  },
+  {
+   "id": "chem.bond.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.bond.properties",
+    "chem.bond.ionic"
+   ],
+   "prompt": "Ionic compounds conduct electricity when solid.",
+   "answer": false,
+   "explanation": "In the solid the ions are fixed in the lattice. They conduct only when molten or dissolved, when the ions can move."
+  },
+  {
+   "id": "chem.bond.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.bond.covalent"
+   ],
+   "prompt": "How many lone pairs of electrons are on the oxygen atom in a water molecule?",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "Oxygen has 6 outer electrons; 2 are used in the two O–H bonds, leaving 4 electrons = 2 lone pairs."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.bond.f1",
+   "concept": "chem.bond.ionic",
+   "front": "Ionic bond",
+   "back": "Electrostatic attraction between oppositely charged ions; metal + non-metal."
+  },
+  {
+   "id": "chem.bond.f2",
+   "concept": "chem.bond.covalent",
+   "front": "Covalent bond",
+   "back": "A shared pair of electrons between non-metal atoms."
+  },
+  {
+   "id": "chem.bond.f3",
+   "concept": "chem.bond.metallic",
+   "front": "Metallic bond",
+   "back": "Positive ions in a sea of delocalised electrons."
+  },
+  {
+   "id": "chem.bond.f4",
+   "concept": "chem.bond.properties",
+   "front": "Why do simple molecular substances have low melting points?",
+   "back": "Only weak forces between molecules need to be overcome, not the covalent bonds."
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.bonding-types",
+   "category": "principle",
+   "name": "Types of bonding and their properties",
+   "explanation": "Ionic: metal + non-metal, high melting point, conducts when molten or dissolved. Simple covalent: non-metals, low melting point, does not conduct. Giant covalent: very high melting point. Metallic: conducts as a solid, malleable.",
+   "example": "NaCl ionic; CH₄ simple covalent; diamond giant covalent; Cu metallic."
+  }
+ ]
+}

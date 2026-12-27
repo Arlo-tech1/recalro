@@ -1,0 +1,550 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.atomic-structure",
+ "subject": "chemistry",
+ "module": "chemistry.atoms",
+ "order": 1,
+ "title": "Atomic structure and isotopes",
+ "summary": "Protons, neutrons and electrons; atomic and mass numbers; isotopes and relative atomic mass; electron arrangement and ions.",
+ "aliases": [
+  "atomic structure",
+  "structure of the atom",
+  "isotopes",
+  "atomic number",
+  "mass number",
+  "relative atomic mass",
+  "electron configuration",
+  "electronic configuration"
+ ],
+ "keywords": [
+  "proton",
+  "neutron",
+  "electron",
+  "nucleus",
+  "isotope",
+  "shell",
+  "ion",
+  "nucleon"
+ ],
+ "level": "intro",
+ "estMinutes": 25,
+ "prerequisites": [
+  {
+   "title": "Basic idea of elements and compounds"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: the 2,8,8 shell model is used for the first 20 elements; confirm whether the course expects s, p, d notation.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "a0ab8dd1b92b6e67",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.atom.particles",
+   "title": "Subatomic particles",
+   "definition": "Protons (charge +1, mass 1) and neutrons (charge 0, mass 1) are in the nucleus; electrons (charge −1, mass about 1/1836) occupy shells around it."
+  },
+  {
+   "id": "chem.atom.numbers",
+   "title": "Atomic number and mass number",
+   "definition": "Atomic number Z is the number of protons. Mass number A is the number of protons plus neutrons. Neutrons = A − Z."
+  },
+  {
+   "id": "chem.atom.isotopes",
+   "title": "Isotopes",
+   "definition": "Atoms of the same element (same number of protons) with different numbers of neutrons, and so different mass numbers."
+  },
+  {
+   "id": "chem.atom.ram",
+   "title": "Relative atomic mass",
+   "definition": "The weighted mean mass of an element's atoms, taking account of the abundance of each isotope, relative to one twelfth of the mass of a carbon-12 atom."
+  },
+  {
+   "id": "chem.atom.shells",
+   "title": "Electron arrangement",
+   "definition": "Electrons fill shells from the nucleus outwards; for the first 20 elements the shells hold up to 2, 8 and 8 electrons. Outer (valence) electrons decide chemical behaviour."
+  },
+  {
+   "id": "chem.atom.ions",
+   "title": "Ions",
+   "definition": "Charged particles formed when atoms lose electrons (positive ions) or gain electrons (negative ions). The number of protons does not change."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "An atom is a tiny, dense **nucleus** of protons and neutrons surrounded by **electrons**. The number of protons decides which element it is; the arrangement of electrons decides how it reacts.",
+    "why": "Every idea in chemistry, from bonding to the periodic table to reactions, comes back to what is inside atoms and especially to their outer electrons.",
+    "applications": [
+     "Radiocarbon dating with carbon-14",
+     "Medical tracers such as iodine-131",
+     "Mass spectrometry to identify substances",
+     "Predicting how an element will react"
+    ],
+    "outcomes": [
+     "State the charge, mass and position of protons, neutrons and electrons",
+     "Use atomic and mass numbers to count particles in atoms and ions",
+     "Explain isotopes and calculate relative atomic mass",
+     "Write the electron arrangement of the first 20 elements"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know that everything is made of atoms and that an element contains only one kind of atom."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Inside the atom",
+    "md": "| Particle | Relative charge | Relative mass | Where it is |\n|---|---|---|---|\n| proton | +1 | 1 | nucleus |\n| neutron | 0 | 1 | nucleus |\n| electron | −1 | about 1/1836 | shells around the nucleus |\n\nAlmost all of an atom's mass is in the nucleus, but the nucleus is tiny: about 100 000 times smaller across than the atom. Most of an atom is empty space.\n\nAn atom has **equal numbers of protons and electrons**, so its charges cancel and it is **neutral** overall.",
+    "simpler": "The middle of the atom (the nucleus) holds the heavy protons and neutrons. Light electrons whizz around outside. Protons are positive, electrons negative, neutrons have no charge.",
+    "deeper": "Rutherford's gold-foil experiment (1909–1911) showed the nucleus exists: most alpha particles passed straight through the foil, but a few bounced back, which only a small, dense, positive centre could explain."
+   },
+   {
+    "type": "check",
+    "item": "chem.atom.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Atomic number, mass number and isotopes",
+    "md": "An atom is written $^{A}_{Z}\\text{X}$, where $Z$ is the **atomic number** (protons) and $A$ is the **mass number** (protons + neutrons).\n$$\\text{neutrons} = A - Z$$\nFor $^{23}_{11}\\text{Na}$: 11 protons, 11 electrons and $23 - 11 = 12$ neutrons.\n\n**Isotopes** are atoms of the same element with different numbers of neutrons. Chlorine has two: $^{35}_{17}\\text{Cl}$ (18 neutrons) and $^{37}_{17}\\text{Cl}$ (20 neutrons). Isotopes have the **same chemical properties** (same electrons) but slightly different physical properties such as density.\n\n**Relative atomic mass** ($A_r$) is the weighted mean of the isotope masses:\n$$A_r = \\frac{\\sum(\\text{isotope mass} \\times \\text{abundance})}{100}$$"
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: why chlorine's relative atomic mass is 35.5",
+    "intro": "Chlorine is a mixture of chlorine-35 and chlorine-37. Change the percentage of chlorine-35 and watch the weighted mean move between 35 and 37.",
+    "params": {
+     "fn": "(35*x + 37*(100 - x))/100",
+     "label": "Aᵣ against % of chlorine-35",
+     "domain": [
+      0,
+      100
+     ],
+     "range": [
+      34.5,
+      37.5
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "p",
+       "label": "% chlorine-35",
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "value": 50
+      }
+     ],
+     "readouts": [
+      {
+       "label": "% chlorine-37",
+       "expr": "100 - p",
+       "dp": 0
+      },
+      {
+       "label": "Relative atomic mass Aᵣ",
+       "expr": "(35*p + 37*(100 - p))/100",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set the abundance of chlorine-35 to 50%.",
+      "when": {
+       "p": 50
+      },
+      "observe": "With equal amounts, $A_r$ is the simple average, 36.00."
+     },
+     {
+      "prompt": "Now set chlorine-35 to 75%, its real natural abundance (to the nearest per cent).",
+      "when": {
+       "p": 75
+      },
+      "observe": "$A_r = \\frac{35 \\times 75 + 37 \\times 25}{100} = 35.50$. The answer is nearer 35 because chlorine-35 is three times as common."
+     }
+    ],
+    "alt": "A straight line showing relative atomic mass falling from 37 (0% chlorine-35) to 35 (100% chlorine-35). At 50% the relative atomic mass is 36.00; at 75% chlorine-35 and 25% chlorine-37 it is 35.50, the value in the periodic table.",
+    "assumptions": [
+     "Isotope masses are taken as the whole mass numbers 35 and 37 (real masses are 34.97 and 36.97).",
+     "Only these two stable isotopes are present."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "chem.atom.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Electron shells and ions",
+    "md": "Electrons fill **shells** from the nucleus outwards. For the first 20 elements the shells hold up to **2, 8, 8** electrons, then the fourth shell starts.\n\n| Element | Z | Arrangement |\n|---|---|---|\n| carbon | 6 | 2,4 |\n| sodium | 11 | 2,8,1 |\n| chlorine | 17 | 2,8,7 |\n| calcium | 20 | 2,8,8,2 |\n\nThe **outer (valence) electrons** decide how an element reacts. For groups 1, 2 and 13–18, the number of outer electrons matches the group (group 1 has 1, group 17 has 7).\n\nAtoms form **ions** by losing or gaining electrons to reach a full outer shell. Sodium (2,8,1) loses one electron to become $\\text{Na}^+$ (2,8). Chlorine (2,8,7) gains one to become $\\text{Cl}^-$ (2,8,8). **The number of protons never changes.**",
+    "simpler": "Electrons sit in layers. The first layer holds 2, the next two hold 8 each. Atoms give away or take electrons so that their outer layer is full.",
+    "deeper": "Shells are divided into subshells s, p, d and f. Calcium is 1s² 2s² 2p⁶ 3s² 3p⁶ 4s². The 4s subshell fills before 3d, which is why the fourth shell starts after 2,8,8."
+   },
+   {
+    "type": "check",
+    "item": "chem.atom.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: counting particles in an ion",
+    "problem": "How many protons, neutrons and electrons are in $^{27}_{13}\\text{Al}^{3+}$?",
+    "steps": [
+     "Protons = atomic number = 13.",
+     "Neutrons = $27 - 13 = 14$.",
+     "A neutral atom would have 13 electrons; a $3+$ charge means 3 have been lost: $13 - 3 = 10$."
+    ],
+    "answer": "13 protons, 14 neutrons, 10 electrons",
+    "pitfalls": [
+     "Adding electrons for a positive charge: a positive ion has fewer electrons than protons."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: relative atomic mass of copper",
+    "problem": "Copper is 69.2% copper-63 and 30.8% copper-65. Calculate its relative atomic mass.",
+    "steps": [
+     "$63 \\times 69.2 = 4359.6$ and $65 \\times 30.8 = 2002$.",
+     "$A_r = \\dfrac{4359.6 + 2002}{100} = 63.616$."
+    ],
+    "answer": "63.6 (to 3 significant figures)",
+    "pitfalls": [
+     "Taking a simple average (64) instead of a weighted one."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: electron arrangement",
+    "problem": "Write the electron arrangement of a calcium atom (Z = 20) and of the calcium ion it forms.",
+    "steps": [
+     "Fill shells: 2 in the first, 8 in the second, 8 in the third, leaving 2 for the fourth: 2,8,8,2.",
+     "Calcium loses its 2 outer electrons to form $\\text{Ca}^{2+}$: 2,8,8."
+    ],
+    "answer": "Ca: 2,8,8,2; $\\text{Ca}^{2+}$: 2,8,8",
+    "pitfalls": [
+     "Putting 10 electrons in the third shell (2,8,10) for calcium."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.atom.p1",
+     "chem.atom.p2",
+     "chem.atom.p3",
+     "chem.atom.p4",
+     "chem.atom.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.atom.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.particles"
+   ],
+   "prompt": "Which particle has a charge of −1 and almost no mass?",
+   "options": [
+    "Electron",
+    "Proton",
+    "Neutron",
+    "Nucleus"
+   ],
+   "answer": 0,
+   "explanation": "Electrons carry a charge of −1 and have about 1/1836 of the mass of a proton.",
+   "hint": "It is found outside the nucleus."
+  },
+  {
+   "id": "chem.atom.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.numbers"
+   ],
+   "prompt": "How many neutrons are in an atom of $^{23}_{11}\\text{Na}$?",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "Neutrons = mass number − atomic number = $23 - 11 = 12$.",
+   "hint": "A − Z."
+  },
+  {
+   "id": "chem.atom.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.shells"
+   ],
+   "prompt": "What is the electron arrangement of oxygen (Z = 8)?",
+   "options": [
+    "2,6",
+    "2,8",
+    "2,4,2",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "8 electrons: 2 fill the first shell and the remaining 6 go into the second.",
+   "hint": "The first shell holds only 2."
+  },
+  {
+   "id": "chem.atom.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.ions"
+   ],
+   "prompt": "How many electrons are in a $\\text{Mg}^{2+}$ ion? (Mg has Z = 12.)",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "The atom has 12 electrons; a 2+ ion has lost 2, leaving 10.",
+   "hint": "Positive ions have lost electrons."
+  },
+  {
+   "id": "chem.atom.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.isotopes"
+   ],
+   "prompt": "Isotopes of the same element differ in their number of:",
+   "options": [
+    "neutrons",
+    "protons",
+    "electrons",
+    "outer-shell electrons"
+   ],
+   "answer": 0,
+   "explanation": "Same element means same number of protons (and electrons in the atom). Only the neutron number, and so the mass number, changes.",
+   "hint": "What would change the element if it changed?"
+  },
+  {
+   "id": "chem.atom.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.atom.ram"
+   ],
+   "prompt": "Boron is 20% boron-10 and 80% boron-11. Calculate its relative atomic mass.",
+   "answer": 10.8,
+   "tolerance": 0.01,
+   "explanation": "$\\frac{10 \\times 20 + 11 \\times 80}{100} = \\frac{200 + 880}{100} = 10.8$.",
+   "hint": "Weight each mass by its abundance."
+  },
+  {
+   "id": "chem.atom.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.atom.isotopes"
+   ],
+   "prompt": "Isotopes of an element have different chemical properties.",
+   "answer": false,
+   "explanation": "Chemical properties depend on electrons, and isotopes have the same electron arrangement. Their physical properties, such as mass and density, differ slightly.",
+   "hint": "What decides how an atom reacts?"
+  },
+  {
+   "id": "chem.atom.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.atom.shells"
+   ],
+   "prompt": "An element has the electron arrangement 2,8,7. Where is it in the periodic table?",
+   "options": [
+    "Group 17 (VII), period 3",
+    "Group 3, period 7",
+    "Group 7, period 2",
+    "Group 1, period 3"
+   ],
+   "answer": 0,
+   "explanation": "Three occupied shells means period 3; 7 outer electrons means group 17 (group VII). This is chlorine.",
+   "hint": "Shells give the period; outer electrons give the group."
+  },
+  {
+   "id": "chem.atom.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.particles"
+   ],
+   "prompt": "The nucleus of an atom contains:",
+   "options": [
+    "protons and neutrons",
+    "protons and electrons",
+    "neutrons and electrons",
+    "only protons"
+   ],
+   "answer": 0,
+   "explanation": "Protons and neutrons (together called nucleons) are in the nucleus; electrons are in shells around it."
+  },
+  {
+   "id": "chem.atom.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.numbers"
+   ],
+   "prompt": "An atom has 17 protons and 18 neutrons. What is its mass number?",
+   "answer": 35,
+   "tolerance": 0,
+   "explanation": "Mass number = protons + neutrons = 17 + 18 = 35."
+  },
+  {
+   "id": "chem.atom.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.numbers"
+   ],
+   "prompt": "How many neutrons are in $^{56}_{26}\\text{Fe}$?",
+   "answer": 30,
+   "tolerance": 0,
+   "explanation": "$56 - 26 = 30$."
+  },
+  {
+   "id": "chem.atom.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.atom.ions"
+   ],
+   "prompt": "A particle has 11 protons, 12 neutrons and 10 electrons. What is its charge?",
+   "options": [
+    "+1",
+    "−1",
+    "0",
+    "+2"
+   ],
+   "answer": 0,
+   "explanation": "11 positive charges and 10 negative charges leave a net charge of +1. This is a sodium ion, Na⁺. Neutrons have no charge."
+  },
+  {
+   "id": "chem.atom.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.atom.ram"
+   ],
+   "prompt": "Magnesium is 79% magnesium-24, 10% magnesium-25 and 11% magnesium-26. Calculate its relative atomic mass to 2 decimal places.",
+   "answer": 24.32,
+   "tolerance": 0.01,
+   "explanation": "$\\frac{24 \\times 79 + 25 \\times 10 + 26 \\times 11}{100} = \\frac{1896 + 250 + 286}{100} = 24.32$."
+  },
+  {
+   "id": "chem.atom.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.atom.particles"
+   ],
+   "prompt": "An atom is electrically neutral because it has equal numbers of protons and electrons.",
+   "answer": true,
+   "explanation": "Each proton (+1) is balanced by an electron (−1)."
+  },
+  {
+   "id": "chem.atom.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.atom.isotopes"
+   ],
+   "prompt": "Which pair are isotopes?",
+   "options": [
+    "$^{12}_{6}\\text{C}$ and $^{14}_{6}\\text{C}$",
+    "$^{14}_{6}\\text{C}$ and $^{14}_{7}\\text{N}$",
+    "$^{40}_{18}\\text{Ar}$ and $^{40}_{20}\\text{Ca}$",
+    "$\\text{O}_2$ and $\\text{O}_3$"
+   ],
+   "answer": 0,
+   "explanation": "Both have 6 protons (carbon) but different mass numbers. The second and third pairs are different elements; $\\text{O}_2$ and $\\text{O}_3$ are allotropes (different molecules of the same element), not isotopes."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.atom.f1",
+   "concept": "chem.atom.particles",
+   "front": "Charges and relative masses of p, n, e",
+   "back": "proton +1, 1; neutron 0, 1; electron −1, about 1/1836."
+  },
+  {
+   "id": "chem.atom.f2",
+   "concept": "chem.atom.numbers",
+   "front": "How do you find the number of neutrons?",
+   "back": "Mass number − atomic number (A − Z)."
+  },
+  {
+   "id": "chem.atom.f3",
+   "concept": "chem.atom.isotopes",
+   "front": "What are isotopes?",
+   "back": "Atoms of the same element with different numbers of neutrons."
+  },
+  {
+   "id": "chem.atom.f4",
+   "concept": "chem.atom.shells",
+   "front": "Electron arrangement of sodium (Z = 11)",
+   "back": "2,8,1"
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.relative-atomic-mass",
+   "category": "formula",
+   "name": "Relative atomic mass from isotopes",
+   "formula": "A_r = \\frac{\\sum(\\text{mass number} \\times \\%\\ \\text{abundance})}{100}",
+   "explanation": "The weighted mean mass of an element's isotopes, relative to 1/12 of a carbon-12 atom.",
+   "example": "Cl: (35 × 75 + 37 × 25)/100 = 35.5"
+  },
+  {
+   "id": "chemistry.vault.neutron-number",
+   "category": "formula",
+   "name": "Number of neutrons",
+   "formula": "N = A - Z",
+   "explanation": "Mass number A minus atomic number Z.",
+   "example": "²³Na (Z = 11): 12 neutrons."
+  }
+ ]
+}

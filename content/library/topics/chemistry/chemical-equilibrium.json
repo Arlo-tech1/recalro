@@ -1,0 +1,601 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "chemistry.chemical-equilibrium",
+ "subject": "chemistry",
+ "module": "chemistry.reactions",
+ "order": 3,
+ "title": "Chemical equilibrium and Le Chatelier's principle",
+ "summary": "Reversible reactions, dynamic equilibrium, the equilibrium constant Kc, Le Chatelier's principle for concentration, pressure, temperature and catalysts, and the Haber process.",
+ "aliases": [
+  "chemical equilibrium",
+  "equilibrium",
+  "dynamic equilibrium",
+  "reversible reactions",
+  "le chatelier",
+  "le chatelier's principle",
+  "equilibrium constant",
+  "kc",
+  "haber process",
+  "contact process"
+ ],
+ "keywords": [
+  "forward reaction",
+  "backward reaction",
+  "closed system",
+  "position of equilibrium",
+  "yield",
+  "exothermic",
+  "endothermic",
+  "catalyst",
+  "ammonia"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "chemistry.chemical-equations",
+  "chemistry.mole-concept"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Haber conditions (about 450 °C, about 200 atm, iron catalyst, roughly 15% conversion per pass) are typical textbook values; plants vary.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "1578deaffdcf2fe3",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.chemistry-2e"
+ ],
+ "concepts": [
+  {
+   "id": "chem.equil.reversible",
+   "title": "Reversible reactions",
+   "definition": "Reactions that can go in both directions, shown with ⇌, such as N₂ + 3H₂ ⇌ 2NH₃."
+  },
+  {
+   "id": "chem.equil.dynamic",
+   "title": "Dynamic equilibrium",
+   "definition": "In a closed system, the state where the forward and backward reactions happen at equal rates, so concentrations stay constant (but are not necessarily equal)."
+  },
+  {
+   "id": "chem.equil.kc",
+   "title": "Equilibrium constant Kc",
+   "definition": "For aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / ([A]^a[B]^b) using equilibrium concentrations. It changes only with temperature."
+  },
+  {
+   "id": "chem.equil.lechatelier",
+   "title": "Le Chatelier's principle",
+   "definition": "If a system at equilibrium is disturbed, the position of equilibrium shifts to oppose the change."
+  },
+  {
+   "id": "chem.equil.catalyst",
+   "title": "Catalysts and equilibrium",
+   "definition": "A catalyst speeds up the forward and backward reactions equally, so equilibrium is reached sooner but its position and Kc are unchanged."
+  },
+  {
+   "id": "chem.equil.industrial",
+   "title": "The Haber process",
+   "definition": "N₂ + 3H₂ ⇌ 2NH₃, ΔH = −92 kJ/mol, run at about 450 °C and 200 atm with an iron catalyst: a compromise between yield, rate and cost."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Many reactions are **reversible**: products can turn back into reactants. In a closed system they reach **dynamic equilibrium**, where both reactions continue at the same rate and concentrations stop changing.",
+    "why": "Industry depends on pushing equilibria the right way: the Haber process for fertiliser feeds about half the world's population. Equilibria also control blood pH and oxygen transport.",
+    "applications": [
+     "Making ammonia for fertilisers (Haber process)",
+     "Making sulfuric acid (Contact process)",
+     "Oxygen binding to haemoglobin",
+     "Carbonated drinks going flat when opened"
+    ],
+    "outcomes": [
+     "Describe dynamic equilibrium",
+     "Write and calculate Kc for a homogeneous equilibrium",
+     "Use Le Chatelier's principle to predict the effect of changing conditions",
+     "Explain the compromise conditions in the Haber process"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need balanced equations, concentration in mol/dm³, and the meaning of exothermic (gives out heat) and endothermic (takes in heat)."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Reversible reactions and dynamic equilibrium",
+    "md": "Some reactions go both ways. Heating blue hydrated copper(II) sulfate drives off water and leaves white anhydrous copper(II) sulfate; adding water turns it blue again:\n$$\\text{CuSO}_4\\cdot5\\text{H}_2\\text{O} \\rightleftharpoons \\text{CuSO}_4 + 5\\text{H}_2\\text{O}$$\n\nIn a **closed system** (nothing gets in or out), a reversible reaction reaches **dynamic equilibrium**:\n- The forward reaction slows as reactants are used up; the backward reaction speeds up as products build up.\n- Eventually the **rates are equal**. Both reactions keep going (that is why it is *dynamic*), but the **concentrations stay constant**.\n- Constant does **not** mean equal: the mixture may be mostly products or mostly reactants. Where the balance lies is the **position of equilibrium**.",
+    "simpler": "At equilibrium the reaction hasn't stopped: it goes forwards and backwards at the same speed, so the amounts stop changing.",
+    "deeper": "For an elementary step A ⇌ B with rate constants k_f and k_b, equal rates give k_f[A] = k_b[B], so Kc = [B]/[A] = k_f/k_b. Equilibrium can be approached from either side and gives the same Kc."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: concentrations settle at equilibrium",
+    "intro": "A reaction $\\text{A} \\rightleftharpoons \\text{B}$ starts with 1 mol/dm³ of A and no B. $k_f$ and $k_b$ set how fast the forward and backward reactions go. Switch between the [A] and [B] curves with the menu.",
+    "params": {
+     "functions": [
+      {
+       "label": "[A] (mol/dm³) against time",
+       "fn": "(kb + kf*exp(-(kf + kb)*x))/(kf + kb)"
+      },
+      {
+       "label": "[B] (mol/dm³) against time",
+       "fn": "kf*(1 - exp(-(kf + kb)*x))/(kf + kb)"
+      }
+     ],
+     "domain": [
+      0,
+      10
+     ],
+     "range": [
+      0,
+      1.1
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "kf",
+       "label": "Forward rate constant kf",
+       "min": 0.1,
+       "max": 2,
+       "step": 0.1,
+       "value": 1
+      },
+      {
+       "key": "kb",
+       "label": "Backward rate constant kb",
+       "min": 0.1,
+       "max": 2,
+       "step": 0.1,
+       "value": 1
+      }
+     ],
+     "readouts": [
+      {
+       "label": "[A] at equilibrium",
+       "expr": "kb/(kf + kb)",
+       "dp": 3
+      },
+      {
+       "label": "[B] at equilibrium",
+       "expr": "kf/(kf + kb)",
+       "dp": 3
+      },
+      {
+       "label": "Kc = [B]/[A]",
+       "expr": "kf/kb",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set kf = 1 and kb = 1.",
+      "when": {
+       "kf": 1,
+       "kb": 1
+      },
+      "observe": "The curves level off at 0.5 mol/dm³ each: Kc = 1. Levelling off means equal rates, not that the reaction stopped."
+     },
+     {
+      "prompt": "Make the forward reaction faster: kf = 1.5, kb = 0.5.",
+      "when": {
+       "kf": 1.5,
+       "kb": 0.5
+      },
+      "observe": "Now [B] settles at 0.75 and [A] at 0.25: Kc = 3. The equilibrium lies towards the products, but the concentrations are constant, not equal."
+     },
+     {
+      "prompt": "Make the backward reaction dominate: kf = 0.2, kb = 1.",
+      "when": {
+       "kf": 0.2,
+       "kb": 1
+      },
+      "observe": "Mostly A remains (0.833 mol/dm³ against 0.167): Kc = 0.2. A small Kc means the equilibrium lies to the left."
+     }
+    ],
+    "alt": "Graphs of concentration against time for A ⇌ B starting from 1 mol/dm³ of A. [A] falls and [B] rises until both level off. With kf = kb = 1 both settle at 0.5 (Kc = 1). With kf = 1.5 and kb = 0.5, [B] settles at 0.75 and [A] at 0.25 (Kc = 3). With kf = 0.2 and kb = 1, [A] settles at about 0.83 (Kc = 0.2).",
+    "assumptions": [
+     "A single-step reaction A ⇌ B, first order in each direction, at constant temperature.",
+     "Closed system: nothing is added or removed.",
+     "Starts with 1 mol/dm³ of A and no B; time is in arbitrary units."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "chem.equil.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The equilibrium constant Kc",
+    "md": "For a general reaction $a\\text{A} + b\\text{B} \\rightleftharpoons c\\text{C} + d\\text{D}$ at equilibrium:\n$$K_c = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}$$\nSquare brackets mean concentration in mol/dm³; **products go on top**, and each is raised to the power of its coefficient.\n\nFor the Haber process: $K_c = \\dfrac{[\\text{NH}_3]^2}{[\\text{N}_2][\\text{H}_2]^3}$.\n\n- $K_c \\gg 1$: the equilibrium lies to the **right** (mostly products).\n- $K_c \\ll 1$: it lies to the **left** (mostly reactants).\n- $K_c$ changes **only with temperature**, not with concentration, pressure or a catalyst.\n- Pure solids and liquids are left out of the expression."
+   },
+   {
+    "type": "check",
+    "item": "chem.equil.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Le Chatelier's principle",
+    "md": "**If a system at equilibrium is disturbed, the position of equilibrium shifts to oppose the change.**\n\n| Change | Shift | Example: $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$, $\\Delta H = -92$ kJ/mol |\n|---|---|---|\n| add a reactant / remove a product | to the right | removing $\\text{NH}_3$ makes more form |\n| increase pressure (gases) | towards **fewer gas moles** | 4 mol → 2 mol: shifts right |\n| increase temperature | in the **endothermic** direction | backward reaction is endothermic: shifts left, $K_c$ falls |\n| add a catalyst | **no shift** | equilibrium is reached sooner |\n\n**The Haber process compromise**\n- A **low temperature** would give a higher yield, but the reaction would be far too slow, so about **450 °C** is used.\n- **High pressure** improves both yield and rate, but costs more and is dangerous, so about **200 atm**.\n- An **iron catalyst** speeds up reaching equilibrium.\n- Only about 15% converts in each pass; ammonia is cooled and removed as a liquid, and unreacted gases are **recycled**."
+   },
+   {
+    "type": "check",
+    "item": "chem.equil.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: calculating Kc",
+    "problem": "At equilibrium, $\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}$ has $[\\text{H}_2] = 0.10$, $[\\text{I}_2] = 0.10$ and $[\\text{HI}] = 0.70$ mol/dm³. Calculate $K_c$.",
+    "formula": "$K_c = \\dfrac{[\\text{HI}]^2}{[\\text{H}_2][\\text{I}_2]}$",
+    "steps": [
+     "$K_c = \\dfrac{0.70^2}{0.10 \\times 0.10} = \\dfrac{0.49}{0.010}$.",
+     "$= 49$. Units cancel here, because there are 2 moles on each side."
+    ],
+    "answer": "$K_c = 49$",
+    "pitfalls": [
+     "Forgetting to square [HI].",
+     "Putting reactants on top."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: effect of pressure",
+    "problem": "Predict the effect of increasing pressure on $\\text{N}_2(\\text{g}) + 3\\text{H}_2(\\text{g}) \\rightleftharpoons 2\\text{NH}_3(\\text{g})$.",
+    "steps": [
+     "Count gas moles: 1 + 3 = 4 on the left, 2 on the right.",
+     "Higher pressure is opposed by reducing the number of gas molecules.",
+     "The equilibrium shifts to the right."
+    ],
+    "answer": "The position shifts right: more ammonia at equilibrium. Kc is unchanged.",
+    "pitfalls": [
+     "Saying Kc increases; only temperature changes Kc."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: temperature and rate",
+    "problem": "The Haber process is exothermic. Why isn't it run at a low temperature such as 100 °C?",
+    "steps": [
+     "Lower temperature favours the exothermic (forward) direction, so the equilibrium yield of ammonia would be higher.",
+     "But the rate of reaction would be extremely slow, even with a catalyst.",
+     "Producing a lower percentage quickly is more economical than a high percentage very slowly."
+    ],
+    "answer": "Low temperature gives a better yield but too slow a rate; about 450 °C is a compromise.",
+    "pitfalls": [
+     "Thinking a catalyst improves the yield; it only increases the rate."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "chem.equil.p1",
+     "chem.equil.p2",
+     "chem.equil.p3",
+     "chem.equil.p4",
+     "chem.equil.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "chem.equil.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.dynamic"
+   ],
+   "prompt": "At dynamic equilibrium:",
+   "options": [
+    "the forward and backward reactions continue at equal rates",
+    "both reactions have stopped",
+    "the concentrations of reactants and products are equal",
+    "only the forward reaction continues"
+   ],
+   "answer": 0,
+   "explanation": "Both reactions continue at the same rate, so concentrations stay constant (not necessarily equal).",
+   "hint": "Dynamic means still moving."
+  },
+  {
+   "id": "chem.equil.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "What is the $K_c$ expression for $2\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons 2\\text{SO}_3$?",
+   "options": [
+    "$\\dfrac{[\\text{SO}_3]^2}{[\\text{SO}_2]^2[\\text{O}_2]}$",
+    "$\\dfrac{[\\text{SO}_2]^2[\\text{O}_2]}{[\\text{SO}_3]^2}$",
+    "$\\dfrac{2[\\text{SO}_3]}{2[\\text{SO}_2][\\text{O}_2]}$",
+    "$\\dfrac{[\\text{SO}_3]}{[\\text{SO}_2][\\text{O}_2]}$"
+   ],
+   "answer": 0,
+   "explanation": "Products on top, each concentration raised to the power of its coefficient.",
+   "hint": "Coefficients become powers."
+  },
+  {
+   "id": "chem.equil.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.catalyst"
+   ],
+   "prompt": "What does adding a catalyst do to a reaction at equilibrium?",
+   "options": [
+    "Equilibrium is reached faster; the position is unchanged",
+    "The position shifts to the right",
+    "Kc increases",
+    "The position shifts to the left"
+   ],
+   "answer": 0,
+   "explanation": "A catalyst speeds up forward and backward reactions equally.",
+   "hint": "It affects rate, not yield."
+  },
+  {
+   "id": "chem.equil.p1",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.dynamic"
+   ],
+   "prompt": "At equilibrium the concentrations of reactants and products must be equal.",
+   "answer": false,
+   "explanation": "They are constant, not equal. The mixture can be mostly products or mostly reactants.",
+   "hint": "Constant ≠ equal."
+  },
+  {
+   "id": "chem.equil.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "For $\\text{A} \\rightleftharpoons \\text{B}$, at equilibrium $[\\text{A}] = 0.2$ and $[\\text{B}] = 0.6$ mol/dm³. Calculate $K_c$.",
+   "answer": 3,
+   "tolerance": 0.01,
+   "explanation": "$K_c = \\frac{[\\text{B}]}{[\\text{A}]} = \\frac{0.6}{0.2} = 3$.",
+   "hint": "Products over reactants."
+  },
+  {
+   "id": "chem.equil.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.lechatelier"
+   ],
+   "prompt": "For $\\text{N}_2\\text{O}_4(\\text{g}) \\rightleftharpoons 2\\text{NO}_2(\\text{g})$, what happens when the pressure is increased?",
+   "options": [
+    "The position shifts left",
+    "The position shifts right",
+    "No change",
+    "Kc increases"
+   ],
+   "answer": 0,
+   "explanation": "Left side has 1 mol of gas, right side 2 mol. Higher pressure favours fewer gas molecules: left.",
+   "hint": "Count gas moles on each side."
+  },
+  {
+   "id": "chem.equil.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.lechatelier",
+    "chem.equil.kc"
+   ],
+   "prompt": "For a reaction whose forward direction is endothermic, increasing the temperature:",
+   "options": [
+    "shifts the equilibrium right and increases Kc",
+    "shifts the equilibrium left and decreases Kc",
+    "shifts the equilibrium right but leaves Kc unchanged",
+    "has no effect"
+   ],
+   "answer": 0,
+   "explanation": "Heating is opposed by absorbing heat: the endothermic (forward) direction is favoured, and Kc increases.",
+   "hint": "Which direction absorbs heat?"
+  },
+  {
+   "id": "chem.equil.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "For $\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}$, $[\\text{H}_2] = 0.20$, $[\\text{I}_2] = 0.20$ and $[\\text{HI}] = 1.0$ mol/dm³. Calculate $K_c$.",
+   "answer": 25,
+   "tolerance": 0.01,
+   "explanation": "$K_c = \\frac{1.0^2}{0.20 \\times 0.20} = \\frac{1.0}{0.040} = 25$.",
+   "hint": "Square [HI]."
+  },
+  {
+   "id": "chem.equil.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "Which change alters the value of Kc?",
+   "options": [
+    "Temperature",
+    "Pressure",
+    "Concentration of a reactant",
+    "Adding a catalyst"
+   ],
+   "answer": 0,
+   "explanation": "Kc depends only on temperature. The other changes may shift the position but Kc stays the same."
+  },
+  {
+   "id": "chem.equil.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "chem.equil.industrial"
+   ],
+   "prompt": "Which catalyst is used in the Haber process?",
+   "options": [
+    "Iron",
+    "Platinum",
+    "Vanadium(V) oxide",
+    "Nickel"
+   ],
+   "answer": 0,
+   "explanation": "Iron. Vanadium(V) oxide is used in the Contact process; nickel in hydrogenation."
+  },
+  {
+   "id": "chem.equil.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "A reaction has $K_c = 10^{10}$ at a given temperature. At equilibrium the mixture is:",
+   "options": [
+    "mostly products",
+    "mostly reactants",
+    "equal amounts of reactants and products",
+    "impossible to describe without pressure"
+   ],
+   "answer": 0,
+   "explanation": "A very large Kc means the numerator (products) far exceeds the denominator."
+  },
+  {
+   "id": "chem.equil.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.lechatelier"
+   ],
+   "prompt": "In the Haber process, ammonia is removed from the equilibrium mixture. What happens?",
+   "options": [
+    "The position shifts right to make more ammonia",
+    "The position shifts left",
+    "Kc increases",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "Removing a product is opposed by forming more of it."
+  },
+  {
+   "id": "chem.equil.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.equil.kc"
+   ],
+   "prompt": "For $\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}$, $K_c = 64$. At equilibrium $[\\text{H}_2] = [\\text{I}_2] = 0.10$ mol/dm³. Find $[\\text{HI}]$.",
+   "answer": 0.8,
+   "tolerance": 0.001,
+   "unit": "mol/dm³",
+   "explanation": "$[\\text{HI}]^2 = 64 \\times 0.10 \\times 0.10 = 0.64$, so $[\\text{HI}] = 0.80$ mol/dm³."
+  },
+  {
+   "id": "chem.equil.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "chem.equil.lechatelier"
+   ],
+   "prompt": "Changing the pressure does not shift the equilibrium $\\text{H}_2(\\text{g}) + \\text{I}_2(\\text{g}) \\rightleftharpoons 2\\text{HI}(\\text{g})$.",
+   "answer": true,
+   "explanation": "There are 2 moles of gas on each side, so neither direction reduces the number of gas molecules."
+  },
+  {
+   "id": "chem.equil.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "chem.equil.industrial"
+   ],
+   "prompt": "Why is the Haber process not run at a lower temperature, even though the yield would be higher?",
+   "options": [
+    "The rate would be too slow",
+    "Ammonia would decompose",
+    "The catalyst works only at low pressure",
+    "Kc would become zero"
+   ],
+   "answer": 0,
+   "explanation": "Lower temperature favours the exothermic forward reaction but makes the reaction too slow to be economical."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "chem.equil.f1",
+   "concept": "chem.equil.dynamic",
+   "front": "Dynamic equilibrium",
+   "back": "Closed system; forward and backward rates equal; concentrations constant."
+  },
+  {
+   "id": "chem.equil.f2",
+   "concept": "chem.equil.kc",
+   "front": "Kc for aA + bB ⇌ cC + dD",
+   "back": "[C]^c[D]^d / ([A]^a[B]^b)"
+  },
+  {
+   "id": "chem.equil.f3",
+   "concept": "chem.equil.lechatelier",
+   "front": "Le Chatelier's principle",
+   "back": "A system at equilibrium shifts to oppose any change."
+  },
+  {
+   "id": "chem.equil.f4",
+   "concept": "chem.equil.industrial",
+   "front": "Haber process conditions",
+   "back": "About 450 °C, 200 atm, iron catalyst; exothermic."
+  }
+ ],
+ "vault": [
+  {
+   "id": "chemistry.vault.equilibrium-constant",
+   "category": "formula",
+   "name": "Equilibrium constant",
+   "formula": "K_c = \\frac{[\\text{C}]^c[\\text{D}]^d}{[\\text{A}]^a[\\text{B}]^b}",
+   "explanation": "For aA + bB ⇌ cC + dD at equilibrium; concentrations in mol/dm³. Changes only with temperature.",
+   "example": "H₂ + I₂ ⇌ 2HI with 0.1, 0.1, 0.7: Kc = 49."
+  },
+  {
+   "id": "chemistry.vault.le-chatelier",
+   "category": "principle",
+   "name": "Le Chatelier's principle",
+   "explanation": "If a system at equilibrium is subjected to a change, the position of equilibrium shifts to oppose the change. Catalysts do not shift the position.",
+   "example": "Raising pressure on N₂ + 3H₂ ⇌ 2NH₃ shifts it right (fewer gas moles)."
+  }
+ ]
+}
