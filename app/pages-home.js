@@ -250,7 +250,25 @@
 
   /* ======================= EXAM READINESS ======================= */
   R.page("readiness", { title: "Exam Readiness", render(view, ctx) {
-    const subjectId = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : R.subjects()[0]?.id;
+    // Recalro Library subjects and courses (app/learn-practice.js) sit alongside the student's own subjects.
+    // Subjects created only to hold saved lesson flashcards are measured through their library subject.
+    const q = ctx.query.subject || "";
+    const viaLib = R.subject(q)?.librarySubject && R.subject(q).librarySubject !== "ai-lessons" ? `lib:${R.subject(q).librarySubject}` : null;
+    const libKey = /^(lib|course):/.test(q) ? q : viaLib;
+    const own = R.subjects().filter((x) => !x.librarySubject);
+    const picker = (sel) => `<label class="select-inline"><span class="sr-only">Subject or course</span><select id="rdSubject">${own.length ? `<optgroup label="My subjects">${own.map((x) => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""}${R.learnPractice?.readinessOptions(sel) || ""}</select></label>`;
+    if (R.learnPractice && (libKey || !own.length)) {
+      view.innerHTML = `<div class="pq-loading" role="status"><span class="pq-skel"></span><span class="pq-skel short"></span><span class="sr-only">Loading…</span></div>`;
+      R.library.load().catch(() => null).then(() => {
+        if (!view.isConnected) return;
+        const key = libKey || R.learnPractice.defaultReadinessKey();
+        if (key) return R.learnPractice.readiness(view, key, { subjectOptions: picker(key) });
+        view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "Your readiness takes shape as you answer questions in lessons, practice and exams." })}${ui.empty({ icon: "book", title: "Start with a lesson", body: "Readiness is measured from your answers in Recalro lessons or your own subjects.", action: ui.link("Open the Library", "learn", { icon: "search" }) })}`;
+      });
+      return;
+    }
+    if (R.learnPractice && !R.library.ready()) R.library.load().then(() => { const sel = R.$("#rdSubject", view); if (sel && !sel.querySelector("optgroup[label='Recalro Library']")) sel.insertAdjacentHTML("beforeend", R.learnPractice.readinessOptions("")); }).catch(() => {});
+    const subjectId = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : own[0]?.id;
     if (!subjectId) { view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "Your readiness will take shape as you add subjects, study cards and answer questions." })}${ui.empty({ icon: "book", title: "Add a subject to begin", body: "Your readiness view uses your own study materials and answers.", action: ui.link("Add your first subject", "subjects?new=1", { icon: "plus" }) })}`; return; }
     const s = R.subject(subjectId), r = R.readiness(subjectId);
     const parts = [["Topic coverage", r.coverage, "Cards in this subject you've studied at least once"], ["Practice accuracy", r.practice, "Correct answers in practice and exams"], ["Review health", r.reviewHealth, "Studied cards that aren't overdue"], ["Study consistency", r.consistency, "Days you studied this subject in the last 2 weeks"]];
@@ -258,13 +276,13 @@
     const advice = { "Topic coverage": ["Cover the remaining cards", `flashcards?subject=${subjectId}`], "Practice accuracy": ["Practise exam-style questions", `practice?subject=${subjectId}`], "Review health": ["Clear your overdue reviews", "review"], "Study consistency": ["Schedule short daily sessions", "planner"] };
     const deadline = R.state.deadlines.filter((d) => d.subject === subjectId && new Date(d.date) >= R.startOfDay()).sort((a, b) => a.date.localeCompare(b.date))[0];
     const label = r.score >= 80 ? "Well prepared" : r.score >= 60 ? "Building confidence" : r.score >= 35 ? "Getting started" : "Early days";
-    view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "A transparent snapshot of your preparation, not a prediction of your result.", actions: `<label class="select-inline"><span class="sr-only">Subject</span><select id="rdSubject">${R.subjects().map((x) => `<option value="${x.id}" ${x.id === subjectId ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>` })}
+    view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "A transparent snapshot of your preparation, not a prediction of your result.", actions: picker(subjectId) })}
       <div class="grid-12">
         ${ui.card(`<div class="readiness">${ui.ring(r.score, { size: 180, stroke: 14, label: R.pct(r.score), sub: "estimated", aria: `Estimated readiness ${Math.round(r.score)}%` })}<h2>${label}</h2><p>${esc(s.name)}${deadline ? ` · ${esc(deadline.title)} ${R.inDays(deadline.date)}` : ""}</p>${r.enoughData ? "" : `<p class="note-warn">${icon("info")}Limited data: study at least 3 cards and answer 3 questions in this subject for a meaningful estimate.</p>`}</div>`, { cls: "span-5" })}
         ${ui.card(`${R.chart.hbars(parts.map(([l, v, sub]) => ({ label: l, value: v ?? 0, sub: v == null ? "No data yet" : sub })))}<p class="chart-note">Readiness = 30% coverage + 35% practice accuracy + 20% review health + 15% consistency.</p>`, { title: "What it's made of", icon: "gauge", cls: "span-7" })}
         ${weakest ? ui.card(`<div class="priority"><span class="rec-icon">${icon("target")}</span><div><h3>${advice[weakest[0]][0]}</h3><p>${esc(weakest[0])} is your lowest component at ${R.pct(weakest[1])}. Improving it moves your readiness the most.</p></div>${ui.link("Start", advice[weakest[0]][1], { size: "sm", iconRight: "arrow-right" })}</div>`, { title: "Priority before your exam", icon: "flag", cls: "span-12" }) : ""}
       </div>`;
-    R.$("#rdSubject", view).addEventListener("change", (e) => R.go(`readiness?subject=${e.target.value}`));
+    R.$("#rdSubject", view).addEventListener("change", (e) => R.go(`readiness?subject=${encodeURIComponent(e.target.value)}`));
   } });
 
   /* ======================= WEEKLY REPORTS ======================= */

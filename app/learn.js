@@ -806,5 +806,8 @@
     const hit = R.library.ready() ? R.library.forPastq(course, concept) : null;
     return hit ? `<a class="btn btn-soft" href="#/app/learn/topic/${hit.topic}">${icon("book")}<span>Learn this concept</span></a>` : "";
   }
-  R.learn = { dashboardHTML, attachDashboard, recommendations, pastqLink, weakConcepts, topicProgress, continueList, _test: { grade, parseNum, normText, fromAI, buildSteps, conceptStats } };
+  R.learn = { dashboardHTML, attachDashboard, recommendations, pastqLink, weakConcepts, topicProgress, continueList,
+    // Shared with Quick Practice, the Exam Simulator, Exam Readiness and Save as Lesson (app/learn-practice.js, app/tutor.js).
+    engine: { L, grade, itemHTML, readValue, recordAnswer, answerText, correctText, topicProgress, conceptStats, weakConcepts, evidence, statePill, STATE, reviewBadge, md, mdi, getTopic, topicTitle, lessonRoute, topicRoute, shuffle, fromAI, generateAI, authHeaders },
+    _test: { grade, parseNum, normText, fromAI, buildSteps, conceptStats } };
 })();

@@ -215,6 +215,10 @@
     return shuffle(pool).sort((a, b) => (weak.has(b.module) ? 1 : 0) - (weak.has(a.module) ? 1 : 0)).slice(0, count);
   }
   R.page("practice", { title: "Quick Practice", render(view, ctx) {
+    // Built-in library topics (app/learn-practice.js) unless the student asks for their own question set.
+    const own = R.content.questions.length > 0;
+    const wantsOwn = own && (ctx.query.source === "mine" || (!ctx.query.source && !ctx.query.mode && !ctx.query.topic && ctx.query.subject && R.subject(ctx.query.subject)));
+    if (R.learnPractice && !wantsOwn) return R.learnPractice.practice(view, ctx, { ownQuestions: own });
     const subject = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : "";
     const questions = pickQuestions({ subject, count: 5 });
     if (!questions.length) { view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Quick practice", desc: "Practice questions will appear here when a verified question set is available." })}${ui.empty({ icon: "clipboard", title: "No practice questions available", body: "Add your own flashcards to study, or check back when a reviewed question set has been imported.", action: ui.link("Open your flashcards", "flashcards", { icon: "cards" }) })}`; return; }
@@ -273,6 +277,7 @@
   R.page("exam", {
     title: "Exam Simulator",
     async leave() {
+      R.learnPractice?.examLeave();
       if (!exam || exam.done) return true;
       const ok = await R.confirm({ title: "Leave this exam?", body: "Your answers haven't been submitted and will be lost.", confirmLabel: "Leave exam", tone: "danger", cancelLabel: "Stay" });
       if (ok) { clearInterval(exam.timer); exam = null; }
@@ -281,6 +286,8 @@
     render(view, ctx) {
       if (exam && !exam.done) return runExam(view);
       exam = null;
+      const own = R.content.questions.length > 0;
+      if (R.learnPractice && !(own && ctx.query.source === "mine")) return R.learnPractice.exam(view, ctx, { ownQuestions: own });
       if (!R.content.questions.length) { view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Exam simulator", desc: "Verified exam questions will be available here once a reviewed set is imported." })}${ui.empty({ icon: "clipboard", title: "No exam questions available", body: "The simulator is ready for a reviewed question set.", action: ui.link("Ask the tutor", "tutor", { icon: "sparkles" }) })}`; return; }
       const pre = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : R.subjects()[0]?.id;
       if (!pre) { view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Exam simulator", desc: "Add a subject to organise your exam preparation." })}${ui.empty({ icon: "book", title: "Add a subject first", action: ui.link("Add a subject", "subjects?new=1", { icon: "plus" }) })}`; return; }

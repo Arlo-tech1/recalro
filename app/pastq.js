@@ -194,7 +194,7 @@
   /* ======================= Hub ======================= */
   function Hub(view, tab, query) {
     if (bank.state !== "ready") {
-      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "learn/practice", { icon: "target" })}${ui.link("Open the Library", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
+      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "practice", { icon: "target" })}${ui.link("Open the Library", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
       return;
     }
     const due = dueMistakes().length, p = performance();
