@@ -217,7 +217,8 @@
     for (const { doc, score } of r.results) if (doc.topic && lib.index.topics[doc.topic]) byTopic.set(doc.topic, (byTopic.get(doc.topic) || 0) + score * (doc.kind === "lesson" || doc.kind === "concept" ? 1 : 0.5));
     const ranked = [...byTopic.entries()].sort((a, b) => b[1] - a[1]);
     const best = ranked[0] && (ranked.length === 1 || ranked[0][1] >= ranked[1][1] * 1.25 || r.results[0]?.doc.topic === ranked[0][0]) ? ranked[0][0] : null;
-    const course = r.results.find((x) => x.doc.kind === "course" && r.courseCode && x.doc.code === r.courseCode)?.doc || null;
+    // A course is the hero when its code was typed, or when the course itself is the best match (e.g. "Mechanics of Machines").
+    const course = r.results.find((x, i) => x.doc.kind === "course" && ((r.courseCode && x.doc.code === r.courseCode) || i === 0))?.doc || null;
     const order = ORDER[r.intents.find((i) => ORDER[i])] || ORDER.default;
     const groups = order.map((kind) => ({ kind, ...KIND[kind], items: r.results.filter((x) => x.doc.kind === kind).slice(0, kind === "lesson" ? 6 : 5).map((x) => x.doc) })).filter((g) => g.items.length);
     return { ...r, groups, best, course, total: r.results.length };

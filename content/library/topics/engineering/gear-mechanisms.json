@@ -1,0 +1,681 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "engineering.gear-mechanisms",
+ "subject": "engineering",
+ "module": "engineering.machines",
+ "order": 10,
+ "title": "Gear mechanisms: speed, torque and gear trains",
+ "summary": "How meshing gears change speed, torque and direction; how to calculate speed ratios for simple and compound gear trains; and why idler gears change direction but not ratio.",
+ "aliases": [
+  "gears",
+  "gear trains",
+  "gear ratio",
+  "gear mechanism",
+  "speed ratio",
+  "velocity ratio of gears",
+  "compound gear train",
+  "simple gear train",
+  "idler gear"
+ ],
+ "keywords": [
+  "gear",
+  "pinion",
+  "teeth",
+  "rpm",
+  "torque",
+  "module",
+  "pitch circle",
+  "spur gear",
+  "bevel gear",
+  "worm gear",
+  "rack and pinion",
+  "mechanics of machines",
+  "transmission"
+ ],
+ "level": "intro",
+ "estMinutes": 35,
+ "prerequisites": [
+  {
+   "title": "Angular velocity and rpm"
+  },
+  {
+   "title": "Torque (moment of a force)"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "eng.gear.types",
+   "title": "Gears and gear types",
+   "definition": "A gear is a toothed wheel that transmits rotation and torque to another gear through meshing teeth, without slip. Common types: spur and helical (parallel shafts), bevel (intersecting shafts), worm and wheel (perpendicular, non-intersecting shafts) and rack and pinion (rotation to straight-line motion)."
+  },
+  {
+   "id": "eng.gear.speed-ratio",
+   "title": "Speed (velocity) ratio",
+   "definition": "For two meshing gears, $n_1 N_1 = n_2 N_2$, so the gear ratio $N_2/N_1$ equals the speed ratio $n_1/n_2$. A ratio above 1 reduces speed."
+  },
+  {
+   "id": "eng.gear.direction",
+   "title": "Direction and idler gears",
+   "definition": "Two external gears in mesh turn in opposite directions. An idler gear placed between them reverses the direction again but does not change the overall speed ratio."
+  },
+  {
+   "id": "eng.gear.torque",
+   "title": "Torque and power through gears",
+   "definition": "Power $P = T\\omega$ passes through the gears. Ideally $T_2 = T_1 \\dfrac{N_2}{N_1}$; with efficiency $\\eta$, $T_2 = \\eta\\, T_1 \\dfrac{N_2}{N_1}$. Reducing speed increases torque."
+  },
+  {
+   "id": "eng.gear.compound",
+   "title": "Compound gear trains",
+   "definition": "A train with two gears fixed on the same shaft. Its overall speed ratio is the product of the driven teeth divided by the product of the driver teeth."
+  },
+  {
+   "id": "eng.gear.module",
+   "title": "Module and pitch circle",
+   "definition": "The module $m = D/N$ (pitch circle diameter ÷ number of teeth) sets tooth size. Meshing gears must have the same module; their centre distance is $(D_1 + D_2)/2$."
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "approvedBy": null,
+  "approvedAt": null,
+  "version": 1,
+  "notes": "Original Recalro writing. Reviewer: check the efficiency figures (95–99% for a spur pair is quoted as typical), all numeric answers, and that the level suits 200-level mechanical engineering. The animation draws simplified (non-involute) teeth.",
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "b1a7417488246ef2",
+    "note": "Initial AI-assisted draft with interactive gear-train component. Not reviewed."
+   }
+  ]
+ },
+ "sources": [],
+ "furtherReading": [],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Gears are toothed wheels that pass rotation from one shaft to another. By choosing how many teeth each gear has, an engineer can **slow a motor down while multiplying its torque**, speed something up, or reverse its direction.",
+    "why": "Almost every machine with a motor uses gears: they match a fast, low-torque motor to a slow, high-torque load. Gear calculations are a core part of mechanics of machines and machine design.",
+    "applications": [
+     "Vehicle gearboxes and differentials",
+     "Clocks and watches",
+     "Bicycle drive trains",
+     "Wind-turbine and industrial gearboxes",
+     "Robots, lifts and machine tools"
+    ],
+    "outcomes": [
+     "Name the main gear types and the shaft arrangement each suits",
+     "Calculate the speed of a driven gear from tooth counts",
+     "Work out output torque, including efficiency",
+     "Find the overall ratio of simple and compound gear trains",
+     "Explain what an idler gear does and does not change"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You'll use rotational speed in revolutions per minute (rpm) and torque in newton-metres (N·m). Power in rotation is $P = T\\omega$, where $\\omega = 2\\pi n/60$ rad/s for a speed of $n$ rpm."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What gears do",
+    "md": "Two gears **mesh** when their teeth interlock. The gear connected to the power source is the **driver**; the one it turns is the **driven** gear (a small driver is often called a **pinion**).\n\nBecause the teeth interlock, gears give a **positive drive**: unlike a belt, they cannot slip, so the speed ratio is exact.\n\n| Gear type | Shafts | Typical use |\n|---|---|---|\n| **Spur** | Parallel | Simple gearboxes, clocks |\n| **Helical** | Parallel | Quieter, higher-load gearboxes |\n| **Bevel** | Intersecting (often at 90°) | Hand drills, vehicle differentials |\n| **Worm and wheel** | At 90°, not intersecting | Large speed reductions, lifts, tuning pegs |\n| **Rack and pinion** | Rotation ↔ straight line | Car steering, sliding gates |\n\nThe size of a gear's teeth is set by its **module**, $m = D/N$, where $D$ is the **pitch circle diameter** and $N$ the number of teeth. Two gears can only mesh if they have the **same module**.",
+    "simpler": "Gears are wheels with teeth. When two gears touch, the teeth lock together, so turning one turns the other, with no slipping. The gear that is pushed by the motor is the **driver**; the gear it turns is the **driven** gear. Different shapes of gear connect shafts that are side by side, at right angles, or turn spinning into straight-line motion (rack and pinion).",
+    "deeper": "Real gear teeth use an **involute** profile so that the teeth roll against each other with a constant speed ratio throughout each contact; the shape is defined by the **pressure angle** (20° is standard). Gears must share both module and pressure angle to mesh correctly. Too few teeth on a pinion (below about 17 for a 20° spur gear) causes **undercutting**, which weakens the teeth."
+   },
+   {
+    "type": "check",
+    "item": "eng.gear.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The speed ratio",
+    "md": "Where two gears touch, their **pitch circles** move at the same linear speed (otherwise the teeth would slip or jam):\n\n$$v = \\omega_1 r_1 = \\omega_2 r_2$$\n\nBoth gears have the same module, so each radius is proportional to its number of teeth ($r = mN/2$). Replacing $r$ with $N$ and $\\omega$ with speed $n$ in rpm gives the key result:\n\n$$n_1 N_1 = n_2 N_2 \\quad\\Rightarrow\\quad n_2 = n_1 \\times \\frac{N_1}{N_2}$$\n\nThe **gear ratio** (also called the velocity ratio) is\n\n$$\\text{GR} = \\frac{N_2}{N_1} = \\frac{n_1}{n_2}$$\n\n- **GR > 1**: the driven gear turns **slower** than the driver (a speed reduction).\n- **GR < 1**: the driven gear turns **faster** (a speed increase).\n- Two external gears in mesh always turn in **opposite directions**.",
+    "simpler": "A small gear driving a big gear makes the big gear turn **slower**. If the big gear has twice as many teeth, it turns at half the speed. The rule: driver speed × driver teeth = driven speed × driven teeth."
+   },
+   {
+    "type": "visual",
+    "widget": "gear-train",
+    "title": "See it: change the teeth and watch the speed",
+    "intro": "The teal gear is the driver and the orange gear is driven. Change the number of teeth and the driver speed, and watch the driven gear respond. The black line on each gear helps you count turns.",
+    "params": {
+     "driver": [
+      8,
+      48,
+      1,
+      16,
+      "",
+      0
+     ],
+     "driven": [
+      8,
+      48,
+      1,
+      32,
+      "",
+      0
+     ],
+     "speed": [
+      10,
+      120,
+      5,
+      60,
+      "rpm",
+      0
+     ],
+     "idler": true,
+     "idlerTeeth": 12
+    },
+    "tasks": [
+     {
+      "prompt": "Set the driver to **20 teeth**, the driven gear to **40 teeth**, and the driver speed to **60 rpm**.",
+      "when": {
+       "N1": 20,
+       "N2": 40,
+       "n1": 60,
+       "idler": false
+      },
+      "observe": "The ratio is 40 ÷ 20 = 2, so the driven gear turns at 60 ÷ 2 = **30 rpm**, half the speed, in the **opposite** direction. The driver's line goes round twice for every once of the driven gear's."
+     },
+     {
+      "prompt": "Swap them: driver **40 teeth**, driven **20 teeth**.",
+      "when": {
+       "N1": 40,
+       "N2": 20,
+       "idler": false
+      },
+      "observe": "Now the ratio is 0.5: the driven gear spins at **twice** the driver's speed. You gain speed but, ideally, the output torque halves."
+     },
+     {
+      "prompt": "Switch on the **idler gear**.",
+      "when": {
+       "idler": true
+      },
+      "observe": "The driven gear now turns the **same way** as the driver, but its speed is unchanged. The idler only reverses direction; the ratio still depends on $N_1$ and $N_2$ alone."
+     }
+    ],
+    "assumptions": [
+     "Rigid gears with no slip or backlash, so the speed ratio is exactly $N_2/N_1$.",
+     "All gears share the same module (tooth size), which is why radius is proportional to the number of teeth.",
+     "Torque statements assume 100% efficiency; a real spur gear pair typically loses 1–5% of the power to friction.",
+     "Tooth shapes are drawn simplified, not as true involute profiles.",
+     "The animation is slowed above 60 rpm so the teeth stay visible; the readout always shows the real speed."
+    ],
+    "alt": "Two meshing gears: a teal driver and an orange driven gear, with an optional idler gear between them. Sliders set driver teeth (8 to 48), driven teeth (8 to 48) and driver speed (10 to 120 rpm). The readout shows gear ratio = driven teeth ÷ driver teeth, driven speed = driver speed × driver teeth ÷ driven teeth, and the direction. Example: a 20-tooth driver at 60 rpm turning a 40-tooth gear gives ratio 2 and 30 rpm in the opposite direction; swapping the gears gives 120 rpm. Adding an idler makes the driven gear turn the same way as the driver without changing its speed."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "The speed relation, term by term",
+    "params": {
+     "math": "n_1 N_1 = n_2 N_2",
+     "terms": [
+      {
+       "sym": "n_1",
+       "name": "Driver speed",
+       "unit": "revolutions per minute (rpm)",
+       "note": "How fast the input gear turns."
+      },
+      {
+       "sym": "N_1",
+       "name": "Driver teeth",
+       "unit": "number of teeth (no unit)",
+       "note": "Proportional to the driver's pitch radius when the module is the same."
+      },
+      {
+       "sym": "n_2",
+       "name": "Driven speed",
+       "unit": "rpm",
+       "note": "The output speed you usually want to find."
+      },
+      {
+       "sym": "N_2",
+       "name": "Driven teeth",
+       "unit": "number of teeth",
+       "note": "More teeth on the driven gear means a slower output."
+      }
+     ]
+    },
+    "alt": "The relation n1 N1 = n2 N2: driver speed times driver teeth equals driven speed times driven teeth. Speeds are in rpm; teeth are counts. It follows from both pitch circles moving at the same speed at the point of contact."
+   },
+   {
+    "type": "check",
+    "item": "eng.gear.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Torque and power",
+    "md": "Gears don't create energy. The power going in, $P = T\\omega$, comes out minus friction losses. For an ideal (100% efficient) pair:\n\n$$T_1 \\omega_1 = T_2 \\omega_2 \\quad\\Rightarrow\\quad T_2 = T_1 \\times \\frac{\\omega_1}{\\omega_2} = T_1 \\times \\frac{N_2}{N_1}$$\n\nWith an efficiency $\\eta$ (for example 0.96 for 96%):\n\n$$T_2 = \\eta \\, T_1 \\, \\frac{N_2}{N_1}$$\n\nSo a gear pair that **halves the speed (ideally) doubles the torque**. That is why a car's first gear is a large reduction: the wheels turn slowly, but with enough torque to accelerate from rest.\n\nIn practical units, power in watts is $P = \\dfrac{2\\pi n T}{60}$ with $n$ in rpm and $T$ in N·m."
+   },
+   {
+    "type": "check",
+    "item": "eng.gear.c3"
+   },
+   {
+    "type": "explain",
+    "title": "Step 4: Simple and compound gear trains",
+    "md": "A **simple gear train** has one gear on each shaft, in a line. Each intermediate gear is an **idler**:\n\n- The overall ratio depends only on the **first and last** gears: $\\text{GR} = N_{\\text{last}} / N_{\\text{first}}$.\n- Each mesh reverses direction. With an **odd** number of gears the last turns the **same** way as the first; with an **even** number, the **opposite** way.\n\nA **compound gear train** has two gears fixed to the **same shaft**, so they turn at the same speed. This lets you get a large ratio in a small space:\n\n$$\\text{GR}_{\\text{overall}} = \\frac{\\text{product of driven teeth}}{\\text{product of driver teeth}}$$\n\nFor A driving B, with C on B's shaft driving D: $\\text{GR} = \\dfrac{N_B \\times N_D}{N_A \\times N_C}$."
+   },
+   {
+    "type": "check",
+    "item": "eng.gear.c4"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: motor and gearbox",
+    "problem": "An electric motor turns an 18-tooth pinion at 1440 rpm with a torque of 10 N·m. The pinion drives a 72-tooth gear. The pair is 96% efficient. Find the gear ratio, the output speed and the output torque.",
+    "given": [
+     "$N_1 = 18$, $n_1 = 1440$ rpm, $T_1 = 10$ N·m",
+     "$N_2 = 72$, $\\eta = 0.96$"
+    ],
+    "find": "GR, $n_2$, $T_2$",
+    "formula": "$n_2 = n_1 N_1/N_2$; $T_2 = \\eta T_1 N_2/N_1$",
+    "steps": [
+     "Gear ratio: $\\text{GR} = N_2/N_1 = 72/18 = 4$.",
+     "Output speed: $n_2 = 1440 \\times 18/72 = 360$ rpm.",
+     "Output torque: $T_2 = 0.96 \\times 10 \\times 4 = 38.4$ N·m.",
+     "Check with power: in, $2\\pi(1440)(10)/60 \\approx 1508$ W; out, $2\\pi(360)(38.4)/60 \\approx 1448$ W, which is 96% of 1508 W. ✓"
+    ],
+    "answer": "GR = 4, $n_2 = 360$ rpm, $T_2 = 38.4$ N·m.",
+    "pitfalls": [
+     "Multiplying the speed by the ratio instead of dividing. A larger driven gear always turns **slower**.",
+     "Forgetting the efficiency, or applying it to the speed: losses reduce torque (and power), not the speed ratio."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a compound train",
+    "problem": "Gear A (20 teeth) drives gear B (60 teeth). Gear C (15 teeth) is fixed on the same shaft as B and drives gear D (45 teeth). A turns at 1200 rpm clockwise. Find the speed and direction of D.",
+    "given": [
+     "$N_A = 20$, $N_B = 60$, $N_C = 15$, $N_D = 45$",
+     "$n_A = 1200$ rpm clockwise"
+    ],
+    "find": "$n_D$ and its direction",
+    "formula": "$\\text{GR} = \\dfrac{N_B N_D}{N_A N_C}$",
+    "steps": [
+     "Overall ratio: $\\text{GR} = \\dfrac{60 \\times 45}{20 \\times 15} = \\dfrac{2700}{300} = 9$.",
+     "Speed of D: $n_D = 1200/9 \\approx 133.3$ rpm.",
+     "Direction: A → B reverses (B anticlockwise); C turns with B (anticlockwise); C → D reverses again, so D turns **clockwise**, the same way as A."
+    ],
+    "answer": "$n_D \\approx 133.3$ rpm, clockwise (same direction as A).",
+    "pitfalls": [
+     "Treating B and C as a mesh. They are on the same shaft: same speed, same direction, no reversal."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: module and centre distance",
+    "problem": "Two meshing spur gears have a module of 3 mm. The pinion has 20 teeth and the gear has 50 teeth. Find the pitch circle diameters, the centre distance between the shafts and the speed ratio.",
+    "given": [
+     "$m = 3$ mm",
+     "$N_1 = 20$, $N_2 = 50$"
+    ],
+    "find": "$D_1$, $D_2$, centre distance, GR",
+    "formula": "$D = mN$; centre distance $= (D_1 + D_2)/2$",
+    "steps": [
+     "$D_1 = mN_1 = 3 \\times 20 = 60$ mm.",
+     "$D_2 = mN_2 = 3 \\times 50 = 150$ mm.",
+     "Centre distance $= (60 + 150)/2 = 105$ mm.",
+     "Speed ratio $= N_2/N_1 = 50/20 = 2.5$."
+    ],
+    "answer": "$D_1 = 60$ mm, $D_2 = 150$ mm, centre distance 105 mm, ratio 2.5.",
+    "pitfalls": [
+     "Adding the diameters without halving: the centre distance is the sum of the **radii**."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "eng.gear.p1",
+     "eng.gear.p2",
+     "eng.gear.p3",
+     "eng.gear.p4",
+     "eng.gear.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "eng.gear.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.types"
+   ],
+   "prompt": "Which gear arrangement turns rotation into straight-line motion?",
+   "options": [
+    "Bevel gears",
+    "Worm and wheel",
+    "Rack and pinion",
+    "Helical gears"
+   ],
+   "answer": 2,
+   "explanation": "A **rack** is a straight toothed bar. As the **pinion** turns, the rack slides in a straight line, as in car steering. Bevel gears connect intersecting shafts, a worm and wheel gives a large reduction at 90°, and helical gears join parallel shafts.",
+   "hint": "One of the parts is a straight bar with teeth."
+  },
+  {
+   "id": "eng.gear.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.speed-ratio"
+   ],
+   "prompt": "A 15-tooth driver turning at 900 rpm drives a 45-tooth gear. What is the speed of the driven gear, in rpm?",
+   "answer": 300,
+   "tolerance": 0.5,
+   "unit": "rpm",
+   "explanation": "$n_2 = n_1 \\times N_1/N_2 = 900 \\times 15/45 = 300$ rpm. The driven gear has three times as many teeth, so it turns at a third of the speed.",
+   "hint": "Use $n_1 N_1 = n_2 N_2$."
+  },
+  {
+   "id": "eng.gear.c3",
+   "use": "check",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.torque"
+   ],
+   "prompt": "An ideal (100% efficient) gear pair that halves the speed doubles the torque.",
+   "answer": true,
+   "explanation": "Power is conserved in an ideal pair: $T_1\\omega_1 = T_2\\omega_2$. If $\\omega_2 = \\omega_1/2$, then $T_2 = 2T_1$.",
+   "hint": "Think about $P = T\\omega$ staying the same."
+  },
+  {
+   "id": "eng.gear.c4",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.direction",
+    "eng.gear.speed-ratio"
+   ],
+   "prompt": "In a simple gear train, gear A (20 teeth) drives idler B (50 teeth), which drives gear C (40 teeth). What is the speed ratio $n_A/n_C$?",
+   "options": [
+    "2",
+    "2.5",
+    "5",
+    "0.5"
+   ],
+   "answer": 0,
+   "explanation": "In a simple train the idler cancels out: $n_A/n_C = N_C/N_A = 40/20 = 2$. (Check: $50/20 \\times 40/50 = 2$.)",
+   "hint": "Does the idler's tooth count affect the overall ratio?"
+  },
+  {
+   "id": "eng.gear.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.speed-ratio"
+   ],
+   "prompt": "A 24-tooth driver at 600 rpm drives a 72-tooth gear. Find the driven speed in rpm.",
+   "answer": 200,
+   "tolerance": 0.5,
+   "unit": "rpm",
+   "explanation": "$n_2 = 600 \\times 24/72 = 200$ rpm.",
+   "hint": "The driven gear has three times the teeth."
+  },
+  {
+   "id": "eng.gear.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.direction"
+   ],
+   "prompt": "A designer adds an idler gear between a driver and a driven gear. What changes?",
+   "options": [
+    "The driven gear's speed doubles",
+    "The driven gear's direction of rotation reverses",
+    "The gear ratio becomes the idler's teeth ÷ driver's teeth",
+    "Nothing at all"
+   ],
+   "answer": 1,
+   "explanation": "The idler adds one extra mesh, so the direction reverses, but the overall ratio still depends only on the first and last gears. It also changes the centre distance, which can be useful for spanning a gap.",
+   "hint": "Each mesh reverses direction."
+  },
+  {
+   "id": "eng.gear.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.compound"
+   ],
+   "prompt": "Compound train: A (12 teeth) drives B (36 teeth); C (16 teeth) on B's shaft drives D (48 teeth). What is the overall ratio $n_A/n_D$?",
+   "answer": 9,
+   "tolerance": 0.01,
+   "explanation": "$\\text{GR} = \\dfrac{N_B N_D}{N_A N_C} = \\dfrac{36 \\times 48}{12 \\times 16} = \\dfrac{1728}{192} = 9$.",
+   "hint": "Product of driven teeth ÷ product of driver teeth."
+  },
+  {
+   "id": "eng.gear.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.torque"
+   ],
+   "prompt": "An ideal gear pair has a ratio of 3 (speed reduction). The input torque is 5 N·m. What is the output torque in N·m?",
+   "answer": 15,
+   "tolerance": 0.01,
+   "unit": "N·m",
+   "explanation": "$T_2 = T_1 \\times \\text{GR} = 5 \\times 3 = 15$ N·m (ideal, no losses).",
+   "hint": "A speed reduction multiplies torque by the ratio."
+  },
+  {
+   "id": "eng.gear.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.module"
+   ],
+   "prompt": "Two spur gears with module 2 mm have 25 and 35 teeth. What is the centre distance between their shafts, in mm?",
+   "answer": 60,
+   "tolerance": 0.01,
+   "unit": "mm",
+   "explanation": "$D_1 = 2 \\times 25 = 50$ mm, $D_2 = 2 \\times 35 = 70$ mm. Centre distance $= (50 + 70)/2 = 60$ mm.",
+   "hint": "Find each pitch diameter with $D = mN$, then add the radii."
+  },
+  {
+   "id": "eng.gear.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.types"
+   ],
+   "prompt": "Two shafts at right angles whose axes intersect are best connected by:",
+   "options": [
+    "Spur gears",
+    "Bevel gears",
+    "A rack and pinion",
+    "Helical gears on parallel shafts"
+   ],
+   "answer": 1,
+   "explanation": "**Bevel gears** have cone-shaped pitch surfaces and connect intersecting shafts, usually at 90°."
+  },
+  {
+   "id": "eng.gear.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.speed-ratio"
+   ],
+   "prompt": "A 20-tooth gear at 1500 rpm drives a 60-tooth gear. Find the driven speed in rpm.",
+   "answer": 500,
+   "tolerance": 0.5,
+   "unit": "rpm",
+   "explanation": "$n_2 = 1500 \\times 20/60 = 500$ rpm."
+  },
+  {
+   "id": "eng.gear.a3",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "eng.gear.direction"
+   ],
+   "prompt": "Adding an idler gear between the driver and the driven gear changes the speed ratio.",
+   "answer": false,
+   "explanation": "An idler reverses direction but its teeth cancel out: the ratio stays $N_{\\text{driven}}/N_{\\text{driver}}$."
+  },
+  {
+   "id": "eng.gear.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.speed-ratio"
+   ],
+   "prompt": "A driven gear must turn at 250 rpm when its 16-tooth driver turns at 1000 rpm. How many teeth does the driven gear need?",
+   "answer": 64,
+   "tolerance": 0.01,
+   "explanation": "$N_2 = N_1 \\times n_1/n_2 = 16 \\times 1000/250 = 64$ teeth."
+  },
+  {
+   "id": "eng.gear.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.compound"
+   ],
+   "prompt": "A (10 teeth) drives B (40 teeth); C (12 teeth) on B's shaft drives D (36 teeth). The overall speed ratio $n_A/n_D$ is:",
+   "options": [
+    "12",
+    "4",
+    "3",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": "$\\dfrac{40 \\times 36}{10 \\times 12} = \\dfrac{1440}{120} = 12$. (Each stage: 4 × 3.)"
+  },
+  {
+   "id": "eng.gear.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "eng.gear.torque"
+   ],
+   "prompt": "A 15-tooth pinion delivers 20 N·m to a 45-tooth gear. The pair is 95% efficient. Find the output torque in N·m.",
+   "answer": 57,
+   "tolerance": 0.1,
+   "unit": "N·m",
+   "explanation": "$T_2 = \\eta T_1 N_2/N_1 = 0.95 \\times 20 \\times 45/15 = 0.95 \\times 60 = 57$ N·m."
+  },
+  {
+   "id": "eng.gear.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "eng.gear.direction"
+   ],
+   "prompt": "Four external spur gears are meshed in a line (a simple train). Compared with the first gear, the last gear turns:",
+   "options": [
+    "In the same direction",
+    "In the opposite direction",
+    "In a direction that depends on the tooth counts",
+    "Not at all"
+   ],
+   "answer": 1,
+   "explanation": "Each mesh reverses direction. Four gears means three meshes: an odd number of reversals, so the last gear turns the **opposite** way."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "eng.gear.f1",
+   "concept": "eng.gear.speed-ratio",
+   "front": "Speed relation for two meshing gears",
+   "back": "$n_1 N_1 = n_2 N_2$, so $n_2 = n_1 N_1/N_2$. Gear ratio $= N_2/N_1 = n_1/n_2$."
+  },
+  {
+   "id": "eng.gear.f2",
+   "concept": "eng.gear.direction",
+   "front": "What does an idler gear change?",
+   "back": "Only the **direction** of the driven gear (and the centre distance). Not the speed ratio."
+  },
+  {
+   "id": "eng.gear.f3",
+   "concept": "eng.gear.torque",
+   "front": "Output torque of a gear pair with efficiency η",
+   "back": "$T_2 = \\eta\\, T_1\\, N_2/N_1$. Ideal: $T_2 = T_1 N_2/N_1$."
+  },
+  {
+   "id": "eng.gear.f4",
+   "concept": "eng.gear.compound",
+   "front": "Overall ratio of a compound gear train",
+   "back": "Product of driven teeth ÷ product of driver teeth. Gears on the same shaft share a speed."
+  },
+  {
+   "id": "eng.gear.f5",
+   "concept": "eng.gear.module",
+   "front": "Gear module and centre distance",
+   "back": "$m = D/N$. Meshing gears share a module. Centre distance $= (D_1 + D_2)/2 = m(N_1 + N_2)/2$."
+  }
+ ],
+ "vault": [
+  {
+   "id": "eng.vault.gear-speed",
+   "category": "formula",
+   "name": "Gear speed relation",
+   "formula": "n_1 N_1 = n_2 N_2",
+   "explanation": "Driver speed × driver teeth = driven speed × driven teeth (same module, no slip).",
+   "variables": [
+    {
+     "symbol": "n",
+     "meaning": "speed",
+     "unit": "rpm"
+    },
+    {
+     "symbol": "N",
+     "meaning": "number of teeth",
+     "unit": "—"
+    }
+   ],
+   "example": "A 20-tooth gear at 60 rpm drives a 40-tooth gear at 30 rpm."
+  },
+  {
+   "id": "eng.vault.gear-torque",
+   "category": "formula",
+   "name": "Gear torque with efficiency",
+   "formula": "T_2 = \\eta\\, T_1 \\frac{N_2}{N_1}",
+   "explanation": "Speed reduction multiplies torque; friction losses reduce it by the efficiency η.",
+   "example": "18T → 72T, 10 N·m in, 96% efficient: 38.4 N·m out."
+  },
+  {
+   "id": "eng.vault.gear-module",
+   "category": "definition",
+   "name": "Module of a gear",
+   "formula": "m = \\frac{D}{N}",
+   "explanation": "Pitch circle diameter divided by the number of teeth. Meshing gears must have the same module."
+  },
+  {
+   "id": "eng.vault.compound-ratio",
+   "category": "principle",
+   "name": "Compound gear train ratio",
+   "formula": "\\text{GR} = \\frac{\\prod N_{\\text{driven}}}{\\prod N_{\\text{driver}}}",
+   "explanation": "Multiply the driven teeth together and divide by the driver teeth multiplied together."
+  }
+ ]
+}

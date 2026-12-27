@@ -18,7 +18,7 @@
     { "id": "economics", "title": "Economics", "icon": "gauge", "description": "Markets, choices and the economy.",
       "modules": [ { "id": "economics.micro", "title": "Microeconomics" }, { "id": "economics.macro", "title": "Macroeconomics" } ] },
     { "id": "engineering", "title": "Engineering Fundamentals", "icon": "settings", "description": "Materials, statics and the core ideas shared by every branch of engineering.",
-      "modules": [ { "id": "engineering.materials", "title": "Mechanics of materials" }, { "id": "engineering.statics", "title": "Statics" } ] },
+      "modules": [ { "id": "engineering.materials", "title": "Mechanics of materials" }, { "id": "engineering.statics", "title": "Statics" }, { "id": "engineering.machines", "title": "Mechanics of machines" } ] },
     { "id": "logic", "title": "Philosophy and Logic", "icon": "scale", "description": "Arguments, reasoning and the foundations of logic.",
       "modules": [ { "id": "logic.arguments", "title": "Arguments and validity" }, { "id": "logic.propositional", "title": "Propositional logic" } ] },
     { "id": "general-studies", "title": "General Studies", "icon": "cap", "description": "History and philosophy of science, study skills and other general-studies topics taught across universities.",

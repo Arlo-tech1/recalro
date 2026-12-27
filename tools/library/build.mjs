@@ -25,7 +25,10 @@ export { REVIEW_STATES };
 const VERIFIED = new Set(["verified-publisher", "permission-granted"]);
 const ITEM_TYPES = new Set(["mcq", "truefalse", "numeric", "text"]);
 const ITEM_USES = new Set(["check", "practice", "assess"]);
-const BLOCK_TYPES = new Set(["intro", "prereq", "explain", "check", "worked", "practice", "assess", "revise"]);
+const BLOCK_TYPES = new Set(["intro", "prereq", "explain", "check", "worked", "practice", "assess", "revise", "visual"]);
+// Interactive components implemented in app/viz.js. Simulations must state their model assumptions.
+const VIZ_WIDGETS = new Set(["graph", "force-cart", "gear-train", "projectile", "sequence", "derivation", "formula", "timeline"]);
+const VIZ_SIMULATIONS = new Set(["force-cart", "gear-train", "projectile"]);
 const VAULT_CATEGORIES = new Set(["formula", "law", "definition", "date", "principle", "constant", "unit"]);
 const ID = /^[a-z0-9][a-z0-9.-]*[a-z0-9]$/;
 
@@ -136,6 +139,18 @@ for (const file of topicFiles) {
     if (b.type === "explain" && !str(b.md)) err(file, `explain block needs md`);
     if (b.type === "worked" && !(str(b.problem) && Array.isArray(b.steps) && b.steps.length && str(b.answer))) err(file, `worked block needs problem, steps, answer`);
     if (b.type === "assess" && !(b.count > 0)) err(file, `assess block needs count`);
+    if (b.type === "visual") {
+      if (!VIZ_WIDGETS.has(b.widget)) err(file, `visual block: unknown widget ${b.widget} (known: ${[...VIZ_WIDGETS].join(", ")})`);
+      if (!str(b.title)) err(file, `visual block needs a title`);
+      if (!str(b.alt)) err(file, `visual block "${b.title}" needs alt: a text description for screen readers and reduced motion`);
+      if (VIZ_SIMULATIONS.has(b.widget) && !(Array.isArray(b.assumptions) && b.assumptions.length)) err(file, `simulation "${b.title}" must list its model assumptions`);
+      for (const tk of b.tasks || []) if (!str(tk.prompt) || (tk.when != null && (typeof tk.when !== "object" || Array.isArray(tk.when)))) err(file, `visual block "${b.title}": each task needs a prompt and an optional "when" object`);
+      if (b.widget === "graph" && !(str(b.params?.fn) || (Array.isArray(b.params?.functions) && b.params.functions.every((f) => str(f.fn))))) err(file, `graph "${b.title}" needs params.fn or params.functions`);
+      if (b.widget === "sequence" && !(Array.isArray(b.params?.items) && b.params.items.length >= 3)) err(file, `sequence "${b.title}" needs at least 3 items`);
+      if (b.widget === "derivation" && !(Array.isArray(b.params?.steps) && b.params.steps.every((x) => str(x.math)))) err(file, `derivation "${b.title}" needs steps with math`);
+      if (b.widget === "formula" && !(str(b.params?.math) && Array.isArray(b.params?.terms) && b.params.terms.length)) err(file, `formula "${b.title}" needs math and terms`);
+      if (b.widget === "timeline" && !(Array.isArray(b.params?.events) && b.params.events.length >= 2)) err(file, `timeline "${b.title}" needs at least 2 events`);
+    }
   }
   const assessPool = items.filter((i) => i.use === "assess").length;
   const assess = blocks.find((b) => b.type === "assess");
@@ -162,9 +177,19 @@ const courses = [];
 for (const file of courseFiles) {
   const c = readJson(file);
   if (!c) continue;
-  for (const f of ["id", "institution", "code", "title", "outlineSource"]) if (!str(c[f])) err(file, `missing ${f}`);
-  if (!["official", "inferred-from-past-papers"].includes(c.outlineSource)) err(file, `outlineSource must be official or inferred-from-past-papers`);
-  for (const u of c.units || []) for (const tid of u.topics || []) if (!topics.has(tid)) err(file, `unit "${u.title}" references unknown topic ${tid}`);
+  // Two kinds: an institution's course (code, outline official or inferred from past papers) and a
+  // Recalro-designed course, which is not tied to any institution's syllabus.
+  const kind = c.kind || "institution";
+  if (!["institution", "recalro"].includes(kind)) err(file, `kind must be institution or recalro`);
+  for (const f of kind === "recalro" ? ["id", "title", "subject", "description"] : ["id", "institution", "code", "title", "outlineSource"]) if (!str(c[f])) err(file, `missing ${f}`);
+  if (kind === "institution" && !["official", "inferred-from-past-papers"].includes(c.outlineSource)) err(file, `outlineSource must be official or inferred-from-past-papers`);
+  if (kind === "recalro" && c.institution) err(file, `a Recalro course must not name an institution; verify the syllabus and use kind "institution" instead`);
+  if (kind === "recalro" && !subjects.has(c.subject)) err(file, `unknown subject ${c.subject}`);
+  for (const u of c.units || []) {
+    for (const tid of u.topics || []) if (!topics.has(tid)) err(file, `unit "${u.title}" references unknown topic ${tid}`);
+    for (const pl of u.planned || []) if (!str(pl)) err(file, `unit "${u.title}" has an empty planned topic`);
+  }
+  c.kind = kind;
   courses.push(c);
 }
 for (const [key, target] of Object.entries(pastqMap.concepts || {})) if (target && !topics.has(target.topic)) err(pastqMapFile, `${key} maps to unknown topic ${target.topic}`);
@@ -197,7 +222,12 @@ for (const t of included) {
   for (const v of t.vault || []) docs.push({ id: `vault:${v.id}`, kind: "formula", topic: t.id, subject: t.subject, title: v.name, aliases: v.aliases || [], snippet: clip(v.formula ? `${v.formula}` : plain(v.explanation), 200), text: clip(plain(`${v.explanation} ${(v.variables || []).map((x) => x.meaning).join(" ")}`), 500), vault: v.id, category: v.category, formula: v.formula || null });
   for (const it of (t.items || []).filter((x) => x.use === "practice")) docs.push({ id: `item:${it.id}`, kind: "practice", topic: t.id, subject: t.subject, title: clip(plain(it.prompt), 120), aliases: [], snippet: "", text: clip(plain(it.prompt), 300), item: it.id });
 }
-for (const c of courses) docs.push({ id: `course:${c.id}`, kind: "course", course: c.id, title: `${c.code} · ${c.title}`, aliases: [c.code, c.code.replace(/\s+/g, "")], snippet: `${c.institutionName || c.institution.toUpperCase()} course`, text: clip(`${c.title} ${(c.units || []).map((u) => u.title).join(" ")}`, 600), code: c.code });
+for (const c of courses) {
+  const live = (c.units || []).reduce((n, u) => n + (u.topics || []).filter((id) => includedIds.has(id)).length, 0);
+  if (!live) continue; // never list a course with no available lessons
+  if (c.kind === "recalro") docs.push({ id: `course:${c.id}`, kind: "course", course: c.id, title: c.title, aliases: [c.title, ...(c.aliases || [])], snippet: `Recalro course · ${live} lesson${live === 1 ? "" : "s"} available`, text: clip(`${c.title} ${c.description} ${(c.units || []).map((u) => `${u.title} ${(u.planned || []).join(" ")}`).join(" ")}`, 900) });
+  else docs.push({ id: `course:${c.id}`, kind: "course", course: c.id, title: `${c.code} · ${c.title}`, aliases: [c.code, c.code.replace(/\s+/g, "")], snippet: `${c.institutionName || c.institution.toUpperCase()} course`, text: clip(`${c.title} ${(c.units || []).map((u) => u.title).join(" ")}`, 600), code: c.code });
+}
 for (const pc of pastqIndex.courses || []) docs.push({ id: `pastq:${pc.id}`, kind: "pastq", pastqCourse: pc.id, title: `${pc.code} past questions`, aliases: [pc.code, pc.code.replace(/\s+/g, ""), `${pc.code} past questions`], snippet: `${pc.title} · ${pc.verifiedCount} verified questions`, text: clip(pc.title, 300), code: pc.code });
 /* Verified chapter links are external further reading: searchable even when no Recalro lesson is published. */
 for (const s of sources.values()) for (const ch of s.chapters || []) {
@@ -217,7 +247,8 @@ const index = {
   subjects: [...subjects.values()].map((s) => ({ id: s.id, title: s.title, description: s.description || "", icon: s.icon || "book", modules: (s.modules || []).map((m) => ({ id: m.id, title: m.title, topics: included.filter((t) => t.module === m.id).sort((a, b) => (a.order || 0) - (b.order || 0)).map((t) => t.id) })) })),
   topics: Object.fromEntries(included.map((t) => [t.id, summary(t)])),
   concepts: Object.fromEntries([...concepts.entries()].filter(([, c]) => includedIds.has(c.topic)).map(([id, c]) => [id, { topic: c.topic, title: c.title }])),
-  courses: courses.map((c) => ({ ...c, units: (c.units || []).map((u) => ({ title: u.title, topics: (u.topics || []).filter((id) => includedIds.has(id)) })) })),
+  courses: courses.filter((c) => (c.units || []).some((u) => (u.topics || []).some((id) => includedIds.has(id)))).map((c) => ({ ...c, units: (c.units || []).map((u) => ({ title: u.title, topics: (u.topics || []).filter((id) => includedIds.has(id)), planned: [...(u.planned || []), ...(u.topics || []).filter((id) => !includedIds.has(id)).map((id) => topics.get(id)?.title || id)] })) })),
+  topicCourses: Object.fromEntries([...includedIds].map((id) => [id, courses.filter((c) => (c.units || []).some((u) => (u.topics || []).includes(id))).map((c) => c.id)]).filter(([, v]) => v.length)),
   pastqConcepts: Object.fromEntries(Object.entries(pastqMap.concepts || {}).filter(([, v]) => v && includedIds.has(v.topic))),
   lexicon,
 };

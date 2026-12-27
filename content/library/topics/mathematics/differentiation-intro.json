@@ -31,7 +31,7 @@
   "limit"
  ],
  "level": "intro",
- "estMinutes": 25,
+ "estMinutes": 32,
  "prerequisites": [
   {
    "title": "Gradient of a straight line"
@@ -91,7 +91,7 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "notes": "Reviewer: check notation ($f'(x)$ and $dy/dx$ both used deliberately) and suitability for 100-level MTH courses.",
-  "version": 1,
+  "version": 2,
   "history": [
    {
     "state": "ai-draft",
@@ -100,6 +100,14 @@
     "version": 1,
     "contentHash": "58d0be982745acbf",
     "note": "Initial AI-assisted draft. Not reviewed."
+   },
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 2,
+    "contentHash": "141bf80261444bef",
+    "note": "Edited: Added interactive visual blocks (still an unreviewed draft)"
    }
   ],
   "approvedBy": null,
@@ -140,6 +148,65 @@
     "deeper": "Formally, $f$ is differentiable at $a$ if the limit $\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$ exists. Differentiability implies continuity, but not the other way round: $f(x) = |x|$ is continuous at 0 but has a corner there, so it has no derivative at $x = 0$."
    },
    {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: the tangent line",
+    "intro": "Drag the point along the curve. The orange line is the **tangent** at that point; its slope is the gradient of the curve there, written $f'(x_0)$.",
+    "params": {
+     "functions": [
+      {
+       "label": "f(x) = x²",
+       "fn": "x^2"
+      },
+      {
+       "label": "f(x) = x³ − 3x",
+       "fn": "x^3 - 3x"
+      },
+      {
+       "label": "f(x) = sin x",
+       "fn": "sin(x)"
+      }
+     ],
+     "domain": [
+      -3,
+      3
+     ],
+     "mode": "tangent",
+     "x0": 1,
+     "step": 0.05
+    },
+    "tasks": [
+     {
+      "prompt": "On $f(x) = x^2$, move the point to **x₀ = 0**.",
+      "when": {
+       "fn": "x^2",
+       "x0": 0
+      },
+      "observe": "The tangent is flat: the slope is 0. The curve stops falling and starts rising here (its lowest point)."
+     },
+     {
+      "prompt": "Still on $x^2$, move to **x₀ = 1**, then **x₀ = 2**.",
+      "when": {
+       "fn": "x^2",
+       "x0": 2
+      },
+      "observe": "The slope is 2 at x₀ = 1 and 4 at x₀ = 2: always **twice x₀**. That pattern, $f'(x) = 2x$, is the derivative of $x^2$."
+     },
+     {
+      "prompt": "Switch to $f(x) = x^3 - 3x$ and find a point where the tangent is flat.",
+      "when": {
+       "fn": "x^3 - 3x",
+       "slope": [
+        -0.08,
+        0.08
+       ]
+      },
+      "observe": "At x₀ = ±1 the slope is 0: these are the turning points. Between them the curve falls (negative slope)."
+     }
+    ],
+    "alt": "A graph of a curve with a movable point and its tangent line. For f(x) = x², the tangent slope at x₀ is 2x₀: 0 at x₀ = 0, 2 at x₀ = 1, 4 at x₀ = 2. For f(x) = x³ − 3x, the slope is 3x₀² − 3, which is zero at x₀ = −1 and x₀ = 1 (turning points). For sin x, the slope is cos x₀."
+   },
+   {
     "type": "check",
     "item": "maths.diff.c1"
    },
@@ -149,6 +216,78 @@
     "md": "We can only calculate gradients of straight lines directly, so we use a trick. Take two points on the curve:\n\n- $P = (x, f(x))$\n- $Q = (x + h, f(x + h))$, a small distance $h$ further along.\n\nThe line through them (a **chord**) has gradient\n\n$$\\frac{f(x+h) - f(x)}{h}$$\n\nNow slide $Q$ towards $P$ by letting $h$ shrink towards 0. The chord turns into the tangent, so\n\n$$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$\n\n**Example:** for $f(x) = x^2$,\n\n$$\\frac{(x+h)^2 - x^2}{h} = \\frac{2xh + h^2}{h} = 2x + h$$\n\nAs $h \\to 0$ this becomes $2x$. So the derivative of $x^2$ is $2x$.",
     "simpler": "Pick two points close together on the curve and draw a line through them. Move the second point closer and closer to the first. The line ends up touching the curve at one point, and its gradient is the derivative.",
     "deeper": "The same method gives the general result for positive integers $n$ using the binomial expansion: $(x+h)^n = x^n + nx^{n-1}h + \\binom{n}{2}x^{n-2}h^2 + \\ldots$. Subtract $x^n$, divide by $h$, and every term except $nx^{n-1}$ still contains $h$, so it vanishes in the limit."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: shrink the chord",
+    "intro": "The grey dashed line is a **chord (secant)** through $x_0$ and $x_0 + h$. Make **h** smaller and watch the chord's slope close in on the tangent's slope. That limit is the derivative.",
+    "params": {
+     "fn": "x^2",
+     "label": "f(x) = x²",
+     "domain": [
+      -1,
+      3
+     ],
+     "mode": "secant",
+     "x0": 1,
+     "h": 1.5,
+     "hMax": 1.5,
+     "step": 0.05
+    },
+    "tasks": [
+     {
+      "prompt": "With x₀ = 1, set **h = 1**.",
+      "when": {
+       "x0": 1,
+       "h": 1
+      },
+      "observe": "Chord slope = $\\frac{(1+1)^2 - 1^2}{1} = 3$. The tangent slope is 2, so the chord overestimates it."
+     },
+     {
+      "prompt": "Now shrink **h below 0.05**.",
+      "when": {
+       "x0": 1,
+       "h": [
+        0.01,
+        0.05
+       ]
+      },
+      "observe": "The chord slope is $2 + h$, so it is now within 0.05 of 2. As $h \\to 0$ it approaches exactly 2 = $f'(1)$."
+     }
+    ],
+    "alt": "The curve y = x² with a fixed point at x₀ and a second point at x₀ + h. The chord through them has slope ((x₀ + h)² − x₀²)/h = 2x₀ + h. At x₀ = 1: h = 1.5 gives 3.5, h = 1 gives 3, h = 0.01 gives 2.01. As h shrinks to zero, the chord slope approaches the tangent slope 2x₀ = 2."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Derive it: the derivative of x² from first principles",
+    "intro": "Reveal one line at a time. Try to predict each line before you show it.",
+    "params": {
+     "steps": [
+      {
+       "math": "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}",
+       "why": "The definition: the limit of the chord slope as the gap $h$ shrinks to zero."
+      },
+      {
+       "math": "= \\lim_{h \\to 0} \\frac{(x+h)^2 - x^2}{h}",
+       "why": "Substitute $f(x) = x^2$."
+      },
+      {
+       "math": "= \\lim_{h \\to 0} \\frac{x^2 + 2xh + h^2 - x^2}{h}",
+       "why": "Expand $(x+h)^2$."
+      },
+      {
+       "math": "= \\lim_{h \\to 0} \\frac{2xh + h^2}{h} = \\lim_{h \\to 0} (2x + h)",
+       "why": "The $x^2$ terms cancel; divide every term by $h$ (allowed because $h \\neq 0$ while we take the limit)."
+      },
+      {
+       "math": "f'(x) = 2x",
+       "why": "Let $h \\to 0$. This matches the pattern you saw on the graph."
+      }
+     ]
+    },
+    "alt": "Derivation: f'(x) is the limit as h goes to 0 of (f(x+h) − f(x))/h. For f(x) = x² this is ((x+h)² − x²)/h = (x² + 2xh + h² − x²)/h = (2xh + h²)/h = 2x + h, which tends to 2x as h goes to 0. So the derivative of x² is 2x."
    },
    {
     "type": "check",

@@ -33,7 +33,7 @@
   "GST 118"
  ],
  "level": "intro",
- "estMinutes": 20,
+ "estMinutes": 24,
  "prerequisites": [],
  "concepts": [
   {
@@ -94,7 +94,7 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "notes": "Pilot topic for EKSU GST 118. Outline inferred from past papers, not an official outline. Reviewer: confirm the stage sequence matches how GST 118 lecturers present the Baconian method.",
-  "version": 1,
+  "version": 2,
   "history": [
    {
     "state": "ai-draft",
@@ -103,6 +103,14 @@
     "version": 1,
     "contentHash": "4d784d09b6e6d6b4",
     "note": "Initial AI-assisted draft. Not reviewed."
+   },
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 2,
+    "contentHash": "c0fcb3ce3aafcdab",
+    "note": "Edited: Added interactive visual blocks (still an unreviewed draft)"
    }
   ],
   "approvedBy": null,
@@ -147,6 +155,52 @@
     "md": "Textbooks word the stages slightly differently, but the logic is the same:\n\n1. **Observation.** Notice something and record it carefully. *Plants on the windowsill lean towards the light.*\n2. **Hypothesis.** Propose a testable explanation. *Plants grow towards light.*\n3. **Experiment (testing).** Design a fair test that could prove the hypothesis wrong. Change one factor (the *independent variable*), measure the result (the *dependent variable*) and keep everything else the same (*controlled variables*). Use a *control* group for comparison.\n4. **Analysis and conclusion.** Do the results support or contradict the hypothesis?\n5. **Theory or law.** If many independent tests support an idea, it may become part of an accepted theory; a regularity seen again and again is stated as a law.\n\nThe method is a **cycle**: unexpected results lead to new observations and new hypotheses. Results must also be **repeatable** by other scientists.\n\nIn the **Baconian** (inductive) presentation, the sequence is usually given as observation → hypothesis → experimentation → law/theory, so **hypothesis is the second stage**.",
     "simpler": "Notice something → make a smart guess about why → test the guess fairly → see if the results agree → if many tests agree, the idea becomes accepted. If not, make a new guess and try again.",
     "deeper": "Real research rarely follows a neat linear recipe. Karl Popper argued that science advances by **falsification**: hypotheses can never be proved true by any number of confirming cases, but one well-established contrary result can refute them. Thomas Kuhn described periods of 'normal science' within a paradigm, interrupted by revolutions when anomalies pile up."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: order the stages",
+    "intro": "A student notices that bread left in a warm, damp place grows mould faster. Put the stages of investigating this in the order the scientific method follows (the Baconian, inductive presentation).",
+    "params": {
+     "prompt": "Use the arrows to move each stage up or down, then check your order.",
+     "items": [
+      {
+       "id": "obs",
+       "label": "Observation",
+       "detail": "Bread in a warm, damp cupboard went mouldy in three days; bread in the fridge didn't. Careful observation comes first: it raises the question."
+      },
+      {
+       "id": "hyp",
+       "label": "Hypothesis",
+       "detail": "\"Warmth and moisture make mould grow faster.\" A testable explanation, and it can be shown wrong."
+      },
+      {
+       "id": "exp",
+       "label": "Experiment",
+       "detail": "Identical slices in warm/damp, warm/dry, cold/damp and cold/dry conditions; only the conditions change; mould is measured daily."
+      },
+      {
+       "id": "ana",
+       "label": "Analysis and conclusion",
+       "detail": "Compare the results. Do they support or contradict the hypothesis? Could anything else explain them?"
+      },
+      {
+       "id": "law",
+       "label": "Theory or law",
+       "detail": "Only after many repeated, independent tests does a supported idea become part of accepted theory, or a repeated regularity get stated as a law."
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Get the five stages in the right order.",
+      "when": {
+       "solved": true
+      },
+      "observe": "Observation → hypothesis → experiment → analysis → theory/law. Hypothesis is the **second** stage, and real science loops back: surprising results lead to new observations."
+     }
+    ],
+    "alt": "An ordering activity with five stages: observation, hypothesis, experiment, analysis and conclusion, theory or law. The correct order is observation first (noticing that warm, damp bread goes mouldy faster), then a testable hypothesis (warmth and moisture speed up mould), then a fair experiment changing one condition at a time, then analysis of whether results support the hypothesis, and finally, after many independent repeats, acceptance into theory or statement as a law."
    },
    {
     "type": "check",

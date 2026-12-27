@@ -26,7 +26,7 @@
   "mechanics"
  ],
  "level": "intro",
- "estMinutes": 20,
+ "estMinutes": 28,
  "prerequisites": [
   {
    "title": "Forces and free-body diagrams"
@@ -80,7 +80,7 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "notes": "Values use g = 9.8 m/s² throughout. Reviewer: check numeric answers and wording for 100-level physics.",
-  "version": 1,
+  "version": 2,
   "history": [
    {
     "state": "ai-draft",
@@ -89,6 +89,14 @@
     "version": 1,
     "contentHash": "0fdd57564788a7e2",
     "note": "Initial AI-assisted draft. Not reviewed."
+   },
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 2,
+    "contentHash": "da1eb28c9b3a65af",
+    "note": "Edited: Added interactive visual blocks (still an unreviewed draft)"
    }
   ],
   "approvedBy": null,
@@ -138,6 +146,115 @@
     "md": "Newton's second law says:\n\n$$F_{net} = ma$$\n\nwhere $F_{net}$ is the net force in newtons (N), $m$ is the mass in kilograms (kg) and $a$ is the acceleration in m/s².\n\nRead it in three ways:\n\n1. **More force, more acceleration.** Double the net force on the same object and its acceleration doubles.\n2. **More mass, less acceleration.** The same net force gives a heavier object a smaller acceleration.\n3. **Same direction.** The acceleration always points the same way as the net force.\n\nRearranged, the same law gives $a = \\dfrac{F_{net}}{m}$ and $m = \\dfrac{F_{net}}{a}$.\n\nIf the net force is zero, the acceleration is zero. That does **not** mean the object is still: it means its velocity is not changing. It could be at rest or moving at a steady speed in a straight line (this is Newton's first law).",
     "simpler": "Push an empty shopping trolley and a full one with the same push. The empty one speeds up much more quickly. That is the second law: the same push gives less acceleration to more mass. Push harder, and either trolley speeds up faster.",
     "deeper": "The more general form is $\\vec F_{net} = \\dfrac{d\\vec p}{dt}$, where $\\vec p = m\\vec v$ is momentum. When mass is constant this reduces to $\\vec F_{net} = m\\dfrac{d\\vec v}{dt} = m\\vec a$. For systems whose mass changes (such as a rocket burning fuel), the momentum form must be used. The law holds in inertial (non-accelerating) frames of reference."
+   },
+   {
+    "type": "visual",
+    "widget": "force-cart",
+    "title": "See it: push a cart",
+    "intro": "A cart sits on a level track. Choose the **net push** and the **mass**, then press **Run** to see how quickly it speeds up. The green line on the velocity–time graph gets steeper when acceleration is bigger; the dashed line is your previous run, for comparison.",
+    "params": {
+     "force": [
+      0,
+      60,
+      1,
+      20,
+      "N",
+      0
+     ],
+     "mass": [
+      1,
+      20,
+      0.5,
+      5,
+      "kg",
+      1
+     ],
+     "friction": [
+      0,
+      0.6,
+      0.05,
+      0,
+      "",
+      2
+     ],
+     "g": 9.8,
+     "track": 10
+    },
+    "tasks": [
+     {
+      "prompt": "Set **F = 20 N** and **m = 5 kg**. Read off the acceleration.",
+      "when": {
+       "F": 20,
+       "m": 5,
+       "mu": 0
+      },
+      "observe": "$a = 20 \\div 5 = 4\\ \\text{m/s}^2$. Each second, the cart gains 4 m/s of speed."
+     },
+     {
+      "prompt": "Keep F = 20 N but **double the mass to 10 kg**.",
+      "when": {
+       "F": 20,
+       "m": 10,
+       "mu": 0
+      },
+      "observe": "The acceleration **halves** to 2 m/s². For the same net force, doubling the mass halves the acceleration: $a \\propto \\frac{1}{m}$."
+     },
+     {
+      "prompt": "Now keep m = 10 kg and **double the force to 40 N**.",
+      "when": {
+       "F": 40,
+       "m": 10,
+       "mu": 0
+      },
+      "observe": "The acceleration is back to 4 m/s². Doubling the net force doubles the acceleration: $a \\propto F$."
+     },
+     {
+      "prompt": "Set F = 20 N, m = 10 kg and turn friction up to **μ = 0.3**.",
+      "when": {
+       "F": 20,
+       "m": 10,
+       "mu": 0.3
+      },
+      "observe": "Friction can supply up to $\\mu m g = 0.3 \\times 10 \\times 9.8 = 29.4$ N, more than the 20 N push. Friction matches the push, the **net** force is zero, so the acceleration is zero and the cart stays still."
+     }
+    ],
+    "assumptions": [
+     "The track is level, so gravity and the normal reaction cancel and only horizontal forces matter.",
+     "Friction uses one coefficient μ for both starting and sliding (in reality static friction is usually a little larger than sliding friction).",
+     "Air resistance is ignored, and the forces stay constant, so the acceleration is constant.",
+     "g = 9.8 m/s²."
+    ],
+    "alt": "A cart on a 10 m track with an orange arrow for the applied force and a red arrow for friction. Sliders set the force (0–60 N), mass (1–20 kg) and friction coefficient (0–0.6). The readout shows weight = mg, maximum friction = μmg, net force = applied force minus friction (or zero if friction can hold the cart), and acceleration = net force ÷ mass. Example: 20 N on 5 kg gives 4 m/s²; on 10 kg it gives 2 m/s²; 40 N on 10 kg gives 4 m/s²; with μ = 0.3 and 10 kg, friction can reach 29.4 N, so a 20 N push leaves the cart at rest."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "The formula, term by term",
+    "intro": "Tap each symbol to see what it means and what it's measured in.",
+    "params": {
+     "math": "F_{\\text{net}} = m\\,a",
+     "terms": [
+      {
+       "sym": "F_{\\text{net}}",
+       "name": "Net (resultant) force",
+       "unit": "newton (N)",
+       "note": "The vector sum of all the forces on the object. If forces balance, it is zero."
+      },
+      {
+       "sym": "m",
+       "name": "Mass",
+       "unit": "kilogram (kg)",
+       "note": "How much matter the object has: its resistance to changes in motion (inertia). Not the same as weight."
+      },
+      {
+       "sym": "a",
+       "name": "Acceleration",
+       "unit": "metre per second squared (m/s²)",
+       "note": "How fast the velocity changes. It points in the same direction as the net force."
+      }
+     ]
+    },
+    "alt": "The formula F-net = m a. F-net is the net force in newtons, the vector sum of all forces. m is the mass in kilograms, a measure of inertia. a is the acceleration in metres per second squared, in the direction of the net force. One newton is the net force that gives a 1 kg mass an acceleration of 1 m/s²."
    },
    {
     "type": "check",

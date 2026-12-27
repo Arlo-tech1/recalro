@@ -154,13 +154,13 @@
 
   /* ---------------- Lesson structure ---------------- */
   const STAGES = [["intro", "Intro"], ["learn", "Learn"], ["worked", "Examples"], ["practice", "Practice"], ["assess", "Mastery"], ["revise", "Revise"]];
-  const stageOf = (type) => (type === "intro" || type === "prereq" ? "intro" : type === "explain" || type === "check" ? "learn" : type);
+  const stageOf = (type) => (type === "intro" || type === "prereq" ? "intro" : type === "explain" || type === "check" || type === "visual" ? "learn" : type);
   function buildSteps(topic) {
     const items = new Map(topic.items.map((i) => [i.id, i])), out = [];
     topic.lesson.blocks.forEach((b, bi) => {
       if (b.type === "practice") { const ids = (b.items || []).filter((id) => items.has(id)); ids.forEach((id, k) => out.push({ type: "practice", block: bi, item: id, label: `Practice ${k + 1} of ${ids.length}` })); }
       else if (b.type === "prereq" && !(topic.prerequisites || []).length && !b.note) return;
-      else out.push({ type: b.type, block: bi, item: b.item, label: b.type === "intro" ? "Introduction" : b.type === "prereq" ? "Before you start" : b.type === "check" ? "Quick check" : b.type === "assess" ? "Mastery check" : b.type === "revise" ? "Revise and save" : b.title || (b.type === "worked" ? "Worked example" : "Explanation") });
+      else out.push({ type: b.type, block: bi, item: b.item, label: b.type === "intro" ? "Introduction" : b.type === "prereq" ? "Before you start" : b.type === "check" ? "Quick check" : b.type === "assess" ? "Mastery check" : b.type === "revise" ? "Revise and save" : b.title || (b.type === "worked" ? "Worked example" : b.type === "visual" ? "Explore" : "Explanation") });
     });
     return out;
   }
@@ -388,6 +388,7 @@
       </section>
       ${preview ? `<p class="lx-preview">${icon("info")}<span><b>Local preview.</b> ${esc(R.library.notice())} Students on the live site only see reviewed lessons.</span></p>` : ""}
       ${cont.length ? `<section class="lx-section"><h2>Continue learning</h2><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div></section>` : ""}
+      ${(L().bookmarks || []).length ? `<section class="lx-section"><h2>Bookmarks</h2><ul class="lx-marks">${L().bookmarks.slice(0, 4).map((b) => `<li><a href="#/app/learn/lesson/${b.topic}?step=${b.step}${b.course ? `&course=${encodeURIComponent(b.course)}` : ""}">${icon("bookmark")}<span><b>${esc(b.label)}</b><small>${esc(b.title)}</small></span></a></li>`).join("")}</ul></section>` : ""}
       ${weak.length ? `<section class="lx-section"><h2>Concepts to revisit</h2><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)} · missed ${w.errors} of your last ${w.attempts}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul></section>` : ""}
       <section class="lx-section"><h2>Subjects</h2>
         ${subjects.length ? `<div class="lx-subjects">${subjects.map((s) => { const n = R.library.lessonCount(s.id); return `<a class="lx-subject" href="#/app/learn/subject/${s.id}"><span class="lx-subject-ic">${icon(s.icon || "book")}</span><b>${esc(s.title)}</b><small>${R.plural(n, "lesson")}</small></a>`; }).join("")}</div>`
@@ -406,7 +407,8 @@
   }
   function courseCard(c) {
     const withLessons = c.units.filter((u) => u.topics.length).length;
-    return `<a class="lx-course" href="#/app/learn/course/${c.id}"><span class="lx-course-code">${esc(c.code)}</span><b>${esc(c.title)}</b><small>${esc(c.institutionName || "")} · ${withLessons} of ${c.units.length} units have lessons</small></a>`;
+    const n = c.units.reduce((k, u) => k + u.topics.length, 0);
+    return `<a class="lx-course" href="#/app/learn/course/${c.id}"><span class="lx-course-code">${esc(c.code || "Course")}</span><b>${esc(c.title)}</b><small>${c.kind === "recalro" ? `Recalro course · ${R.plural(n, "lesson")}` : `${esc(c.institutionName || "")} · ${withLessons} of ${c.units.length} units have lessons`}</small></a>`;
   }
 
   /* ---------- Search ---------- */
@@ -453,18 +455,27 @@
         ${firstPractice >= 0 ? `<a class="btn btn-soft" href="#/app/learn/lesson/${t.id}?step=${firstPractice}">${icon("zap")}<span>Practice</span></a>` : ""}
         <a class="btn btn-ghost" href="${tutorHref(`Help me understand ${t.title}.`)}">${icon("sparkles")}<span>Ask the tutor</span></a>
       </div>
+      ${partOfCourse(t.id)}
       ${chapters.length ? `<div class="lx-reading"><b>Read more (external textbooks)</b>${chapters.map(readingLink).join("")}</div>` : ""}
       ${related.length ? `<p class="lx-related">Related: ${related.map((x) => `<a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a>`).join(" · ")}</p>` : ""}
     </section>`;
+  }
+  /* Topics found through search lead into their full course. */
+  function partOfCourse(topicId) {
+    const ids = R.library.index()?.topicCourses?.[topicId] || [];
+    const cs = ids.map((id) => R.library.course(id)).filter(Boolean);
+    if (!cs.length) return "";
+    return `<p class="lx-partof">${icon("map")}<span>Part of ${cs.map((c) => { const all = c.units.flatMap((u) => u.topics), i = all.indexOf(topicId); return `<a href="#/app/learn/course/${c.id}"><b>${esc(c.code ? `${c.code} · ${c.title}` : c.title)}</b></a> (lesson ${i + 1} of ${all.length})`; }).join(", ")}. <a href="#/app/learn/lesson/${topicId}?course=${encodeURIComponent(cs[0].id)}">Learn it inside the course</a></span></p>`;
   }
   const readingLink = (d) => `<a class="lx-ext" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${icon("arrow-up-right")}<span><b>${esc(d.title)}</b><small>${esc(d.snippet)}</small></span></a>`;
   function courseHero(doc) {
     const c = R.library.course(doc.course);
     if (!c) return "";
-    return `<section class="lx-best is-course"><div class="lx-best-top"><span class="lx-course-code">${esc(c.code)}</span><span class="lx-crumb">${esc(c.institutionName || "")}</span></div>
+    const n = c.units.reduce((k, u) => k + u.topics.length, 0);
+    return `<section class="lx-best is-course"><div class="lx-best-top"><span class="lx-course-code">${esc(c.code || "Course")}</span><span class="lx-crumb">${esc(c.kind === "recalro" ? `Recalro course · ${R.plural(n, "lesson")} · ${c.units.length} modules` : c.institutionName || "")}</span></div>
       <h2><a href="#/app/learn/course/${c.id}">${esc(c.title)}</a></h2>
-      <p class="muted small">${esc(c.outlineNote || "")}</p>
-      <div class="lx-best-actions"><a class="btn btn-primary" href="#/app/learn/course/${c.id}">${icon("map")}<span>Course map</span></a>${c.pastqCourse ? `<span data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Past questions"></span>` : ""}</div></section>`;
+      <p class="muted small">${esc(c.kind === "recalro" ? c.description : c.outlineNote || "")}</p>
+      <div class="lx-best-actions"><a class="btn btn-primary" href="#/app/learn/course/${c.id}">${icon("map")}<span>${c.kind === "recalro" ? "Open the course" : "Course map"}</span></a>${c.pastqCourse ? `<span data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Past questions"></span>` : ""}</div></section>`;
   }
   function groupHTML(g) {
     return `<section class="lx-group"><h3>${icon(g.icon)}${esc(g.label)}</h3><ul>${g.items.map((d) => {
@@ -494,15 +505,33 @@
       }).join("")}</ol></section>`).join("")}</div>`;
   }
 
-  /* ---------- Course map ---------- */
+  /* ---------- Course overview: curriculum, progress, continue ---------- */
   function renderCourse(view, id) {
     const c = R.library.course(id);
-    if (!c) { view.innerHTML = ui.empty({ icon: "cap", title: "Course not found", action: ui.link("Back to Learn", "learn") }); return; }
-    view.innerHTML = `${ui.header({ eyebrow: `${c.institutionName || ""} · ${c.level ? `${c.level} level` : ""}`, title: `${c.code} · ${c.title}`, desc: c.outlineNote || "" })}
-      ${c.pastqCourse ? `<p data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Practise ${esc(c.code)} past questions"></p>` : ""}
-      <ol class="lx-units">${c.units.map((u, i) => `<li><span class="lx-unit-n">${i + 1}</span><div><b>${esc(u.title)}</b>
-        ${u.topics.length ? `<ul>${u.topics.map((tid) => { const p = topicProgress(tid); return `<li><a href="#/app/learn/topic/${tid}">${esc(topicTitle(tid))}</a> ${statePill(p)}</li>`; }).join("")}</ul>`
-          : `<p class="muted small">No Recalro lesson for this unit yet. <a href="#/app/learn/search?q=${encodeURIComponent(u.title)}">Search or ask AI to teach it</a>.</p>`}</div></li>`).join("")}</ol>`;
+    if (!c) { view.innerHTML = ui.empty({ icon: "cap", title: "Course not found", body: "It may not have any published lessons yet.", action: ui.link("Back to Learn", "learn") }); return; }
+    const cur = { kind: "course", id: c.id, title: c.title, units: c.units.map((u) => ({ title: u.title, topics: u.topics, planned: u.planned || [] })) };
+    const pr = curriculumProgress(cur);
+    const nextId = pr.ids.find((tid) => STATE_WEIGHT[topicProgress(tid).state] < 0.4) || pr.ids.find((tid) => topicProgress(tid).state !== "mastered") || pr.ids[0];
+    const started = pr.ids.some((tid) => topicProgress(tid).state !== "new");
+    const marks = (L().bookmarks || []).filter((b) => pr.ids.includes(b.topic)).slice(0, 5);
+    view.classList.add("lx-wide");
+    view.innerHTML = `
+      <section class="lx-course-hero">
+        <p class="eyebrow">${esc(c.kind === "recalro" ? `Recalro course · ${R.library.subject(c.subject)?.title || ""}` : `${c.institutionName || ""}${c.level ? ` · ${c.level} level` : ""}`)}</p>
+        <h1>${esc(c.code ? `${c.code} · ${c.title}` : c.title)}</h1>
+        <p>${esc(c.kind === "recalro" ? c.description : c.outlineNote || "")}</p>
+        <div class="lx-course-stats"><span>${icon("book")}${R.plural(pr.total, "lesson")}${pr.planned ? ` · ${pr.planned} more planned` : ""}</span>${pr.minutes ? `<span>${icon("clock")}About ${Math.round(pr.minutes / 6) / 10} hours</span>` : ""}<span>${icon("check")}${pr.completed} completed</span><span>${icon("award")}${pr.mastered} mastered</span></div>
+        ${ui.progress(pr.pct, { label: `Course progress ${pr.pct}%` })}
+        <div class="lx-best-actions">${nextId ? `<a class="btn btn-primary btn-lg" href="${lessonHref(nextId, cur)}">${icon("play")}<span>${started ? `Continue: ${esc(topicTitle(nextId))}` : "Start the course"}</span></a>` : ""}
+          ${c.pastqCourse ? `<span data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Practise ${esc(c.code)} past questions"></span>` : ""}
+          <a class="btn btn-soft" href="#/app/readiness?subject=${encodeURIComponent(`course:${c.id}`)}">${icon("gauge")}<span>Readiness</span></a></div>
+        ${c.kind === "recalro" ? `<p class="muted small">${icon("info")} Recalro's own course outline. It isn't tied to any university's syllabus: check your course outline for what your exam covers.</p>` : ""}
+      </section>
+      ${marks.length ? `<section class="lx-section"><h2>Your bookmarks</h2><ul class="lx-marks">${marks.map((b) => `<li><a href="#/app/learn/lesson/${b.topic}?step=${b.step}&course=${encodeURIComponent(c.id)}">${icon("bookmark")}<span><b>${esc(b.label)}</b><small>${esc(b.title)}</small></span></a></li>`).join("")}</ul></section>` : ""}
+      <ol class="lx-units">${c.units.map((u, i) => { const done = u.topics.filter((tid) => STATE_WEIGHT[topicProgress(tid).state] >= 0.4).length; return `<li><span class="lx-unit-n">${i + 1}</span><div><div class="lx-unit-top"><b>${esc(u.title)}</b>${u.topics.length ? `<small>${done} of ${u.topics.length} done</small>` : ""}</div>
+        ${u.topics.length || (u.planned || []).length ? `<ul>${u.topics.map((tid) => { const p = topicProgress(tid), t = R.library.topicSummary(tid); return `<li><a href="${lessonHref(tid, cur)}">${esc(t?.title || tid)}</a> ${statePill(p)}${t?.estMinutes ? ` <small class="muted">${t.estMinutes} min</small>` : ""}</li>`; }).join("")}
+          ${(u.planned || []).map((title) => `<li class="is-planned">${esc(title)} <small class="muted">Not available yet · <a href="#/app/learn/search?q=${encodeURIComponent(title)}">search or ask AI</a></small></li>`).join("")}</ul>`
+          : `<p class="muted small">No Recalro lesson for this unit yet. <a href="#/app/learn/search?q=${encodeURIComponent(u.title)}">Search or ask AI to teach it</a>.</p>`}</div></li>`; }).join("")}</ol>`;
   }
 
   /* ---------- Topic overview ---------- */
@@ -536,6 +565,40 @@
     }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this lesson", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
   }
 
+  /* ---------------- Visual teaching components (app/viz.js, loaded on demand) ---------------- */
+  let vizPromise = null;
+  const ensureViz = () => (R.viz ? Promise.resolve() : (vizPromise = vizPromise || new Promise((resolve, reject) => {
+    const sc = document.createElement("script"); sc.src = "app/viz.js"; sc.async = true;
+    sc.onload = () => resolve(); sc.onerror = () => { vizPromise = null; reject(new Error("Interactive components failed to load")); };
+    document.head.append(sc);
+  })));
+  /* A guided task is met when every key in "when" matches the widget's state: a number (±0.5%), [min, max], true/false or text. */
+  const taskMet = (when, st) => !!when && Object.entries(when).every(([k, want]) => {
+    const v = st?.[k];
+    if (Array.isArray(want)) return typeof v === "number" && v >= want[0] - 1e-9 && v <= want[1] + 1e-9;
+    if (typeof want === "number") return typeof v === "number" && Math.abs(v - want) <= Math.max(1e-6, Math.abs(want) * 0.005);
+    return v === want;
+  });
+
+  /* ---------------- Curriculum: a course (Recalro or institutional) or, failing that, the subject ---------------- */
+  function curriculumFor(topic, courseId) {
+    if (topic.ai || !R.library.ready()) return null;
+    const ix = R.library.index();
+    const course = (courseId && R.library.course(courseId)) || (ix.topicCourses?.[topic.id] || []).map((id) => R.library.course(id)).find(Boolean);
+    if (course && course.units.some((u) => u.topics.includes(topic.id))) return { kind: "course", id: course.id, title: course.code ? `${course.code} · ${course.title}` : course.title, route: `learn/course/${course.id}`, units: course.units.map((u) => ({ title: u.title, topics: u.topics, planned: u.planned || [] })) };
+    const subj = R.library.subject(topic.subject);
+    if (!subj) return null;
+    return { kind: "subject", id: subj.id, title: subj.title, route: `learn/subject/${subj.id}`, units: subj.modules.filter((m) => m.topics.length).map((m) => ({ title: m.title, topics: m.topics, planned: [] })) };
+  }
+  const STATE_WEIGHT = { new: 0, viewed: 0.15, completed: 0.4, understood: 0.7, retained: 0.85, mastered: 1 };
+  function curriculumProgress(cur) {
+    const ids = cur.units.flatMap((u) => u.topics), ps = ids.map((id) => topicProgress(id));
+    const minutes = ids.reduce((n, id) => n + (R.library.topicSummary(id)?.estMinutes || 0), 0);
+    return { total: ids.length, planned: cur.units.reduce((n, u) => n + u.planned.length, 0), completed: ps.filter((p) => STATE_WEIGHT[p.state] >= 0.4).length, understood: ps.filter((p) => STATE_WEIGHT[p.state] >= 0.7).length, mastered: ps.filter((p) => p.state === "mastered").length, pct: ids.length ? Math.round((ps.reduce((n, p) => n + STATE_WEIGHT[p.state], 0) / ids.length) * 100) : 0, minutes, ids };
+  }
+  const nextInCurriculum = (cur, id, dir = 1) => { const ids = cur.units.flatMap((u) => u.topics), i = ids.indexOf(id); return i >= 0 ? ids[i + dir] || null : null; };
+  const lessonHref = (id, cur) => `#/app/learn/lesson/${id}${cur?.kind === "course" ? `?course=${encodeURIComponent(cur.id)}` : ""}`;
+
   /* ======================= Lesson player ======================= */
   function renderPlayer(view, ctx, kind, id) {
     view.innerHTML = libraryLoading();
@@ -555,18 +618,87 @@
     else if (q.block != null) { const i = steps.findIndex((s) => s.block === +q.block); if (i >= 0) sess.step = i; }
     else if (q.item) { const i = steps.findIndex((s) => s.item === q.item); if (i >= 0) sess.step = i; }
     sess.step = Math.max(0, Math.min(steps.length - 1, sess.step || 0));
+    sess.seen = Math.max(sess.seen || 0, sess.step);
     touch(sess);
     const picked = {}; // transient selections before "Check answer"
+    const cur = curriculumFor(topic, q.course);
+    const ws = (L().workspace = L().workspace || { collapsed: false });
+    let notesOpen = false, widget = null;
+    view.classList.toggle("lx-wide", !!cur);
+    const bookmarks = () => (L().bookmarks = L().bookmarks || []);
+    const bookmarked = () => bookmarks().some((b) => b.topic === topic.id && b.step === sess.step);
+    const vizState = (bi) => { sess.viz = sess.viz || {}; return (sess.viz[bi] = sess.viz[bi] || { done: [], activity: false }); };
+
+    function curriculumHTML() {
+      if (!cur) return "";
+      const pr = curriculumProgress(cur);
+      return `<div class="lx-cur-head"><a href="#/app/${cur.route}" class="lx-cur-title">${esc(cur.title)}</a>
+          ${ui.progress(pr.pct, { label: `Course progress ${pr.pct}%` })}
+          <small>${pr.completed} of ${R.plural(pr.total, "lesson")} completed · ${pr.mastered} mastered${pr.minutes ? ` · about ${Math.round(pr.minutes / 6) / 10} h` : ""}</small></div>
+        <ol class="lx-cur">${cur.units.map((u, ui2) => { const done = u.topics.filter((id) => STATE_WEIGHT[topicProgress(id).state] >= 0.4).length; const open = u.topics.includes(topic.id); return `<li class="lx-cur-mod ${open ? "is-open" : ""}"><details ${open ? "open" : ""}><summary><span class="lx-cur-n">${ui2 + 1}</span><b>${esc(u.title)}</b><small>${u.topics.length ? `${done}/${u.topics.length}` : "Planned"}</small></summary>
+          <ul>${u.topics.map((id) => { const p = topicProgress(id), here = id === topic.id, t = R.library.topicSummary(id); return `<li class="lx-cur-topic is-${p.state} ${here ? "is-here" : ""}"><a href="${lessonHref(id, cur)}" ${here ? 'aria-current="page"' : ""}>${icon(STATE[p.state].icon)}<span>${esc(t?.title || id)}</span><small>${t?.estMinutes || ""}${t?.estMinutes ? " min" : ""}</small></a>
+              ${here ? `<ol class="lx-cur-steps">${steps.map((st2, i) => ["explain", "visual", "worked", "assess"].includes(st2.type) ? `<li class="${i === sess.step ? "is-on" : i <= (sess.seen || 0) ? "is-seen" : ""}"><button type="button" data-step="${i}">${esc(st2.label)}</button></li>` : "").join("")}</ol>` : ""}</li>`; }).join("")}
+            ${u.planned.map((title) => `<li class="lx-cur-topic is-planned"><a href="#/app/learn/search?q=${encodeURIComponent(title)}" title="Not written yet: search or ask AI to teach it">${icon("clock")}<span>${esc(title)}</span><small>Not written yet</small></a></li>`).join("")}</ul></details></li>`; }).join("")}</ol>`;
+    }
+    function openCurriculumSheet() {
+      R.sheet({ title: "Curriculum", cls: "lx-cur-sheet", body: `<div class="lx-cur-wrap">${curriculumHTML()}</div>`, onOpen: (d) => {
+        d.addEventListener("click", (e) => { const b = e.target.closest("[data-step]"); if (b) { d.close(); go(+b.dataset.step); } else if (e.target.closest("a")) d.close(); });
+        d.querySelector("[aria-current='page']")?.scrollIntoView({ block: "center" });
+      } });
+    }
+    function mountVisual(step) {
+      widget?.destroy?.(); widget = null;
+      if (step.type !== "visual") return;
+      const el = R.$("[data-viz]", view), b = topic.lesson.blocks[step.block], vs = vizState(step.block);
+      if (!el) return;
+      ensureViz().then(() => {
+        if (!el.isConnected) return;
+        widget = R.viz.mount(el, b, {
+          onState: (st) => {
+            let changed = false;
+            (b.tasks || []).forEach((task, i) => { if (!vs.done.includes(i) && taskMet(task.when, st)) { vs.done.push(i); changed = true; } });
+            if (changed) { updateTasks(step.block); finishActivity(step.block); }
+          },
+          onActivity: () => { if (!(b.tasks || []).some((t) => t.when)) finishActivity(step.block, true); },
+        });
+      }).catch(() => { el.innerHTML = `<p class="muted small">${icon("info")} The interactive couldn't load. The text description below covers the same idea.</p>`; });
+    }
+    function finishActivity(bi, force) {
+      const b = topic.lesson.blocks[bi], vs = vizState(bi), tasks = (b.tasks || []).filter((t) => t.when);
+      if (vs.activity || !(force || (tasks.length && vs.done.length >= tasks.length))) return touch(sess);
+      vs.activity = true;
+      const before = R.state.activity.some((a) => a.t === "lesson" && a.kind === "activity" && a.topic === topic.id && a.block === bi);
+      // Exploring earns a little XP once, but never counts as an answer or as evidence of understanding.
+      R.record({ t: "lesson", kind: "activity", topic: topic.id, block: bi, widget: b.widget, libSubject: topic.subject, ai: !!topic.ai, xp: before ? 0 : 5 });
+      updateTasks(bi);
+    }
+    function tasksHTML(bi) {
+      const b = topic.lesson.blocks[bi], vs = vizState(bi), tasks = b.tasks || [];
+      if (!tasks.length) return "";
+      return `<div class="lx-tasks" data-tasks><h3>${icon("target")}Try this</h3><ol>${tasks.map((t, i) => { const done = vs.done.includes(i); return `<li class="${done ? "is-done" : ""}">${icon(done ? "check-circle" : "target")}<div><span>${mdi(t.prompt)}</span>${done && t.observe ? `<p class="lx-observe">${mdi(t.observe)}</p>` : ""}</div></li>`; }).join("")}</ol>
+        ${vs.activity && tasks.some((t) => t.when) ? `<p class="lx-note">${icon("check")}Explored. Exploring builds intuition; the questions that follow check your understanding.</p>` : ""}</div>`;
+    }
+    function updateTasks(bi) { const box = R.$("[data-tasks]", view); if (box && steps[sess.step]?.block === bi) { box.outerHTML = tasksHTML(bi); R.math?.render?.(view); } }
 
     function draw(focusTop = true) {
       const step = steps[sess.step], block = topic.lesson.blocks[step.block], stage = stageOf(step.type);
       const stageIdx = STAGES.findIndex(([s]) => s === stage);
-      view.innerHTML = `
+      const prevT = cur && nextInCurriculum(cur, topic.id, -1), nextT = cur && nextInCurriculum(cur, topic.id, 1);
+      const note = L().notes?.[topic.id]?.text || "";
+      view.innerHTML = `<div class="lx-ws ${cur ? "has-cur" : ""} ${ws.collapsed ? "is-collapsed" : ""}">
+        ${cur ? `<aside class="lx-ws-side" aria-label="Curriculum">${curriculumHTML()}</aside>` : ""}
         <div class="lx-player">
           <header class="lx-ph">
             <a class="lx-back" href="#/app/${topic.ai ? "learn" : `learn/topic/${topic.id}`}">${icon("chevron-left")}<span>${esc(topic.title)}</span></a>
             ${reviewBadge(topic)}
           </header>
+          <div class="lx-ws-bar" role="toolbar" aria-label="Lesson tools">
+            ${cur ? `<button type="button" class="btn btn-ghost btn-sm" data-curr aria-expanded="${!ws.collapsed}">${icon("map")}<span>Curriculum</span></button>` : ""}
+            <button type="button" class="btn btn-ghost btn-sm" data-bookmark aria-pressed="${bookmarked()}">${icon("bookmark")}<span>${bookmarked() ? "Bookmarked" : "Bookmark"}</span></button>
+            <button type="button" class="btn btn-ghost btn-sm" data-notes aria-expanded="${notesOpen}" aria-controls="lxNotes">${icon("note")}<span>Notes${note ? " ·" : ""}</span></button>
+            <a class="btn btn-ghost btn-sm" href="${tutorHref(`I'm learning "${topic.title}" (step: ${step.label}). Help me with this part.`)}">${icon("sparkles")}<span>Ask tutor</span></a>
+          </div>
+          ${notesOpen ? `<div class="lx-notes" id="lxNotes"><label for="lxNoteText">My notes on ${esc(topic.title)}</label><textarea id="lxNoteText" rows="5" placeholder="Write what you want to remember, in your own words.">${esc(note)}</textarea><small>Saved automatically to your account.</small></div>` : ""}
           ${topic.ai ? `<p class="lx-ai-note is-banner">${icon("sparkles")}<span><b>AI-generated lesson.</b> Not reviewed by an academic, so it may contain mistakes. Check important facts against your course materials.${topic.uncertainty ? ` <em>Note from Recalro AI: ${esc(topic.uncertainty)}</em>` : ""}</span></p>` : ""}
           <nav class="lx-stages" aria-label="Lesson stages">${STAGES.filter(([s]) => steps.some((x) => stageOf(x.type) === s)).map(([s, label]) => { const i = STAGES.findIndex(([x]) => x === s); return `<button type="button" class="lx-stage ${s === stage ? "is-on" : i < stageIdx ? "is-past" : ""}" data-stage="${s}" ${s === stage ? 'aria-current="step"' : ""}>${label}</button>`; }).join("")}</nav>
           ${ui.progress(Math.round(((sess.step + 1) / steps.length) * 100), { label: `Step ${sess.step + 1} of ${steps.length}` })}
@@ -576,8 +708,10 @@
             <button type="button" class="btn btn-ghost" data-prev ${sess.step === 0 ? "disabled" : ""}>${icon("arrow-left")}<span>Back</span></button>
             ${navNext(step)}
           </footer>
-        </div>`;
+          ${cur && (prevT || nextT) ? `<nav class="lx-lessons" aria-label="Other lessons in ${esc(cur.title)}">${prevT ? `<a href="${lessonHref(prevT, cur)}">${icon("chevron-left")}<span><small>Previous lesson</small>${esc(topicTitle(prevT))}</span></a>` : "<span></span>"}${nextT ? `<a class="is-next" href="${lessonHref(nextT, cur)}"><span><small>Next lesson</small>${esc(topicTitle(nextT))}</span>${icon("chevron-right")}</a>` : ""}</nav>` : ""}
+        </div></div>`;
       if (focusTop) { window.scrollTo(0, 0); R.$("#lxStep", view)?.focus({ preventScroll: true }); }
+      mountVisual(step);
     }
     function navNext(step) {
       if (step.type === "revise") return `<a class="btn btn-primary" href="#/app/${topic.ai ? "learn" : `learn/topic/${topic.id}`}">${icon("check")}<span>Finish</span></a>`;
@@ -624,6 +758,14 @@
           ${all ? `<div class="lx-answer"><b>Answer</b>${md(b.answer)}</div>${(b.pitfalls || []).length ? `<div class="lx-pitfall"><b>${icon("info")}Common mistake</b><ul>${b.pitfalls.map((x) => `<li>${mdi(x)}</li>`).join("")}</ul></div>` : ""}`
             : `<div class="lx-reveal"><button type="button" class="btn btn-soft" data-reveal>${icon("eye")}<span>${shown ? "Next step" : "Show the first step"}</span></button><button type="button" class="btn btn-ghost btn-sm" data-reveal-all>Show full solution</button></div>`}`;
       }
+      if (step.type === "visual") return `<h2>${esc(b.title || "Explore")}</h2>
+          ${b.intro ? `<div class="lx-md">${md(b.intro)}</div>` : ""}
+          <figure class="lx-viz" aria-label="${esc(b.title || "Interactive")}"><div data-viz class="lx-viz-host">${libraryLoading()}</div>
+            ${b.caption ? `<figcaption>${mdi(b.caption)}</figcaption>` : ""}</figure>
+          ${tasksHTML(step.block)}
+          ${(b.assumptions || []).length ? `<details class="lx-assume"><summary>${icon("info")}Model assumptions and limits</summary><ul>${b.assumptions.map((a) => `<li>${mdi(a)}</li>`).join("")}</ul></details>` : ""}
+          <details class="lx-alt"><summary>${icon("eye")}Text description</summary>${md(b.alt)}</details>
+          ${b.after ? `<div class="lx-md">${md(b.after)}</div>` : ""}`;
       if (step.type === "assess") return assessHTML(b);
       if (step.type === "revise") return reviseHTML();
       return "";
@@ -688,7 +830,7 @@
       }
       const p = topicProgress(topic.id, topic), nc = (topic.flashcards || []).length, nv = (topic.vault || []).length, sc = cardsSaved(topic), sv = vaultSaved(topic);
       const chapters = topic.ai ? [] : R.library.chapterLinks(topic.id);
-      const next = (() => { if (topic.ai) return null; const s = R.library.subject(topic.subject); const m = s?.modules.find((x) => x.id === topic.module); const i = m ? m.topics.indexOf(topic.id) : -1; return m && i >= 0 ? m.topics[i + 1] : null; })();
+      const next = cur ? nextInCurriculum(cur, topic.id, 1) : null;
       return `<h2>Revise and save</h2>
         <div class="lx-progress-card">${statePill(p)}<p>${STATE[p.state].next}</p>${p.state === "completed" || p.state === "viewed" ? `<button type="button" class="btn btn-primary btn-sm" data-goto-assess>${icon("target")}<span>Take the mastery check</span></button>` : ""}</div>
         <h3>Key ideas</h3>
@@ -699,13 +841,22 @@
         ${nv ? `<section class="lx-save"><div><h3>${icon("archive")}Formulas and definitions (${nv})</h3><ul class="lx-cardlist">${topic.vault.map((v) => `<li><b>${esc(v.name)}</b><span>${v.formula ? R.texText(`$${v.formula}$`) + " · " : ""}${mdi(v.explanation)}</span></li>`).join("")}</ul></div>
           ${sv >= nv ? `<a class="btn btn-soft" href="#/app/vault">${icon("check")}<span>Saved · Open vault</span></a>` : `<button type="button" class="btn btn-soft" data-save-vault>${icon("bookmark")}<span>Save to Knowledge Vault</span></button>`}</section>` : ""}
         ${chapters.length ? `<section><h3>Read more</h3><div class="lx-reading">${chapters.map(readingLink).join("")}</div></section>` : ""}
-        <div class="lx-after"><a class="btn btn-ghost" href="${tutorHref(`I've just studied "${topic.title}". Quiz me with three short questions, one at a time, and tell me what to revise.`)}">${icon("sparkles")}<span>Get quizzed by the tutor</span></a>${next ? `<a class="btn btn-soft" href="#/app/learn/topic/${next}">${icon("arrow-right")}<span>Next: ${esc(topicTitle(next))}</span></a>` : ""}</div>`;
+        <div class="lx-after"><a class="btn btn-ghost" href="${tutorHref(`I've just studied "${topic.title}". Quiz me with three short questions, one at a time, and tell me what to revise.`)}">${icon("sparkles")}<span>Get quizzed by the tutor</span></a>${next ? `<a class="btn btn-soft" href="${lessonHref(next, cur)}">${icon("arrow-right")}<span>Next lesson: ${esc(topicTitle(next))}</span></a>` : ""}</div>`;
     }
 
     /* ---------- Events ---------- */
-    const go = (i) => { sess.step = Math.max(0, Math.min(steps.length - 1, i)); touch(sess); draw(); };
+    const go = (i) => { sess.step = Math.max(0, Math.min(steps.length - 1, i)); sess.seen = Math.max(sess.seen || 0, sess.step); touch(sess); draw(); };
     view.addEventListener("click", (e) => {
       const t = e.target;
+      if (t.closest("[data-viz]")) return; // interactive components handle their own controls
+      const stepBtn = t.closest("[data-step]"); if (stepBtn) return go(+stepBtn.dataset.step);
+      if (t.closest("[data-curr]")) { if (window.matchMedia("(max-width: 1023px)").matches) openCurriculumSheet(); else { ws.collapsed = !ws.collapsed; R.save(); draw(false); } return; }
+      if (t.closest("[data-bookmark]")) {
+        const list = bookmarks(), i = list.findIndex((b) => b.topic === topic.id && b.step === sess.step);
+        if (i >= 0) list.splice(i, 1); else list.unshift({ id: R.uid(), topic: topic.id, step: sess.step, label: steps[sess.step].label, title: topic.title, course: cur?.kind === "course" ? cur.id : null, at: now() });
+        list.splice(50); R.save(); R.toast(i >= 0 ? "Bookmark removed." : "Bookmarked. Find it on the Library home.", { icon: "bookmark" }); return draw(false);
+      }
+      if (t.closest("[data-notes]")) { notesOpen = !notesOpen; draw(false); if (notesOpen) R.$("#lxNoteText", view)?.focus(); return; }
       if (t.closest("[data-next]")) return go(sess.step + 1);
       if (t.closest("[data-prev]")) return go(sess.step - 1);
       const stage = t.closest("[data-stage]"); if (stage) return go(steps.findIndex((s) => stageOf(s.type) === stage.dataset.stage));
@@ -755,6 +906,12 @@
       if (t.closest("[data-goto-assess]")) return go(steps.findIndex((s) => s.type === "assess"));
       if (t.closest("[data-save-cards]")) { saveCards(topic, t.closest("[data-save-cards]")); return draw(false); }
       if (t.closest("[data-save-vault]")) { saveVault(topic, t.closest("[data-save-vault]")); return draw(false); }
+    });
+    // Notes save as you type.
+    view.addEventListener("input", (e) => {
+      if (e.target.id !== "lxNoteText") return;
+      const notes = (L().notes = L().notes || {}); notes[topic.id] = { text: e.target.value.slice(0, 20000), updatedAt: now() };
+      clearTimeout(view._n); view._n = setTimeout(() => R.save(), 500);
     });
     // Free-text answers in the mastery check are kept as you type.
     view.addEventListener("input", (e) => {

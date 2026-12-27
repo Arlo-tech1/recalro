@@ -1,0 +1,78 @@
+{
+ "schema": "recalro.course/1",
+ "id": "recalro.mechanics-of-machines",
+ "kind": "recalro",
+ "subject": "engineering",
+ "title": "Mechanics of Machines",
+ "aliases": [
+  "mechanics of machines",
+  "theory of machines",
+  "machine dynamics",
+  "kinematics of machines"
+ ],
+ "description": "How machines transmit motion and force: mechanisms and linkages, velocity and acceleration analysis, turning-moment diagrams and flywheels, gears and friction. An introductory course at roughly second-year engineering level.",
+ "outlineSource": "recalro-designed",
+ "outlineNote": "Recalro's own course outline, written to cover the topics most mechanics-of-machines courses share. It is not any university's official syllabus.",
+ "units": [
+  {
+   "title": "Introduction to mechanics of machines",
+   "topics": [],
+   "planned": [
+    "Machines, mechanisms and structures",
+    "Kinematic links, pairs and chains"
+   ]
+  },
+  {
+   "title": "Kinematics and dynamics",
+   "topics": [],
+   "planned": [
+    "Kinematics and kinetics: the difference",
+    "Newton's laws for rotating bodies"
+   ]
+  },
+  {
+   "title": "Kinematics of link mechanisms",
+   "topics": [],
+   "planned": [
+    "The four-bar linkage and Grashof's law",
+    "Slider-crank mechanisms"
+   ]
+  },
+  {
+   "title": "Relative motion and velocity analysis",
+   "topics": [],
+   "planned": [
+    "Relative velocity between bodies",
+    "Instantaneous centre method",
+    "Velocity and acceleration diagrams"
+   ]
+  },
+  {
+   "title": "Turning moment and flywheels",
+   "topics": [],
+   "planned": [
+    "Turning moment and crank effort diagrams",
+    "Fluctuation of energy and speed",
+    "Flywheel design"
+   ]
+  },
+  {
+   "title": "Gear mechanisms",
+   "topics": [
+    "engineering.gear-mechanisms"
+   ],
+   "planned": [
+    "Gear tooth terminology and involute profiles",
+    "Epicyclic gear trains"
+   ]
+  },
+  {
+   "title": "Friction in machines",
+   "topics": [],
+   "planned": [
+    "Friction on inclined planes and screws",
+    "Friction clutches and brakes"
+   ]
+  }
+ ]
+}
