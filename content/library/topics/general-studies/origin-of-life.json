@@ -1,124 +1,439 @@
 {
-  "schema": "recalro.topic/1",
-  "id": "general-studies.origin-of-life",
-  "subject": "general-studies",
-  "module": "general-studies.hps",
-  "order": 2,
-  "title": "Theories of the origin of life",
-  "summary": "Special creation, spontaneous generation, the cosmozoan theory and biochemical evolution, with the experiments that tested them.",
-  "aliases": ["origin of life", "theories of origin of life", "spontaneous generation", "abiogenesis", "biogenesis", "special creation", "cosmozoan theory", "panspermia", "biochemical evolution", "oparin haldane", "miller urey", "primitive atmosphere", "GST 118 origin of life"],
-  "keywords": ["Pasteur", "Redi", "Oparin", "Haldane", "Miller", "Urey", "primordial soup", "methane", "ammonia", "hydrogen", "water vapour", "evolution"],
-  "level": "intro",
-  "estMinutes": 18,
-  "prerequisites": ["general-studies.scientific-method"],
-  "concepts": [
-    { "id": "gst.ol.special-creation", "title": "Special creation", "definition": "The belief that life was created by a supernatural being. It is a matter of faith and cannot be tested by the scientific method.", "aliases": ["creation theory", "special creation theory"] },
-    { "id": "gst.ol.spontaneous-generation", "title": "Spontaneous generation", "definition": "The old theory that living things arise directly from non-living matter, which was assumed to contain an 'active principle' (for example, maggots from rotting meat). It was disproved by the experiments of Francesco Redi and Louis Pasteur.", "aliases": ["abiogenesis", "active principle", "spontaneous generation theory"] },
-    { "id": "gst.ol.cosmozoan", "title": "Cosmozoan theory", "definition": "The idea that life, or its seeds, came to Earth from elsewhere in space (for example, on meteorites). Also called panspermia. It moves the question of origin elsewhere rather than answering it.", "aliases": ["panspermia", "cosmozoic theory"] },
-    { "id": "gst.ol.biochemical", "title": "Biochemical evolution", "definition": "The theory (proposed by Oparin and Haldane in the 1920s) that life arose gradually on the early Earth from simple chemicals, which formed more complex organic molecules in a 'primordial soup', using energy from lightning and ultraviolet light.", "aliases": ["oparin haldane", "chemical evolution", "primordial soup"] },
-    { "id": "gst.ol.primitive-atmosphere", "title": "The primitive atmosphere and Miller–Urey", "definition": "The early Earth's atmosphere is thought to have contained gases such as methane, ammonia, hydrogen and water vapour (with nitrogen and carbon dioxide in some accounts) but little or no free oxygen. In 1953 Miller and Urey passed electric sparks through such a mixture and produced amino acids.", "aliases": ["miller urey experiment", "early atmosphere", "reducing atmosphere"] }
-  ],
-  "review": { "state": "ai-draft", "drafted": "2026-12-27", "draftedBy": "AI-assisted draft for Recalro", "reviewedBy": null, "reviewedAt": null, "notes": "Pilot topic for EKSU GST 118. Reviewer: confirm terminology for the 'active principle' and the list of primitive-atmosphere gases used in GST 118 notes." },
-  "sources": [],
-  "furtherReading": [],
-  "lesson": {
-    "blocks": [
-      { "type": "intro",
-        "what": "How did life begin on Earth? Several theories have been put forward. This lesson covers the four you are expected to know and, just as importantly, **which ones can be tested by science and what the tests showed**.",
-        "why": "The history of these theories is a clear case study of the scientific method: a long-accepted idea (spontaneous generation) was overturned by careful controlled experiments. Expect definition and 'who disproved it' questions in GST 118.",
-        "applications": ["Sterilisation and food preservation (based on Pasteur's work)", "Searching for life on other planets", "Understanding evolution and biochemistry"],
-        "outcomes": ["Describe special creation, spontaneous generation, the cosmozoan theory and biochemical evolution", "Explain how Redi and Pasteur tested spontaneous generation", "Describe the primitive atmosphere and the Miller–Urey experiment", "Say which theories are scientifically testable"] },
-      { "type": "explain", "title": "Step 1: Special creation and spontaneous generation",
-        "md": "**Special creation** holds that life was made by a supernatural creator. It is found in many religious traditions. Because it cannot be tested by experiment, it lies outside science; science neither proves nor disproves it.\n\n**Spontaneous generation** (also called **abiogenesis** in its old sense) claimed that living things arise **directly and regularly from non-living matter**: maggots from rotting meat, mice from grain, microbes from broth. Supporters believed certain matter contained an **'active principle'** that could produce life.\n\nIt was overturned by experiment:\n\n- **Francesco Redi (1668):** put meat in jars, some open and some covered with gauze. Maggots appeared only where flies could reach the meat and lay eggs.\n- **Louis Pasteur (1859–1862):** boiled broth in **swan-neck flasks**. Air could get in, but dust and microbes were trapped in the curved neck. The broth stayed free of microbes until the neck was broken.\n\nConclusion: **life comes from pre-existing life** (the principle of **biogenesis**).",
-        "simpler": "People used to think maggots just appeared from rotten meat. Redi covered the meat so flies couldn't land on it, and no maggots appeared. Pasteur did the same for germs in soup. Living things come from other living things.",
-        "deeper": "Pasteur's design is a model of experimental control: the swan-neck and broken-neck flasks differ only in whether microbes can reach the broth, while both are open to air. This answered the objection that sealing flasks had simply kept out a 'vital' component of air." },
-      { "type": "check", "item": "gst.ol.c1" },
-      { "type": "explain", "title": "Step 2: The cosmozoan theory and biochemical evolution",
-        "md": "**Cosmozoan theory (panspermia):** life, or the spores of life, arrived on Earth from space, perhaps on meteorites. Some meteorites do contain organic molecules. But the theory does not explain how life began in the first place; it only moves the question to another planet.\n\n**Biochemical evolution (Oparin–Haldane, 1920s):** life arose **gradually** from non-living chemicals on the early Earth, over a very long time:\n\n1. The early atmosphere contained simple gases and **little or no free oxygen**.\n2. Energy from **lightning**, **ultraviolet light** and volcanic heat drove reactions that made simple **organic molecules** (such as amino acids).\n3. These collected in the oceans to form a **'primordial soup'**.\n4. Over millions of years they combined into larger molecules and eventually into self-copying systems enclosed in membranes: the first simple cells.\n\nThis is different from spontaneous generation: it was a **one-time, slow chemical process** under conditions very unlike today's, not frogs appearing from mud.",
-        "simpler": "One idea says life came from space. Another says that long ago, simple chemicals in the sea, helped by lightning and sunlight, slowly joined up into more complex ones until the first tiny living cells formed.",
-        "deeper": "Modern research explores the 'RNA world' hypothesis (RNA as both genetic store and catalyst before DNA and proteins), hydrothermal vents as energy-rich settings, and lipid vesicles as early membranes. No complete pathway from chemistry to a living cell has been demonstrated, so this remains an active area of research." },
-      { "type": "check", "item": "gst.ol.c2" },
-      { "type": "explain", "title": "Step 3: The primitive atmosphere and the Miller–Urey experiment",
-        "md": "The early atmosphere is thought to have been **reducing**: rich in gases such as\n\n- **methane** (CH₄)\n- **ammonia** (NH₃)\n- **hydrogen** (H₂)\n- **water vapour** (H₂O)\n\nwith **nitrogen** and **carbon dioxide** also included in many accounts, and **little or no free oxygen** (O₂). Oxygen built up much later, produced by photosynthesising organisms. Unreactive noble gases such as **helium** are not part of the usual list; light helium escapes from Earth's gravity.\n\nIn **1953**, **Stanley Miller** and **Harold Urey** tested the Oparin–Haldane idea. They sealed methane, ammonia, hydrogen and water in glass apparatus, heated the water and passed **electric sparks** through the gases to imitate lightning. Within a week the liquid contained **amino acids**, the building blocks of proteins.\n\nThis showed that organic molecules **can** form from inorganic ones under such conditions. It did not create life.",
-        "simpler": "Early Earth's air had gases like methane, ammonia, hydrogen and steam, but no oxygen to breathe. Miller and Urey mixed those gases in a flask and zapped them with sparks like lightning. They got amino acids, the building blocks of proteins.",
-        "deeper": "Geochemists now think the early atmosphere may have been less strongly reducing (more CO₂ and N₂). Re-analysis of Miller's archived samples and later experiments still yield amino acids under a range of conditions, especially near volcanic plumes." },
-      { "type": "check", "item": "gst.ol.c3" },
-      { "type": "worked", "title": "Worked example: judging the theories scientifically",
-        "problem": "For each theory, say whether it can be tested by experiment and summarise the evidence: special creation, spontaneous generation, cosmozoan theory, biochemical evolution.",
-        "steps": ["**Special creation:** cannot be tested by experiment; a matter of faith, outside science.", "**Spontaneous generation:** testable, and tested. Redi (maggots) and Pasteur (swan-neck flasks) showed it is false for present-day organisms.", "**Cosmozoan theory:** partly testable (we can look for organic molecules or microbes in meteorites), but it does not explain the original origin of life.", "**Biochemical evolution:** testable in parts. Miller–Urey and later experiments show organic molecules form under early-Earth conditions; the full path to a cell is still unproven."],
-        "answer": "Only spontaneous generation has been decisively tested and rejected; biochemical evolution is the main scientific hypothesis and is supported in part; special creation is outside science.",
-        "pitfalls": ["Confusing spontaneous generation (frequent, everyday appearance of life from non-life) with biochemical evolution (a single, slow chemical process on the early Earth)."] },
-      { "type": "practice", "items": ["gst.ol.p1", "gst.ol.p2", "gst.ol.p3"] },
-      { "type": "assess", "count": 5 },
-      { "type": "revise" }
-    ]
+ "schema": "recalro.topic/1",
+ "id": "general-studies.origin-of-life",
+ "subject": "general-studies",
+ "module": "general-studies.hps",
+ "order": 2,
+ "title": "Theories of the origin of life",
+ "summary": "Special creation, spontaneous generation, the cosmozoan theory and biochemical evolution, with the experiments that tested them.",
+ "aliases": [
+  "origin of life",
+  "theories of origin of life",
+  "spontaneous generation",
+  "abiogenesis",
+  "biogenesis",
+  "special creation",
+  "cosmozoan theory",
+  "panspermia",
+  "biochemical evolution",
+  "oparin haldane",
+  "miller urey",
+  "primitive atmosphere",
+  "GST 118 origin of life"
+ ],
+ "keywords": [
+  "Pasteur",
+  "Redi",
+  "Oparin",
+  "Haldane",
+  "Miller",
+  "Urey",
+  "primordial soup",
+  "methane",
+  "ammonia",
+  "hydrogen",
+  "water vapour",
+  "evolution"
+ ],
+ "level": "intro",
+ "estMinutes": 18,
+ "prerequisites": [
+  "general-studies.scientific-method"
+ ],
+ "concepts": [
+  {
+   "id": "gst.ol.special-creation",
+   "title": "Special creation",
+   "definition": "The belief that life was created by a supernatural being. It is a matter of faith and cannot be tested by the scientific method.",
+   "aliases": [
+    "creation theory",
+    "special creation theory"
+   ]
   },
-  "items": [
-    { "id": "gst.ol.c1", "use": "check", "type": "mcq", "concepts": ["gst.ol.spontaneous-generation"],
-      "prompt": "The theory that assumed certain particles of matter contained an 'active principle' that could produce life is known as:",
-      "options": ["Special creation", "Spontaneous generation", "Steady state", "Cosmozoan theory"], "answer": 1,
-      "explanation": "Spontaneous generation claimed that non-living matter containing an 'active principle' could give rise to living things.",
-      "hint": "Life 'spontaneously' appearing from non-living matter." },
-    { "id": "gst.ol.c2", "use": "check", "type": "mcq", "concepts": ["gst.ol.cosmozoan"],
-      "prompt": "Which theory suggests that life reached Earth from outer space?",
-      "options": ["Biochemical evolution", "Special creation", "Cosmozoan theory", "Spontaneous generation"], "answer": 2,
-      "explanation": "The cosmozoan theory (panspermia) says life or its seeds came from elsewhere in space, for example on meteorites.",
-      "hint": "Cosmos = space." },
-    { "id": "gst.ol.c3", "use": "check", "type": "mcq", "concepts": ["gst.ol.primitive-atmosphere"],
-      "prompt": "The primitive atmosphere on Earth is assumed to have contained the following gases EXCEPT:",
-      "options": ["Methane", "Helium", "Nitrogen", "Hydrogen"], "answer": 1,
-      "explanation": "Methane, hydrogen and nitrogen appear in accounts of the primitive atmosphere (along with ammonia and water vapour). Helium is not part of the usual list.",
-      "hint": "Which one is an unreactive noble gas?" },
-    { "id": "gst.ol.p1", "use": "practice", "type": "mcq", "concepts": ["gst.ol.spontaneous-generation"],
-      "prompt": "Which scientist used swan-neck flasks to disprove spontaneous generation of microbes?",
-      "options": ["Francesco Redi", "Louis Pasteur", "Charles Darwin", "Stanley Miller"], "answer": 1,
-      "explanation": "Louis Pasteur. The curved necks let air in but trapped dust and microbes, so the boiled broth stayed sterile.",
-      "hint": "He also gave his name to a heat treatment for milk." },
-    { "id": "gst.ol.p2", "use": "practice", "type": "mcq", "concepts": ["gst.ol.primitive-atmosphere"],
-      "prompt": "What did the Miller–Urey experiment (1953) produce?",
-      "options": ["Living bacteria", "Amino acids", "DNA", "Oxygen gas"], "answer": 1,
-      "explanation": "Sparks through methane, ammonia, hydrogen and water produced amino acids, the building blocks of proteins. No living thing was created.",
-      "hint": "Building blocks of proteins." },
-    { "id": "gst.ol.p3", "use": "practice", "type": "truefalse", "concepts": ["gst.ol.primitive-atmosphere"],
-      "prompt": "The early Earth's atmosphere was rich in free oxygen, as it is today.",
-      "answer": false,
-      "explanation": "False. It had little or no free oxygen. Oxygen built up much later, produced by photosynthetic organisms.",
-      "hint": "Where does today's oxygen come from?" },
-    { "id": "gst.ol.a1", "use": "assess", "type": "mcq", "concepts": ["gst.ol.spontaneous-generation"],
-      "prompt": "Francesco Redi's experiment with meat in covered and uncovered jars showed that:",
-      "options": ["Maggots form from rotting meat", "Maggots come from eggs laid by flies", "Meat contains an active principle", "Air is needed for life to form"], "answer": 1,
-      "explanation": "Maggots appeared only where flies could reach the meat, showing they hatch from fly eggs rather than forming from the meat." },
-    { "id": "gst.ol.a2", "use": "assess", "type": "mcq", "concepts": ["gst.ol.biochemical"],
-      "prompt": "Who proposed the theory of biochemical evolution in the 1920s?",
-      "options": ["Pasteur and Redi", "Oparin and Haldane", "Miller and Urey", "Darwin and Wallace"], "answer": 1,
-      "explanation": "Alexander Oparin and J. B. S. Haldane independently proposed that life arose from simple chemicals in a 'primordial soup'. Miller and Urey later tested the idea." },
-    { "id": "gst.ol.a3", "use": "assess", "type": "mcq", "concepts": ["gst.ol.special-creation"],
-      "prompt": "Why is special creation not considered a scientific theory?",
-      "options": ["Because it is false", "Because it cannot be tested by experiment or observation", "Because it is too old", "Because scientists have not heard of it"], "answer": 1,
-      "explanation": "Scientific theories must be testable. Special creation is a matter of faith that cannot be tested, so it lies outside science; science does not claim to disprove it." },
-    { "id": "gst.ol.a4", "use": "assess", "type": "mcq", "concepts": ["gst.ol.primitive-atmosphere"],
-      "prompt": "In the Miller–Urey experiment, what did the electric sparks represent?",
-      "options": ["Sunlight", "Volcanic heat", "Lightning", "Radioactivity"], "answer": 2,
-      "explanation": "The sparks imitated lightning, one of the energy sources thought to drive chemical reactions in the early atmosphere." },
-    { "id": "gst.ol.a5", "use": "assess", "type": "mcq", "concepts": ["gst.ol.spontaneous-generation"],
-      "prompt": "The principle that living things come only from pre-existing living things is called:",
-      "options": ["Abiogenesis", "Biogenesis", "Panspermia", "Special creation"], "answer": 1,
-      "explanation": "Biogenesis: life comes from life. It replaced spontaneous generation (abiogenesis in its old sense) after Redi's and Pasteur's experiments." },
-    { "id": "gst.ol.a6", "use": "assess", "type": "truefalse", "concepts": ["gst.ol.cosmozoan"],
-      "prompt": "The cosmozoan theory fully explains how life first began.",
-      "answer": false,
-      "explanation": "False. It only suggests life arrived from space; it does not explain how life began wherever it came from." }
+  {
+   "id": "gst.ol.spontaneous-generation",
+   "title": "Spontaneous generation",
+   "definition": "The old theory that living things arise directly from non-living matter, which was assumed to contain an 'active principle' (for example, maggots from rotting meat). It was disproved by the experiments of Francesco Redi and Louis Pasteur.",
+   "aliases": [
+    "abiogenesis",
+    "active principle",
+    "spontaneous generation theory"
+   ]
+  },
+  {
+   "id": "gst.ol.cosmozoan",
+   "title": "Cosmozoan theory",
+   "definition": "The idea that life, or its seeds, came to Earth from elsewhere in space (for example, on meteorites). Also called panspermia. It moves the question of origin elsewhere rather than answering it.",
+   "aliases": [
+    "panspermia",
+    "cosmozoic theory"
+   ]
+  },
+  {
+   "id": "gst.ol.biochemical",
+   "title": "Biochemical evolution",
+   "definition": "The theory (proposed by Oparin and Haldane in the 1920s) that life arose gradually on the early Earth from simple chemicals, which formed more complex organic molecules in a 'primordial soup', using energy from lightning and ultraviolet light.",
+   "aliases": [
+    "oparin haldane",
+    "chemical evolution",
+    "primordial soup"
+   ]
+  },
+  {
+   "id": "gst.ol.primitive-atmosphere",
+   "title": "The primitive atmosphere and Miller–Urey",
+   "definition": "The early Earth's atmosphere is thought to have contained gases such as methane, ammonia, hydrogen and water vapour (with nitrogen and carbon dioxide in some accounts) but little or no free oxygen. In 1953 Miller and Urey passed electric sparks through such a mixture and produced amino acids.",
+   "aliases": [
+    "miller urey experiment",
+    "early atmosphere",
+    "reducing atmosphere"
+   ]
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Pilot topic for EKSU GST 118. Reviewer: confirm terminology for the 'active principle' and the list of primitive-atmosphere gases used in GST 118 notes.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "6cbc105918828bcf",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
   ],
-  "flashcards": [
-    { "id": "gst.ol.f1", "concept": "gst.ol.spontaneous-generation", "front": "What is spontaneous generation, and who disproved it?", "back": "The idea that life arises directly from non-living matter (with an 'active principle'). Disproved by Redi (maggots, 1668) and Pasteur (swan-neck flasks, 1860s)." },
-    { "id": "gst.ol.f2", "concept": "gst.ol.biochemical", "front": "Biochemical evolution in one sentence?", "back": "Oparin and Haldane: life arose slowly from simple chemicals in a 'primordial soup', powered by lightning and UV light." },
-    { "id": "gst.ol.f3", "concept": "gst.ol.primitive-atmosphere", "front": "Gases of the primitive atmosphere?", "back": "Methane, ammonia, hydrogen, water vapour (often nitrogen and CO₂ too). Little or no free oxygen." },
-    { "id": "gst.ol.f4", "concept": "gst.ol.cosmozoan", "front": "Cosmozoan theory?", "back": "Life or its seeds came to Earth from space (panspermia)." }
-  ],
-  "vault": [
-    { "id": "gst.vault.miller-urey", "category": "date", "name": "Miller–Urey experiment (1953)",
-      "explanation": "Sparks through methane, ammonia, hydrogen and water vapour produced amino acids, supporting biochemical evolution." },
-    { "id": "gst.vault.pasteur", "category": "date", "name": "Pasteur's swan-neck flask experiments (1859–1862)",
-      "explanation": "Showed that microbes come from other microbes, not from broth itself, disproving spontaneous generation." }
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "How did life begin on Earth? Several theories have been put forward. This lesson covers the four you are expected to know and, just as importantly, **which ones can be tested by science and what the tests showed**.",
+    "why": "The history of these theories is a clear case study of the scientific method: a long-accepted idea (spontaneous generation) was overturned by careful controlled experiments. Expect definition and 'who disproved it' questions in GST 118.",
+    "applications": [
+     "Sterilisation and food preservation (based on Pasteur's work)",
+     "Searching for life on other planets",
+     "Understanding evolution and biochemistry"
+    ],
+    "outcomes": [
+     "Describe special creation, spontaneous generation, the cosmozoan theory and biochemical evolution",
+     "Explain how Redi and Pasteur tested spontaneous generation",
+     "Describe the primitive atmosphere and the Miller–Urey experiment",
+     "Say which theories are scientifically testable"
+    ]
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Special creation and spontaneous generation",
+    "md": "**Special creation** holds that life was made by a supernatural creator. It is found in many religious traditions. Because it cannot be tested by experiment, it lies outside science; science neither proves nor disproves it.\n\n**Spontaneous generation** (also called **abiogenesis** in its old sense) claimed that living things arise **directly and regularly from non-living matter**: maggots from rotting meat, mice from grain, microbes from broth. Supporters believed certain matter contained an **'active principle'** that could produce life.\n\nIt was overturned by experiment:\n\n- **Francesco Redi (1668):** put meat in jars, some open and some covered with gauze. Maggots appeared only where flies could reach the meat and lay eggs.\n- **Louis Pasteur (1859–1862):** boiled broth in **swan-neck flasks**. Air could get in, but dust and microbes were trapped in the curved neck. The broth stayed free of microbes until the neck was broken.\n\nConclusion: **life comes from pre-existing life** (the principle of **biogenesis**).",
+    "simpler": "People used to think maggots just appeared from rotten meat. Redi covered the meat so flies couldn't land on it, and no maggots appeared. Pasteur did the same for germs in soup. Living things come from other living things.",
+    "deeper": "Pasteur's design is a model of experimental control: the swan-neck and broken-neck flasks differ only in whether microbes can reach the broth, while both are open to air. This answered the objection that sealing flasks had simply kept out a 'vital' component of air."
+   },
+   {
+    "type": "check",
+    "item": "gst.ol.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The cosmozoan theory and biochemical evolution",
+    "md": "**Cosmozoan theory (panspermia):** life, or the spores of life, arrived on Earth from space, perhaps on meteorites. Some meteorites do contain organic molecules. But the theory does not explain how life began in the first place; it only moves the question to another planet.\n\n**Biochemical evolution (Oparin–Haldane, 1920s):** life arose **gradually** from non-living chemicals on the early Earth, over a very long time:\n\n1. The early atmosphere contained simple gases and **little or no free oxygen**.\n2. Energy from **lightning**, **ultraviolet light** and volcanic heat drove reactions that made simple **organic molecules** (such as amino acids).\n3. These collected in the oceans to form a **'primordial soup'**.\n4. Over millions of years they combined into larger molecules and eventually into self-copying systems enclosed in membranes: the first simple cells.\n\nThis is different from spontaneous generation: it was a **one-time, slow chemical process** under conditions very unlike today's, not frogs appearing from mud.",
+    "simpler": "One idea says life came from space. Another says that long ago, simple chemicals in the sea, helped by lightning and sunlight, slowly joined up into more complex ones until the first tiny living cells formed.",
+    "deeper": "Modern research explores the 'RNA world' hypothesis (RNA as both genetic store and catalyst before DNA and proteins), hydrothermal vents as energy-rich settings, and lipid vesicles as early membranes. No complete pathway from chemistry to a living cell has been demonstrated, so this remains an active area of research."
+   },
+   {
+    "type": "check",
+    "item": "gst.ol.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: The primitive atmosphere and the Miller–Urey experiment",
+    "md": "The early atmosphere is thought to have been **reducing**: rich in gases such as\n\n- **methane** (CH₄)\n- **ammonia** (NH₃)\n- **hydrogen** (H₂)\n- **water vapour** (H₂O)\n\nwith **nitrogen** and **carbon dioxide** also included in many accounts, and **little or no free oxygen** (O₂). Oxygen built up much later, produced by photosynthesising organisms. Unreactive noble gases such as **helium** are not part of the usual list; light helium escapes from Earth's gravity.\n\nIn **1953**, **Stanley Miller** and **Harold Urey** tested the Oparin–Haldane idea. They sealed methane, ammonia, hydrogen and water in glass apparatus, heated the water and passed **electric sparks** through the gases to imitate lightning. Within a week the liquid contained **amino acids**, the building blocks of proteins.\n\nThis showed that organic molecules **can** form from inorganic ones under such conditions. It did not create life.",
+    "simpler": "Early Earth's air had gases like methane, ammonia, hydrogen and steam, but no oxygen to breathe. Miller and Urey mixed those gases in a flask and zapped them with sparks like lightning. They got amino acids, the building blocks of proteins.",
+    "deeper": "Geochemists now think the early atmosphere may have been less strongly reducing (more CO₂ and N₂). Re-analysis of Miller's archived samples and later experiments still yield amino acids under a range of conditions, especially near volcanic plumes."
+   },
+   {
+    "type": "check",
+    "item": "gst.ol.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example: judging the theories scientifically",
+    "problem": "For each theory, say whether it can be tested by experiment and summarise the evidence: special creation, spontaneous generation, cosmozoan theory, biochemical evolution.",
+    "steps": [
+     "**Special creation:** cannot be tested by experiment; a matter of faith, outside science.",
+     "**Spontaneous generation:** testable, and tested. Redi (maggots) and Pasteur (swan-neck flasks) showed it is false for present-day organisms.",
+     "**Cosmozoan theory:** partly testable (we can look for organic molecules or microbes in meteorites), but it does not explain the original origin of life.",
+     "**Biochemical evolution:** testable in parts. Miller–Urey and later experiments show organic molecules form under early-Earth conditions; the full path to a cell is still unproven."
+    ],
+    "answer": "Only spontaneous generation has been decisively tested and rejected; biochemical evolution is the main scientific hypothesis and is supported in part; special creation is outside science.",
+    "pitfalls": [
+     "Confusing spontaneous generation (frequent, everyday appearance of life from non-life) with biochemical evolution (a single, slow chemical process on the early Earth)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "gst.ol.p1",
+     "gst.ol.p2",
+     "gst.ol.p3"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
   ]
+ },
+ "items": [
+  {
+   "id": "gst.ol.c1",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.spontaneous-generation"
+   ],
+   "prompt": "The theory that assumed certain particles of matter contained an 'active principle' that could produce life is known as:",
+   "options": [
+    "Special creation",
+    "Spontaneous generation",
+    "Steady state",
+    "Cosmozoan theory"
+   ],
+   "answer": 1,
+   "explanation": "Spontaneous generation claimed that non-living matter containing an 'active principle' could give rise to living things.",
+   "hint": "Life 'spontaneously' appearing from non-living matter."
+  },
+  {
+   "id": "gst.ol.c2",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.cosmozoan"
+   ],
+   "prompt": "Which theory suggests that life reached Earth from outer space?",
+   "options": [
+    "Biochemical evolution",
+    "Special creation",
+    "Cosmozoan theory",
+    "Spontaneous generation"
+   ],
+   "answer": 2,
+   "explanation": "The cosmozoan theory (panspermia) says life or its seeds came from elsewhere in space, for example on meteorites.",
+   "hint": "Cosmos = space."
+  },
+  {
+   "id": "gst.ol.c3",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.primitive-atmosphere"
+   ],
+   "prompt": "The primitive atmosphere on Earth is assumed to have contained the following gases EXCEPT:",
+   "options": [
+    "Methane",
+    "Helium",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "answer": 1,
+   "explanation": "Methane, hydrogen and nitrogen appear in accounts of the primitive atmosphere (along with ammonia and water vapour). Helium is not part of the usual list.",
+   "hint": "Which one is an unreactive noble gas?"
+  },
+  {
+   "id": "gst.ol.p1",
+   "use": "practice",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.spontaneous-generation"
+   ],
+   "prompt": "Which scientist used swan-neck flasks to disprove spontaneous generation of microbes?",
+   "options": [
+    "Francesco Redi",
+    "Louis Pasteur",
+    "Charles Darwin",
+    "Stanley Miller"
+   ],
+   "answer": 1,
+   "explanation": "Louis Pasteur. The curved necks let air in but trapped dust and microbes, so the boiled broth stayed sterile.",
+   "hint": "He also gave his name to a heat treatment for milk."
+  },
+  {
+   "id": "gst.ol.p2",
+   "use": "practice",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.primitive-atmosphere"
+   ],
+   "prompt": "What did the Miller–Urey experiment (1953) produce?",
+   "options": [
+    "Living bacteria",
+    "Amino acids",
+    "DNA",
+    "Oxygen gas"
+   ],
+   "answer": 1,
+   "explanation": "Sparks through methane, ammonia, hydrogen and water produced amino acids, the building blocks of proteins. No living thing was created.",
+   "hint": "Building blocks of proteins."
+  },
+  {
+   "id": "gst.ol.p3",
+   "use": "practice",
+   "type": "truefalse",
+   "concepts": [
+    "gst.ol.primitive-atmosphere"
+   ],
+   "prompt": "The early Earth's atmosphere was rich in free oxygen, as it is today.",
+   "answer": false,
+   "explanation": "False. It had little or no free oxygen. Oxygen built up much later, produced by photosynthetic organisms.",
+   "hint": "Where does today's oxygen come from?"
+  },
+  {
+   "id": "gst.ol.a1",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.spontaneous-generation"
+   ],
+   "prompt": "Francesco Redi's experiment with meat in covered and uncovered jars showed that:",
+   "options": [
+    "Maggots form from rotting meat",
+    "Maggots come from eggs laid by flies",
+    "Meat contains an active principle",
+    "Air is needed for life to form"
+   ],
+   "answer": 1,
+   "explanation": "Maggots appeared only where flies could reach the meat, showing they hatch from fly eggs rather than forming from the meat."
+  },
+  {
+   "id": "gst.ol.a2",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.biochemical"
+   ],
+   "prompt": "Who proposed the theory of biochemical evolution in the 1920s?",
+   "options": [
+    "Pasteur and Redi",
+    "Oparin and Haldane",
+    "Miller and Urey",
+    "Darwin and Wallace"
+   ],
+   "answer": 1,
+   "explanation": "Alexander Oparin and J. B. S. Haldane independently proposed that life arose from simple chemicals in a 'primordial soup'. Miller and Urey later tested the idea."
+  },
+  {
+   "id": "gst.ol.a3",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.special-creation"
+   ],
+   "prompt": "Why is special creation not considered a scientific theory?",
+   "options": [
+    "Because it is false",
+    "Because it cannot be tested by experiment or observation",
+    "Because it is too old",
+    "Because scientists have not heard of it"
+   ],
+   "answer": 1,
+   "explanation": "Scientific theories must be testable. Special creation is a matter of faith that cannot be tested, so it lies outside science; science does not claim to disprove it."
+  },
+  {
+   "id": "gst.ol.a4",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.primitive-atmosphere"
+   ],
+   "prompt": "In the Miller–Urey experiment, what did the electric sparks represent?",
+   "options": [
+    "Sunlight",
+    "Volcanic heat",
+    "Lightning",
+    "Radioactivity"
+   ],
+   "answer": 2,
+   "explanation": "The sparks imitated lightning, one of the energy sources thought to drive chemical reactions in the early atmosphere."
+  },
+  {
+   "id": "gst.ol.a5",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.ol.spontaneous-generation"
+   ],
+   "prompt": "The principle that living things come only from pre-existing living things is called:",
+   "options": [
+    "Abiogenesis",
+    "Biogenesis",
+    "Panspermia",
+    "Special creation"
+   ],
+   "answer": 1,
+   "explanation": "Biogenesis: life comes from life. It replaced spontaneous generation (abiogenesis in its old sense) after Redi's and Pasteur's experiments."
+  },
+  {
+   "id": "gst.ol.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "concepts": [
+    "gst.ol.cosmozoan"
+   ],
+   "prompt": "The cosmozoan theory fully explains how life first began.",
+   "answer": false,
+   "explanation": "False. It only suggests life arrived from space; it does not explain how life began wherever it came from."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "gst.ol.f1",
+   "concept": "gst.ol.spontaneous-generation",
+   "front": "What is spontaneous generation, and who disproved it?",
+   "back": "The idea that life arises directly from non-living matter (with an 'active principle'). Disproved by Redi (maggots, 1668) and Pasteur (swan-neck flasks, 1860s)."
+  },
+  {
+   "id": "gst.ol.f2",
+   "concept": "gst.ol.biochemical",
+   "front": "Biochemical evolution in one sentence?",
+   "back": "Oparin and Haldane: life arose slowly from simple chemicals in a 'primordial soup', powered by lightning and UV light."
+  },
+  {
+   "id": "gst.ol.f3",
+   "concept": "gst.ol.primitive-atmosphere",
+   "front": "Gases of the primitive atmosphere?",
+   "back": "Methane, ammonia, hydrogen, water vapour (often nitrogen and CO₂ too). Little or no free oxygen."
+  },
+  {
+   "id": "gst.ol.f4",
+   "concept": "gst.ol.cosmozoan",
+   "front": "Cosmozoan theory?",
+   "back": "Life or its seeds came to Earth from space (panspermia)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "gst.vault.miller-urey",
+   "category": "date",
+   "name": "Miller–Urey experiment (1953)",
+   "explanation": "Sparks through methane, ammonia, hydrogen and water vapour produced amino acids, supporting biochemical evolution."
+  },
+  {
+   "id": "gst.vault.pasteur",
+   "category": "date",
+   "name": "Pasteur's swan-neck flask experiments (1859–1862)",
+   "explanation": "Showed that microbes come from other microbes, not from broth itself, disproving spontaneous generation."
+  }
+ ]
 }

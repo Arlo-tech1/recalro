@@ -1,0 +1,30 @@
+# Second layer only. The real gate is tools/build-public.mjs: Vercel serves dist/,
+# which holds only allow-listed, published and cleared files (see lib/publication.js).
+# This file keeps private and non-runtime material from being uploaded at all.
+
+# Credentials
+.env
+.env.*
+
+# Private academic material (also gitignored)
+the-pdf/
+private-content/
+Recalro-EKSU-Materials/
+
+# Library sources and drafts. Only the publication record is needed by the build.
+content/*
+!content/publication/
+data/library-preview/
+
+# Not needed at runtime
+docs/
+design/
+tests/
+supabase/
+tools/*
+!tools/build-public.mjs
+dist/
+*.zip
+*.md
+file_list.txt
+recalro.code-workspace

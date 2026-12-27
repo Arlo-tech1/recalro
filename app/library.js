@@ -223,7 +223,7 @@
     return { ...r, groups, best, course, total: r.results.length };
   }
 
-  const LIBRARY_STATES = { "ai-draft": "AI draft · not yet reviewed", "awaiting-review": "Awaiting academic review", verified: "Verified", approved: "Approved", published: "Reviewed" };
+  const LIBRARY_STATES = { "ai-draft": "AI draft · not yet reviewed", "awaiting-review": "Awaiting academic review", "corrections-required": "Being corrected", "academically-verified": "Academically verified · not yet published", "approved-for-publication": "Approved · not yet published", published: "Reviewed" };
   R.library = {
     load, topic, sources, search,
     state: () => lib.state,

@@ -11,3 +11,9 @@ node_modules/
 
 # Library preview build: includes unreviewed AI drafts. Local only, never deploy.
 data/library-preview/
+
+# Production build output (npm run build:public)
+/dist/
+
+# Generated reviewer sheets (npm run review -- sheet <id>)
+content/library/review-sheets/

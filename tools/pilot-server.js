@@ -18,6 +18,7 @@ const handleRequest = require('../server.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'private-content', 'eksu', 'app-data');
+const HOLD = path.join(ROOT, 'private-content', 'eksu', 'public-hold');
 const PORT = Number(process.env.PILOT_PORT || 8100);
 const PRIVATE = /^\/(the-pdf|private-content|Recalro-EKSU-Materials|tools)(\/|$)/i;
 
@@ -26,6 +27,23 @@ http.createServer((req, res) => {
   try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
   catch { res.writeHead(400); return res.end('Bad request'); }
   if (PRIVATE.test(pathname)) { res.writeHead(403, { 'Content-Type': 'text/plain' }); return res.end('Forbidden'); }
+  // Held past-paper PDFs and their catalogue (withdrawn from the public build pending permission).
+  if (pathname === '/__pilot/pastq/paper-library.json' || /^\/__pilot\/past-papers\/[a-f0-9]{16,64}\.pdf$/.test(pathname)) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
+    const isPdf = pathname.endsWith('.pdf');
+    const file = isPdf ? path.join(HOLD, 'pdfs', path.basename(pathname)) : path.join(HOLD, 'paper-library.json');
+    return fs.readFile(file, (err, buf) => {
+      if (err) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); return res.end('Not found'); }
+      if (!isPdf) {
+        const lib = JSON.parse(buf.toString('utf8'));
+        lib.notice = 'Private local pilot: these papers are withheld from the public site pending permission.';
+        lib.papers = (lib.papers || []).map((p) => ({ ...p, file: `/__pilot/past-papers/${p.id}.pdf` }));
+        buf = Buffer.from(JSON.stringify(lib));
+      }
+      res.writeHead(200, { 'Content-Type': isPdf ? 'application/pdf' : 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff', 'Content-Length': buf.length });
+      return res.end(req.method === 'HEAD' ? undefined : buf);
+    });
+  }
   const m = pathname.match(/^\/__pilot\/pastq\/([a-z0-9-]+\.json)$/);
   if (m) {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }

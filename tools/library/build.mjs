@@ -20,7 +20,8 @@ const DRAFTS = args.has("--drafts");
 const CHECK = args.has("--check");
 const OUT = path.join(ROOT, DRAFTS ? "data/library-preview" : "data/library");
 
-export const REVIEW_STATES = ["ai-draft", "awaiting-review", "verified", "approved", "published", "archived"];
+import { REVIEW_STATES, reviewProblems } from "./review-lib.mjs";
+export { REVIEW_STATES };
 const VERIFIED = new Set(["verified-publisher", "permission-granted"]);
 const ITEM_TYPES = new Set(["mcq", "truefalse", "numeric", "text"]);
 const ITEM_USES = new Set(["check", "practice", "assess"]);
@@ -108,9 +109,7 @@ for (const file of topicFiles) {
   if (!mod || mod.subject !== t.subject) err(file, `module ${t.module} is not part of subject ${t.subject}`);
   for (const f of ["title", "summary"]) if (!str(t[f])) err(file, `missing ${f}`);
   if (!(t.estMinutes > 0)) err(file, `estMinutes must be positive`);
-  if (!t.review || !REVIEW_STATES.includes(t.review.state)) err(file, `review.state must be one of ${REVIEW_STATES.join(", ")}`);
-  if (t.review?.state === "published" && !(str(t.review.reviewedBy) && str(t.review.reviewedAt))) err(file, `published content needs review.reviewedBy and review.reviewedAt`);
-  if (["verified", "approved", "published"].includes(t.review?.state) && !str(t.review.reviewedBy)) err(file, `state ${t.review.state} needs a named human reviewer`);
+  for (const problem of reviewProblems(t)) err(file, problem);
   if (!Array.isArray(t.concepts) || !t.concepts.length) err(file, `needs concepts[]`);
   for (const c of t.concepts || []) {
     if (!ID.test(c.id || "") || !str(c.title) || !str(c.definition)) err(file, `concept ${c.id} needs id, title, definition`);
@@ -183,7 +182,7 @@ const summary = (t) => ({
   estMinutes: t.estMinutes, aliases: t.aliases || [],
   prerequisites: (t.prerequisites || []).map((p) => (typeof p === "string" ? (includedIds.has(p) ? { topic: p } : { title: topics.get(p)?.title || p }) : { title: p.title })),
   concepts: t.concepts.map((c) => ({ id: c.id, title: c.title })),
-  review: { state: t.review.state },
+  review: { state: t.review.state, version: t.review.version },
   counts: { items: (t.items || []).length, cards: (t.flashcards || []).length, vault: (t.vault || []).length, examples: (t.lesson.blocks || []).filter((b) => b.type === "worked").length },
 });
 const pastqIndexFile = path.join(ROOT, "data/pastq/index.json");

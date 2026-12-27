@@ -14,11 +14,13 @@ const PUBLIC_DIR = __dirname;
 // 3 MiB so the encoded JSON request stays below Vercel's standard 4.5 MB limit.
 const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
 const MAX_BODY = Math.floor(4.25 * 1024 * 1024);
-// Only these top-level entries are served as static files. Everything else in the
-// repository (server code, tooling, private source folders, design files, docs,
-// archives) is never served, even if it exists on disk.
-const STATIC_ALLOW = new Set(['index.html','privacy.html','terms.html','app.js','auth.css','legal.css','marketing.css','app','auth','assets','data','marketing','past-papers','vendor']);
-const STATIC_DENY_EXT = new Set(['.zip','.md','.py','.swift','.sh','.toml','.sql','.env','.log']);
+// Static files follow lib/publication.js: an allow-list plus a publication-state
+// filter (uncleared past questions and unpublished library content are never served).
+// The draft library preview is served only when RECALRO_LIBRARY_PREVIEW=1 (npm run dev).
+const publication = require('./lib/publication');
+const LIBRARY_PREVIEW = process.env.RECALRO_LIBRARY_PREVIEW === '1' && process.env.NODE_ENV !== 'production';
+let clearanceSets = null;
+function publicationSets() { return clearanceSets || (clearanceSets = publication.clearedSets(publication.loadClearance())); }
 const SECURITY_HEADERS = {
   'X-Content-Type-Options':'nosniff',
   'Referrer-Policy':'strict-origin-when-cross-origin',
@@ -32,10 +34,7 @@ const COUNTRY_CODES = { Nigeria:'NG', Ghana:'GH', Kenya:'KE', 'South Africa':'ZA
 
 function json(res, status, data) { res.writeHead(status, { ...SECURITY_HEADERS, 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store' }); res.end(JSON.stringify(data)); }
 function isStaticPathAllowed(pathname) {
-  const parts = pathname.split('/').filter(Boolean);
-  if (!parts.length || parts.some(part => part.startsWith('.'))) return false;
-  if (!STATIC_ALLOW.has(parts[0])) return false;
-  return !STATIC_DENY_EXT.has(path.extname(pathname).toLowerCase());
+  return publication.isPublicPath(String(pathname || '').replace(/^\/+/, ''), { sets: publicationSets(), preview: LIBRARY_PREVIEW });
 }
 function isSupabasePublicKey(key) {
   if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return true;

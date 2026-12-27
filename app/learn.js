@@ -353,9 +353,17 @@
         if (kind === "lesson") return renderPlayer(view, ctx, "lesson", id);
         return renderHome(view);
       };
-      R.library.load().then(draw).catch(() => { if (!view.isConnected) return; if (kind === "search" || !kind) draw(); else view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load the library", body: "Check your connection and try again.", action: ui.btn("Try again", { icon: "refresh", attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+      R.library.load().then(draw).then(() => fillPq(view)).catch(() => { if (!view.isConnected) return; if (kind === "search" || !kind) draw(); else view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load the library", body: "Check your connection and try again.", action: ui.btn("Try again", { icon: "refresh", attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
     },
   });
+  /* Past-question buttons appear only for courses whose questions are published (or in the local pilot). */
+  function fillPq(view) {
+    const slots = R.$$("[data-pq-slot]", view);
+    if (!slots.length || !R.pastq?.load) return;
+    R.pastq.load().then(() => slots.forEach((el) => {
+      if (el.isConnected && R.pastq.hasCourse(el.dataset.pqSlot)) el.innerHTML = `<a class="btn btn-soft" href="#/app/pastq/course/${esc(el.dataset.pqSlot)}">${icon("clipboard")}<span>${esc(el.dataset.pqLabel)}</span></a>`;
+    })).catch(() => {});
+  }
   function wireSearch(view) {
     view.addEventListener("submit", (e) => {
       const f = e.target.closest("[data-search]"); if (!f) return;
@@ -456,7 +464,7 @@
     return `<section class="lx-best is-course"><div class="lx-best-top"><span class="lx-course-code">${esc(c.code)}</span><span class="lx-crumb">${esc(c.institutionName || "")}</span></div>
       <h2><a href="#/app/learn/course/${c.id}">${esc(c.title)}</a></h2>
       <p class="muted small">${esc(c.outlineNote || "")}</p>
-      <div class="lx-best-actions"><a class="btn btn-primary" href="#/app/learn/course/${c.id}">${icon("map")}<span>Course map</span></a>${c.pastqCourse ? `<a class="btn btn-soft" href="#/app/pastq/course/${c.pastqCourse}">${icon("clipboard")}<span>Past questions</span></a>` : ""}</div></section>`;
+      <div class="lx-best-actions"><a class="btn btn-primary" href="#/app/learn/course/${c.id}">${icon("map")}<span>Course map</span></a>${c.pastqCourse ? `<span data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Past questions"></span>` : ""}</div></section>`;
   }
   function groupHTML(g) {
     return `<section class="lx-group"><h3>${icon(g.icon)}${esc(g.label)}</h3><ul>${g.items.map((d) => {
@@ -491,7 +499,7 @@
     const c = R.library.course(id);
     if (!c) { view.innerHTML = ui.empty({ icon: "cap", title: "Course not found", action: ui.link("Back to Learn", "learn") }); return; }
     view.innerHTML = `${ui.header({ eyebrow: `${c.institutionName || ""} · ${c.level ? `${c.level} level` : ""}`, title: `${c.code} · ${c.title}`, desc: c.outlineNote || "" })}
-      ${c.pastqCourse ? `<p><a class="btn btn-soft" href="#/app/pastq/course/${c.pastqCourse}">${icon("clipboard")}<span>Practise ${esc(c.code)} past questions</span></a></p>` : ""}
+      ${c.pastqCourse ? `<p data-pq-slot="${esc(c.pastqCourse)}" data-pq-label="Practise ${esc(c.code)} past questions"></p>` : ""}
       <ol class="lx-units">${c.units.map((u, i) => `<li><span class="lx-unit-n">${i + 1}</span><div><b>${esc(u.title)}</b>
         ${u.topics.length ? `<ul>${u.topics.map((tid) => { const p = topicProgress(tid); return `<li><a href="#/app/learn/topic/${tid}">${esc(topicTitle(tid))}</a> ${statePill(p)}</li>`; }).join("")}</ul>`
           : `<p class="muted small">No Recalro lesson for this unit yet. <a href="#/app/learn/search?q=${encodeURIComponent(u.title)}">Search or ask AI to teach it</a>.</p>`}</div></li>`).join("")}</ol>`;

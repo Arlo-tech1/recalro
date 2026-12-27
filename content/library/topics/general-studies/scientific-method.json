@@ -1,150 +1,528 @@
 {
-  "schema": "recalro.topic/1",
-  "id": "general-studies.scientific-method",
-  "subject": "general-studies",
-  "module": "general-studies.hps",
-  "order": 1,
-  "title": "Science, technology and the scientific method",
-  "summary": "What science is, how it differs from technology, and the stages of the scientific method from observation to law.",
-  "aliases": ["scientific method", "steps of the scientific method", "baconian method", "inductive method", "what is science", "science and technology", "hypothesis", "scientific law", "scientific theory", "GST 118 scientific method", "sceintific method"],
-  "keywords": ["observation", "hypothesis", "experiment", "theory", "law", "induction", "deduction", "Francis Bacon", "technology", "history and philosophy of science", "GST 118"],
-  "level": "intro",
-  "estMinutes": 20,
-  "prerequisites": [],
-  "concepts": [
-    { "id": "gst.sm.science-vs-technology", "title": "Science versus technology", "definition": "Science is the systematic study of the natural world to understand how it works. Technology is the systematic study and use of techniques for making and doing things, applying knowledge to solve practical problems.", "aliases": ["science and technology", "definition of technology", "definition of science"] },
-    { "id": "gst.sm.stages", "title": "Stages of the scientific method", "definition": "A cycle of observation, forming a hypothesis, testing it by experiment or further observation, analysing the results and drawing conclusions; well-supported hypotheses can become theories, and consistently observed regularities are stated as laws.", "aliases": ["steps of the scientific method", "scientific process"] },
-    { "id": "gst.sm.hypothesis", "title": "Hypothesis", "definition": "A proposed, testable explanation or prediction for an observation. It must be possible to show that it is wrong by experiment or observation.", "aliases": ["hypotheses", "testable explanation", "falsifiable"] },
-    { "id": "gst.sm.theory-law", "title": "Theory and law", "definition": "A scientific law describes a regularity in nature, often as a mathematical relationship (what happens). A theory is a well-tested explanation of why or how it happens. Theories do not 'grow up' into laws; they do different jobs.", "aliases": ["scientific theory", "scientific law", "law vs theory"] },
-    { "id": "gst.sm.induction-deduction", "title": "Induction and deduction", "definition": "Induction reasons from many particular observations to a general conclusion (the approach championed by Francis Bacon). Deduction reasons from a general statement to a specific prediction that can be tested.", "aliases": ["inductive reasoning", "deductive reasoning", "baconian method", "francis bacon"] }
-  ],
-  "review": { "state": "ai-draft", "drafted": "2026-12-27", "draftedBy": "AI-assisted draft for Recalro", "reviewedBy": null, "reviewedAt": null, "notes": "Pilot topic for EKSU GST 118. Outline inferred from past papers, not an official outline. Reviewer: confirm the stage sequence matches how GST 118 lecturers present the Baconian method." },
-  "sources": [],
-  "furtherReading": [],
-  "lesson": {
-    "blocks": [
-      { "type": "intro",
-        "what": "Science is a **method** for finding out how the natural world works, not just a collection of facts. The scientific method is the step-by-step way scientists test ideas against evidence.",
-        "why": "Every GST 118 topic, from the origin of life to energy, rests on claims that were reached by this method. Knowing the method helps you judge evidence, tell a hypothesis from a law, and answer the definition questions that appear in almost every paper.",
-        "applications": ["Judging health claims and news reports", "Designing a fair experiment in any lab course", "Understanding why scientific ideas change over time", "Telling science apart from technology in exam questions"],
-        "outcomes": ["Define science and technology and tell them apart", "List the stages of the scientific method in order", "Explain what makes a good hypothesis", "Distinguish a scientific theory from a scientific law", "Explain induction (the Baconian approach) and deduction"] },
-      { "type": "explain", "title": "Step 1: Science and technology",
-        "md": "**Science** is the organised, evidence-based study of the natural world. Its aim is **understanding**: explaining why the sky is blue, how diseases spread, what matter is made of.\n\n**Technology** is the systematic study of **techniques for making and doing things**. Its aim is **practical use**: tools, machines, medicines, processes.\n\nThe two feed each other:\n\n- Scientific discoveries make new technologies possible (understanding electricity led to electric lighting).\n- New technologies make new science possible (the telescope and microscope opened up astronomy and microbiology).\n\nIn short: science asks *why and how does it work?* Technology asks *how can we use it?*",
-        "simpler": "Science is about **knowing**; technology is about **doing**. Finding out that germs cause disease is science. Building a water filter to remove germs is technology.",
-        "deeper": "The boundary is not sharp. Historically many technologies (metal-working, brewing, dyeing) came long before any scientific explanation of them, while modern technologies such as semiconductors depend directly on advanced theory. Philosophers of science also debate whether science is defined by its method, its aims or its institutions; the 'demarcation problem' asks how to separate science from non-science." },
-      { "type": "check", "item": "gst.sm.c1" },
-      { "type": "explain", "title": "Step 2: The stages of the scientific method",
-        "md": "Textbooks word the stages slightly differently, but the logic is the same:\n\n1. **Observation.** Notice something and record it carefully. *Plants on the windowsill lean towards the light.*\n2. **Hypothesis.** Propose a testable explanation. *Plants grow towards light.*\n3. **Experiment (testing).** Design a fair test that could prove the hypothesis wrong. Change one factor (the *independent variable*), measure the result (the *dependent variable*) and keep everything else the same (*controlled variables*). Use a *control* group for comparison.\n4. **Analysis and conclusion.** Do the results support or contradict the hypothesis?\n5. **Theory or law.** If many independent tests support an idea, it may become part of an accepted theory; a regularity seen again and again is stated as a law.\n\nThe method is a **cycle**: unexpected results lead to new observations and new hypotheses. Results must also be **repeatable** by other scientists.\n\nIn the **Baconian** (inductive) presentation, the sequence is usually given as observation → hypothesis → experimentation → law/theory, so **hypothesis is the second stage**.",
-        "simpler": "Notice something → make a smart guess about why → test the guess fairly → see if the results agree → if many tests agree, the idea becomes accepted. If not, make a new guess and try again.",
-        "deeper": "Real research rarely follows a neat linear recipe. Karl Popper argued that science advances by **falsification**: hypotheses can never be proved true by any number of confirming cases, but one well-established contrary result can refute them. Thomas Kuhn described periods of 'normal science' within a paradigm, interrupted by revolutions when anomalies pile up." },
-      { "type": "check", "item": "gst.sm.c2" },
-      { "type": "explain", "title": "Step 3: Hypothesis, theory and law",
-        "md": "These three words are often confused.\n\n| Term | What it is | Example |\n|---|---|---|\n| **Hypothesis** | A testable proposed explanation for a specific observation | *This plant leans because it grows towards light.* |\n| **Theory** | A broad, well-tested **explanation** supported by much evidence | The theory of evolution by natural selection; the germ theory of disease |\n| **Law** | A **description** of a regularity in nature, often an equation | The law of conservation of mass; Newton's laws of motion |\n\nKey points:\n\n- A good hypothesis must be **testable** and **falsifiable**: there must be a possible result that would show it is wrong.\n- In science, a theory is **not** 'just a guess'. It is the strongest kind of explanation science offers.\n- Laws say **what** happens; theories explain **why**. A theory does not turn into a law with more evidence.",
-        "simpler": "A hypothesis is an idea you are about to test. A law tells you **what always happens** (drop something, it falls). A theory explains **why** it happens, and it has passed many tests.",
-        "deeper": "Both laws and theories remain open to revision. Newton's law of gravitation is an excellent description at everyday scales but is replaced by general relativity for very strong gravity or very high precision. Scientific knowledge is therefore described as **tentative but reliable**." },
-      { "type": "check", "item": "gst.sm.c3" },
-      { "type": "explain", "title": "Step 4: Induction and deduction",
-        "md": "Scientists use two kinds of reasoning.\n\n**Induction** moves from **particular observations to a general conclusion**.\n> Every sample of copper tested so far conducts electricity → all copper conducts electricity.\n\nFrancis Bacon (1561–1626) argued that knowledge should be built up this way, from careful observation and experiment rather than from ancient authority. This is why the method is often called the **Baconian** or **inductive** method.\n\n**Deduction** moves from **a general statement to a specific prediction**.\n> All metals conduct electricity; aluminium is a metal → aluminium will conduct electricity.\n\nIn practice they work together: induction suggests a general hypothesis, deduction works out what it predicts, and experiment tests the prediction.\n\n**Limitation of induction:** no number of observations can make a general conclusion certain. One contrary case can overturn it.",
-        "simpler": "Induction: 'I've seen lots of examples, so this is probably always true.' Deduction: 'This rule is true, so in this particular case, this must happen.'",
-        "deeper": "David Hume posed the 'problem of induction': there is no non-circular logical justification for assuming the future will resemble the past. Deductive arguments, by contrast, are **valid** when the conclusion must follow if the premises are true; a valid argument with true premises is **sound**." },
-      { "type": "check", "item": "gst.sm.c4" },
-      { "type": "worked", "title": "Worked example 1: apply the method to a real question",
-        "problem": "A student notices that bread left in a warm cupboard grows mould faster than bread in the fridge. Show how the scientific method could be applied.",
-        "steps": ["**Observation:** mould appears sooner on bread kept warm.", "**Hypothesis:** mould grows faster at higher temperatures.", "**Experiment:** take slices from the same loaf; keep them in identical bags at 5 °C, 20 °C and 30 °C (independent variable: temperature). Record days until mould is visible (dependent variable). Keep moisture, light and bread type the same (controlled variables). Use several slices at each temperature.", "**Analysis:** compare the average days until mould at each temperature.", "**Conclusion:** if the warmest slices consistently mould first, the hypothesis is supported (not proved). If not, revise it."],
-        "answer": "Observation → hypothesis → controlled experiment → analysis → conclusion, with only temperature changed and several repeats.",
-        "pitfalls": ["Changing more than one factor at once (for example, temperature and moisture), so you cannot tell which caused the change.", "Saying the experiment 'proves' the hypothesis. Evidence supports or contradicts; it does not prove."] },
-      { "type": "worked", "title": "Worked example 2: classify the statement",
-        "problem": "Classify each statement as a hypothesis, a law or a theory: (a) 'Mass is neither created nor destroyed in a chemical reaction.' (b) 'Students who sleep eight hours will score higher on tomorrow's test than those who sleep four.' (c) 'Living species have changed over many generations through natural selection.'",
-        "steps": ["(a) describes a regularity that holds in every reaction measured, without explaining why → **law** (conservation of mass).", "(b) is a specific, testable prediction about one situation → **hypothesis**.", "(c) is a broad explanation supported by evidence from many fields → **theory** (evolution by natural selection)."],
-        "answer": "(a) law, (b) hypothesis, (c) theory.",
-        "pitfalls": ["Calling (c) 'just a theory' as if it were a guess."] },
-      { "type": "practice", "items": ["gst.sm.p1", "gst.sm.p2", "gst.sm.p3", "gst.sm.p4"] },
-      { "type": "assess", "count": 5 },
-      { "type": "revise" }
-    ]
+ "schema": "recalro.topic/1",
+ "id": "general-studies.scientific-method",
+ "subject": "general-studies",
+ "module": "general-studies.hps",
+ "order": 1,
+ "title": "Science, technology and the scientific method",
+ "summary": "What science is, how it differs from technology, and the stages of the scientific method from observation to law.",
+ "aliases": [
+  "scientific method",
+  "steps of the scientific method",
+  "baconian method",
+  "inductive method",
+  "what is science",
+  "science and technology",
+  "hypothesis",
+  "scientific law",
+  "scientific theory",
+  "GST 118 scientific method",
+  "sceintific method"
+ ],
+ "keywords": [
+  "observation",
+  "hypothesis",
+  "experiment",
+  "theory",
+  "law",
+  "induction",
+  "deduction",
+  "Francis Bacon",
+  "technology",
+  "history and philosophy of science",
+  "GST 118"
+ ],
+ "level": "intro",
+ "estMinutes": 20,
+ "prerequisites": [],
+ "concepts": [
+  {
+   "id": "gst.sm.science-vs-technology",
+   "title": "Science versus technology",
+   "definition": "Science is the systematic study of the natural world to understand how it works. Technology is the systematic study and use of techniques for making and doing things, applying knowledge to solve practical problems.",
+   "aliases": [
+    "science and technology",
+    "definition of technology",
+    "definition of science"
+   ]
   },
-  "items": [
-    { "id": "gst.sm.c1", "use": "check", "type": "mcq", "concepts": ["gst.sm.science-vs-technology"],
-      "prompt": "Which term best fits this definition: 'the systematic study of techniques for making and doing things'?",
-      "options": ["Science", "Technology", "Philosophy", "Astrology"], "answer": 1,
-      "explanation": "Technology is about techniques for making and doing things. Science is about understanding how the natural world works.",
-      "hint": "Which one is about doing rather than knowing?" },
-    { "id": "gst.sm.c2", "use": "check", "type": "mcq", "concepts": ["gst.sm.stages", "gst.sm.induction-deduction"],
-      "prompt": "In the Baconian (inductive) presentation of the scientific method, which stage comes second, straight after observation?",
-      "options": ["Law", "Experimentation", "Hypothesis", "Prediction"], "answer": 2,
-      "explanation": "The usual sequence is observation → hypothesis → experimentation → law/theory. After observing, you propose a hypothesis to explain what you saw.",
-      "hint": "You need an idea to test before you can test it." },
-    { "id": "gst.sm.c3", "use": "check", "type": "truefalse", "concepts": ["gst.sm.theory-law"],
-      "prompt": "With enough supporting evidence, a scientific theory eventually becomes a scientific law.",
-      "answer": false,
-      "explanation": "False. Laws and theories do different jobs: a law describes what happens, a theory explains why. More evidence makes a theory stronger, but it does not turn it into a law.",
-      "hint": "Think 'what' versus 'why'." },
-    { "id": "gst.sm.c4", "use": "check", "type": "mcq", "concepts": ["gst.sm.induction-deduction"],
-      "prompt": "'Every swan I have seen is white, so all swans are white.' What kind of reasoning is this?",
-      "options": ["Deductive", "Inductive", "Circular", "Experimental"], "answer": 1,
-      "explanation": "It goes from particular observations to a general conclusion, which is induction. (It also shows induction's weakness: black swans exist.)",
-      "hint": "Is it moving from particular cases to a general rule, or the other way?" },
-    { "id": "gst.sm.p1", "use": "practice", "type": "mcq", "concepts": ["gst.sm.hypothesis"],
-      "prompt": "Which of these is a properly testable hypothesis?",
-      "options": ["Plants are beautiful.", "Plants given fertiliser will grow taller in four weeks than plants without it.", "Plants have feelings that cannot be measured.", "Plants are better than animals."], "answer": 1,
-      "explanation": "It makes a specific prediction that an experiment could show to be wrong. The others are opinions or cannot be measured.",
-      "hint": "Could an experiment show it is wrong?" },
-    { "id": "gst.sm.p2", "use": "practice", "type": "mcq", "concepts": ["gst.sm.stages"],
-      "prompt": "In an experiment on how light affects plant growth, the amount of light is changed and plant height is measured. What is plant height?",
-      "options": ["The independent variable", "The dependent variable", "A controlled variable", "The control group"], "answer": 1,
-      "explanation": "Plant height depends on the light, so it is the dependent variable. Light is the independent variable; water, soil and temperature are controlled variables.",
-      "hint": "Which quantity is measured as the outcome?" },
-    { "id": "gst.sm.p3", "use": "practice", "type": "mcq", "concepts": ["gst.sm.induction-deduction"],
-      "prompt": "Which scientist is most associated with promoting the inductive method of building knowledge from observation and experiment?",
-      "options": ["Francis Bacon", "Aristotle", "Charles Darwin", "Nicolaus Copernicus"], "answer": 0,
-      "explanation": "Francis Bacon (1561–1626) argued for building knowledge by induction from careful observation and experiment, which is why the approach is called Baconian.",
-      "hint": "The method carries his name." },
-    { "id": "gst.sm.p4", "use": "practice", "type": "text", "concepts": ["gst.sm.stages"],
-      "prompt": "Name the stage of the scientific method in which a hypothesis is put to a fair test.",
-      "accept": ["experiment", "experimentation", "experimenting", "testing", "test", "experiments"],
-      "explanation": "Experimentation (testing) is where the hypothesis is put to a fair test, changing one variable at a time.",
-      "hint": "It usually happens in a laboratory or in the field." },
-    { "id": "gst.sm.a1", "use": "assess", "type": "mcq", "concepts": ["gst.sm.stages"],
-      "prompt": "What is the correct order of these stages of the scientific method?",
-      "options": ["Hypothesis → observation → law → experiment", "Observation → hypothesis → experiment → law/theory", "Experiment → law → observation → hypothesis", "Law → hypothesis → experiment → observation"], "answer": 1,
-      "explanation": "Observation comes first, then a hypothesis to explain it, then experiments to test it; well-supported results lead to laws or theories." },
-    { "id": "gst.sm.a2", "use": "assess", "type": "mcq", "concepts": ["gst.sm.theory-law"],
-      "prompt": "Which statement best describes a scientific law?",
-      "options": ["A guess that has not yet been tested", "A description of a regularity in nature that has been observed consistently", "An explanation that has been proved true forever", "A rule made by a government"], "answer": 1,
-      "explanation": "A scientific law describes what consistently happens, often as an equation. It is reliable but can still be revised by new evidence." },
-    { "id": "gst.sm.a3", "use": "assess", "type": "truefalse", "concepts": ["gst.sm.hypothesis"],
-      "prompt": "A good scientific hypothesis must be possible to prove wrong.",
-      "answer": true,
-      "explanation": "True. A hypothesis must be testable and falsifiable: there must be some possible result that would show it is wrong." },
-    { "id": "gst.sm.a4", "use": "assess", "type": "mcq", "concepts": ["gst.sm.science-vs-technology"],
-      "prompt": "Which example is technology rather than science?",
-      "options": ["Discovering that the Earth orbits the Sun", "Explaining why metals conduct electricity", "Designing a solar-powered water pump", "Finding that bacteria cause some diseases"], "answer": 2,
-      "explanation": "Designing a pump applies knowledge to make something useful, which is technology. The others are about understanding nature, which is science." },
-    { "id": "gst.sm.a5", "use": "assess", "type": "mcq", "concepts": ["gst.sm.induction-deduction"],
-      "prompt": "'All mammals breathe air. Whales are mammals. Therefore whales breathe air.' This is an example of:",
-      "options": ["Inductive reasoning", "Deductive reasoning", "A hypothesis", "An observation"], "answer": 1,
-      "explanation": "It moves from general statements to a specific conclusion that must follow, which is deduction." },
-    { "id": "gst.sm.a6", "use": "assess", "type": "mcq", "concepts": ["gst.sm.stages"],
-      "prompt": "Why should an experiment be repeated, ideally by other scientists?",
-      "options": ["To make the results look more impressive", "To check that the results are reliable and not due to chance or error", "Because the first result is always wrong", "To change the hypothesis"], "answer": 1,
-      "explanation": "Repetition checks that results are reliable and reproducible, not a fluke or the product of an error in one lab." },
-    { "id": "gst.sm.a7", "use": "assess", "type": "mcq", "concepts": ["gst.sm.stages"],
-      "prompt": "What is the purpose of a control in an experiment?",
-      "options": ["To give a baseline for comparison, where the factor being tested is not applied", "To make sure the hypothesis is proved", "To change several variables at once", "To record observations"], "answer": 0,
-      "explanation": "A control is kept the same except for the factor being tested, so you can see whether that factor really made a difference." }
+  {
+   "id": "gst.sm.stages",
+   "title": "Stages of the scientific method",
+   "definition": "A cycle of observation, forming a hypothesis, testing it by experiment or further observation, analysing the results and drawing conclusions; well-supported hypotheses can become theories, and consistently observed regularities are stated as laws.",
+   "aliases": [
+    "steps of the scientific method",
+    "scientific process"
+   ]
+  },
+  {
+   "id": "gst.sm.hypothesis",
+   "title": "Hypothesis",
+   "definition": "A proposed, testable explanation or prediction for an observation. It must be possible to show that it is wrong by experiment or observation.",
+   "aliases": [
+    "hypotheses",
+    "testable explanation",
+    "falsifiable"
+   ]
+  },
+  {
+   "id": "gst.sm.theory-law",
+   "title": "Theory and law",
+   "definition": "A scientific law describes a regularity in nature, often as a mathematical relationship (what happens). A theory is a well-tested explanation of why or how it happens. Theories do not 'grow up' into laws; they do different jobs.",
+   "aliases": [
+    "scientific theory",
+    "scientific law",
+    "law vs theory"
+   ]
+  },
+  {
+   "id": "gst.sm.induction-deduction",
+   "title": "Induction and deduction",
+   "definition": "Induction reasons from many particular observations to a general conclusion (the approach championed by Francis Bacon). Deduction reasons from a general statement to a specific prediction that can be tested.",
+   "aliases": [
+    "inductive reasoning",
+    "deductive reasoning",
+    "baconian method",
+    "francis bacon"
+   ]
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Pilot topic for EKSU GST 118. Outline inferred from past papers, not an official outline. Reviewer: confirm the stage sequence matches how GST 118 lecturers present the Baconian method.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "4d784d09b6e6d6b4",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
   ],
-  "flashcards": [
-    { "id": "gst.sm.f1", "concept": "gst.sm.science-vs-technology", "front": "Define technology (GST 118).", "back": "The systematic study of techniques for making and doing things: applying knowledge to practical problems." },
-    { "id": "gst.sm.f2", "concept": "gst.sm.stages", "front": "Stages of the scientific method (Baconian order)?", "back": "Observation → hypothesis → experimentation → law/theory." },
-    { "id": "gst.sm.f3", "concept": "gst.sm.theory-law", "front": "Law vs theory?", "back": "A law describes what happens (a regularity). A theory explains why or how it happens. A theory never 'becomes' a law." },
-    { "id": "gst.sm.f4", "concept": "gst.sm.induction-deduction", "front": "Induction vs deduction?", "back": "Induction: particular observations → general conclusion (Bacon). Deduction: general statement → specific prediction." },
-    { "id": "gst.sm.f5", "concept": "gst.sm.hypothesis", "front": "What makes a hypothesis scientific?", "back": "It is testable and falsifiable: some possible result could show it is wrong." }
-  ],
-  "vault": [
-    { "id": "gst.vault.scientific-method", "category": "principle", "name": "Scientific method (Baconian order)",
-      "explanation": "Observation → hypothesis → experimentation → law/theory. A cycle: results that contradict the hypothesis lead to new hypotheses.",
-      "example": "Mould grows faster on warm bread → hypothesis about temperature → controlled test at three temperatures → conclusion." },
-    { "id": "gst.vault.science-technology", "category": "definition", "name": "Science and technology",
-      "explanation": "Science: systematic, evidence-based study of the natural world (understanding). Technology: systematic study of techniques for making and doing things (application)." }
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Science is a **method** for finding out how the natural world works, not just a collection of facts. The scientific method is the step-by-step way scientists test ideas against evidence.",
+    "why": "Every GST 118 topic, from the origin of life to energy, rests on claims that were reached by this method. Knowing the method helps you judge evidence, tell a hypothesis from a law, and answer the definition questions that appear in almost every paper.",
+    "applications": [
+     "Judging health claims and news reports",
+     "Designing a fair experiment in any lab course",
+     "Understanding why scientific ideas change over time",
+     "Telling science apart from technology in exam questions"
+    ],
+    "outcomes": [
+     "Define science and technology and tell them apart",
+     "List the stages of the scientific method in order",
+     "Explain what makes a good hypothesis",
+     "Distinguish a scientific theory from a scientific law",
+     "Explain induction (the Baconian approach) and deduction"
+    ]
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Science and technology",
+    "md": "**Science** is the organised, evidence-based study of the natural world. Its aim is **understanding**: explaining why the sky is blue, how diseases spread, what matter is made of.\n\n**Technology** is the systematic study of **techniques for making and doing things**. Its aim is **practical use**: tools, machines, medicines, processes.\n\nThe two feed each other:\n\n- Scientific discoveries make new technologies possible (understanding electricity led to electric lighting).\n- New technologies make new science possible (the telescope and microscope opened up astronomy and microbiology).\n\nIn short: science asks *why and how does it work?* Technology asks *how can we use it?*",
+    "simpler": "Science is about **knowing**; technology is about **doing**. Finding out that germs cause disease is science. Building a water filter to remove germs is technology.",
+    "deeper": "The boundary is not sharp. Historically many technologies (metal-working, brewing, dyeing) came long before any scientific explanation of them, while modern technologies such as semiconductors depend directly on advanced theory. Philosophers of science also debate whether science is defined by its method, its aims or its institutions; the 'demarcation problem' asks how to separate science from non-science."
+   },
+   {
+    "type": "check",
+    "item": "gst.sm.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The stages of the scientific method",
+    "md": "Textbooks word the stages slightly differently, but the logic is the same:\n\n1. **Observation.** Notice something and record it carefully. *Plants on the windowsill lean towards the light.*\n2. **Hypothesis.** Propose a testable explanation. *Plants grow towards light.*\n3. **Experiment (testing).** Design a fair test that could prove the hypothesis wrong. Change one factor (the *independent variable*), measure the result (the *dependent variable*) and keep everything else the same (*controlled variables*). Use a *control* group for comparison.\n4. **Analysis and conclusion.** Do the results support or contradict the hypothesis?\n5. **Theory or law.** If many independent tests support an idea, it may become part of an accepted theory; a regularity seen again and again is stated as a law.\n\nThe method is a **cycle**: unexpected results lead to new observations and new hypotheses. Results must also be **repeatable** by other scientists.\n\nIn the **Baconian** (inductive) presentation, the sequence is usually given as observation → hypothesis → experimentation → law/theory, so **hypothesis is the second stage**.",
+    "simpler": "Notice something → make a smart guess about why → test the guess fairly → see if the results agree → if many tests agree, the idea becomes accepted. If not, make a new guess and try again.",
+    "deeper": "Real research rarely follows a neat linear recipe. Karl Popper argued that science advances by **falsification**: hypotheses can never be proved true by any number of confirming cases, but one well-established contrary result can refute them. Thomas Kuhn described periods of 'normal science' within a paradigm, interrupted by revolutions when anomalies pile up."
+   },
+   {
+    "type": "check",
+    "item": "gst.sm.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Hypothesis, theory and law",
+    "md": "These three words are often confused.\n\n| Term | What it is | Example |\n|---|---|---|\n| **Hypothesis** | A testable proposed explanation for a specific observation | *This plant leans because it grows towards light.* |\n| **Theory** | A broad, well-tested **explanation** supported by much evidence | The theory of evolution by natural selection; the germ theory of disease |\n| **Law** | A **description** of a regularity in nature, often an equation | The law of conservation of mass; Newton's laws of motion |\n\nKey points:\n\n- A good hypothesis must be **testable** and **falsifiable**: there must be a possible result that would show it is wrong.\n- In science, a theory is **not** 'just a guess'. It is the strongest kind of explanation science offers.\n- Laws say **what** happens; theories explain **why**. A theory does not turn into a law with more evidence.",
+    "simpler": "A hypothesis is an idea you are about to test. A law tells you **what always happens** (drop something, it falls). A theory explains **why** it happens, and it has passed many tests.",
+    "deeper": "Both laws and theories remain open to revision. Newton's law of gravitation is an excellent description at everyday scales but is replaced by general relativity for very strong gravity or very high precision. Scientific knowledge is therefore described as **tentative but reliable**."
+   },
+   {
+    "type": "check",
+    "item": "gst.sm.c3"
+   },
+   {
+    "type": "explain",
+    "title": "Step 4: Induction and deduction",
+    "md": "Scientists use two kinds of reasoning.\n\n**Induction** moves from **particular observations to a general conclusion**.\n> Every sample of copper tested so far conducts electricity → all copper conducts electricity.\n\nFrancis Bacon (1561–1626) argued that knowledge should be built up this way, from careful observation and experiment rather than from ancient authority. This is why the method is often called the **Baconian** or **inductive** method.\n\n**Deduction** moves from **a general statement to a specific prediction**.\n> All metals conduct electricity; aluminium is a metal → aluminium will conduct electricity.\n\nIn practice they work together: induction suggests a general hypothesis, deduction works out what it predicts, and experiment tests the prediction.\n\n**Limitation of induction:** no number of observations can make a general conclusion certain. One contrary case can overturn it.",
+    "simpler": "Induction: 'I've seen lots of examples, so this is probably always true.' Deduction: 'This rule is true, so in this particular case, this must happen.'",
+    "deeper": "David Hume posed the 'problem of induction': there is no non-circular logical justification for assuming the future will resemble the past. Deductive arguments, by contrast, are **valid** when the conclusion must follow if the premises are true; a valid argument with true premises is **sound**."
+   },
+   {
+    "type": "check",
+    "item": "gst.sm.c4"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: apply the method to a real question",
+    "problem": "A student notices that bread left in a warm cupboard grows mould faster than bread in the fridge. Show how the scientific method could be applied.",
+    "steps": [
+     "**Observation:** mould appears sooner on bread kept warm.",
+     "**Hypothesis:** mould grows faster at higher temperatures.",
+     "**Experiment:** take slices from the same loaf; keep them in identical bags at 5 °C, 20 °C and 30 °C (independent variable: temperature). Record days until mould is visible (dependent variable). Keep moisture, light and bread type the same (controlled variables). Use several slices at each temperature.",
+     "**Analysis:** compare the average days until mould at each temperature.",
+     "**Conclusion:** if the warmest slices consistently mould first, the hypothesis is supported (not proved). If not, revise it."
+    ],
+    "answer": "Observation → hypothesis → controlled experiment → analysis → conclusion, with only temperature changed and several repeats.",
+    "pitfalls": [
+     "Changing more than one factor at once (for example, temperature and moisture), so you cannot tell which caused the change.",
+     "Saying the experiment 'proves' the hypothesis. Evidence supports or contradicts; it does not prove."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: classify the statement",
+    "problem": "Classify each statement as a hypothesis, a law or a theory: (a) 'Mass is neither created nor destroyed in a chemical reaction.' (b) 'Students who sleep eight hours will score higher on tomorrow's test than those who sleep four.' (c) 'Living species have changed over many generations through natural selection.'",
+    "steps": [
+     "(a) describes a regularity that holds in every reaction measured, without explaining why → **law** (conservation of mass).",
+     "(b) is a specific, testable prediction about one situation → **hypothesis**.",
+     "(c) is a broad explanation supported by evidence from many fields → **theory** (evolution by natural selection)."
+    ],
+    "answer": "(a) law, (b) hypothesis, (c) theory.",
+    "pitfalls": [
+     "Calling (c) 'just a theory' as if it were a guess."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "gst.sm.p1",
+     "gst.sm.p2",
+     "gst.sm.p3",
+     "gst.sm.p4"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
   ]
+ },
+ "items": [
+  {
+   "id": "gst.sm.c1",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.science-vs-technology"
+   ],
+   "prompt": "Which term best fits this definition: 'the systematic study of techniques for making and doing things'?",
+   "options": [
+    "Science",
+    "Technology",
+    "Philosophy",
+    "Astrology"
+   ],
+   "answer": 1,
+   "explanation": "Technology is about techniques for making and doing things. Science is about understanding how the natural world works.",
+   "hint": "Which one is about doing rather than knowing?"
+  },
+  {
+   "id": "gst.sm.c2",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.stages",
+    "gst.sm.induction-deduction"
+   ],
+   "prompt": "In the Baconian (inductive) presentation of the scientific method, which stage comes second, straight after observation?",
+   "options": [
+    "Law",
+    "Experimentation",
+    "Hypothesis",
+    "Prediction"
+   ],
+   "answer": 2,
+   "explanation": "The usual sequence is observation → hypothesis → experimentation → law/theory. After observing, you propose a hypothesis to explain what you saw.",
+   "hint": "You need an idea to test before you can test it."
+  },
+  {
+   "id": "gst.sm.c3",
+   "use": "check",
+   "type": "truefalse",
+   "concepts": [
+    "gst.sm.theory-law"
+   ],
+   "prompt": "With enough supporting evidence, a scientific theory eventually becomes a scientific law.",
+   "answer": false,
+   "explanation": "False. Laws and theories do different jobs: a law describes what happens, a theory explains why. More evidence makes a theory stronger, but it does not turn it into a law.",
+   "hint": "Think 'what' versus 'why'."
+  },
+  {
+   "id": "gst.sm.c4",
+   "use": "check",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.induction-deduction"
+   ],
+   "prompt": "'Every swan I have seen is white, so all swans are white.' What kind of reasoning is this?",
+   "options": [
+    "Deductive",
+    "Inductive",
+    "Circular",
+    "Experimental"
+   ],
+   "answer": 1,
+   "explanation": "It goes from particular observations to a general conclusion, which is induction. (It also shows induction's weakness: black swans exist.)",
+   "hint": "Is it moving from particular cases to a general rule, or the other way?"
+  },
+  {
+   "id": "gst.sm.p1",
+   "use": "practice",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.hypothesis"
+   ],
+   "prompt": "Which of these is a properly testable hypothesis?",
+   "options": [
+    "Plants are beautiful.",
+    "Plants given fertiliser will grow taller in four weeks than plants without it.",
+    "Plants have feelings that cannot be measured.",
+    "Plants are better than animals."
+   ],
+   "answer": 1,
+   "explanation": "It makes a specific prediction that an experiment could show to be wrong. The others are opinions or cannot be measured.",
+   "hint": "Could an experiment show it is wrong?"
+  },
+  {
+   "id": "gst.sm.p2",
+   "use": "practice",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.stages"
+   ],
+   "prompt": "In an experiment on how light affects plant growth, the amount of light is changed and plant height is measured. What is plant height?",
+   "options": [
+    "The independent variable",
+    "The dependent variable",
+    "A controlled variable",
+    "The control group"
+   ],
+   "answer": 1,
+   "explanation": "Plant height depends on the light, so it is the dependent variable. Light is the independent variable; water, soil and temperature are controlled variables.",
+   "hint": "Which quantity is measured as the outcome?"
+  },
+  {
+   "id": "gst.sm.p3",
+   "use": "practice",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.induction-deduction"
+   ],
+   "prompt": "Which scientist is most associated with promoting the inductive method of building knowledge from observation and experiment?",
+   "options": [
+    "Francis Bacon",
+    "Aristotle",
+    "Charles Darwin",
+    "Nicolaus Copernicus"
+   ],
+   "answer": 0,
+   "explanation": "Francis Bacon (1561–1626) argued for building knowledge by induction from careful observation and experiment, which is why the approach is called Baconian.",
+   "hint": "The method carries his name."
+  },
+  {
+   "id": "gst.sm.p4",
+   "use": "practice",
+   "type": "text",
+   "concepts": [
+    "gst.sm.stages"
+   ],
+   "prompt": "Name the stage of the scientific method in which a hypothesis is put to a fair test.",
+   "accept": [
+    "experiment",
+    "experimentation",
+    "experimenting",
+    "testing",
+    "test",
+    "experiments"
+   ],
+   "explanation": "Experimentation (testing) is where the hypothesis is put to a fair test, changing one variable at a time.",
+   "hint": "It usually happens in a laboratory or in the field."
+  },
+  {
+   "id": "gst.sm.a1",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.stages"
+   ],
+   "prompt": "What is the correct order of these stages of the scientific method?",
+   "options": [
+    "Hypothesis → observation → law → experiment",
+    "Observation → hypothesis → experiment → law/theory",
+    "Experiment → law → observation → hypothesis",
+    "Law → hypothesis → experiment → observation"
+   ],
+   "answer": 1,
+   "explanation": "Observation comes first, then a hypothesis to explain it, then experiments to test it; well-supported results lead to laws or theories."
+  },
+  {
+   "id": "gst.sm.a2",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.theory-law"
+   ],
+   "prompt": "Which statement best describes a scientific law?",
+   "options": [
+    "A guess that has not yet been tested",
+    "A description of a regularity in nature that has been observed consistently",
+    "An explanation that has been proved true forever",
+    "A rule made by a government"
+   ],
+   "answer": 1,
+   "explanation": "A scientific law describes what consistently happens, often as an equation. It is reliable but can still be revised by new evidence."
+  },
+  {
+   "id": "gst.sm.a3",
+   "use": "assess",
+   "type": "truefalse",
+   "concepts": [
+    "gst.sm.hypothesis"
+   ],
+   "prompt": "A good scientific hypothesis must be possible to prove wrong.",
+   "answer": true,
+   "explanation": "True. A hypothesis must be testable and falsifiable: there must be some possible result that would show it is wrong."
+  },
+  {
+   "id": "gst.sm.a4",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.science-vs-technology"
+   ],
+   "prompt": "Which example is technology rather than science?",
+   "options": [
+    "Discovering that the Earth orbits the Sun",
+    "Explaining why metals conduct electricity",
+    "Designing a solar-powered water pump",
+    "Finding that bacteria cause some diseases"
+   ],
+   "answer": 2,
+   "explanation": "Designing a pump applies knowledge to make something useful, which is technology. The others are about understanding nature, which is science."
+  },
+  {
+   "id": "gst.sm.a5",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.induction-deduction"
+   ],
+   "prompt": "'All mammals breathe air. Whales are mammals. Therefore whales breathe air.' This is an example of:",
+   "options": [
+    "Inductive reasoning",
+    "Deductive reasoning",
+    "A hypothesis",
+    "An observation"
+   ],
+   "answer": 1,
+   "explanation": "It moves from general statements to a specific conclusion that must follow, which is deduction."
+  },
+  {
+   "id": "gst.sm.a6",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.stages"
+   ],
+   "prompt": "Why should an experiment be repeated, ideally by other scientists?",
+   "options": [
+    "To make the results look more impressive",
+    "To check that the results are reliable and not due to chance or error",
+    "Because the first result is always wrong",
+    "To change the hypothesis"
+   ],
+   "answer": 1,
+   "explanation": "Repetition checks that results are reliable and reproducible, not a fluke or the product of an error in one lab."
+  },
+  {
+   "id": "gst.sm.a7",
+   "use": "assess",
+   "type": "mcq",
+   "concepts": [
+    "gst.sm.stages"
+   ],
+   "prompt": "What is the purpose of a control in an experiment?",
+   "options": [
+    "To give a baseline for comparison, where the factor being tested is not applied",
+    "To make sure the hypothesis is proved",
+    "To change several variables at once",
+    "To record observations"
+   ],
+   "answer": 0,
+   "explanation": "A control is kept the same except for the factor being tested, so you can see whether that factor really made a difference."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "gst.sm.f1",
+   "concept": "gst.sm.science-vs-technology",
+   "front": "Define technology (GST 118).",
+   "back": "The systematic study of techniques for making and doing things: applying knowledge to practical problems."
+  },
+  {
+   "id": "gst.sm.f2",
+   "concept": "gst.sm.stages",
+   "front": "Stages of the scientific method (Baconian order)?",
+   "back": "Observation → hypothesis → experimentation → law/theory."
+  },
+  {
+   "id": "gst.sm.f3",
+   "concept": "gst.sm.theory-law",
+   "front": "Law vs theory?",
+   "back": "A law describes what happens (a regularity). A theory explains why or how it happens. A theory never 'becomes' a law."
+  },
+  {
+   "id": "gst.sm.f4",
+   "concept": "gst.sm.induction-deduction",
+   "front": "Induction vs deduction?",
+   "back": "Induction: particular observations → general conclusion (Bacon). Deduction: general statement → specific prediction."
+  },
+  {
+   "id": "gst.sm.f5",
+   "concept": "gst.sm.hypothesis",
+   "front": "What makes a hypothesis scientific?",
+   "back": "It is testable and falsifiable: some possible result could show it is wrong."
+  }
+ ],
+ "vault": [
+  {
+   "id": "gst.vault.scientific-method",
+   "category": "principle",
+   "name": "Scientific method (Baconian order)",
+   "explanation": "Observation → hypothesis → experimentation → law/theory. A cycle: results that contradict the hypothesis lead to new hypotheses.",
+   "example": "Mould grows faster on warm bread → hypothesis about temperature → controlled test at three temperatures → conclusion."
+  },
+  {
+   "id": "gst.vault.science-technology",
+   "category": "definition",
+   "name": "Science and technology",
+   "explanation": "Science: systematic, evidence-based study of the natural world (understanding). Technology: systematic study of techniques for making and doing things (application)."
+  }
+ ]
 }

@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/* Assemble the production site in dist/ and prove it contains nothing private.
+
+   npm run build:public   (Vercel runs this too: see vercel.json)
+
+   1. Copy: walk the repository and copy only files that lib/publication.js
+      allows (allow-list + publication-state filter, no preview build).
+   2. Audit: re-read what was copied and fail the build if anything
+      unpublished is present: draft or unreviewed library topics, uncleared
+      books, uncleared past questions or PDFs, search entries pointing at
+      unpublished topics, private folders, credentials.
+   The audit does not trust step 1; it checks the output itself. */
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const pub = require("../lib/publication.js");
+const ROOT = pub.ROOT;
+const DIST = path.join(ROOT, "dist");
+const sets = pub.clearedSets(pub.loadClearance());
+const SKIP_DIRS = new Set([".git", "node_modules", "dist", "the-pdf", "private-content", "Recalro-EKSU-Materials", "content", "docs", "tests", "tools", "design", "supabase", "lib", "api"]);
+
+/* ---------- 1. Copy ---------- */
+fs.rmSync(DIST, { recursive: true, force: true });
+let copied = 0, bytes = 0;
+(function walk(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, ent.name);
+    const rel = path.relative(ROOT, abs).split(path.sep).join("/");
+    if (ent.isDirectory()) { if (!SKIP_DIRS.has(rel) && !ent.name.startsWith(".")) walk(abs); continue; }
+    if (!ent.isFile() || !pub.isPublicPath(rel, { sets, preview: false })) continue;
+    const out = path.join(DIST, rel);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.copyFileSync(abs, out);
+    copied++; bytes += fs.statSync(abs).size;
+  }
+})(ROOT);
+
+/* ---------- 2. Audit ---------- */
+const problems = [];
+const files = [];
+(function list(dir) { if (!fs.existsSync(dir)) return; for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const a = path.join(dir, e.name); e.isDirectory() ? list(a) : files.push(path.relative(DIST, a).split(path.sep).join("/")); } })(DIST);
+const readJSON = (rel) => { try { return JSON.parse(fs.readFileSync(path.join(DIST, rel), "utf8")); } catch (e) { problems.push(`${rel}: unreadable JSON (${e.message})`); return null; } };
+
+for (const rel of files) {
+  if (!pub.isPublicPath(rel, { sets, preview: false })) problems.push(`${rel}: not allowed by the publication rules`);
+  if (/(^|\/)\.env|\.pem$|\.key$|service[-_]?role/i.test(rel)) problems.push(`${rel}: looks like a credentials file`);
+  if (rel.startsWith("data/library-preview/")) problems.push(`${rel}: draft preview build must never be deployed`);
+}
+
+// Library: every topic file and index entry must be published; search may only point at published topics.
+const libIndex = fs.existsSync(path.join(DIST, "data/library/index.json")) ? readJSON("data/library/index.json") : null;
+const publishedTopics = new Set();
+if (libIndex) {
+  for (const [id, t] of Object.entries(libIndex.topics || {})) {
+    if (t.review?.state !== "published") problems.push(`library index: topic ${id} is "${t.review?.state}", not published`);
+    else publishedTopics.add(id);
+  }
+}
+for (const rel of files.filter((f) => f.startsWith("data/library/topics/") && f.endsWith(".json"))) {
+  const t = readJSON(rel);
+  if (t && t.review?.state !== "published") problems.push(`${rel}: review state "${t.review?.state}" is not published`);
+  if (t && !publishedTopics.has(t.id)) problems.push(`${rel}: topic ${t.id} is not in the published index`);
+}
+if (files.includes("data/library/search.json")) {
+  const s = readJSON("data/library/search.json");
+  for (const d of s?.docs || []) {
+    const topic = d.topic || (d.id?.startsWith("topic:") ? d.id.slice(6) : null);
+    if (topic && !publishedTopics.has(topic) && d.kind !== "reading") problems.push(`search index: entry ${d.id} points at unpublished topic ${topic}`);
+    if (d.book && !sets.books.has(d.book)) problems.push(`search index: entry ${d.id} points at uncleared book ${d.book}`);
+  }
+}
+for (const rel of files.filter((f) => f.startsWith("data/library/books/") && f.split("/").length > 4)) {
+  const book = rel.split("/")[3];
+  if (!sets.books.has(book)) problems.push(`${rel}: book ${book} is not cleared for publication`);
+}
+if (files.includes("data/library/books/index.json")) {
+  const b = readJSON("data/library/books/index.json");
+  for (const book of b?.books || []) if (!sets.books.has(book.id)) problems.push(`books index lists uncleared book ${book.id}`);
+}
+
+// Past questions: catalogues may list cleared items only; no other question or PDF files.
+if (files.includes("data/pastq/index.json")) {
+  const ix = readJSON("data/pastq/index.json");
+  for (const c of ix?.collections || []) if (!sets.collections.has(c.id)) problems.push(`past questions index lists uncleared collection ${c.id}`);
+}
+if (files.includes("data/pastq/paper-library.json")) {
+  const pl = readJSON("data/pastq/paper-library.json");
+  for (const p of pl?.papers || []) if (!sets.papers.has(p.id)) problems.push(`paper library lists uncleared paper ${p.id} (${p.code})`);
+}
+
+const summary = `dist/: ${copied} files, ${(bytes / 1048576).toFixed(1)} MB. Published topics: ${publishedTopics.size}. Cleared: ${sets.collections.size} past-question collection(s), ${sets.papers.size} PDF(s), ${sets.books.size} book(s).`;
+if (problems.length) {
+  console.error(`Public build REFUSED: ${problems.length} problem(s)\n  ${problems.slice(0, 50).join("\n  ")}`);
+  fs.rmSync(DIST, { recursive: true, force: true });
+  process.exit(1);
+}
+console.log(`Public build OK. ${summary}`);

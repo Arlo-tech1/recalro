@@ -194,7 +194,7 @@
   /* ======================= Hub ======================= */
   function Hub(view, tab, query) {
     if (bank.state !== "ready") {
-      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Reviewed past-question papers will appear here once an approved source is ready.</p><p class="pq-notice">${icon("info")}<span>Only verified questions will be available to practise. You can still study with your own flashcards and the AI tutor.</span></p><div class="pq-hero-actions">${ui.link("Open the tutor", "tutor", { icon: "sparkles" })}${ui.link("My flashcards", "flashcards", { tone: "soft", icon: "cards" })}</div></div></section>`;
+      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "learn/practice", { icon: "target" })}${ui.link("Open the Library", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
       return;
     }
     const due = dueMistakes().length, p = performance();
@@ -219,6 +219,9 @@
 
   /* ---------- Original past-paper PDFs ---------- */
   let paperLibraryPromise = null;
+  // On localhost the private pilot (withheld papers) is tried first; the public catalogue lists cleared papers only.
+  const loadPaperLibrary = () => (PILOT_HOST ? getJSON("/__pilot/pastq/paper-library.json").catch(() => getJSON("/data/pastq/paper-library.json")) : getJSON("/data/pastq/paper-library.json"))
+    .catch((err) => { paperLibraryPromise = null; throw err; });
   function PdfPaperLibrary(panel, view, query = {}) {
     panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or session" autocomplete="off"></label><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
     const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
@@ -235,10 +238,16 @@
       const papers = panel._pqPapers;
       if (papers) draw(papers);
     });
-    if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
+    if (!paperLibraryPromise) paperLibraryPromise = loadPaperLibrary();
     paperLibraryPromise.then((data) => {
       if (!panel.isConnected) return;
       panel._pqPapers = data.papers || [];
+      if (!panel._pqPapers.length) {
+        input.closest("label").hidden = true; count.textContent = "";
+        list.innerHTML = `<li class="pq-doc-empty">No past-paper PDFs are published yet. Papers appear here only after the university gives written permission to share them. Meanwhile, practise with the built-in lessons.</li>`;
+        list.insertAdjacentHTML("afterend", `<p>${ui.link("Open the Library", "learn", { icon: "search" })}</p>`);
+        return;
+      }
       draw(panel._pqPapers);
     }).catch(() => {
       if (panel.isConnected) { count.textContent = ""; list.innerHTML = `<li class="pq-doc-empty">The PDF library could not load. Check your connection and try again.</li>`; }
@@ -300,7 +309,7 @@
         catch { state.textContent = "Could not save this answer sheet on your device"; }
       });
     };
-    if (!paperLibraryPromise) paperLibraryPromise = getJSON("/data/pastq/paper-library.json").catch((err) => { paperLibraryPromise = null; throw err; });
+    if (!paperLibraryPromise) paperLibraryPromise = loadPaperLibrary();
     paperLibraryPromise.then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
       if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "pastq/papers") });
     });
@@ -944,5 +953,7 @@
       <p class="cbt-src">${sourceLine(q)}</p></li>`;
   }
 
-  R.pastq = { performance, collections: () => D.collections, mistakes, dueCount: () => dueMistakes().length };
+  R.pastq = { performance, collections: () => D.collections, mistakes, dueCount: () => dueMistakes().length,
+    // Resolves once the public (or local pilot) catalogue is known; hasCourse is false for withheld courses.
+    load: () => loadIndex(), hasCourse: (id) => D.courses.some((c) => c.id === id), courses: () => D.courses };
 })();
