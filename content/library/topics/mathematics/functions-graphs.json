@@ -1,0 +1,558 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.functions-graphs",
+ "subject": "mathematics",
+ "module": "mathematics.functions",
+ "order": 1,
+ "title": "Functions and straight-line graphs",
+ "summary": "What a function is, function notation, domain and range, straight-line graphs y = mx + c, and composite and inverse functions.",
+ "aliases": [
+  "functions",
+  "function notation",
+  "f(x)",
+  "straight line graph",
+  "y = mx + c",
+  "gradient",
+  "inverse function",
+  "composite function"
+ ],
+ "keywords": [
+  "function",
+  "domain",
+  "range",
+  "gradient",
+  "slope",
+  "intercept",
+  "inverse",
+  "composite",
+  "graph"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "mathematics.linear-equations",
+  {
+   "title": "Plotting points on a grid"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: check that the domain/range wording suits first-year students.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "6e9986daf8d2b676",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.college-algebra-2e"
+ ],
+ "concepts": [
+  {
+   "id": "math.fn.function",
+   "title": "Function",
+   "definition": "A rule that assigns exactly one output to each allowed input."
+  },
+  {
+   "id": "math.fn.notation",
+   "title": "Function notation",
+   "definition": "$f(x)$ is the output of $f$ when the input is $x$; $f(4)$ means substitute $x = 4$."
+  },
+  {
+   "id": "math.fn.domain",
+   "title": "Domain and range",
+   "definition": "The domain is the set of allowed inputs; the range is the set of outputs the function actually produces."
+  },
+  {
+   "id": "math.fn.gradient",
+   "title": "Gradient of a straight line",
+   "definition": "The steepness of a line: $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$, the change in $y$ for each 1 unit increase in $x$.",
+   "aliases": [
+    "slope"
+   ]
+  },
+  {
+   "id": "math.fn.linear",
+   "title": "Equation of a straight line",
+   "definition": "$y = mx + c$, where $m$ is the gradient and $c$ is the y-intercept."
+  },
+  {
+   "id": "math.fn.inverse",
+   "title": "Composite and inverse functions",
+   "definition": "$f(g(x))$ applies $g$ first, then $f$. The inverse $f^{-1}$ undoes $f$: $f^{-1}(f(x)) = x$."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **function** is a rule that gives exactly **one output for each input**. We write $f(x) = 2x + 3$ to mean \"the function $f$ doubles its input and adds 3\".",
+    "why": "Functions are the language of mathematics and science: every formula that turns one quantity into another is a function. Graphs let you see how the output changes as the input changes.",
+    "applications": [
+     "Cost and revenue models in business",
+     "Distance–time and velocity–time graphs",
+     "Converting units (°C to °F)",
+     "Computer programs: a function takes inputs and returns an output"
+    ],
+    "outcomes": [
+     "Evaluate a function and state its domain and range",
+     "Find the gradient and intercept of a straight line",
+     "Find the equation of a line through two points",
+     "Form composite functions and find an inverse"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be able to solve linear equations and plot points such as (2, 5) on a pair of axes."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: A function is a machine",
+    "md": "Think of a function as a machine: put an input in, get **one** output out.\n\nIf $f(x) = 2x + 3$, then $f(4) = 2(4) + 3 = 11$ and $f(-1) = 1$.\n\n**Domain and range**\n- The **domain** is what you are allowed to put in. For $f(x) = \\sqrt{x}$ (real numbers), the domain is $x \\geq 0$. For $g(x) = \\dfrac{1}{x}$, you cannot use $x = 0$.\n- The **range** is what comes out. For $h(x) = x^2$, outputs are never negative: the range is $h(x) \\geq 0$.\n\n**Is it a function?** On a graph, if any vertical line meets the curve more than once, one input has two outputs, so it is **not** a function (the *vertical line test*).",
+    "simpler": "A vending machine is a function: press B3, you always get the same snack. If pressing B3 sometimes gave crisps and sometimes a drink, it would not be a function.",
+    "deeper": "Formally, a function $f: A \\to B$ assigns to each element of the domain $A$ exactly one element of the codomain $B$. The range (image) is the subset of $B$ actually reached. Different textbooks use \"range\" for the codomain, so check your course's convention."
+   },
+   {
+    "type": "check",
+    "item": "math.fn.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Straight-line graphs, y = mx + c",
+    "md": "Every straight line (except vertical ones) can be written as\n$$y = mx + c$$\n- $m$ is the **gradient**: how much $y$ goes up for every 1 step to the right. Negative $m$ means the line slopes down.\n- $c$ is the **y-intercept**: where the line crosses the y-axis (when $x = 0$).\n\n**Gradient from two points:** $m = \\dfrac{y_2 - y_1}{x_2 - x_1}$ (\"rise over run\").\n\nPoints $(1, 5)$ and $(3, 9)$: $m = \\dfrac{9 - 5}{3 - 1} = 2$. Then $5 = 2(1) + c$, so $c = 3$ and the line is $y = 2x + 3$."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: gradient and intercept",
+    "intro": "Move the sliders to change $m$ and $c$ in $y = mx + c$.",
+    "params": {
+     "fn": "m*x + c",
+     "label": "y = mx + c",
+     "domain": [
+      -5,
+      5
+     ],
+     "range": [
+      -8,
+      8
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "m",
+       "label": "Gradient m",
+       "min": -3,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "key": "c",
+       "label": "Intercept c",
+       "min": -4,
+       "max": 4,
+       "step": 1,
+       "value": 0
+      }
+     ],
+     "readouts": [
+      {
+       "label": "y when x = 2",
+       "expr": "m*2 + c",
+       "dp": 2
+      },
+      {
+       "label": "y-intercept",
+       "expr": "c",
+       "dp": 0
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Make the line $y = 2x + 3$.",
+      "when": {
+       "m": 2,
+       "c": 3
+      },
+      "observe": "It crosses the y-axis at (0, 3) and rises 2 units for every 1 unit to the right. At x = 2, y = 7."
+     },
+     {
+      "prompt": "Make the gradient **negative**, $m = -1$.",
+      "when": {
+       "m": -1
+      },
+      "observe": "The line now slopes down from left to right: y decreases as x increases."
+     },
+     {
+      "prompt": "Set $m = 0$.",
+      "when": {
+       "m": 0
+      },
+      "observe": "A horizontal line $y = c$. Every input gives the same output, and that is still a function."
+     }
+    ],
+    "alt": "Graph of y = mx + c with sliders for m from −3 to 3 and c from −4 to 4. Increasing m makes the line steeper; negative m makes it slope downward; m = 0 gives a horizontal line. Changing c moves the line up or down; it always crosses the y-axis at (0, c)."
+   },
+   {
+    "type": "check",
+    "item": "math.fn.c3"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Composite and inverse functions",
+    "md": "**Composite functions** chain machines together. $f(g(x))$ means \"do $g$ first, then $f$\".\n\nIf $f(x) = x^2$ and $g(x) = x + 1$: $f(g(3)) = f(4) = 16$, but $g(f(3)) = g(9) = 10$. **Order matters.**\n\n**Inverse functions** run a machine backwards. To find $f^{-1}$ for $f(x) = 2x + 3$:\n1. Write $y = 2x + 3$.\n2. Make $x$ the subject: $x = \\dfrac{y - 3}{2}$.\n3. Swap the letters: $f^{-1}(x) = \\dfrac{x - 3}{2}$.\n\nCheck: $f(5) = 13$ and $f^{-1}(13) = 5$. ✓"
+   },
+   {
+    "type": "check",
+    "item": "math.fn.c2"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: line through two points",
+    "problem": "Find the equation of the line through $(-1, 4)$ and $(3, -4)$.",
+    "steps": [
+     "Gradient: $m = \\dfrac{-4 - 4}{3 - (-1)} = \\dfrac{-8}{4} = -2$.",
+     "Substitute one point into $y = -2x + c$: $4 = -2(-1) + c$, so $c = 2$.",
+     "Check with the other point: $-2(3) + 2 = -4$. ✓"
+    ],
+    "answer": "$y = -2x + 2$",
+    "pitfalls": [
+     "Subtracting the coordinates in a different order on the top and bottom of the gradient fraction."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: composite functions",
+    "problem": "$f(x) = x^2 + 1$ and $g(x) = 2x - 3$. Find $f(g(2))$ and $g(f(2))$.",
+    "steps": [
+     "$g(2) = 2(2) - 3 = 1$, so $f(g(2)) = f(1) = 1 + 1 = 2$.",
+     "$f(2) = 4 + 1 = 5$, so $g(f(2)) = g(5) = 10 - 3 = 7$."
+    ],
+    "answer": "$f(g(2)) = 2$ and $g(f(2)) = 7$: the order changes the result.",
+    "pitfalls": [
+     "Working from left to right instead of starting with the inside function."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: an inverse",
+    "problem": "Find $f^{-1}(x)$ for $f(x) = \\dfrac{x + 4}{3}$.",
+    "steps": [
+     "Write $y = \\dfrac{x + 4}{3}$.",
+     "Multiply by 3: $3y = x + 4$, so $x = 3y - 4$.",
+     "Swap letters: $f^{-1}(x) = 3x - 4$.",
+     "Check: $f^{-1}(5) = 11$ and $f(11) = \\frac{15}{3} = 5$. ✓"
+    ],
+    "answer": "$f^{-1}(x) = 3x - 4$",
+    "pitfalls": [
+     "Confusing $f^{-1}(x)$ with $\\dfrac{1}{f(x)}$."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.fn.p1",
+     "math.fn.p2",
+     "math.fn.p3",
+     "math.fn.p4",
+     "math.fn.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.fn.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.notation"
+   ],
+   "prompt": "If $f(x) = 3x - 2$, find $f(5)$.",
+   "answer": 13,
+   "tolerance": 0,
+   "explanation": "$f(5) = 3(5) - 2 = 13$.",
+   "hint": "Replace every x with 5."
+  },
+  {
+   "id": "math.fn.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.function"
+   ],
+   "prompt": "Which of these is NOT a function of x?",
+   "options": [
+    "$y = x^2$",
+    "$y = 5$",
+    "$y = \\pm\\sqrt{x}$ (both square roots)",
+    "$y = \\dfrac{1}{x}$ for $x \\neq 0$"
+   ],
+   "answer": 2,
+   "explanation": "$y = \\pm\\sqrt{x}$ gives two outputs for each positive input (for example $x = 4$ gives 2 and −2), so it fails the definition.",
+   "hint": "A function gives exactly one output per input."
+  },
+  {
+   "id": "math.fn.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.gradient"
+   ],
+   "prompt": "Find the gradient of the line through $(2, 1)$ and $(6, 9)$.",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "$m = \\dfrac{9 - 1}{6 - 2} = \\dfrac{8}{4} = 2$.",
+   "hint": "Rise over run."
+  },
+  {
+   "id": "math.fn.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.notation"
+   ],
+   "prompt": "If $g(x) = x^2 - 4x$, find $g(-2)$.",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "$g(-2) = (-2)^2 - 4(-2) = 4 + 8 = 12$.",
+   "hint": "$(-2)^2 = 4$."
+  },
+  {
+   "id": "math.fn.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.domain"
+   ],
+   "prompt": "What is the domain of $f(x) = \\dfrac{1}{x - 3}$?",
+   "options": [
+    "All real numbers except 3",
+    "x > 3",
+    "All real numbers",
+    "All real numbers except 0"
+   ],
+   "answer": 0,
+   "explanation": "x = 3 would make the denominator zero, which is undefined. Every other real number is allowed.",
+   "hint": "When is the denominator zero?"
+  },
+  {
+   "id": "math.fn.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.linear"
+   ],
+   "prompt": "What is the y-intercept of the line $3y = 6x - 9$?",
+   "answer": -3,
+   "tolerance": 0,
+   "explanation": "Divide by 3: $y = 2x - 3$, so $c = -3$.",
+   "hint": "Rewrite in the form $y = mx + c$."
+  },
+  {
+   "id": "math.fn.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.inverse"
+   ],
+   "prompt": "Find $f^{-1}(x)$ if $f(x) = 5x - 1$.",
+   "options": [
+    "$\\dfrac{x + 1}{5}$",
+    "$\\dfrac{x - 1}{5}$",
+    "$5x + 1$",
+    "$\\dfrac{1}{5x - 1}$"
+   ],
+   "answer": 0,
+   "explanation": "$y = 5x - 1 \\Rightarrow x = \\frac{y + 1}{5}$, so $f^{-1}(x) = \\frac{x + 1}{5}$.",
+   "hint": "Undo the operations in reverse order."
+  },
+  {
+   "id": "math.fn.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.inverse"
+   ],
+   "prompt": "$f(x) = 2x + 1$ and $g(x) = x^2$. Find $f(g(3))$.",
+   "answer": 19,
+   "tolerance": 0,
+   "explanation": "$g(3) = 9$, then $f(9) = 19$.",
+   "hint": "Inside first."
+  },
+  {
+   "id": "math.fn.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.notation"
+   ],
+   "prompt": "If $f(x) = 4 - x^2$, find $f(3)$.",
+   "answer": -5,
+   "tolerance": 0,
+   "explanation": "$4 - 9 = -5$."
+  },
+  {
+   "id": "math.fn.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.gradient"
+   ],
+   "prompt": "Find the gradient of the line through $(-2, 7)$ and $(4, -5)$.",
+   "answer": -2,
+   "tolerance": 0,
+   "explanation": "$m = \\dfrac{-5 - 7}{4 - (-2)} = \\dfrac{-12}{6} = -2$."
+  },
+  {
+   "id": "math.fn.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.linear"
+   ],
+   "prompt": "Which line has gradient 3 and passes through $(1, 2)$?",
+   "options": [
+    "$y = 3x - 1$",
+    "$y = 3x + 2$",
+    "$y = x + 3$",
+    "$y = 3x + 1$"
+   ],
+   "answer": 0,
+   "explanation": "$2 = 3(1) + c$, so $c = -1$: $y = 3x - 1$."
+  },
+  {
+   "id": "math.fn.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.domain"
+   ],
+   "prompt": "What is the range of $f(x) = x^2 + 2$ for all real $x$?",
+   "options": [
+    "$f(x) \\geq 2$",
+    "$f(x) \\geq 0$",
+    "All real numbers",
+    "$f(x) > 2$"
+   ],
+   "answer": 0,
+   "explanation": "$x^2 \\geq 0$, so $x^2 + 2 \\geq 2$, and the value 2 is reached at $x = 0$."
+  },
+  {
+   "id": "math.fn.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.inverse"
+   ],
+   "prompt": "$f(x) = 3x$ and $g(x) = x + 4$. Find $g(f(2))$.",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "$f(2) = 6$, then $g(6) = 10$."
+  },
+  {
+   "id": "math.fn.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.fn.inverse"
+   ],
+   "prompt": "If $f(x) = 2x - 4$, find $f^{-1}(10)$.",
+   "answer": 7,
+   "tolerance": 0,
+   "explanation": "$f^{-1}(x) = \\frac{x + 4}{2}$, so $f^{-1}(10) = 7$. Check: $f(7) = 10$. ✓"
+  },
+  {
+   "id": "math.fn.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.fn.gradient"
+   ],
+   "prompt": "Parallel straight lines have equal gradients.",
+   "answer": true,
+   "explanation": "Parallel lines rise at the same rate, so their gradients are the same; only their intercepts differ."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.fn.f1",
+   "concept": "math.fn.function",
+   "front": "What makes a rule a function?",
+   "back": "Each input gives exactly one output."
+  },
+  {
+   "id": "math.fn.f2",
+   "concept": "math.fn.gradient",
+   "front": "Formula for the gradient through two points",
+   "back": "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$"
+  },
+  {
+   "id": "math.fn.f3",
+   "concept": "math.fn.linear",
+   "front": "In $y = mx + c$, what are $m$ and $c$?",
+   "back": "$m$ is the gradient; $c$ is the y-intercept."
+  },
+  {
+   "id": "math.fn.f4",
+   "concept": "math.fn.inverse",
+   "front": "How do you find $f^{-1}(x)$?",
+   "back": "Write $y = f(x)$, make $x$ the subject, then swap $x$ and $y$."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.straight-line",
+   "category": "formula",
+   "name": "Equation of a straight line",
+   "formula": "y = mx + c",
+   "explanation": "m is the gradient (rise over run); c is where the line crosses the y-axis.",
+   "example": "Through (1, 5) and (3, 9): m = 2, c = 3, so y = 2x + 3."
+  },
+  {
+   "id": "maths.vault.gradient",
+   "category": "formula",
+   "name": "Gradient between two points",
+   "formula": "m = \\frac{y_2 - y_1}{x_2 - x_1}",
+   "explanation": "The change in y divided by the change in x between two points on a line.",
+   "example": "(2, 1) and (6, 9): m = 8/4 = 2."
+  }
+ ]
+}

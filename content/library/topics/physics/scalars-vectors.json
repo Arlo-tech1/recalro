@@ -1,0 +1,521 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.scalars-vectors",
+ "subject": "physics",
+ "module": "physics.measurement",
+ "order": 2,
+ "title": "Scalars and vectors",
+ "summary": "The difference between scalars and vectors, adding vectors, finding a resultant, and resolving a vector into components.",
+ "aliases": [
+  "vectors",
+  "scalar and vector quantities",
+  "resultant",
+  "resolving vectors",
+  "vector components",
+  "resolution of forces"
+ ],
+ "keywords": [
+  "scalar",
+  "vector",
+  "magnitude",
+  "direction",
+  "resultant",
+  "components",
+  "resolve",
+  "displacement"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "mathematics.trigonometry-ratios",
+  {
+   "title": "Pythagoras' theorem"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Angles measured from the horizontal (or from east) throughout. Reviewer: check direction wording.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "a2158fb25fa40f47",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.vec.scalar",
+   "title": "Scalar quantity",
+   "definition": "A quantity with magnitude only, such as mass, time, distance, speed, energy and temperature."
+  },
+  {
+   "id": "phy.vec.vector",
+   "title": "Vector quantity",
+   "definition": "A quantity with magnitude and direction, such as displacement, velocity, acceleration, force and momentum."
+  },
+  {
+   "id": "phy.vec.resultant",
+   "title": "Resultant vector",
+   "definition": "The single vector with the same effect as two or more vectors combined; found head-to-tail, or with Pythagoras for perpendicular vectors."
+  },
+  {
+   "id": "phy.vec.resolve",
+   "title": "Resolving a vector",
+   "definition": "Splitting a vector into perpendicular components: $F_x = F\\cos\\theta$ and $F_y = F\\sin\\theta$ for an angle θ from the x-axis."
+  },
+  {
+   "id": "phy.vec.components",
+   "title": "Adding by components",
+   "definition": "Add the x-components and the y-components separately, then combine: $R = \\sqrt{R_x^2 + R_y^2}$, direction $\\tan^{-1}(R_y/R_x)$."
+  },
+  {
+   "id": "phy.vec.equilibrium",
+   "title": "Equilibrium",
+   "definition": "An object is in equilibrium when the vector sum of the forces on it is zero."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **scalar** has size only (mass, time, energy). A **vector** has size **and direction** (displacement, velocity, force). Vectors combine differently from ordinary numbers: 3 N and 4 N can add up to anything from 1 N to 7 N, depending on direction.",
+    "why": "Forces, velocities and fields are vectors. You cannot solve problems on inclined planes, projectiles, bridges or navigation without adding and resolving vectors.",
+    "applications": [
+     "Navigation: aircraft heading in a crosswind",
+     "Forces in bridges, cranes and cables",
+     "Projectile motion",
+     "Electric and magnetic fields"
+    ],
+    "outcomes": [
+     "Classify quantities as scalar or vector",
+     "Find the resultant of two vectors",
+     "Resolve a vector into perpendicular components",
+     "Add vectors using components"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need sine, cosine and tangent in right-angled triangles, and Pythagoras' theorem."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Size alone, or size and direction?",
+    "md": "| Scalars (magnitude only) | Vectors (magnitude and direction) |\n|---|---|\n| distance | displacement |\n| speed | velocity |\n| mass | weight (a force) |\n| time, energy, temperature | acceleration, force, momentum |\n\nA vector is drawn as an **arrow**: its length shows the magnitude and it points in the direction.\n\nWalking 3 km east and then 3 km west covers a **distance** of 6 km, but your **displacement** is zero: you end where you started.",
+    "simpler": "If the direction matters to the answer, it's a vector. \"Walk 50 m\" is not enough to find someone; \"walk 50 m north\" is.",
+    "deeper": "Vectors obey the parallelogram law of addition and can be scaled by numbers. In components, $\\vec{A} = A_x\\hat{i} + A_y\\hat{j}$; the magnitude is $|\\vec A| = \\sqrt{A_x^2 + A_y^2}$ and does not depend on how you orient the axes."
+   },
+   {
+    "type": "check",
+    "item": "phy.vec.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Adding vectors",
+    "md": "**Along one line:** add if they point the same way, subtract if opposite. 6 N right + 4 N left = 2 N right.\n\n**At right angles:** draw them head-to-tail and use Pythagoras. 3 N east + 4 N north:\n$$R = \\sqrt{3^2 + 4^2} = 5\\ \\text{N}, \\qquad \\theta = \\tan^{-1}\\left(\\frac43\\right) \\approx 53.1° \\text{ north of east}$$\n\n**In general**, two vectors of sizes $A$ and $B$ give a resultant between $|A - B|$ (opposite) and $A + B$ (same direction)."
+   },
+   {
+    "type": "check",
+    "item": "phy.vec.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Resolving into components",
+    "md": "Any vector can be replaced by two perpendicular **components** that together have the same effect.\n\nFor a force $F$ at angle $\\theta$ above the horizontal:\n$$F_x = F\\cos\\theta \\qquad F_y = F\\sin\\theta$$\n\nA 50 N pull at 30° above the horizontal has $F_x = 50\\cos30° \\approx 43.3$ N (moving the object along) and $F_y = 50\\sin30° = 25$ N (partly lifting it).\n\n**Adding by components:** resolve every vector, add all the x-parts and all the y-parts, then recombine with Pythagoras and $\\tan^{-1}$."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "Resolving a vector, term by term",
+    "intro": "Tap each symbol.",
+    "params": {
+     "math": "F_x = F\\cos\\theta, \\qquad F_y = F\\sin\\theta",
+     "terms": [
+      {
+       "sym": "F",
+       "name": "The vector's magnitude",
+       "unit": "e.g. newtons",
+       "note": "The length of the arrow."
+      },
+      {
+       "sym": "\\theta",
+       "name": "Angle from the x-axis",
+       "note": "Measured from the axis you call x (often the horizontal)."
+      },
+      {
+       "sym": "F_x",
+       "name": "x-component",
+       "note": "Adjacent to θ, so it uses cos."
+      },
+      {
+       "sym": "F_y",
+       "name": "y-component",
+       "note": "Opposite θ, so it uses sin. Check: F_x² + F_y² = F²."
+      }
+     ]
+    },
+    "alt": "A vector F at angle θ to the x-axis has components F_x = F cos θ (adjacent to the angle) and F_y = F sin θ (opposite). Their squares add up to F²."
+   },
+   {
+    "type": "check",
+    "item": "phy.vec.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: distance and displacement",
+    "problem": "A student walks 400 m east and then 300 m north. Find the distance walked and the displacement.",
+    "steps": [
+     "Distance is a scalar: 400 + 300 = 700 m.",
+     "Displacement: the two legs are perpendicular, so $\\sqrt{400^2 + 300^2} = 500$ m.",
+     "Direction: $\\tan^{-1}\\left(\\frac{300}{400}\\right) \\approx 36.9°$ north of east."
+    ],
+    "answer": "Distance 700 m; displacement 500 m at about 36.9° north of east.",
+    "pitfalls": [
+     "Giving the displacement without a direction."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: resolving a pull",
+    "problem": "A rope pulls a sledge with a force of 100 N at 25° above the horizontal. Find the horizontal and vertical components.",
+    "steps": [
+     "$F_x = 100\\cos25° = 100 \\times 0.9063 \\approx 90.6$ N.",
+     "$F_y = 100\\sin25° = 100 \\times 0.4226 \\approx 42.3$ N.",
+     "Check: $\\sqrt{90.6^2 + 42.3^2} \\approx 100$. ✓"
+    ],
+    "answer": "About 90.6 N horizontally and 42.3 N vertically.",
+    "pitfalls": [
+     "Swapping sin and cos: the component next to the angle uses cos."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: adding by components",
+    "problem": "Force A is 5 N along the x-axis. Force B is 8 N at 60° to the x-axis. Find the resultant.",
+    "steps": [
+     "B's components: $8\\cos60° = 4$ N and $8\\sin60° \\approx 6.93$ N.",
+     "Totals: $R_x = 5 + 4 = 9$ N, $R_y = 0 + 6.93 = 6.93$ N.",
+     "$R = \\sqrt{9^2 + 6.93^2} = \\sqrt{129} \\approx 11.4$ N.",
+     "Direction: $\\tan^{-1}(6.93/9) \\approx 37.6°$ above the x-axis."
+    ],
+    "answer": "About 11.4 N at 37.6° to the x-axis.",
+    "pitfalls": [
+     "Adding the magnitudes 5 + 8 = 13 N: that only works when they point the same way."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.vec.p1",
+     "phy.vec.p2",
+     "phy.vec.p3",
+     "phy.vec.p4",
+     "phy.vec.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.vec.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.vector",
+    "phy.vec.scalar"
+   ],
+   "prompt": "Which of these is a vector quantity?",
+   "options": [
+    "Displacement",
+    "Speed",
+    "Mass",
+    "Energy"
+   ],
+   "answer": 0,
+   "explanation": "Displacement has a direction (for example 5 m north). Speed, mass and energy have size only.",
+   "hint": "Does it need a direction?"
+  },
+  {
+   "id": "phy.vec.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "Find the size of the resultant of 6 N east and 8 N north.",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$ N.",
+   "hint": "Perpendicular: use Pythagoras."
+  },
+  {
+   "id": "phy.vec.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.resolve"
+   ],
+   "prompt": "Find the horizontal component of a 20 N force acting at 60° above the horizontal.",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$20\\cos60° = 20 \\times 0.5 = 10$ N.",
+   "hint": "Adjacent to the angle: cos."
+  },
+  {
+   "id": "phy.vec.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "Two forces of 7 N and 3 N act on an object. Which range contains every possible resultant?",
+   "options": [
+    "Between 4 N and 10 N",
+    "Exactly 10 N",
+    "Between 0 N and 10 N",
+    "Between 3 N and 7 N"
+   ],
+   "answer": 0,
+   "explanation": "Smallest when opposite (7 − 3 = 4 N), largest when together (7 + 3 = 10 N).",
+   "hint": "Same direction vs opposite directions."
+  },
+  {
+   "id": "phy.vec.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.resolve"
+   ],
+   "prompt": "Find the vertical component of a 50 N force at 30° above the horizontal.",
+   "answer": 25,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$50\\sin30° = 25$ N.",
+   "hint": "Opposite the angle: sin."
+  },
+  {
+   "id": "phy.vec.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.components"
+   ],
+   "prompt": "A vector has components 5 units and 12 units at right angles. What is its magnitude?",
+   "answer": 13,
+   "tolerance": 0.01,
+   "explanation": "$\\sqrt{25 + 144} = 13$.",
+   "hint": "Pythagoras."
+  },
+  {
+   "id": "phy.vec.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "An aircraft flies north at 120 m/s through air while a wind blows east at 50 m/s. What is its speed over the ground?",
+   "answer": 130,
+   "tolerance": 0.1,
+   "unit": "m/s",
+   "explanation": "The velocities are perpendicular: $\\sqrt{120^2 + 50^2} = \\sqrt{16900} = 130$ m/s.",
+   "hint": "Add the velocities as vectors."
+  },
+  {
+   "id": "phy.vec.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "What is the direction of the resultant of 3 N east and 3 N north?",
+   "options": [
+    "45° north of east",
+    "30° north of east",
+    "60° north of east",
+    "Due north-east at 90°"
+   ],
+   "answer": 0,
+   "explanation": "$\\tan^{-1}(3/3) = 45°$.",
+   "hint": "Equal components."
+  },
+  {
+   "id": "phy.vec.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.scalar"
+   ],
+   "prompt": "Which of these is a scalar quantity?",
+   "options": [
+    "Energy",
+    "Force",
+    "Velocity",
+    "Acceleration"
+   ],
+   "answer": 0,
+   "explanation": "Energy has no direction. The others are vectors."
+  },
+  {
+   "id": "phy.vec.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "Find the size of the resultant of 9 N east and 12 N north.",
+   "answer": 15,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$\\sqrt{81 + 144} = 15$ N."
+  },
+  {
+   "id": "phy.vec.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.vec.resolve"
+   ],
+   "prompt": "Find the horizontal component of an 80 N force at 40° above the horizontal, to 1 decimal place.",
+   "answer": 61.3,
+   "tolerance": 0.1,
+   "unit": "N",
+   "explanation": "$80\\cos40° = 80 \\times 0.7660 \\approx 61.3$ N."
+  },
+  {
+   "id": "phy.vec.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.vector"
+   ],
+   "prompt": "A runner goes 5 km north and then 5 km south. What is the size of her displacement?",
+   "answer": 0,
+   "tolerance": 0.001,
+   "unit": "km",
+   "explanation": "She ends where she started, so the displacement is 0 (though the distance is 10 km)."
+  },
+  {
+   "id": "phy.vec.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.vec.resultant"
+   ],
+   "prompt": "Two vectors of equal magnitude always add to give a resultant of twice that magnitude.",
+   "answer": false,
+   "explanation": "Only if they point the same way. Equal and opposite vectors give zero; perpendicular ones give √2 times the magnitude."
+  },
+  {
+   "id": "phy.vec.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.vec.components"
+   ],
+   "prompt": "A force has components 8 N horizontally and 6 N vertically. Find its angle above the horizontal, to 1 decimal place.",
+   "answer": 36.9,
+   "tolerance": 0.1,
+   "unit": "°",
+   "explanation": "$\\tan^{-1}(6/8) \\approx 36.9°$."
+  },
+  {
+   "id": "phy.vec.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.vec.equilibrium"
+   ],
+   "prompt": "An object is in equilibrium under three forces. Which must be true?",
+   "options": [
+    "The vector sum of the forces is zero",
+    "All three forces are equal in size",
+    "The forces all act in the same direction",
+    "There is no force acting"
+   ],
+   "answer": 0,
+   "explanation": "Equilibrium means no resultant force; the arrows drawn head-to-tail close into a triangle."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.vec.f1",
+   "concept": "phy.vec.vector",
+   "front": "Scalar vs vector",
+   "back": "Scalar: magnitude only. Vector: magnitude and direction."
+  },
+  {
+   "id": "phy.vec.f2",
+   "concept": "phy.vec.resultant",
+   "front": "Resultant of two perpendicular vectors",
+   "back": "$R = \\sqrt{A^2 + B^2}$ at angle $\\tan^{-1}(B/A)$."
+  },
+  {
+   "id": "phy.vec.f3",
+   "concept": "phy.vec.resolve",
+   "front": "Components of F at angle θ to the horizontal",
+   "back": "$F\\cos\\theta$ horizontally, $F\\sin\\theta$ vertically."
+  },
+  {
+   "id": "phy.vec.f4",
+   "concept": "phy.vec.vector",
+   "front": "Distance vs displacement",
+   "back": "Distance is the path length (scalar); displacement is the straight-line change in position with direction (vector)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.resolving-vectors",
+   "category": "formula",
+   "name": "Resolving a vector",
+   "formula": "F_x = F\\cos\\theta,\\ F_y = F\\sin\\theta",
+   "explanation": "Splits a vector into perpendicular components; θ is measured from the x-axis.",
+   "example": "50 N at 30°: 43.3 N and 25 N."
+  },
+  {
+   "id": "physics.vault.resultant-perpendicular",
+   "category": "formula",
+   "name": "Resultant of perpendicular vectors",
+   "formula": "R = \\sqrt{A^2 + B^2},\\ \\theta = \\tan^{-1}\\frac{B}{A}",
+   "explanation": "Pythagoras gives the size; inverse tangent gives the direction.",
+   "example": "3 N east + 4 N north = 5 N at 53.1° north of east."
+  }
+ ]
+}

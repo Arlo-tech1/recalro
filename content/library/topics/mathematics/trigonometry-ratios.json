@@ -1,0 +1,617 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.trigonometry-ratios",
+ "subject": "mathematics",
+ "module": "mathematics.trigonometry",
+ "order": 1,
+ "title": "Trigonometric ratios",
+ "summary": "Sine, cosine and tangent in right-angled triangles, exact values, the identity sin²θ + cos²θ = 1 and angles beyond 90°.",
+ "aliases": [
+  "trigonometry",
+  "trig",
+  "sohcahtoa",
+  "sine cosine tangent",
+  "sin cos tan",
+  "trig ratios"
+ ],
+ "keywords": [
+  "sine",
+  "cosine",
+  "tangent",
+  "hypotenuse",
+  "opposite",
+  "adjacent",
+  "angle",
+  "unit circle",
+  "identity"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  {
+   "title": "Pythagoras' theorem"
+  },
+  {
+   "title": "Rearranging formulas"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "The sine and cosine rules are planned as a separate lesson. Reviewer: check rounding (values to 2 dp) and calculator-mode guidance.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "e8652b3da7dacd45",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.college-algebra-2e"
+ ],
+ "concepts": [
+  {
+   "id": "math.trig.ratios",
+   "title": "Sine, cosine and tangent",
+   "definition": "In a right-angled triangle: $\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}$, $\\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}}$, $\\tan\\theta = \\frac{\\text{opposite}}{\\text{adjacent}}$ (SOH CAH TOA).",
+   "aliases": [
+    "sohcahtoa"
+   ]
+  },
+  {
+   "id": "math.trig.sides",
+   "title": "Finding a missing side",
+   "definition": "Choose the ratio that links the known side, the unknown side and the angle, then rearrange."
+  },
+  {
+   "id": "math.trig.inverse",
+   "title": "Finding an angle",
+   "definition": "Use an inverse ratio such as $\\theta = \\tan^{-1}\\left(\\frac{\\text{opp}}{\\text{adj}}\\right)$, with the calculator in degree mode."
+  },
+  {
+   "id": "math.trig.exact",
+   "title": "Exact values",
+   "definition": "$\\sin 30° = \\frac12$, $\\sin 45° = \\frac{\\sqrt2}{2}$, $\\sin 60° = \\frac{\\sqrt3}{2}$; cosine takes the same values in reverse order; $\\tan 45° = 1$."
+  },
+  {
+   "id": "math.trig.identity",
+   "title": "The Pythagorean identity",
+   "definition": "$\\sin^2\\theta + \\cos^2\\theta = 1$ for every angle, and $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$."
+  },
+  {
+   "id": "math.trig.circle",
+   "title": "Angles beyond 90°",
+   "definition": "On the unit circle the point at angle $\\theta$ is $(\\cos\\theta, \\sin\\theta)$, which defines the ratios for any angle and gives their signs in each quadrant."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Trigonometry** links the angles of a triangle to the lengths of its sides. In a right-angled triangle, the ratios **sine**, **cosine** and **tangent** of an angle are fixed numbers, whatever the triangle's size.",
+    "why": "With trigonometry you can find heights and distances you cannot measure directly, resolve forces into components in physics and engineering, and describe anything that repeats in cycles, such as waves and alternating current.",
+    "applications": [
+     "Surveying heights of buildings and hills",
+     "Resolving forces and velocities into components",
+     "Navigation and GPS",
+     "Waves, sound and alternating current"
+    ],
+    "outcomes": [
+     "Label a right-angled triangle and choose the correct ratio",
+     "Find a missing side or angle",
+     "Recall exact values for 30°, 45° and 60°",
+     "Use sin²θ + cos²θ = 1 and the signs of the ratios beyond 90°"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know Pythagoras' theorem (a² + b² = c²) and how to rearrange a simple formula. Set your calculator to degrees (DEG) for this lesson."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Label the triangle, pick the ratio",
+    "md": "Stand at the angle $\\theta$ you are interested in:\n- the **hypotenuse** is the longest side, opposite the right angle;\n- the **opposite** side is across from $\\theta$;\n- the **adjacent** side is next to $\\theta$ (and is not the hypotenuse).\n\n$$\\sin\\theta = \\frac{O}{H} \\qquad \\cos\\theta = \\frac{A}{H} \\qquad \\tan\\theta = \\frac{O}{A}$$\n\nRemember **SOH CAH TOA**.\n\nIn a 3-4-5 triangle, for the angle opposite the side of length 3: $\\sin\\theta = \\frac35 = 0.6$, $\\cos\\theta = \\frac45 = 0.8$, $\\tan\\theta = \\frac34 = 0.75$.",
+    "simpler": "Every right-angled triangle with the same angle has the same shape, just scaled. So the ratio \"opposite ÷ hypotenuse\" is always the same for that angle. That fixed number is the sine of the angle.",
+    "deeper": "Because similar triangles have proportional sides, the ratios depend only on $\\theta$, so they define functions of the angle. Calculators compute them from series, e.g. $\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots$ with $x$ in radians ($180° = \\pi$ rad)."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "The three ratios, term by term",
+    "intro": "Tap each part to see what it means.",
+    "params": {
+     "math": "\\sin\\theta = \\frac{O}{H},\\quad \\cos\\theta = \\frac{A}{H},\\quad \\tan\\theta = \\frac{O}{A}",
+     "terms": [
+      {
+       "sym": "\\theta",
+       "name": "The angle",
+       "unit": "degrees (°) or radians",
+       "note": "The angle you are working with (not the right angle)."
+      },
+      {
+       "sym": "O",
+       "name": "Opposite side",
+       "unit": "a length",
+       "note": "The side across the triangle from θ."
+      },
+      {
+       "sym": "A",
+       "name": "Adjacent side",
+       "unit": "a length",
+       "note": "The side next to θ that is not the hypotenuse."
+      },
+      {
+       "sym": "H",
+       "name": "Hypotenuse",
+       "unit": "a length",
+       "note": "The longest side, opposite the right angle. It never changes, whichever angle you pick."
+      }
+     ]
+    },
+    "alt": "sin θ = opposite ÷ hypotenuse, cos θ = adjacent ÷ hypotenuse, tan θ = opposite ÷ adjacent. Opposite is across from θ, adjacent is next to θ, hypotenuse is the longest side opposite the right angle."
+   },
+   {
+    "type": "check",
+    "item": "math.trig.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Find a side or an angle",
+    "md": "**Missing side.** A ladder of length 10 m (the hypotenuse) makes 30° with the ground. Its height up the wall is the side opposite 30°:\n$$O = H\\sin 30° = 10 \\times 0.5 = 5\\ \\text{m}$$\n\n**Missing angle.** A ramp rises 5 cm over a horizontal 12 cm. Opposite = 5 and adjacent = 12, so\n$$\\tan\\theta = \\frac{5}{12} \\Rightarrow \\theta = \\tan^{-1}(0.4167) \\approx 22.6°$$\n\n> Check your calculator shows **DEG**. In radian mode, $\\sin 30$ gives $-0.988$ instead of $0.5$."
+   },
+   {
+    "type": "check",
+    "item": "math.trig.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Exact values, the identity and angles beyond 90°",
+    "md": "**Exact values** (from half an equilateral triangle and a right isosceles triangle):\n\n| θ | 30° | 45° | 60° |\n|---|---|---|---|\n| sin θ | $\\frac12$ | $\\frac{\\sqrt2}{2}$ | $\\frac{\\sqrt3}{2}$ |\n| cos θ | $\\frac{\\sqrt3}{2}$ | $\\frac{\\sqrt2}{2}$ | $\\frac12$ |\n| tan θ | $\\frac{1}{\\sqrt3}$ | 1 | $\\sqrt3$ |\n\n**Identity.** Pythagoras on a triangle with hypotenuse 1 gives $\\sin^2\\theta + \\cos^2\\theta = 1$ for every angle. Also $\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta}$.\n\n**Beyond 90°.** Put the angle on a circle of radius 1: the point is $(\\cos\\theta, \\sin\\theta)$. So $\\sin 150° = \\sin 30° = \\frac12$ (still above the axis), but $\\cos 150° = -\\frac{\\sqrt3}{2}$ (left of the axis)."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: sine and cosine as the angle turns",
+    "intro": "Move the angle $t$ round the full circle and watch the values of $\\sin t$ and $\\cos t$. The graph shows the whole curve from 0° to 360°.",
+    "params": {
+     "functions": [
+      {
+       "label": "y = sin x°",
+       "fn": "sin(x*pi/180)"
+      },
+      {
+       "label": "y = cos x°",
+       "fn": "cos(x*pi/180)"
+      }
+     ],
+     "domain": [
+      0,
+      360
+     ],
+     "range": [
+      -1.5,
+      1.5
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "t",
+       "label": "Angle t (°)",
+       "min": 0,
+       "max": 360,
+       "step": 5,
+       "value": 30
+      }
+     ],
+     "readouts": [
+      {
+       "label": "sin t",
+       "expr": "sin(t*pi/180)",
+       "dp": 3
+      },
+      {
+       "label": "cos t",
+       "expr": "cos(t*pi/180)",
+       "dp": 3
+      },
+      {
+       "label": "sin²t + cos²t",
+       "expr": "sin(t*pi/180)^2 + cos(t*pi/180)^2",
+       "dp": 3
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set t = 30°.",
+      "when": {
+       "t": 30
+      },
+      "observe": "$\\sin 30° = 0.5$ and $\\cos 30° \\approx 0.866 = \\frac{\\sqrt3}{2}$."
+     },
+     {
+      "prompt": "Now set t = 150°.",
+      "when": {
+       "t": 150
+      },
+      "observe": "$\\sin 150°$ is still 0.5 (the point is above the axis), but $\\cos 150° \\approx -0.866$ (left of the axis)."
+     },
+     {
+      "prompt": "Try any angle in the third quadrant (between 185° and 265°).",
+      "when": {
+       "t": [
+        185,
+        265
+       ]
+      },
+      "observe": "Both sine and cosine are negative. Whatever the angle, $\\sin^2 t + \\cos^2 t$ stays exactly 1."
+     }
+    ],
+    "alt": "Graphs of y = sin x and y = cos x for x from 0° to 360°, both between −1 and 1. A slider sets an angle t and shows sin t, cos t and sin²t + cos²t, which is always 1. At 30°, sin = 0.5, cos = 0.866. At 150°, sin = 0.5, cos = −0.866. Between 180° and 270° both are negative."
+   },
+   {
+    "type": "check",
+    "item": "math.trig.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a ladder",
+    "problem": "A 6 m ladder leans against a wall, making an angle of 70° with the ground. How high up the wall does it reach, and how far is its foot from the wall?",
+    "given": [
+     "Hypotenuse 6 m",
+     "Angle with ground 70°"
+    ],
+    "steps": [
+     "Height is opposite the 70° angle: $h = 6\\sin 70° = 6 \\times 0.9397 \\approx 5.64$ m.",
+     "Distance from wall is adjacent: $d = 6\\cos 70° = 6 \\times 0.3420 \\approx 2.05$ m.",
+     "Check with Pythagoras: $5.64^2 + 2.05^2 \\approx 31.8 + 4.2 = 36 = 6^2$. ✓"
+    ],
+    "answer": "About 5.64 m up the wall, with its foot about 2.05 m from the wall.",
+    "pitfalls": [
+     "Using the angle at the top of the ladder by mistake: the opposite and adjacent sides swap."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: finding an angle",
+    "problem": "A wheelchair ramp rises 1.5 m over a horizontal distance of 8 m. What angle does it make with the ground?",
+    "steps": [
+     "Opposite = 1.5 and adjacent = 8, so use tangent: $\\tan\\theta = \\frac{1.5}{8} = 0.1875$.",
+     "$\\theta = \\tan^{-1}(0.1875) \\approx 10.62°$."
+    ],
+    "answer": "About 10.6°",
+    "pitfalls": [
+     "Using sine because 8 m 'looks like' the slope length; 8 m is the horizontal distance."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: using the identity",
+    "problem": "$\\sin\\theta = \\frac35$ and $\\theta$ is acute. Find $\\cos\\theta$ and $\\tan\\theta$ without a calculator.",
+    "steps": [
+     "$\\cos^2\\theta = 1 - \\sin^2\\theta = 1 - \\frac{9}{25} = \\frac{16}{25}$.",
+     "$\\theta$ is acute, so $\\cos\\theta$ is positive: $\\cos\\theta = \\frac45$.",
+     "$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\dfrac{3/5}{4/5} = \\frac34$."
+    ],
+    "answer": "$\\cos\\theta = \\frac45$, $\\tan\\theta = \\frac34$",
+    "pitfalls": [
+     "Forgetting that cos θ could be negative if θ were obtuse; the question says acute."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.trig.p1",
+     "math.trig.p2",
+     "math.trig.p3",
+     "math.trig.p4",
+     "math.trig.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.trig.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.ratios"
+   ],
+   "prompt": "In a right-angled triangle the side opposite θ is 5 and the hypotenuse is 13. What is sin θ?",
+   "options": [
+    "$\\frac{5}{13}$",
+    "$\\frac{12}{13}$",
+    "$\\frac{5}{12}$",
+    "$\\frac{13}{5}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}} = \\frac{5}{13}$. (The adjacent side would be 12, from 5-12-13.)",
+   "hint": "SOH."
+  },
+  {
+   "id": "math.trig.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.sides"
+   ],
+   "prompt": "The hypotenuse of a right-angled triangle is 20 cm and one angle is 30°. How long is the side opposite the 30° angle?",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "cm",
+   "explanation": "$O = H\\sin 30° = 20 \\times 0.5 = 10$ cm.",
+   "hint": "$\\sin 30° = 0.5$."
+  },
+  {
+   "id": "math.trig.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.exact",
+    "math.trig.inverse"
+   ],
+   "prompt": "If $\\tan\\theta = 1$ and $0° < \\theta < 90°$, what is $\\theta$ in degrees?",
+   "answer": 45,
+   "tolerance": 0.01,
+   "unit": "°",
+   "explanation": "$\\tan 45° = 1$, because the opposite and adjacent sides are equal in a right isosceles triangle.",
+   "hint": "When are opposite and adjacent equal?"
+  },
+  {
+   "id": "math.trig.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.sides"
+   ],
+   "prompt": "The side adjacent to a 40° angle is 8 cm. Find the hypotenuse, to 2 decimal places.",
+   "answer": 10.44,
+   "tolerance": 0.05,
+   "unit": "cm",
+   "explanation": "$\\cos 40° = \\frac{8}{H}$, so $H = \\frac{8}{\\cos 40°} = \\frac{8}{0.7660} \\approx 10.44$ cm.",
+   "hint": "CAH, then rearrange for H."
+  },
+  {
+   "id": "math.trig.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.exact"
+   ],
+   "prompt": "What is the exact value of $\\cos 60°$?",
+   "options": [
+    "$\\frac12$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac{\\sqrt2}{2}$",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "$\\cos 60° = \\frac12$ (it equals $\\sin 30°$).",
+   "hint": "cos 60° = sin 30°."
+  },
+  {
+   "id": "math.trig.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.inverse"
+   ],
+   "prompt": "The sides opposite and adjacent to angle θ are 7 and 24. Find θ in degrees, to 1 decimal place.",
+   "answer": 16.3,
+   "tolerance": 0.1,
+   "unit": "°",
+   "explanation": "$\\tan\\theta = \\frac{7}{24} \\approx 0.2917$, so $\\theta = \\tan^{-1}(0.2917) \\approx 16.3°$.",
+   "hint": "TOA, then inverse tangent."
+  },
+  {
+   "id": "math.trig.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.circle"
+   ],
+   "prompt": "What is $\\sin 150°$?",
+   "options": [
+    "$\\frac12$",
+    "$-\\frac12$",
+    "$\\frac{\\sqrt3}{2}$",
+    "$-\\frac{\\sqrt3}{2}$"
+   ],
+   "answer": 0,
+   "explanation": "150° is in the second quadrant, where sine is positive, and its reference angle is 30°: $\\sin 150° = \\sin 30° = \\frac12$.",
+   "hint": "Which quadrant is 150° in?"
+  },
+  {
+   "id": "math.trig.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.identity"
+   ],
+   "prompt": "If $\\cos\\theta = 0.6$ and θ is acute, find $\\sin\\theta$.",
+   "answer": 0.8,
+   "tolerance": 0.001,
+   "explanation": "$\\sin^2\\theta = 1 - 0.36 = 0.64$, so $\\sin\\theta = 0.8$.",
+   "hint": "Use $\\sin^2\\theta + \\cos^2\\theta = 1$."
+  },
+  {
+   "id": "math.trig.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.ratios"
+   ],
+   "prompt": "In a right-angled triangle, $\\tan\\theta$ equals:",
+   "options": [
+    "opposite ÷ adjacent",
+    "adjacent ÷ opposite",
+    "opposite ÷ hypotenuse",
+    "adjacent ÷ hypotenuse"
+   ],
+   "answer": 0,
+   "explanation": "TOA: tangent = opposite ÷ adjacent."
+  },
+  {
+   "id": "math.trig.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.sides"
+   ],
+   "prompt": "The hypotenuse is 15 cm and one angle is 50°. Find the side adjacent to the 50° angle, to 2 decimal places.",
+   "answer": 9.64,
+   "tolerance": 0.05,
+   "unit": "cm",
+   "explanation": "$A = 15\\cos 50° = 15 \\times 0.6428 \\approx 9.64$ cm."
+  },
+  {
+   "id": "math.trig.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.inverse"
+   ],
+   "prompt": "The side opposite θ is 9 cm and the hypotenuse is 15 cm. Find θ in degrees, to 1 decimal place.",
+   "answer": 36.9,
+   "tolerance": 0.1,
+   "unit": "°",
+   "explanation": "$\\sin\\theta = \\frac{9}{15} = 0.6$, so $\\theta = \\sin^{-1}(0.6) \\approx 36.9°$."
+  },
+  {
+   "id": "math.trig.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.exact"
+   ],
+   "prompt": "What is the exact value of $\\sin 45°$?",
+   "options": [
+    "$\\frac{\\sqrt2}{2}$",
+    "$\\frac12$",
+    "$\\frac{\\sqrt3}{2}$",
+    "1"
+   ],
+   "answer": 0,
+   "explanation": "In a right isosceles triangle with legs 1, the hypotenuse is $\\sqrt2$, so $\\sin 45° = \\frac{1}{\\sqrt2} = \\frac{\\sqrt2}{2}$."
+  },
+  {
+   "id": "math.trig.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.trig.identity"
+   ],
+   "prompt": "$\\sin^2\\theta + \\cos^2\\theta = 1$ for every angle θ.",
+   "answer": true,
+   "explanation": "It comes from Pythagoras applied to the point (cos θ, sin θ) on a circle of radius 1."
+  },
+  {
+   "id": "math.trig.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.sides"
+   ],
+   "prompt": "A kite string 50 m long makes an angle of 35° with the ground. How high is the kite, to 2 decimal places? (Assume the string is straight.)",
+   "answer": 28.68,
+   "tolerance": 0.05,
+   "unit": "m",
+   "explanation": "$h = 50\\sin 35° = 50 \\times 0.5736 \\approx 28.68$ m."
+  },
+  {
+   "id": "math.trig.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.trig.circle"
+   ],
+   "prompt": "In which quadrant are both sine and cosine negative?",
+   "options": [
+    "First (0°–90°)",
+    "Second (90°–180°)",
+    "Third (180°–270°)",
+    "Fourth (270°–360°)"
+   ],
+   "answer": 2,
+   "explanation": "In the third quadrant the point (cos θ, sin θ) is below and to the left of the origin, so both coordinates are negative."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.trig.f1",
+   "concept": "math.trig.ratios",
+   "front": "What does SOH CAH TOA stand for?",
+   "back": "Sin = Opposite/Hypotenuse, Cos = Adjacent/Hypotenuse, Tan = Opposite/Adjacent."
+  },
+  {
+   "id": "math.trig.f2",
+   "concept": "math.trig.exact",
+   "front": "Exact values of sin 30°, sin 45°, sin 60°",
+   "back": "$\\frac12$, $\\frac{\\sqrt2}{2}$, $\\frac{\\sqrt3}{2}$"
+  },
+  {
+   "id": "math.trig.f3",
+   "concept": "math.trig.identity",
+   "front": "State the Pythagorean identity.",
+   "back": "$\\sin^2\\theta + \\cos^2\\theta = 1$"
+  },
+  {
+   "id": "math.trig.f4",
+   "concept": "math.trig.inverse",
+   "front": "Your calculator gives sin 30 = −0.988. What is wrong?",
+   "back": "It is in radian mode. Switch to degrees (DEG)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.trig-ratios",
+   "category": "definition",
+   "name": "Trigonometric ratios",
+   "formula": "\\sin\\theta = \\tfrac{O}{H},\\ \\cos\\theta = \\tfrac{A}{H},\\ \\tan\\theta = \\tfrac{O}{A}",
+   "explanation": "Ratios of sides in a right-angled triangle, measured from the angle θ (SOH CAH TOA).",
+   "example": "3-4-5 triangle: sin θ = 0.6, cos θ = 0.8, tan θ = 0.75."
+  },
+  {
+   "id": "maths.vault.pythagorean-identity",
+   "category": "formula",
+   "name": "Pythagorean identity",
+   "formula": "\\sin^2\\theta + \\cos^2\\theta = 1",
+   "explanation": "True for every angle; follows from Pythagoras on the unit circle.",
+   "example": "If sin θ = 3/5 (acute), cos θ = 4/5."
+  }
+ ]
+}

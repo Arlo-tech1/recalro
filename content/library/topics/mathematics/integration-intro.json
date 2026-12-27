@@ -1,0 +1,552 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.integration-intro",
+ "subject": "mathematics",
+ "module": "mathematics.integration",
+ "order": 1,
+ "title": "Introduction to integration",
+ "summary": "Integration as the reverse of differentiation, the constant of integration, definite integrals and the area under a curve.",
+ "aliases": [
+  "integration",
+  "integral",
+  "antiderivative",
+  "area under a curve",
+  "definite integral",
+  "indefinite integral"
+ ],
+ "keywords": [
+  "integrate",
+  "antiderivative",
+  "constant of integration",
+  "definite",
+  "area",
+  "riemann sum",
+  "fundamental theorem"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "mathematics.differentiation-intro"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Graph widget computes the area numerically; values in tasks are the exact integrals. Reviewer: check the signed-area wording.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "7a4856f3e898584e",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.calculus-1"
+ ],
+ "concepts": [
+  {
+   "id": "math.int.anti",
+   "title": "Antiderivative",
+   "definition": "A function F whose derivative is f. Integration finds antiderivatives."
+  },
+  {
+   "id": "math.int.constant",
+   "title": "Constant of integration",
+   "definition": "Because constants differentiate to zero, every indefinite integral is written $F(x) + C$."
+  },
+  {
+   "id": "math.int.power",
+   "title": "Power rule for integration",
+   "definition": "$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ for $n \\neq -1$; and $\\int \\frac1x\\,dx = \\ln|x| + C$."
+  },
+  {
+   "id": "math.int.definite",
+   "title": "Definite integral",
+   "definition": "$\\int_a^b f(x)\\,dx = F(b) - F(a)$, a number with no + C."
+  },
+  {
+   "id": "math.int.area",
+   "title": "Area under a curve",
+   "definition": "A definite integral gives the signed area between the curve and the x-axis: area below the axis counts as negative."
+  },
+  {
+   "id": "math.int.ftc",
+   "title": "Fundamental theorem of calculus",
+   "definition": "Integration and differentiation are inverse processes, so the area under f can be found from any antiderivative F."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Integration** reverses differentiation, and it also measures the **area under a curve**. The integral $\\int_a^b f(x)\\,dx$ adds up infinitely many thin strips under $y = f(x)$ from $x = a$ to $x = b$.",
+    "why": "Whenever a rate is known and you want the total (distance from velocity, work from force, charge from current, volume from cross-sections), you integrate.",
+    "applications": [
+     "Distance travelled from a velocity–time graph",
+     "Work done by a varying force",
+     "Areas and volumes of irregular shapes",
+     "Probability from a density curve"
+    ],
+    "outcomes": [
+     "Find indefinite integrals of powers and standard functions",
+     "Explain why the constant of integration is needed",
+     "Evaluate definite integrals",
+     "Interpret a definite integral as an area"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to be confident with the power rule for differentiation."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Undoing differentiation",
+    "md": "If $\\frac{d}{dx}(x^3) = 3x^2$, then going backwards, the integral of $3x^2$ is $x^3$.\n\nBut $x^3 + 5$ and $x^3 - 2$ also differentiate to $3x^2$. So we write\n$$\\int 3x^2\\,dx = x^3 + C$$\nwhere $C$ is the **constant of integration**.\n\n**Power rule:** add one to the power, then divide by the new power:\n$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\qquad (n \\neq -1)$$\n\n| $f(x)$ | $\\int f(x)\\,dx$ |\n|---|---|\n| $\\frac1x$ | $\\ln\\lvert x\\rvert + C$ |\n| $e^x$ | $e^x + C$ |\n| $\\cos x$ | $\\sin x + C$ |\n| $\\sin x$ | $-\\cos x + C$ |",
+    "simpler": "Differentiating takes a function and gives its slope. Integrating takes the slope and gives back the function (up to a constant you can't recover).",
+    "deeper": "The power rule fails at $n = -1$ because it would divide by zero; that gap is filled by $\\ln|x|$. Not every function has an antiderivative expressible in elementary terms (for example $e^{-x^2}$), which is why numerical integration matters."
+   },
+   {
+    "type": "check",
+    "item": "math.int.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Definite integrals give areas",
+    "md": "A **definite integral** has limits:\n$$\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$$\n\nExample:\n$$\\int_0^2 x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^2 = \\frac83 - 0 = \\frac83 \\approx 2.667$$\n\nThis is exactly the **area** under $y = x^2$ between $x = 0$ and $x = 2$. There is no $+C$: it would cancel when you subtract.\n\n> Area **below** the x-axis comes out **negative**. To find a total area, split the integral where the curve crosses the axis."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: area under y = x²",
+    "intro": "Move the limits $a$ and $b$. The shaded region is $\\int_a^b x^2\\,dx$.",
+    "params": {
+     "fn": "x^2",
+     "label": "y = x²",
+     "domain": [
+      -1,
+      3
+     ],
+     "mode": "area",
+     "from": 0,
+     "to": 2,
+     "step": 0.25
+    },
+    "tasks": [
+     {
+      "prompt": "Set a = 0 and b = 2.",
+      "when": {
+       "from": 0,
+       "to": 2
+      },
+      "observe": "Area $= \\frac{8}{3} \\approx 2.667$, matching $\\left[\\frac{x^3}{3}\\right]_0^2$."
+     },
+     {
+      "prompt": "Now set a = 1 and b = 3.",
+      "when": {
+       "from": 1,
+       "to": 3
+      },
+      "observe": "Area $= \\frac{27}{3} - \\frac13 = \\frac{26}{3} \\approx 8.667$. The curve is higher here, so the same width holds more area."
+     }
+    ],
+    "alt": "Graph of y = x² with the region between the curve and the x-axis shaded from x = a to x = b. From 0 to 2 the area is 8/3 ≈ 2.667; from 1 to 3 it is 26/3 ≈ 8.667."
+   },
+   {
+    "type": "check",
+    "item": "math.int.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Why it works: adding up thin strips",
+    "md": "Cut the region into $n$ thin rectangles of width $\\Delta x$ and add their areas. This **Riemann sum** approximates the area, and it gets better as the strips get thinner:\n$$\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\sum_{i=1}^{n} f(x_i)\\,\\Delta x$$\n\nThe **fundamental theorem of calculus** says this limit can be computed from any antiderivative: $F(b) - F(a)$. That is why \"area\" and \"reverse differentiation\" turn out to be the same thing."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: rectangles approach the exact area",
+    "intro": "Approximate $\\int_0^2 x^2\\,dx$ with rectangles (midpoint rule). Increase the number of rectangles.",
+    "params": {
+     "fn": "x^2",
+     "label": "y = x²",
+     "domain": [
+      -0.5,
+      2.5
+     ],
+     "mode": "riemann",
+     "from": 0,
+     "to": 2,
+     "n": 2,
+     "step": 0.25
+    },
+    "tasks": [
+     {
+      "prompt": "Use 4 rectangles.",
+      "when": {
+       "n": 4,
+       "from": 0,
+       "to": 2
+      },
+      "observe": "The midpoint sum is 2.625, an error of about 0.042 against the exact $\\frac83$."
+     },
+     {
+      "prompt": "Increase to 40 or more rectangles.",
+      "when": {
+       "n": [
+        40,
+        60
+       ],
+       "from": 0,
+       "to": 2
+      },
+      "observe": "The sum is now within 0.001 of 2.667. In the limit the sum becomes the integral."
+     }
+    ],
+    "alt": "Graph of y = x² from 0 to 2 covered by n rectangles whose heights are the curve's value at each strip's midpoint. With 4 rectangles the total is 2.625; with 40 it is about 2.6665; the exact area is 8/3 ≈ 2.6667."
+   },
+   {
+    "type": "check",
+    "item": "math.int.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: an indefinite integral",
+    "problem": "Find $\\int (3x^2 - 4x + 5)\\,dx$.",
+    "steps": [
+     "Integrate term by term: $\\int 3x^2\\,dx = x^3$, $\\int 4x\\,dx = 2x^2$, $\\int 5\\,dx = 5x$.",
+     "Add one constant of integration at the end."
+    ],
+    "answer": "$x^3 - 2x^2 + 5x + C$",
+    "pitfalls": [
+     "Forgetting that $\\int 5\\,dx = 5x$, not 5 or 0."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a definite integral",
+    "problem": "Evaluate $\\int_0^1 (x^3 + 2x)\\,dx$.",
+    "steps": [
+     "Antiderivative: $\\frac{x^4}{4} + x^2$.",
+     "Substitute the limits: $\\left(\\frac14 + 1\\right) - (0 + 0)$."
+    ],
+    "answer": "$\\frac54 = 1.25$",
+    "pitfalls": [
+     "Subtracting in the wrong order: F(a) − F(b)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: area under a parabola",
+    "problem": "Find the area enclosed between $y = 4 - x^2$ and the x-axis.",
+    "steps": [
+     "The curve meets the axis where $4 - x^2 = 0$: $x = -2$ and $x = 2$. Between them the curve is above the axis.",
+     "$\\int_{-2}^{2}(4 - x^2)\\,dx = \\left[4x - \\frac{x^3}{3}\\right]_{-2}^{2}$.",
+     "$= \\left(8 - \\frac83\\right) - \\left(-8 + \\frac83\\right) = 16 - \\frac{16}{3} = \\frac{32}{3}$."
+    ],
+    "answer": "$\\frac{32}{3} \\approx 10.67$ square units",
+    "pitfalls": [
+     "Integrating over the wrong interval because the limits were not found first."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.int.p1",
+     "math.int.p2",
+     "math.int.p3",
+     "math.int.p4",
+     "math.int.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.int.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.power"
+   ],
+   "prompt": "Find $\\int 6x^2\\,dx$.",
+   "options": [
+    "$2x^3 + C$",
+    "$12x + C$",
+    "$6x^3 + C$",
+    "$3x^3 + C$"
+   ],
+   "answer": 0,
+   "explanation": "Add one to the power and divide: $6\\cdot\\frac{x^3}{3} = 2x^3$, plus $C$. ($12x$ is the derivative, not the integral.)",
+   "hint": "Raise the power by one, divide by the new power."
+  },
+  {
+   "id": "math.int.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_1^3 2x\\,dx$.",
+   "answer": 8,
+   "tolerance": 0,
+   "explanation": "$\\big[x^2\\big]_1^3 = 9 - 1 = 8$.",
+   "hint": "Antiderivative of 2x is x²."
+  },
+  {
+   "id": "math.int.c3",
+   "use": "check",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.constant"
+   ],
+   "prompt": "Every indefinite integral needs + C because constants vanish when you differentiate.",
+   "answer": true,
+   "explanation": "x² + 1, x² − 7 and x² all have derivative 2x, so the integral of 2x is x² + C."
+  },
+  {
+   "id": "math.int.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.power"
+   ],
+   "prompt": "Find $\\int x^{-2}\\,dx$.",
+   "options": [
+    "$-\\frac{1}{x} + C$",
+    "$\\frac{1}{x} + C$",
+    "$-\\frac{2}{x^3} + C$",
+    "$\\ln x^2 + C$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac{x^{-1}}{-1} = -x^{-1} = -\\frac1x$, plus $C$.",
+   "hint": "n = −2, so the new power is −1."
+  },
+  {
+   "id": "math.int.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_0^3 (2x + 1)\\,dx$.",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "$\\big[x^2 + x\\big]_0^3 = 9 + 3 = 12$.",
+   "hint": "Integrate each term."
+  },
+  {
+   "id": "math.int.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.power",
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_1^e \\frac{1}{x}\\,dx$.",
+   "answer": 1,
+   "tolerance": 0.001,
+   "explanation": "$\\big[\\ln x\\big]_1^e = \\ln e - \\ln 1 = 1 - 0 = 1$.",
+   "hint": "$\\int \\frac1x\\,dx = \\ln|x|$."
+  },
+  {
+   "id": "math.int.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.constant"
+   ],
+   "prompt": "$F'(x) = 2x$ and $F(0) = 3$. Find $F(x)$.",
+   "options": [
+    "$x^2 + 3$",
+    "$x^2$",
+    "$2x + 3$",
+    "$x^2 - 3$"
+   ],
+   "answer": 0,
+   "explanation": "$F(x) = x^2 + C$, and $F(0) = C = 3$.",
+   "hint": "Use the given value to find C."
+  },
+  {
+   "id": "math.int.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_0^{\\pi}\\sin x\\,dx$.",
+   "answer": 2,
+   "tolerance": 0.001,
+   "explanation": "$\\big[-\\cos x\\big]_0^{\\pi} = -\\cos\\pi + \\cos 0 = 1 + 1 = 2$.",
+   "hint": "$\\int\\sin x\\,dx = -\\cos x$."
+  },
+  {
+   "id": "math.int.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.power"
+   ],
+   "prompt": "Find $\\int (4x^3 + 2)\\,dx$.",
+   "options": [
+    "$x^4 + 2x + C$",
+    "$12x^2 + C$",
+    "$x^4 + C$",
+    "$4x^4 + 2x + C$"
+   ],
+   "answer": 0,
+   "explanation": "$\\int 4x^3\\,dx = x^4$ and $\\int 2\\,dx = 2x$."
+  },
+  {
+   "id": "math.int.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_0^2 3x^2\\,dx$.",
+   "answer": 8,
+   "tolerance": 0,
+   "explanation": "$\\big[x^3\\big]_0^2 = 8$."
+  },
+  {
+   "id": "math.int.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.power",
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_1^4 \\sqrt{x}\\,dx$, to 3 decimal places.",
+   "answer": 4.667,
+   "tolerance": 0.01,
+   "explanation": "$\\int x^{1/2}\\,dx = \\frac23x^{3/2}$. $\\frac23(8 - 1) = \\frac{14}{3} \\approx 4.667$."
+  },
+  {
+   "id": "math.int.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.area"
+   ],
+   "prompt": "Find the area under $y = x + 1$ from $x = 0$ to $x = 4$.",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "$\\left[\\frac{x^2}{2} + x\\right]_0^4 = 8 + 4 = 12$. (It is also a trapezium: $\\frac{1 + 5}{2}\\times4 = 12$.)"
+  },
+  {
+   "id": "math.int.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.area"
+   ],
+   "prompt": "$\\int_{-1}^{1} x^3\\,dx$ equals:",
+   "options": [
+    "0, because the areas above and below the axis cancel",
+    "2",
+    "1/2",
+    "It is undefined"
+   ],
+   "answer": 0,
+   "explanation": "$\\left[\\frac{x^4}{4}\\right]_{-1}^{1} = \\frac14 - \\frac14 = 0$. The area below the axis (from −1 to 0) is counted as negative."
+  },
+  {
+   "id": "math.int.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.int.ftc"
+   ],
+   "prompt": "If $F$ is an antiderivative of $f$, then $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+   "answer": true,
+   "explanation": "This is the fundamental theorem of calculus."
+  },
+  {
+   "id": "math.int.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.int.definite"
+   ],
+   "prompt": "Evaluate $\\int_0^1 e^x\\,dx$, to 3 decimal places.",
+   "answer": 1.718,
+   "tolerance": 0.005,
+   "explanation": "$\\big[e^x\\big]_0^1 = e - 1 \\approx 1.718$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.int.f1",
+   "concept": "math.int.power",
+   "front": "Power rule for integration",
+   "back": "$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$, $n \\neq -1$"
+  },
+  {
+   "id": "math.int.f2",
+   "concept": "math.int.constant",
+   "front": "Why + C?",
+   "back": "Constants differentiate to zero, so the antiderivative is only known up to a constant."
+  },
+  {
+   "id": "math.int.f3",
+   "concept": "math.int.definite",
+   "front": "How do you evaluate $\\int_a^b f(x)\\,dx$?",
+   "back": "Find an antiderivative F, then compute F(b) − F(a)."
+  },
+  {
+   "id": "math.int.f4",
+   "concept": "math.int.area",
+   "front": "What does a negative definite integral mean?",
+   "back": "More of the curve lies below the x-axis than above it on that interval."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.power-rule-integration",
+   "category": "formula",
+   "name": "Power rule for integration",
+   "formula": "\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C",
+   "explanation": "For n ≠ −1. For n = −1 the integral is ln|x| + C.",
+   "example": "∫ 6x² dx = 2x³ + C."
+  },
+  {
+   "id": "maths.vault.ftc",
+   "category": "law",
+   "name": "Fundamental theorem of calculus",
+   "formula": "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+   "explanation": "Links area (integration) to antiderivatives: F is any function with F′ = f.",
+   "example": "∫ from 0 to 2 of x² dx = 8/3."
+  }
+ ]
+}

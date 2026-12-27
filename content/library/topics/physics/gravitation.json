@@ -1,0 +1,542 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.gravitation",
+ "subject": "physics",
+ "module": "physics.mechanics",
+ "order": 5,
+ "title": "Gravitation and orbits",
+ "summary": "Newton's law of universal gravitation, gravitational field strength, weight and mass, and circular orbits.",
+ "aliases": [
+  "gravitation",
+  "gravity",
+  "newton's law of gravitation",
+  "universal gravitation",
+  "gravitational field",
+  "orbits",
+  "satellites",
+  "kepler's laws"
+ ],
+ "keywords": [
+  "gravitation",
+  "inverse square",
+  "field strength",
+  "weight",
+  "orbit",
+  "satellite",
+  "Kepler",
+  "G constant"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "physics.newtons-second-law",
+  {
+   "title": "Standard form"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Uses G = 6.67 × 10⁻¹¹ N·m²/kg², Earth mass 5.97 × 10²⁴ kg and radius 6.37 × 10⁶ m. Circular-motion result v²/r is quoted, not derived. Reviewer: check orbital figures.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "792a7f8bfb184b72",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.grav.law",
+   "title": "Law of universal gravitation",
+   "definition": "$F = \\dfrac{Gm_1m_2}{r^2}$, with $G = 6.67 \\times 10^{-11}\\ \\text{N·m}^2\\text{/kg}^2$ and $r$ the distance between centres."
+  },
+  {
+   "id": "phy.grav.inverse",
+   "title": "Inverse-square law",
+   "definition": "Gravitational force (and field strength) falls with the square of distance: double the distance, one quarter of the force."
+  },
+  {
+   "id": "phy.grav.field",
+   "title": "Gravitational field strength",
+   "definition": "Force per unit mass, $g = F/m = GM/r^2$. About 9.8 N/kg at Earth's surface."
+  },
+  {
+   "id": "phy.grav.weight",
+   "title": "Weight and mass",
+   "definition": "Mass is the amount of matter (kg) and does not change; weight W = mg is a force (N) that depends on the local g."
+  },
+  {
+   "id": "phy.grav.orbit",
+   "title": "Circular orbits",
+   "definition": "Gravity provides the centripetal force: $\\frac{GMm}{r^2} = \\frac{mv^2}{r}$, so $v = \\sqrt{GM/r}$ and $T^2 \\propto r^3$ (Kepler's third law)."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Every mass attracts every other mass. **Newton's law of gravitation** gives the size of the pull: $F = \\dfrac{Gm_1m_2}{r^2}$. The same force that makes an apple fall keeps the Moon and satellites in orbit.",
+    "why": "Gravitation explains weight, tides, orbits, satellites and GPS. It shows that physics on Earth and in space follows the same laws.",
+    "applications": [
+     "Placing communication and GPS satellites",
+     "Predicting tides",
+     "Space missions and orbital launches",
+     "Measuring the mass of planets and stars"
+    ],
+    "outcomes": [
+     "Use Newton's law of gravitation",
+     "Explain the inverse-square law",
+     "Calculate gravitational field strength and weight",
+     "Find the speed and period of a circular orbit"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know F = ma and be comfortable calculating with standard form such as 6.67 × 10⁻¹¹."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Newton's law of gravitation",
+    "md": "$$F = \\frac{Gm_1m_2}{r^2}$$\n- $m_1$, $m_2$: the two masses (kg)\n- $r$: distance between their **centres** (m)\n- $G = 6.67 \\times 10^{-11}\\ \\text{N·m}^2\\text{/kg}^2$, the gravitational constant\n\n$G$ is tiny, so gravity between everyday objects is negligible: two 70 kg people 1 m apart attract with about $3 \\times 10^{-7}$ N. It only becomes large when at least one mass is enormous, like a planet.\n\nGravity is **always attractive**, and the forces on the two masses are equal and opposite (a third-law pair).",
+    "simpler": "Everything pulls on everything else. Heavier objects pull harder, and the pull gets much weaker as they move apart.",
+    "deeper": "For spherically symmetric bodies, the outside field is exactly as if all the mass were at the centre (Newton's shell theorem), which is why $r$ is measured centre to centre. General relativity refines this law near very massive or fast-moving objects."
+   },
+   {
+    "type": "check",
+    "item": "phy.grav.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Inverse-square law and field strength",
+    "md": "Because of the $r^2$ in the denominator, doubling the distance makes the force **four times smaller**; tripling it, nine times smaller.\n\n**Gravitational field strength** is the force on each kilogram:\n$$g = \\frac{F}{m} = \\frac{GM}{r^2}$$\nAt Earth's surface: $g = \\frac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24}}{(6.37 \\times 10^6)^2} \\approx 9.8\\ \\text{N/kg}$, which is the same number as the free-fall acceleration in m/s².\n\n**Mass vs weight:** your mass is the same everywhere; your weight $W = mg$ changes. On the Moon ($g \\approx 1.6$ N/kg) a 60 kg student weighs about 96 N instead of 588 N."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: g falls off with distance",
+    "intro": "The curve shows $g$ against distance from Earth's centre, measured in Earth radii ($R$). Move the slider to change the distance.",
+    "params": {
+     "fn": "9.8/x^2",
+     "label": "g = 9.8 / r² (r in Earth radii)",
+     "domain": [
+      1,
+      6
+     ],
+     "range": [
+      0,
+      10
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "r",
+       "label": "Distance r (Earth radii)",
+       "min": 1,
+       "max": 6,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "readouts": [
+      {
+       "label": "g (N/kg)",
+       "expr": "9.8/r^2",
+       "dp": 3
+      },
+      {
+       "label": "Weight of a 60 kg person (N)",
+       "expr": "60*9.8/r^2",
+       "dp": 1
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Move to r = 2 (one Earth radius above the surface).",
+      "when": {
+       "r": 2
+      },
+      "observe": "g = 9.8 ÷ 4 = 2.45 N/kg: twice as far from the centre, one quarter of the pull."
+     },
+     {
+      "prompt": "Now r = 4.",
+      "when": {
+       "r": 4
+      },
+      "observe": "g ≈ 0.61 N/kg, one sixteenth of the surface value. The 60 kg person still has a mass of 60 kg but weighs only about 37 N."
+     }
+    ],
+    "alt": "Graph of g = 9.8/r² for r from 1 to 6 Earth radii. At the surface (r = 1) g = 9.8 N/kg; at r = 2, 2.45 N/kg; at r = 4, about 0.61 N/kg. A 60 kg person's weight falls from 588 N to about 37 N at r = 4 while the mass stays 60 kg."
+   },
+   {
+    "type": "check",
+    "item": "phy.grav.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Orbits",
+    "md": "A satellite in a circular orbit is falling towards Earth all the time, but moving sideways fast enough that the ground curves away beneath it. Gravity provides exactly the centripetal force needed for circular motion, $\\frac{mv^2}{r}$:\n$$\\frac{GMm}{r^2} = \\frac{mv^2}{r} \\;\\Rightarrow\\; v = \\sqrt{\\frac{GM}{r}}$$\n\nThe period is $T = \\frac{2\\pi r}{v}$, which leads to **Kepler's third law**: $T^2 \\propto r^3$. Further satellites move more slowly and take much longer to go round.\n\nAstronauts on the International Space Station feel \"weightless\" not because gravity is absent (it is about 90% of its surface value there) but because they and the station are **falling together**."
+   },
+   {
+    "type": "check",
+    "item": "phy.grav.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: why g = 9.8 N/kg",
+    "problem": "Find the gravitational force on a 1 kg mass at Earth's surface. (M = 5.97 × 10²⁴ kg, R = 6.37 × 10⁶ m.)",
+    "steps": [
+     "$F = \\frac{GMm}{R^2} = \\frac{6.67\\times10^{-11} \\times 5.97\\times10^{24} \\times 1}{(6.37\\times10^{6})^2}$.",
+     "Numerator: $3.98 \\times 10^{14}$. Denominator: $4.06 \\times 10^{13}$.",
+     "$F \\approx 9.8$ N."
+    ],
+    "answer": "About 9.8 N, so g ≈ 9.8 N/kg.",
+    "pitfalls": [
+     "Forgetting to square the radius."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: g above the surface",
+    "problem": "What is g at a height of 6.37 × 10⁶ m above Earth's surface (one Earth radius up)?",
+    "steps": [
+     "Distance from the centre is now 2R.",
+     "$g \\propto \\frac{1}{r^2}$, so $g = \\frac{9.8}{2^2} = 2.45$ N/kg."
+    ],
+    "answer": "2.45 N/kg",
+    "pitfalls": [
+     "Using the height above the surface (R) instead of the distance from the centre (2R)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: the ISS orbit",
+    "problem": "The ISS orbits about 400 km above Earth's surface. Estimate its speed and period. (GM = 3.98 × 10¹⁴ m³/s², R = 6.37 × 10⁶ m.)",
+    "steps": [
+     "Orbit radius: $r = 6.37\\times10^6 + 4.0\\times10^5 = 6.77\\times10^6$ m.",
+     "$v = \\sqrt{\\frac{GM}{r}} = \\sqrt{\\frac{3.98\\times10^{14}}{6.77\\times10^6}} \\approx 7.67\\times10^3$ m/s.",
+     "$T = \\frac{2\\pi r}{v} = \\frac{2\\pi \\times 6.77\\times10^6}{7.67\\times10^3} \\approx 5.55\\times10^3$ s ≈ 92 minutes."
+    ],
+    "answer": "About 7.7 km/s, going round once every 92 minutes or so.",
+    "pitfalls": [
+     "Using the altitude (400 km) as the orbit radius."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.grav.p1",
+     "phy.grav.p2",
+     "phy.grav.p3",
+     "phy.grav.p4",
+     "phy.grav.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.grav.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.grav.inverse"
+   ],
+   "prompt": "The distance between two masses is doubled. The gravitational force between them becomes:",
+   "options": [
+    "one quarter as large",
+    "half as large",
+    "twice as large",
+    "four times as large"
+   ],
+   "answer": 0,
+   "explanation": "$F \\propto \\frac{1}{r^2}$: $\\frac{1}{2^2} = \\frac14$.",
+   "hint": "Inverse square."
+  },
+  {
+   "id": "phy.grav.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.field",
+    "phy.grav.inverse"
+   ],
+   "prompt": "g at Earth's surface is 9.8 N/kg. What is g at a distance of 3 Earth radii from the centre, to 2 decimal places?",
+   "answer": 1.09,
+   "tolerance": 0.01,
+   "unit": "N/kg",
+   "explanation": "$\\frac{9.8}{3^2} = \\frac{9.8}{9} \\approx 1.09$ N/kg.",
+   "hint": "Divide by r²."
+  },
+  {
+   "id": "phy.grav.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.grav.weight"
+   ],
+   "prompt": "What is the weight of a 50 kg astronaut on the Moon, where g = 1.6 N/kg?",
+   "answer": 80,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$W = mg = 50 \\times 1.6 = 80$ N. Her mass is still 50 kg.",
+   "hint": "W = mg."
+  },
+  {
+   "id": "phy.grav.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.inverse"
+   ],
+   "prompt": "The gravitational force between two objects is 36 N. The distance between them is tripled. What is the new force?",
+   "answer": 4,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$36 \\div 3^2 = 4$ N.",
+   "hint": "Divide by 3²."
+  },
+  {
+   "id": "phy.grav.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.grav.weight"
+   ],
+   "prompt": "How do an astronaut's mass and weight on the Moon compare with those on Earth?",
+   "options": [
+    "Same mass, smaller weight",
+    "Smaller mass, smaller weight",
+    "Same mass, same weight",
+    "Smaller mass, same weight"
+   ],
+   "answer": 0,
+   "explanation": "Mass is the amount of matter and does not change. Weight = mg, and g on the Moon is smaller.",
+   "hint": "Which one depends on g?"
+  },
+  {
+   "id": "phy.grav.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.law"
+   ],
+   "prompt": "The gravitational force between two objects is 10 N. Both masses are doubled and the distance is unchanged. What is the new force?",
+   "answer": 40,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "$F \\propto m_1m_2$: $2 \\times 2 = 4$ times larger, so 40 N.",
+   "hint": "Both masses appear in the numerator."
+  },
+  {
+   "id": "phy.grav.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "phy.grav.orbit"
+   ],
+   "prompt": "A satellite orbits at r = 4.2 × 10⁷ m from Earth's centre. Using GM = 3.98 × 10¹⁴ m³/s², find its orbital speed to the nearest 10 m/s.",
+   "answer": 3080,
+   "tolerance": 10,
+   "unit": "m/s",
+   "explanation": "$v = \\sqrt{\\frac{3.98\\times10^{14}}{4.2\\times10^7}} = \\sqrt{9.48\\times10^6} \\approx 3080$ m/s. (This is roughly the height of geostationary satellites.)",
+   "hint": "$v = \\sqrt{GM/r}$."
+  },
+  {
+   "id": "phy.grav.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.orbit"
+   ],
+   "prompt": "Why do astronauts on the International Space Station float?",
+   "options": [
+    "They and the station are in free fall together around the Earth",
+    "There is no gravity at that height",
+    "The station's engines cancel gravity",
+    "They are outside Earth's atmosphere, which carries gravity"
+   ],
+   "answer": 0,
+   "explanation": "Gravity at the ISS is about 8.7 N/kg. Everything there falls with the same acceleration, so nothing presses on anything else.",
+   "hint": "Is gravity really zero there?"
+  },
+  {
+   "id": "phy.grav.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.grav.law"
+   ],
+   "prompt": "The gravitational force between two masses is:",
+   "options": [
+    "always attractive",
+    "always repulsive",
+    "attractive or repulsive depending on the masses",
+    "zero unless they touch"
+   ],
+   "answer": 0,
+   "explanation": "Gravity only ever attracts."
+  },
+  {
+   "id": "phy.grav.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.inverse"
+   ],
+   "prompt": "The gravitational force between two masses is 100 N. What is it when the distance is halved?",
+   "answer": 400,
+   "tolerance": 0.01,
+   "unit": "N",
+   "explanation": "Halving $r$ multiplies the force by $2^2 = 4$: 400 N."
+  },
+  {
+   "id": "phy.grav.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.grav.weight"
+   ],
+   "prompt": "What is the weight of a 70 kg person on Mars, where g = 3.7 N/kg?",
+   "answer": 259,
+   "tolerance": 0.1,
+   "unit": "N",
+   "explanation": "70 × 3.7 = 259 N."
+  },
+  {
+   "id": "phy.grav.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.field"
+   ],
+   "prompt": "g at Earth's surface is 9.8 N/kg. What is g at 1.5 Earth radii from the centre, to 2 decimal places?",
+   "answer": 4.36,
+   "tolerance": 0.01,
+   "unit": "N/kg",
+   "explanation": "$\\frac{9.8}{1.5^2} = \\frac{9.8}{2.25} \\approx 4.36$ N/kg."
+  },
+  {
+   "id": "phy.grav.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.orbit"
+   ],
+   "prompt": "The International Space Station orbits where Earth's gravity is almost zero.",
+   "answer": false,
+   "explanation": "At about 400 km up, g is still about 8.7 N/kg (around 90% of the surface value). The crew float because they are in free fall."
+  },
+  {
+   "id": "phy.grav.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.grav.orbit"
+   ],
+   "prompt": "Kepler's third law states that for orbits around the same body:",
+   "options": [
+    "$T^2 \\propto r^3$",
+    "$T \\propto r$",
+    "$T^2 \\propto r$",
+    "$T \\propto r^2$"
+   ],
+   "answer": 0,
+   "explanation": "From $v = \\sqrt{GM/r}$ and $T = 2\\pi r/v$: $T^2 = \\frac{4\\pi^2}{GM}r^3$."
+  },
+  {
+   "id": "phy.grav.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "phy.grav.law"
+   ],
+   "prompt": "Using G = 6.67 × 10⁻¹¹ N·m²/kg², find the gravitational force between two 1000 kg masses 2 m apart, in micronewtons (μN).",
+   "answer": 16.7,
+   "tolerance": 0.1,
+   "unit": "μN",
+   "explanation": "$F = \\frac{6.67\\times10^{-11} \\times 10^6}{4} = 1.67\\times10^{-5}$ N = 16.7 μN."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.grav.f1",
+   "concept": "phy.grav.law",
+   "front": "Newton's law of gravitation",
+   "back": "$F = \\frac{Gm_1m_2}{r^2}$, $G = 6.67\\times10^{-11}$ N·m²/kg²"
+  },
+  {
+   "id": "phy.grav.f2",
+   "concept": "phy.grav.inverse",
+   "front": "Double the distance between two masses: what happens to the force?",
+   "back": "It falls to one quarter."
+  },
+  {
+   "id": "phy.grav.f3",
+   "concept": "phy.grav.field",
+   "front": "Gravitational field strength",
+   "back": "$g = \\frac{F}{m} = \\frac{GM}{r^2}$ (≈ 9.8 N/kg at Earth's surface)"
+  },
+  {
+   "id": "phy.grav.f4",
+   "concept": "phy.grav.orbit",
+   "front": "Speed of a circular orbit",
+   "back": "$v = \\sqrt{GM/r}$"
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.gravitation",
+   "category": "law",
+   "name": "Newton's law of universal gravitation",
+   "formula": "F = \\frac{Gm_1m_2}{r^2}",
+   "explanation": "Attractive force between two masses; r is the centre-to-centre distance.",
+   "example": "Doubling r reduces F to a quarter."
+  },
+  {
+   "id": "physics.vault.gravitational-constant",
+   "category": "constant",
+   "name": "Gravitational constant",
+   "formula": "G = 6.67 \\times 10^{-11}\\ \\text{N·m}^2\\text{/kg}^2",
+   "explanation": "Universal constant in Newton's law of gravitation.",
+   "example": "Two 1000 kg masses 2 m apart attract with 1.67 × 10⁻⁵ N."
+  }
+ ]
+}

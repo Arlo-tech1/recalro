@@ -1,0 +1,561 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.newtons-first-third-laws",
+ "subject": "physics",
+ "module": "physics.mechanics",
+ "order": 3,
+ "title": "Newton's first and third laws",
+ "summary": "Inertia and balanced forces, free-body diagrams, and action–reaction pairs.",
+ "aliases": [
+  "newton's first law",
+  "newton's third law",
+  "law of inertia",
+  "action and reaction",
+  "free body diagram",
+  "newtons laws of motion"
+ ],
+ "keywords": [
+  "inertia",
+  "balanced forces",
+  "equilibrium",
+  "action",
+  "reaction",
+  "free-body diagram",
+  "normal force",
+  "terminal velocity"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "physics.newtons-second-law",
+  "physics.scalars-vectors"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "g = 9.8 m/s² unless stated. Reviewer: check the third-law pair examples carefully; this is a common misconception area.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "5af15250a9886c61",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.n13.inertia",
+   "title": "First law and inertia",
+   "definition": "Objects resist changes to their motion. With no resultant force, velocity (speed and direction) stays constant; more mass means more inertia."
+  },
+  {
+   "id": "phy.n13.balanced",
+   "title": "Balanced forces",
+   "definition": "When the forces on an object add to zero it is either at rest or moving at constant velocity."
+  },
+  {
+   "id": "phy.n13.fbd",
+   "title": "Free-body diagram",
+   "definition": "A sketch of one object showing every force acting on it, as arrows from the object, and nothing else."
+  },
+  {
+   "id": "phy.n13.third",
+   "title": "Third law",
+   "definition": "When A exerts a force on B, B exerts an equal and opposite force on A, at the same time."
+  },
+  {
+   "id": "phy.n13.pairs",
+   "title": "Identifying third-law pairs",
+   "definition": "A true pair acts on two different objects, is the same type of force, and is equal and opposite; so the two forces never cancel each other."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Newton's first law:** an object stays at rest, or keeps moving at constant velocity, unless a resultant force acts on it. **Newton's third law:** if A pushes or pulls on B, then B pushes or pulls on A with a force that is equal in size and opposite in direction.",
+    "why": "The first law explains seatbelts, steady motion and why constant speed does not need a net force. The third law explains how anything moves at all: walking, swimming, rockets and cars all push on something that pushes back.",
+    "applications": [
+     "Seatbelts and airbags (inertia)",
+     "Rockets and jet engines",
+     "Walking, running and swimming",
+     "Designing structures in equilibrium"
+    ],
+    "outcomes": [
+     "State the first law and explain inertia",
+     "Recognise balanced forces in objects at rest or at constant velocity",
+     "Draw and use a free-body diagram",
+     "Identify correct third-law force pairs and explain why they do not cancel"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "This lesson builds on Newton's second law (F = ma) and on adding forces as vectors."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The first law: no net force, no change",
+    "md": "**First law:** an object stays at rest, or moves in a straight line at constant speed, unless a **resultant (net) force** acts on it.\n\n- A book on a table stays at rest: its weight and the table's push balance.\n- A car cruising at a steady 25 m/s has a driving force exactly equal to the total resistance. **Constant velocity needs zero net force, not zero force.**\n- When a bus brakes, passengers lurch forward: their bodies keep moving until a force (a seatbelt, a seat back) changes that.\n\nThis resistance to change is called **inertia**, and it depends on mass: a loaded lorry is harder to start and to stop than a bicycle.",
+    "simpler": "Things keep doing what they're doing. A ball rolls on until friction stops it; in space, with nothing to stop it, it would roll forever.",
+    "deeper": "The first law also defines an inertial frame of reference: one in which objects with no net force move at constant velocity. Inside a braking bus (a non-inertial frame) objects seem to accelerate forward with no force, which is why we analyse motion from the road's frame."
+   },
+   {
+    "type": "check",
+    "item": "phy.n13.c1"
+   },
+   {
+    "type": "visual",
+    "widget": "force-cart",
+    "title": "Try it: balanced and unbalanced forces",
+    "intro": "A 10 kg cart sits on a rough floor (μ = 0.3). Push with different forces and see when it starts to move.",
+    "params": {
+     "force": [
+      0,
+      60,
+      1,
+      0,
+      "N",
+      0
+     ],
+     "mass": [
+      1,
+      20,
+      0.5,
+      10,
+      "kg",
+      1
+     ],
+     "friction": [
+      0,
+      0.6,
+      0.05,
+      0.3,
+      "",
+      2
+     ],
+     "g": 9.8,
+     "track": 10
+    },
+    "assumptions": [
+     "The floor is level, so weight and the normal reaction cancel.",
+     "One friction coefficient μ is used for starting and sliding (real static friction is often slightly larger).",
+     "Air resistance is ignored.",
+     "g = 9.8 m/s²."
+    ],
+    "tasks": [
+     {
+      "prompt": "Push with 20 N (mass 10 kg, μ = 0.3).",
+      "when": {
+       "F": 20,
+       "m": 10,
+       "mu": 0.3
+      },
+      "observe": "Friction can supply up to 0.3 × 98 = 29.4 N, so it matches the 20 N push exactly. The forces balance and the cart stays at rest, as the first law says."
+     },
+     {
+      "prompt": "Increase the push to 29 N.",
+      "when": {
+       "F": 29,
+       "m": 10,
+       "mu": 0.3
+      },
+      "observe": "Still balanced: friction rises to 29 N. Zero net force, no acceleration."
+     },
+     {
+      "prompt": "Now push with 40 N.",
+      "when": {
+       "F": 40,
+       "m": 10,
+       "mu": 0.3
+      },
+      "observe": "The push beats the maximum friction: net force 40 − 29.4 = 10.6 N, so the cart accelerates at 1.06 m/s². Unbalanced forces change motion."
+     }
+    ],
+    "alt": "A 10 kg cart on a floor with friction coefficient 0.3, so maximum friction is 29.4 N. Pushes of 20 N and 29 N are matched by friction and the cart stays still (balanced forces). A 40 N push exceeds friction, giving a net force of 10.6 N and an acceleration of 1.06 m/s²."
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Free-body diagrams",
+    "md": "To work out what an object will do, draw a **free-body diagram**: the object alone, with an arrow for **every force acting on it**.\n\nCommon forces:\n- **weight** $W = mg$, straight down;\n- **normal reaction** $N$, perpendicular to a surface, pushing out;\n- **friction**, along the surface, opposing sliding;\n- **tension** in a rope or string, pulling along it;\n- **thrust** and **drag** (air resistance).\n\nA 2 kg book on a table: weight $19.6$ N down, normal reaction $19.6$ N up. They balance, so the book stays at rest.\n\n> Only forces acting **on** the object go in its diagram. The book's push on the table belongs in the table's diagram."
+   },
+   {
+    "type": "check",
+    "item": "phy.n13.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: The third law: forces come in pairs",
+    "md": "**Third law:** if object A exerts a force on object B, then B exerts a force on A that is **equal in size, opposite in direction and of the same type**.\n\n- You push back on the ground with your foot; the ground pushes you **forward**. That is how you walk.\n- A rocket pushes exhaust gas backwards; the gas pushes the rocket forwards, even in empty space.\n- The Earth pulls you down with 600 N; **you pull the Earth up with 600 N**.\n\n**Why don't they cancel?** The two forces act on **different objects**. Only forces on the *same* object can cancel.\n\n> The book's weight and the table's normal force are equal and opposite, but they are **not** a third-law pair: both act on the book, and they are different types of force. The weight's partner is the book pulling the Earth upward."
+   },
+   {
+    "type": "check",
+    "item": "phy.n13.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: steady speed",
+    "problem": "A car moves along a straight road at a steady 25 m/s. Its engine provides a driving force of 800 N. What is the total resistive force on the car?",
+    "steps": [
+     "Constant velocity means zero acceleration.",
+     "By the first law (or F = ma with a = 0) the net force is zero.",
+     "So the resistive forces (air resistance and friction) must equal the driving force."
+    ],
+    "answer": "800 N, opposite to the motion.",
+    "pitfalls": [
+     "Thinking a moving car must have a net forward force."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a book on a table",
+    "problem": "A 2 kg book rests on a table. Identify the forces on the book and the third-law partner of each.",
+    "steps": [
+     "Weight: $W = mg = 2 \\times 9.8 = 19.6$ N down (Earth pulls book). Partner: the book pulls the Earth **up** with 19.6 N.",
+     "Normal reaction: table pushes book up with 19.6 N. Partner: the book pushes the table **down** with 19.6 N.",
+     "On the book, 19.6 N up balances 19.6 N down, so it stays at rest (first law)."
+    ],
+    "answer": "Weight and normal reaction balance on the book; each has its own partner acting on a different object (the Earth and the table).",
+    "pitfalls": [
+     "Calling weight and normal reaction an action–reaction pair."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: terminal velocity",
+    "problem": "An 80 kg skydiver falls at a constant (terminal) velocity. What is the air resistance on her?",
+    "steps": [
+     "Weight: $W = 80 \\times 9.8 = 784$ N.",
+     "Constant velocity, so the forces are balanced.",
+     "Air resistance = weight."
+    ],
+    "answer": "784 N upward.",
+    "pitfalls": [
+     "Assuming air resistance is zero because she is not speeding up."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.n13.p1",
+     "phy.n13.p2",
+     "phy.n13.p3",
+     "phy.n13.p4",
+     "phy.n13.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.n13.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.balanced",
+    "phy.n13.inertia"
+   ],
+   "prompt": "A car travels at a constant 20 m/s along a straight, level road. What is the net force on it?",
+   "options": [
+    "Zero",
+    "A forward force equal to its weight",
+    "A forward force that keeps it moving",
+    "A backward force"
+   ],
+   "answer": 0,
+   "explanation": "Constant velocity means no acceleration, so the forces are balanced and the net force is zero.",
+   "hint": "Is the velocity changing?"
+  },
+  {
+   "id": "phy.n13.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.fbd"
+   ],
+   "prompt": "Which forces belong on the free-body diagram of a box resting on the floor?",
+   "options": [
+    "Its weight (down) and the floor's normal reaction (up)",
+    "Its weight and the box's push on the floor",
+    "Only its weight",
+    "The floor's weight and the box's weight"
+   ],
+   "answer": 0,
+   "explanation": "Only forces acting on the box: gravity on it and the floor's push on it. The box's push on the floor acts on the floor.",
+   "hint": "Forces acting on the box only."
+  },
+  {
+   "id": "phy.n13.c3",
+   "use": "check",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.pairs"
+   ],
+   "prompt": "Action and reaction forces cancel each other out because they are equal and opposite.",
+   "answer": false,
+   "explanation": "They act on different objects, so they cannot cancel. Forces only cancel when they act on the same object.",
+   "hint": "Which object does each force act on?"
+  },
+  {
+   "id": "phy.n13.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.inertia"
+   ],
+   "prompt": "Why do passengers lurch forward when a bus brakes suddenly?",
+   "options": [
+    "Their bodies tend to keep moving forward (inertia) until a force stops them",
+    "The brakes push them forward",
+    "Gravity increases during braking",
+    "The air in the bus pushes them"
+   ],
+   "answer": 0,
+   "explanation": "No forward force acts on them; their bodies simply continue at the original velocity while the bus slows beneath them.",
+   "hint": "First law."
+  },
+  {
+   "id": "phy.n13.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.balanced"
+   ],
+   "prompt": "An 80 kg skydiver falls at terminal velocity. What is the size of the air resistance on him?",
+   "answer": 784,
+   "tolerance": 0.5,
+   "unit": "N",
+   "explanation": "At terminal velocity forces balance: air resistance $= mg = 80 \\times 9.8 = 784$ N.",
+   "hint": "Constant velocity: balanced."
+  },
+  {
+   "id": "phy.n13.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.third"
+   ],
+   "prompt": "A swimmer pushes the water backwards with a force of 100 N. What does the water do?",
+   "options": [
+    "Pushes the swimmer forwards with 100 N",
+    "Pushes the swimmer backwards with 100 N",
+    "Pushes the swimmer forwards with less than 100 N",
+    "Exerts no force, because water is a fluid"
+   ],
+   "answer": 0,
+   "explanation": "Third law: the water pushes back on the swimmer with an equal force in the opposite direction, which moves her forward.",
+   "hint": "Equal and opposite, on the other object."
+  },
+  {
+   "id": "phy.n13.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.n13.pairs"
+   ],
+   "prompt": "A book rests on a table. What is the third-law partner of the book's weight?",
+   "options": [
+    "The book's upward gravitational pull on the Earth",
+    "The table's upward push on the book",
+    "The table's weight",
+    "The book's downward push on the table"
+   ],
+   "answer": 0,
+   "explanation": "Weight is the Earth pulling the book. Its partner is the same type of force reversed: the book pulling the Earth.",
+   "hint": "Swap the two objects in 'Earth pulls book'."
+  },
+  {
+   "id": "phy.n13.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.balanced"
+   ],
+   "prompt": "An object moving at constant velocity must have no forces acting on it.",
+   "answer": false,
+   "explanation": "It can have many forces, as long as they balance (net force zero)."
+  },
+  {
+   "id": "phy.n13.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.inertia"
+   ],
+   "prompt": "Newton's first law says an object at rest stays at rest unless:",
+   "options": [
+    "a resultant (unbalanced) force acts on it",
+    "any force at all acts on it",
+    "it has a large mass",
+    "gravity acts on it"
+   ],
+   "answer": 0,
+   "explanation": "Balanced forces leave it at rest; only a resultant force changes its motion."
+  },
+  {
+   "id": "phy.n13.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.balanced"
+   ],
+   "prompt": "An aircraft cruises at constant velocity with an engine thrust of 120 kN. What is the drag on it, in kN?",
+   "answer": 120,
+   "tolerance": 0.01,
+   "unit": "kN",
+   "explanation": "Constant velocity: thrust and drag balance, so drag = 120 kN."
+  },
+  {
+   "id": "phy.n13.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.n13.third"
+   ],
+   "prompt": "How does a rocket accelerate in empty space, where there is no air to push against?",
+   "options": [
+    "It pushes exhaust gas backwards, and the gas pushes the rocket forwards",
+    "The exhaust pushes against nearby planets",
+    "Rockets cannot accelerate in empty space",
+    "Gravity pushes it forward"
+   ],
+   "answer": 0,
+   "explanation": "Third law: the force on the expelled gas and the force on the rocket are a pair. No air is needed."
+  },
+  {
+   "id": "phy.n13.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.n13.pairs"
+   ],
+   "prompt": "Which pair of forces is a Newton's third-law pair?",
+   "options": [
+    "The book pushes down on the table; the table pushes up on the book",
+    "The book's weight and the table's push on the book",
+    "The table's weight and the floor's push on the table",
+    "The book's weight and the table's weight"
+   ],
+   "answer": 0,
+   "explanation": "A third-law pair is the same interaction seen from each object: book on table and table on book (both contact forces)."
+  },
+  {
+   "id": "phy.n13.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.balanced"
+   ],
+   "prompt": "A 1200 kg car moves at a constant 15 m/s. The total resistive force is 900 N. What is the driving force?",
+   "answer": 900,
+   "tolerance": 0.5,
+   "unit": "N",
+   "explanation": "Constant velocity: driving force = resistance = 900 N. The mass and speed are not needed."
+  },
+  {
+   "id": "phy.n13.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.n13.inertia"
+   ],
+   "prompt": "An object with more mass has more inertia.",
+   "answer": true,
+   "explanation": "More mass means a larger force is needed for the same change in velocity."
+  },
+  {
+   "id": "phy.n13.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.n13.pairs",
+    "phy.n13.balanced"
+   ],
+   "prompt": "A horse pulls a cart. By the third law the cart pulls back on the horse equally. Why can they still move forward?",
+   "options": [
+    "The forces of the pair act on different objects; the cart accelerates if the horse's pull on it exceeds the friction on the cart",
+    "The horse pulls slightly harder than the cart pulls back",
+    "The third law does not apply to animals",
+    "They can't: they can only move at constant speed"
+   ],
+   "answer": 0,
+   "explanation": "To decide whether the cart accelerates, add up the forces on the cart only. The horse moves forward because the ground pushes it forward harder than the cart pulls it back."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.n13.f1",
+   "concept": "phy.n13.inertia",
+   "front": "State Newton's first law.",
+   "back": "An object stays at rest or moves at constant velocity unless a resultant force acts on it."
+  },
+  {
+   "id": "phy.n13.f2",
+   "concept": "phy.n13.third",
+   "front": "State Newton's third law.",
+   "back": "If A exerts a force on B, B exerts an equal and opposite force of the same type on A."
+  },
+  {
+   "id": "phy.n13.f3",
+   "concept": "phy.n13.pairs",
+   "front": "Why don't third-law pairs cancel?",
+   "back": "They act on different objects."
+  },
+  {
+   "id": "phy.n13.f4",
+   "concept": "phy.n13.balanced",
+   "front": "What does constant velocity tell you about the forces?",
+   "back": "They are balanced: the net force is zero."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.newton1",
+   "category": "law",
+   "name": "Newton's first law",
+   "explanation": "An object remains at rest or in uniform motion in a straight line unless acted on by a resultant force.",
+   "example": "At terminal velocity, drag equals weight."
+  },
+  {
+   "id": "physics.vault.newton3",
+   "category": "law",
+   "name": "Newton's third law",
+   "explanation": "Forces come in pairs: equal in size, opposite in direction, same type, acting on different objects.",
+   "example": "Foot pushes ground back; ground pushes foot forward."
+  }
+ ]
+}

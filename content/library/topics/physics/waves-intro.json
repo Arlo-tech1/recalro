@@ -1,0 +1,576 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.waves-intro",
+ "subject": "physics",
+ "module": "physics.waves",
+ "order": 1,
+ "title": "Waves: properties, sound and the electromagnetic spectrum",
+ "summary": "Transverse and longitudinal waves, amplitude, wavelength, frequency and period, the wave equation v = fλ, sound and electromagnetic waves.",
+ "aliases": [
+  "waves",
+  "wave equation",
+  "v = f lambda",
+  "transverse and longitudinal",
+  "sound waves",
+  "electromagnetic spectrum",
+  "frequency and wavelength"
+ ],
+ "keywords": [
+  "wave",
+  "wavelength",
+  "frequency",
+  "amplitude",
+  "period",
+  "transverse",
+  "longitudinal",
+  "sound",
+  "electromagnetic",
+  "spectrum"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "physics.units-measurement"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Speed of sound in air taken as 340 m/s; c = 3.0 × 10⁸ m/s. Reviewer: check EM spectrum order and examples.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "9b3f3a5381d81f6c",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.wave.wave",
+   "title": "What a wave is",
+   "definition": "A disturbance that transfers energy through a medium (or through space) without transferring matter."
+  },
+  {
+   "id": "phy.wave.types",
+   "title": "Transverse and longitudinal waves",
+   "definition": "Transverse: vibrations at right angles to the direction of travel (light, ripples). Longitudinal: vibrations along the direction of travel, forming compressions and rarefactions (sound)."
+  },
+  {
+   "id": "phy.wave.terms",
+   "title": "Amplitude, wavelength, frequency, period",
+   "definition": "Amplitude: maximum displacement from rest. Wavelength λ: length of one complete wave. Frequency f: waves per second (Hz). Period T = 1/f: time for one wave."
+  },
+  {
+   "id": "phy.wave.equation",
+   "title": "The wave equation",
+   "definition": "$v = f\\lambda$: wave speed = frequency × wavelength."
+  },
+  {
+   "id": "phy.wave.sound",
+   "title": "Sound waves",
+   "definition": "Longitudinal waves that need a medium; about 340 m/s in air and faster in liquids and solids. Pitch depends on frequency, loudness on amplitude."
+  },
+  {
+   "id": "phy.wave.em",
+   "title": "Electromagnetic waves",
+   "definition": "Transverse waves that travel through a vacuum at c = 3.0 × 10⁸ m/s: radio, microwaves, infrared, visible, ultraviolet, X-rays and gamma rays."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **wave** carries energy from one place to another **without carrying matter** with it. Waves are described by their amplitude, wavelength, frequency and speed, linked by the **wave equation** $v = flambda$.",
+    "why": "Sound, light, radio, Wi-Fi, X-rays, earthquakes and ocean swell are all waves. Understanding them underpins communications, medical imaging, music and seismology.",
+    "applications": [
+     "Radio, mobile phones and Wi-Fi",
+     "Ultrasound and X-ray imaging",
+     "Music and acoustics",
+     "Earthquake detection"
+    ],
+    "outcomes": [
+     "Distinguish transverse and longitudinal waves",
+     "Define amplitude, wavelength, frequency and period",
+     "Use v = fλ and T = 1/f",
+     "Describe sound waves and the electromagnetic spectrum"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be comfortable with prefixes like kHz and MHz and with standard form."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What waves are, and the two types",
+    "md": "Drop a stone in a pond: ripples spread out, but a floating leaf only bobs up and down. The wave carries **energy** outward; the water itself stays roughly where it is.\n\n- **Transverse waves:** the vibration is **at right angles** to the direction the wave travels. Examples: ripples on water, waves on a string, light and all electromagnetic waves.\n- **Longitudinal waves:** the vibration is **along** the direction of travel, making **compressions** (squashed together) and **rarefactions** (spread out). Examples: sound, seismic P-waves, a slinky pushed back and forth.",
+    "simpler": "In a stadium \"Mexican wave\" each person only stands up and sits down, but the wave runs all the way round the stadium. That is a transverse wave.",
+    "deeper": "A sinusoidal travelling wave can be written $y(x,t) = A\\sin(kx - \\omega t)$ with wavenumber $k = 2\\pi/\\lambda$ and angular frequency $\\omega = 2\\pi f$, so its speed is $\\omega/k = f\\lambda$."
+   },
+   {
+    "type": "check",
+    "item": "phy.wave.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Describing a wave, and v = fλ",
+    "md": "- **Amplitude** $A$: the maximum displacement from the rest position.\n- **Wavelength** $\\lambda$: the length of one complete wave (crest to crest).\n- **Frequency** $f$: the number of complete waves passing a point each second, in hertz (Hz).\n- **Period** $T$: the time for one complete wave, $T = \\dfrac1f$.\n\nIn one period the wave moves forward one wavelength, so\n$$v = \\frac{\\lambda}{T} = f\\lambda$$\nA 50 Hz sound with wavelength 6.8 m travels at $50 \\times 6.8 = 340$ m/s."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: wavelength, frequency and amplitude",
+    "intro": "The curve is a snapshot of a wave. Change its amplitude $A$, wavelength $\\lambda$ and speed $v$, and watch the frequency and period.",
+    "params": {
+     "fn": "A*sin(2*pi*x/L)",
+     "label": "Snapshot of the wave",
+     "domain": [
+      0,
+      16
+     ],
+     "range": [
+      -3.5,
+      3.5
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "A",
+       "label": "Amplitude A (m)",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "key": "L",
+       "label": "Wavelength λ (m)",
+       "min": 1,
+       "max": 8,
+       "step": 0.5,
+       "value": 4
+      },
+      {
+       "key": "v",
+       "label": "Wave speed v (m/s)",
+       "min": 1,
+       "max": 12,
+       "step": 1,
+       "value": 4
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Frequency f = v/λ (Hz)",
+       "expr": "v/L",
+       "dp": 2
+      },
+      {
+       "label": "Period T = λ/v (s)",
+       "expr": "L/v",
+       "dp": 3
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set λ = 4 m and v = 8 m/s.",
+      "when": {
+       "L": 4,
+       "v": 8
+      },
+      "observe": "f = 8 ÷ 4 = 2 Hz and T = 0.5 s: two complete waves pass each second."
+     },
+     {
+      "prompt": "Keep v = 8 m/s and halve the wavelength to 2 m.",
+      "when": {
+       "L": 2,
+       "v": 8
+      },
+      "observe": "The frequency doubles to 4 Hz. At a fixed speed, shorter waves have higher frequency."
+     },
+     {
+      "prompt": "Now change only the amplitude (try A = 3).",
+      "when": {
+       "A": 3
+      },
+      "observe": "The wave gets taller but f and λ don't change. For sound, a larger amplitude means louder, not higher-pitched."
+     }
+    ],
+    "alt": "Graph of y = A sin(2πx/λ), a snapshot of a wave from x = 0 to 16 m. Sliders change amplitude, wavelength and speed. With λ = 4 m and v = 8 m/s the frequency is 2 Hz and the period 0.5 s; halving λ to 2 m doubles f to 4 Hz. Changing the amplitude alters the height only."
+   },
+   {
+    "type": "check",
+    "item": "phy.wave.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Sound and electromagnetic waves",
+    "md": "**Sound** is a longitudinal wave that **needs a medium**: there is no sound in a vacuum. It travels at about **340 m/s in air**, faster in water (~1500 m/s) and faster still in steel.\n- Higher **frequency** means higher **pitch**; larger **amplitude** means **louder**.\n- Humans hear roughly 20 Hz to 20 kHz; above that is **ultrasound**.\n\n**Electromagnetic (EM) waves** are transverse and travel through a vacuum at $c = 3.0 \\times 10^8$ m/s. In order of increasing frequency (decreasing wavelength):\n\n**radio → microwaves → infrared → visible → ultraviolet → X-rays → gamma rays**\n\nHigher frequency means more energy: ultraviolet, X-rays and gamma rays can damage living cells."
+   },
+   {
+    "type": "check",
+    "item": "phy.wave.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a radio wavelength",
+    "problem": "An FM radio station broadcasts at 100 MHz. What is the wavelength of its signal?",
+    "steps": [
+     "$f = 100\\ \\text{MHz} = 1.0 \\times 10^8$ Hz; radio waves travel at $c = 3.0 \\times 10^8$ m/s.",
+     "$\\lambda = \\frac{v}{f} = \\frac{3.0\\times10^8}{1.0\\times10^8} = 3.0$ m."
+    ],
+    "answer": "3.0 m",
+    "pitfalls": [
+     "Using 340 m/s: radio waves are electromagnetic, not sound."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: how far is the storm?",
+    "problem": "You hear thunder 3.0 s after seeing a lightning flash. How far away is the storm? (Sound travels at 340 m/s.)",
+    "steps": [
+     "Light arrives almost instantly (3 × 10⁸ m/s), so the delay is the sound's travel time.",
+     "Distance $= vt = 340 \\times 3.0 = 1020$ m."
+    ],
+    "answer": "About 1 km",
+    "pitfalls": [
+     "Trying to include the light's travel time, which is about 3 microseconds."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: waves on a rope",
+    "problem": "12 complete waves pass a point on a rope in 4.0 s. The wavelength is 0.50 m. Find the frequency, the period and the wave speed.",
+    "steps": [
+     "$f = \\frac{12}{4.0} = 3.0$ Hz.",
+     "$T = \\frac1f \\approx 0.33$ s.",
+     "$v = f\\lambda = 3.0 \\times 0.50 = 1.5$ m/s."
+    ],
+    "answer": "f = 3.0 Hz, T ≈ 0.33 s, v = 1.5 m/s",
+    "pitfalls": [
+     "Dividing time by number of waves for the frequency (that gives the period)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.wave.p1",
+     "phy.wave.p2",
+     "phy.wave.p3",
+     "phy.wave.p4",
+     "phy.wave.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.wave.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.types",
+    "phy.wave.sound"
+   ],
+   "prompt": "Sound waves in air are:",
+   "options": [
+    "longitudinal",
+    "transverse",
+    "electromagnetic",
+    "both transverse and longitudinal"
+   ],
+   "answer": 0,
+   "explanation": "Air particles vibrate back and forth along the direction the sound travels, forming compressions and rarefactions.",
+   "hint": "Which way do the air particles move?"
+  },
+  {
+   "id": "phy.wave.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.equation"
+   ],
+   "prompt": "A wave has frequency 50 Hz and wavelength 4 m. What is its speed?",
+   "answer": 200,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$v = f\\lambda = 50 \\times 4 = 200$ m/s.",
+   "hint": "$v = f\\lambda$."
+  },
+  {
+   "id": "phy.wave.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.terms"
+   ],
+   "prompt": "What is the period of a wave with frequency 5 Hz?",
+   "answer": 0.2,
+   "tolerance": 0.001,
+   "unit": "s",
+   "explanation": "$T = \\frac1f = \\frac15 = 0.2$ s.",
+   "hint": "T = 1/f."
+  },
+  {
+   "id": "phy.wave.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.equation",
+    "phy.wave.sound"
+   ],
+   "prompt": "A sound of frequency 170 Hz travels at 340 m/s. What is its wavelength?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "m",
+   "explanation": "$\\lambda = \\frac{v}{f} = \\frac{340}{170} = 2$ m.",
+   "hint": "Rearrange v = fλ."
+  },
+  {
+   "id": "phy.wave.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.types"
+   ],
+   "prompt": "Which of these is a transverse wave?",
+   "options": [
+    "Light",
+    "Sound in air",
+    "Ultrasound",
+    "Seismic P-waves"
+   ],
+   "answer": 0,
+   "explanation": "Light (like all EM waves) is transverse. Sound, ultrasound and P-waves are longitudinal.",
+   "hint": "EM waves are transverse."
+  },
+  {
+   "id": "phy.wave.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.terms"
+   ],
+   "prompt": "A wave has a period of 0.02 s. What is its frequency?",
+   "answer": 50,
+   "tolerance": 0.01,
+   "unit": "Hz",
+   "explanation": "$f = \\frac1T = \\frac{1}{0.02} = 50$ Hz.",
+   "hint": "f = 1/T."
+  },
+  {
+   "id": "phy.wave.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wave.em",
+    "phy.wave.equation"
+   ],
+   "prompt": "Green light has a frequency of 6.0 × 10¹⁴ Hz. What is its wavelength in nanometres? (c = 3.0 × 10⁸ m/s)",
+   "answer": 500,
+   "tolerance": 1,
+   "unit": "nm",
+   "explanation": "$\\lambda = \\frac{3.0\\times10^8}{6.0\\times10^{14}} = 5.0\\times10^{-7}$ m = 500 nm.",
+   "hint": "1 nm = 10⁻⁹ m."
+  },
+  {
+   "id": "phy.wave.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wave.equation"
+   ],
+   "prompt": "A wave's frequency doubles while its speed stays the same. What happens to its wavelength?",
+   "options": [
+    "It halves",
+    "It doubles",
+    "It stays the same",
+    "It quadruples"
+   ],
+   "answer": 0,
+   "explanation": "$\\lambda = \\frac{v}{f}$: doubling $f$ at constant $v$ halves $\\lambda$.",
+   "hint": "v = fλ with v fixed."
+  },
+  {
+   "id": "phy.wave.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.wave"
+   ],
+   "prompt": "What do waves transfer from one place to another?",
+   "options": [
+    "Energy, without transferring matter",
+    "Matter, without transferring energy",
+    "Both matter and energy",
+    "Neither"
+   ],
+   "answer": 0,
+   "explanation": "The medium's particles vibrate about fixed positions while energy travels on."
+  },
+  {
+   "id": "phy.wave.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.equation"
+   ],
+   "prompt": "A wave has frequency 25 Hz and wavelength 0.4 m. What is its speed?",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "25 × 0.4 = 10 m/s."
+  },
+  {
+   "id": "phy.wave.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.equation",
+    "phy.wave.sound"
+   ],
+   "prompt": "Find the wavelength of a 680 Hz sound in air (speed 340 m/s).",
+   "answer": 0.5,
+   "tolerance": 0.001,
+   "unit": "m",
+   "explanation": "340 ÷ 680 = 0.5 m."
+  },
+  {
+   "id": "phy.wave.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wave.em"
+   ],
+   "prompt": "Which electromagnetic waves have the highest frequency?",
+   "options": [
+    "Gamma rays",
+    "Radio waves",
+    "Visible light",
+    "Microwaves"
+   ],
+   "answer": 0,
+   "explanation": "Order of increasing frequency: radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays."
+  },
+  {
+   "id": "phy.wave.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.sound"
+   ],
+   "prompt": "Sound can travel through a vacuum.",
+   "answer": false,
+   "explanation": "Sound needs particles to pass the vibration along. Light can cross a vacuum; sound cannot."
+  },
+  {
+   "id": "phy.wave.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wave.terms"
+   ],
+   "prompt": "What is the period of a 250 Hz tuning fork, in milliseconds?",
+   "answer": 4,
+   "tolerance": 0.01,
+   "unit": "ms",
+   "explanation": "$T = \\frac{1}{250} = 0.004$ s = 4 ms."
+  },
+  {
+   "id": "phy.wave.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wave.sound"
+   ],
+   "prompt": "Increasing the amplitude of a sound wave makes the sound:",
+   "options": [
+    "louder",
+    "higher-pitched",
+    "faster",
+    "lower-pitched"
+   ],
+   "answer": 0,
+   "explanation": "Amplitude relates to loudness; frequency relates to pitch."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.wave.f1",
+   "concept": "phy.wave.equation",
+   "front": "The wave equation",
+   "back": "$v = f\\lambda$"
+  },
+  {
+   "id": "phy.wave.f2",
+   "concept": "phy.wave.types",
+   "front": "Transverse vs longitudinal",
+   "back": "Transverse: vibration perpendicular to travel (light). Longitudinal: vibration along travel (sound)."
+  },
+  {
+   "id": "phy.wave.f3",
+   "concept": "phy.wave.em",
+   "front": "EM spectrum in order of increasing frequency",
+   "back": "radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays"
+  },
+  {
+   "id": "phy.wave.f4",
+   "concept": "phy.wave.sound",
+   "front": "What sets pitch and loudness?",
+   "back": "Pitch: frequency. Loudness: amplitude."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.wave-equation",
+   "category": "formula",
+   "name": "Wave equation",
+   "formula": "v = f\\lambda",
+   "explanation": "Wave speed equals frequency times wavelength; T = 1/f.",
+   "example": "50 Hz × 6.8 m = 340 m/s."
+  },
+  {
+   "id": "physics.vault.speed-of-light",
+   "category": "constant",
+   "name": "Speed of light in a vacuum",
+   "formula": "c = 3.00 \\times 10^{8}\\ \\text{m/s}",
+   "explanation": "Speed of all electromagnetic waves in a vacuum.",
+   "example": "100 MHz radio: λ = 3 m."
+  }
+ ]
+}

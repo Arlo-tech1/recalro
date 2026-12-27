@@ -87,6 +87,7 @@ function validateItem(file, t, it) {
   if (!ITEM_USES.has(it.use)) err(file, `${it.id}: use must be check, practice or assess`);
   if (!str(it.prompt)) err(file, `${it.id}: missing prompt`);
   if (!str(it.explanation)) err(file, `${it.id}: missing explanation`);
+  if (it.difficulty != null && !["easy", "medium", "hard"].includes(it.difficulty)) err(file, `${it.id}: difficulty must be easy, medium or hard`);
   if (!Array.isArray(it.concepts) || !it.concepts.length) err(file, `${it.id}: needs at least one concept`);
   for (const c of it.concepts || []) if (!t.concepts.some((x) => x.id === c)) err(file, `${it.id}: concept ${c} is not defined in this topic`);
   if (it.type === "mcq") {
@@ -232,7 +233,7 @@ for (const pc of pastqIndex.courses || []) docs.push({ id: `pastq:${pc.id}`, kin
 /* Verified chapter links are external further reading: searchable even when no Recalro lesson is published. */
 for (const s of sources.values()) for (const ch of s.chapters || []) {
   if (!str(ch.title) || !/^https:\/\//.test(ch.url || "")) { err(sourcesFile, `${s.id}: chapter needs title and https url`); continue; }
-  const t = topics.get(ch.topic);
+  const t = includedIds.has(ch.topic) ? topics.get(ch.topic) : null; // never leak draft titles, aliases or keywords into published docs
   docs.push({ id: `chapter:${s.id}:${ch.topic}`, kind: "reading", source: s.id, topic: includedIds.has(ch.topic) ? ch.topic : null, subject: t?.subject || null, title: ch.title, aliases: t ? [t.title, ...(t.aliases || [])] : [String(ch.topic || "").split(".").pop().replace(/-/g, " ")].filter(Boolean), snippet: `${s.title} · ${s.publisher} · ${s.license} · external link`, text: clip(`${s.title} ${t ? `${t.title} ${(t.keywords || []).join(" ")}` : ""}`, 400), url: ch.url });
 }
 for (const s of sources.values()) docs.push({ id: `source:${s.id}`, kind: "reading", source: s.id, subject: s.subject || null, title: s.title, aliases: [], snippet: `${s.publisher} · ${s.license}${s.use === "link-only" ? " · external link" : ""}`, text: clip(`${s.title} ${(s.topics || []).join(" ")} ${s.subjectTitle || ""}`, 400) });

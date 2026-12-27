@@ -1,0 +1,502 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.momentum",
+ "subject": "physics",
+ "module": "physics.mechanics",
+ "order": 4,
+ "title": "Momentum, impulse and collisions",
+ "summary": "Linear momentum, impulse, conservation of momentum, elastic and inelastic collisions, and recoil.",
+ "aliases": [
+  "momentum",
+  "conservation of momentum",
+  "impulse",
+  "collisions",
+  "elastic collision",
+  "inelastic collision",
+  "recoil"
+ ],
+ "keywords": [
+  "momentum",
+  "impulse",
+  "conservation",
+  "collision",
+  "elastic",
+  "inelastic",
+  "recoil",
+  "explosion"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "physics.newtons-second-law",
+  "physics.work-energy-power"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Signs: one direction chosen as positive in every example. Reviewer: check sign handling in worked example 2.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "18e9fb5aa921cb62",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.mom.momentum",
+   "title": "Momentum",
+   "definition": "$p = mv$, a vector in the direction of the velocity. Unit: kg·m/s."
+  },
+  {
+   "id": "phy.mom.impulse",
+   "title": "Impulse",
+   "definition": "Force × time for which it acts: $F\\Delta t = \\Delta p = mv - mu$. Unit: N·s (equal to kg·m/s)."
+  },
+  {
+   "id": "phy.mom.conservation",
+   "title": "Conservation of momentum",
+   "definition": "In a closed system (no external resultant force) the total momentum before an interaction equals the total momentum after."
+  },
+  {
+   "id": "phy.mom.collisions",
+   "title": "Elastic and inelastic collisions",
+   "definition": "Momentum is conserved in all collisions; kinetic energy is conserved only in elastic ones. In inelastic collisions some kinetic energy becomes heat, sound and deformation."
+  },
+  {
+   "id": "phy.mom.recoil",
+   "title": "Explosions and recoil",
+   "definition": "Objects pushed apart from rest gain equal and opposite momenta, so the total stays zero."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Momentum** is mass × velocity, $p = mv$. In any collision or explosion with no outside force, the **total momentum stays the same**. **Impulse** (force × time) is the change in momentum.",
+    "why": "Momentum conservation predicts what happens in crashes, sports, explosions and rocket launches. Impulse explains why airbags, crumple zones and bending your knees on landing reduce injury.",
+    "applications": [
+     "Car safety: airbags and crumple zones",
+     "Sports: kicking, batting, catching",
+     "Rocket propulsion and recoil of guns",
+     "Forensic analysis of road accidents"
+    ],
+    "outcomes": [
+     "Calculate momentum and impulse",
+     "Explain how increasing impact time reduces force",
+     "Use conservation of momentum in collisions and explosions",
+     "Distinguish elastic from inelastic collisions"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know F = ma and how to calculate kinetic energy."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Momentum and impulse",
+    "md": "$$p = mv$$\nA 1500 kg car at 20 m/s has momentum $30\\,000$ kg·m/s. Momentum is a **vector**: choose one direction as positive.\n\nNewton's second law can be written as **force = rate of change of momentum**. Rearranged:\n$$F\\,\\Delta t = \\Delta p = mv - mu$$\n$F\\Delta t$ is the **impulse**.\n\nFor the same change in momentum, a **longer** impact time means a **smaller** force. That is why airbags, crumple zones, crash mats and bending your knees all protect you: they stretch out the stopping time.",
+    "simpler": "Momentum is \"how hard something is to stop\". A slow lorry and a fast bullet can both have a lot of it.",
+    "deeper": "In general $\\vec F_{net} = \\frac{d\\vec p}{dt}$, which reduces to $F = ma$ when mass is constant. The impulse of a varying force is the area under its force–time graph, $\\int F\\,dt$."
+   },
+   {
+    "type": "check",
+    "item": "phy.mom.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Conservation of momentum",
+    "md": "When objects interact and **no external force** acts, the total momentum is the same before and after:\n$$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$$\n\nA 2 kg trolley at 3 m/s hits a stationary 1 kg trolley and they stick together:\n$$2(3) + 1(0) = (2 + 1)v \\;\\Rightarrow\\; v = 2\\ \\text{m/s}$$\n\n**Why?** During the collision, by Newton's third law, each trolley pushes the other with an equal and opposite force for the same time. The impulses are equal and opposite, so the momentum one loses, the other gains."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "Impulse, term by term",
+    "intro": "Tap each symbol.",
+    "params": {
+     "math": "F\\,\\Delta t = mv - mu",
+     "terms": [
+      {
+       "sym": "F",
+       "name": "Average force",
+       "unit": "N",
+       "note": "The force during the impact."
+      },
+      {
+       "sym": "\\Delta t",
+       "name": "Contact time",
+       "unit": "s",
+       "note": "Make it longer and the force needed for the same momentum change is smaller."
+      },
+      {
+       "sym": "mv",
+       "name": "Final momentum",
+       "unit": "kg·m/s"
+      },
+      {
+       "sym": "mu",
+       "name": "Initial momentum",
+       "unit": "kg·m/s",
+       "note": "Watch the signs: a ball that bounces back has its velocity reversed."
+      }
+     ]
+    },
+    "alt": "Impulse: average force times contact time equals the change in momentum, mv − mu. A longer contact time means a smaller force for the same change in momentum."
+   },
+   {
+    "type": "check",
+    "item": "phy.mom.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Elastic, inelastic and explosions",
+    "md": "**Momentum is always conserved** (no external force). **Kinetic energy** is a different story:\n- **Elastic collision:** kinetic energy is also conserved (nearly true for snooker balls).\n- **Inelastic collision:** some kinetic energy becomes heat, sound and deformation. When objects stick together, the loss is greatest.\n\nIn the trolley example, $E_k$ before $= \\frac12(2)(3^2) = 9$ J and after $= \\frac12(3)(2^2) = 6$ J: 3 J was converted to other forms.\n\n**Explosions and recoil:** objects start at rest (total momentum 0), so afterwards their momenta are equal and opposite. A rifle recoils backward as the bullet flies forward."
+   },
+   {
+    "type": "check",
+    "item": "phy.mom.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: force on a ball",
+    "problem": "A footballer kicks a 0.45 kg ball from rest to 20 m/s. Her foot is in contact with the ball for 0.05 s. Find the average force on the ball.",
+    "steps": [
+     "Change in momentum: $\\Delta p = 0.45 \\times 20 - 0 = 9$ kg·m/s.",
+     "$F = \\frac{\\Delta p}{\\Delta t} = \\frac{9}{0.05} = 180$ N."
+    ],
+    "answer": "180 N",
+    "pitfalls": [
+     "Forgetting to divide by the contact time."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: head-on collision",
+    "problem": "A 2 kg trolley moving right at 6 m/s collides with a 3 kg trolley moving left at 2 m/s. They stick together. Find their velocity after the collision.",
+    "steps": [
+     "Take right as positive. The 3 kg trolley has u = −2 m/s.",
+     "Total momentum before: $2(6) + 3(-2) = 12 - 6 = 6$ kg·m/s.",
+     "After: $(2 + 3)v = 6$, so $v = 1.2$ m/s."
+    ],
+    "answer": "1.2 m/s to the right",
+    "pitfalls": [
+     "Treating both velocities as positive, which gives 18/5 = 3.6 m/s."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: recoil",
+    "problem": "A 5 kg rifle fires a 0.02 kg bullet at 500 m/s. Find the rifle's recoil velocity.",
+    "steps": [
+     "Before firing everything is at rest: total momentum 0.",
+     "After: $0.02 \\times 500 + 5v = 0$.",
+     "$5v = -10$, so $v = -2$ m/s."
+    ],
+    "answer": "2 m/s, opposite to the bullet.",
+    "pitfalls": [
+     "Forgetting the minus sign, which shows the direction."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.mom.p1",
+     "phy.mom.p2",
+     "phy.mom.p3",
+     "phy.mom.p4",
+     "phy.mom.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.mom.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.momentum"
+   ],
+   "prompt": "What is the momentum of a 1500 kg car moving at 20 m/s?",
+   "answer": 30000,
+   "tolerance": 1,
+   "unit": "kg·m/s",
+   "explanation": "$p = mv = 1500 \\times 20 = 30\\,000$ kg·m/s.",
+   "hint": "p = mv."
+  },
+  {
+   "id": "phy.mom.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.impulse"
+   ],
+   "prompt": "A force of 50 N acts for 0.2 s. What impulse does it give?",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "N·s",
+   "explanation": "$F\\Delta t = 50 \\times 0.2 = 10$ N·s.",
+   "hint": "Force × time."
+  },
+  {
+   "id": "phy.mom.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.conservation"
+   ],
+   "prompt": "A 3 kg trolley moving at 4 m/s hits a stationary 1 kg trolley and they stick together. What is their common velocity?",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$3(4) = (3 + 1)v$, so $v = 3$ m/s.",
+   "hint": "Momentum before = momentum after."
+  },
+  {
+   "id": "phy.mom.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.momentum"
+   ],
+   "prompt": "Find the momentum of a 0.15 kg cricket ball moving at 40 m/s.",
+   "answer": 6,
+   "tolerance": 0.01,
+   "unit": "kg·m/s",
+   "explanation": "0.15 × 40 = 6 kg·m/s."
+  },
+  {
+   "id": "phy.mom.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.impulse"
+   ],
+   "prompt": "A 1200 kg car slows from 25 m/s to rest in 4 s. What is the average braking force?",
+   "answer": 7500,
+   "tolerance": 1,
+   "unit": "N",
+   "explanation": "$\\Delta p = 1200 \\times 25 = 30\\,000$ kg·m/s; $F = 30\\,000 / 4 = 7500$ N.",
+   "hint": "Change in momentum ÷ time."
+  },
+  {
+   "id": "phy.mom.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.conservation"
+   ],
+   "prompt": "A 4 kg trolley at 5 m/s collides with a stationary 6 kg trolley and they stick. Find the velocity afterwards.",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$4(5) = 10v$, so $v = 2$ m/s.",
+   "hint": "Total mass afterwards is 10 kg."
+  },
+  {
+   "id": "phy.mom.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.impulse"
+   ],
+   "prompt": "How does an airbag reduce injury in a crash?",
+   "options": [
+    "It increases the stopping time, so a smaller force gives the same change in momentum",
+    "It reduces the change in momentum",
+    "It increases the person's mass",
+    "It reduces the car's speed before the crash"
+   ],
+   "answer": 0,
+   "explanation": "The person's momentum must drop to zero either way. $F = \\Delta p/\\Delta t$: a longer $\\Delta t$ means a smaller force.",
+   "hint": "What stays the same, and what changes?"
+  },
+  {
+   "id": "phy.mom.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.recoil"
+   ],
+   "prompt": "Two ice skaters at rest push apart. The 40 kg skater moves off at 3 m/s. How fast does the 60 kg skater move?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "Total momentum stays 0: $40(3) = 60v$, so $v = 2$ m/s in the opposite direction.",
+   "hint": "Equal and opposite momenta."
+  },
+  {
+   "id": "phy.mom.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.momentum"
+   ],
+   "prompt": "Find the momentum of a 0.06 kg ball moving at 50 m/s.",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "kg·m/s",
+   "explanation": "0.06 × 50 = 3 kg·m/s."
+  },
+  {
+   "id": "phy.mom.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.impulse"
+   ],
+   "prompt": "A 2000 N force acts on a ball for 0.01 s. What is the impulse?",
+   "answer": 20,
+   "tolerance": 0.01,
+   "unit": "N·s",
+   "explanation": "2000 × 0.01 = 20 N·s."
+  },
+  {
+   "id": "phy.mom.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.conservation"
+   ],
+   "prompt": "A 5 kg object moving at 4 m/s collides with a stationary 3 kg object and they stick together. Find their velocity.",
+   "answer": 2.5,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$20 = 8v$, so $v = 2.5$ m/s."
+  },
+  {
+   "id": "phy.mom.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.collisions"
+   ],
+   "prompt": "In an inelastic collision:",
+   "options": [
+    "momentum is conserved but kinetic energy is not",
+    "kinetic energy is conserved but momentum is not",
+    "both are conserved",
+    "neither is conserved"
+   ],
+   "answer": 0,
+   "explanation": "With no external force momentum is always conserved; in inelastic collisions some kinetic energy becomes heat, sound and deformation."
+  },
+  {
+   "id": "phy.mom.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.impulse"
+   ],
+   "prompt": "A 0.5 kg ball hits a wall at 6 m/s and rebounds at 4 m/s. What is the magnitude of its change in momentum?",
+   "answer": 5,
+   "tolerance": 0.01,
+   "unit": "kg·m/s",
+   "explanation": "Taking the rebound direction as positive: $\\Delta p = 0.5(4) - 0.5(-6) = 2 + 3 = 5$ kg·m/s."
+  },
+  {
+   "id": "phy.mom.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.mom.momentum"
+   ],
+   "prompt": "Momentum is a vector quantity.",
+   "answer": true,
+   "explanation": "It has the direction of the velocity, which is why signs matter in collisions."
+  },
+  {
+   "id": "phy.mom.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.mom.conservation"
+   ],
+   "prompt": "A 1000 kg car moving at 15 m/s runs into the back of a stationary 1500 kg car, and they lock together. Find their velocity just after impact.",
+   "answer": 6,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$1000 \\times 15 = 2500v$, so $v = 6$ m/s."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.mom.f1",
+   "concept": "phy.mom.momentum",
+   "front": "Momentum formula and unit",
+   "back": "p = mv, in kg·m/s"
+  },
+  {
+   "id": "phy.mom.f2",
+   "concept": "phy.mom.impulse",
+   "front": "Impulse",
+   "back": "$F\\Delta t = \\Delta p$"
+  },
+  {
+   "id": "phy.mom.f3",
+   "concept": "phy.mom.conservation",
+   "front": "Principle of conservation of momentum",
+   "back": "With no external force, total momentum before = total momentum after."
+  },
+  {
+   "id": "phy.mom.f4",
+   "concept": "phy.mom.collisions",
+   "front": "Elastic vs inelastic",
+   "back": "Both conserve momentum; only elastic collisions also conserve kinetic energy."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.momentum",
+   "category": "formula",
+   "name": "Momentum",
+   "formula": "p = mv",
+   "explanation": "Vector quantity; unit kg·m/s.",
+   "example": "1500 kg at 20 m/s: 30 000 kg·m/s."
+  },
+  {
+   "id": "physics.vault.conservation-momentum",
+   "category": "law",
+   "name": "Conservation of momentum",
+   "formula": "m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2",
+   "explanation": "Holds whenever no external resultant force acts on the system.",
+   "example": "2 kg at 3 m/s sticks to 1 kg at rest: both move at 2 m/s."
+  }
+ ]
+}

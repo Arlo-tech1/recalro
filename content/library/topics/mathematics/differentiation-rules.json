@@ -1,0 +1,524 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.differentiation-rules",
+ "subject": "mathematics",
+ "module": "mathematics.calculus",
+ "order": 2,
+ "title": "Rules of differentiation: product, quotient and chain",
+ "summary": "Standard derivatives, the product and quotient rules, the chain rule, and equations of tangent lines.",
+ "aliases": [
+  "product rule",
+  "quotient rule",
+  "chain rule",
+  "differentiation rules",
+  "derivative rules",
+  "derivative of sin",
+  "derivative of e^x"
+ ],
+ "keywords": [
+  "derivative",
+  "product",
+  "quotient",
+  "chain",
+  "composite",
+  "tangent",
+  "exponential",
+  "logarithm",
+  "sine",
+  "cosine"
+ ],
+ "level": "intro",
+ "estMinutes": 32,
+ "prerequisites": [
+  "mathematics.differentiation-intro",
+  "mathematics.functions-graphs"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Assumes x in radians for trig derivatives (stated in the lesson). Reviewer: check signs in the quotient-rule example.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "67d36ec5b5c08248",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.calculus-1"
+ ],
+ "concepts": [
+  {
+   "id": "math.drule.standard",
+   "title": "Standard derivatives",
+   "definition": "$\\frac{d}{dx}x^n = nx^{n-1}$, $\\frac{d}{dx}\\sin x = \\cos x$, $\\frac{d}{dx}\\cos x = -\\sin x$, $\\frac{d}{dx}e^x = e^x$, $\\frac{d}{dx}\\ln x = \\frac1x$ (x in radians for trig)."
+  },
+  {
+   "id": "math.drule.product",
+   "title": "Product rule",
+   "definition": "$\\frac{d}{dx}(uv) = u'v + uv'$."
+  },
+  {
+   "id": "math.drule.quotient",
+   "title": "Quotient rule",
+   "definition": "$\\frac{d}{dx}\\left(\\frac{u}{v}\\right) = \\frac{u'v - uv'}{v^2}$."
+  },
+  {
+   "id": "math.drule.chain",
+   "title": "Chain rule",
+   "definition": "If $y = f(u)$ and $u = g(x)$, then $\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}$: differentiate the outside, keep the inside, multiply by the derivative of the inside."
+  },
+  {
+   "id": "math.drule.tangent",
+   "title": "Tangent line",
+   "definition": "The tangent to $y = f(x)$ at $x = a$ has gradient $f'(a)$ and equation $y - f(a) = f'(a)(x - a)$."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "The power rule handles $x^n$. To differentiate products such as $x^2\\sin x$, quotients such as $\\frac{2x+1}{x-3}$ and \"functions of functions\" such as $(3x+1)^5$, you need three more rules: the **product**, **quotient** and **chain** rules.",
+    "why": "Real formulas are built by multiplying, dividing and nesting simpler functions. With these rules you can differentiate almost any function you will meet, and so find rates of change, slopes and maximum or minimum values.",
+    "applications": [
+     "Rates of change in physics (velocity, acceleration)",
+     "Optimisation in engineering and economics",
+     "Growth and decay models",
+     "Related rates problems"
+    ],
+    "outcomes": [
+     "Differentiate sums, constant multiples and standard functions",
+     "Apply the product and quotient rules",
+     "Apply the chain rule to composite functions",
+     "Find the equation of a tangent line"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should already know what a derivative is and the power rule from the introduction to differentiation, and what a composite function is."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The building blocks",
+    "md": "You already know the **power rule**: $\\dfrac{d}{dx}x^n = nx^{n-1}$. Derivatives also respect sums and constant multiples:\n$$\\frac{d}{dx}\\left(4x^3 - 2x + 7\\right) = 12x^2 - 2$$\n\n**Standard derivatives** to learn:\n\n| $f(x)$ | $f'(x)$ |\n|---|---|\n| $\\sin x$ | $\\cos x$ |\n| $\\cos x$ | $-\\sin x$ |\n| $e^x$ | $e^x$ |\n| $\\ln x$ | $\\dfrac1x$ |\n\n> The trig results assume $x$ is in **radians**.",
+    "simpler": "Differentiate each term separately and keep any number in front. $e^x$ is special: it is its own derivative.",
+    "deeper": "$\\frac{d}{dx}\\sin x = \\cos x$ follows from first principles using $\\lim_{h\\to0}\\frac{\\sin h}{h} = 1$, which is true only in radians. In degrees an extra factor of $\\frac{\\pi}{180}$ would appear."
+   },
+   {
+    "type": "check",
+    "item": "math.drule.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Products and quotients",
+    "md": "**Product rule.** If $y = uv$:\n$$\\frac{dy}{dx} = u'v + uv'$$\nFor $y = x^2\\sin x$: $u = x^2$, $v = \\sin x$, so $y' = 2x\\sin x + x^2\\cos x$.\n\n**Quotient rule.** If $y = \\dfrac{u}{v}$:\n$$\\frac{dy}{dx} = \\frac{u'v - uv'}{v^2}$$\nThe minus sign means the **order matters**: start with $u'v$.\n\n> The derivative of a product is **not** the product of the derivatives."
+   },
+   {
+    "type": "check",
+    "item": "math.drule.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: The chain rule",
+    "md": "For a function of a function, such as $y = (3x + 1)^5$, let the inside be $u = 3x + 1$, so $y = u^5$:\n$$\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx} = 5u^4 \\cdot 3 = 15(3x + 1)^4$$\n\nIn words: **differentiate the outside, leave the inside alone, then multiply by the derivative of the inside.**\n\nMore examples:\n- $\\sin(x^2) \\to \\cos(x^2)\\cdot 2x$\n- $e^{2x} \\to e^{2x}\\cdot 2$\n- $\\ln(5x) \\to \\dfrac{1}{5x}\\cdot 5 = \\dfrac1x$"
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Derive it: the chain rule step by step",
+    "intro": "Differentiate $y = (x^2 + 1)^3$. Predict each line before revealing it.",
+    "params": {
+     "steps": [
+      {
+       "math": "y = (x^2 + 1)^3",
+       "why": "A function inside a function: the cube is the outside, x² + 1 is the inside."
+      },
+      {
+       "math": "u = x^2 + 1, \\quad y = u^3",
+       "why": "Name the inside u."
+      },
+      {
+       "math": "\\frac{dy}{du} = 3u^2, \\quad \\frac{du}{dx} = 2x",
+       "why": "Differentiate each part separately."
+      },
+      {
+       "math": "\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx} = 3u^2 \\cdot 2x",
+       "why": "Multiply: the chain rule."
+      },
+      {
+       "math": "\\frac{dy}{dx} = 6x(x^2 + 1)^2",
+       "why": "Put $u = x^2 + 1$ back and tidy up."
+      }
+     ]
+    },
+    "alt": "Chain rule for y = (x² + 1)³: let u = x² + 1 so y = u³. dy/du = 3u², du/dx = 2x. Multiply to get dy/dx = 3u² × 2x = 6x(x² + 1)²."
+   },
+   {
+    "type": "check",
+    "item": "math.drule.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: product rule",
+    "problem": "Differentiate $y = x^3\\ln x$.",
+    "steps": [
+     "$u = x^3$, $u' = 3x^2$; $v = \\ln x$, $v' = \\frac1x$.",
+     "$y' = u'v + uv' = 3x^2\\ln x + x^3\\cdot\\frac1x$.",
+     "Simplify: $y' = 3x^2\\ln x + x^2 = x^2(3\\ln x + 1)$."
+    ],
+    "answer": "$\\dfrac{dy}{dx} = x^2(3\\ln x + 1)$",
+    "pitfalls": [
+     "Writing $3x^2 \\cdot \\frac1x$ (multiplying the two derivatives)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: quotient rule",
+    "problem": "Differentiate $y = \\dfrac{2x + 1}{x - 3}$.",
+    "steps": [
+     "$u = 2x + 1$, $u' = 2$; $v = x - 3$, $v' = 1$.",
+     "$y' = \\dfrac{u'v - uv'}{v^2} = \\dfrac{2(x - 3) - (2x + 1)(1)}{(x - 3)^2}$.",
+     "Numerator: $2x - 6 - 2x - 1 = -7$."
+    ],
+    "answer": "$\\dfrac{dy}{dx} = \\dfrac{-7}{(x - 3)^2}$",
+    "pitfalls": [
+     "Swapping the order in the numerator, which flips the sign."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: equation of a tangent",
+    "problem": "Find the equation of the tangent to $y = x^2 + 3x$ at $x = 1$.",
+    "steps": [
+     "Point: $y(1) = 1 + 3 = 4$, so the point is $(1, 4)$.",
+     "Gradient: $\\frac{dy}{dx} = 2x + 3$, which is $5$ at $x = 1$.",
+     "Tangent: $y - 4 = 5(x - 1)$, so $y = 5x - 1$."
+    ],
+    "answer": "$y = 5x - 1$",
+    "pitfalls": [
+     "Using the derivative formula 2x + 3 as the gradient without substituting x = 1."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.drule.p1",
+     "math.drule.p2",
+     "math.drule.p3",
+     "math.drule.p4",
+     "math.drule.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.drule.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.standard"
+   ],
+   "prompt": "Differentiate $4x^3 - 2x + 7$.",
+   "options": [
+    "$12x^2 - 2$",
+    "$12x^2 - 2x$",
+    "$4x^2 - 2$",
+    "$12x^3 - 2$"
+   ],
+   "answer": 0,
+   "explanation": "Power rule term by term: $12x^2 - 2 + 0$. A constant differentiates to 0.",
+   "hint": "Differentiate each term; constants vanish."
+  },
+  {
+   "id": "math.drule.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.product"
+   ],
+   "prompt": "Differentiate $y = xe^x$.",
+   "options": [
+    "$e^x + xe^x$",
+    "$xe^x$",
+    "$e^x$",
+    "$xe^{x-1}$"
+   ],
+   "answer": 0,
+   "explanation": "Product rule: $u = x$, $v = e^x$: $1\\cdot e^x + x\\cdot e^x$.",
+   "hint": "$u'v + uv'$."
+  },
+  {
+   "id": "math.drule.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.chain"
+   ],
+   "prompt": "If $y = (2x + 1)^3$, find $\\frac{dy}{dx}$ at $x = 0$.",
+   "answer": 6,
+   "tolerance": 0,
+   "explanation": "$\\frac{dy}{dx} = 3(2x + 1)^2\\cdot 2 = 6(2x + 1)^2$, which is 6 at $x = 0$.",
+   "hint": "Do not forget to multiply by the derivative of the inside."
+  },
+  {
+   "id": "math.drule.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.chain"
+   ],
+   "prompt": "Differentiate $\\sin(3x)$.",
+   "options": [
+    "$3\\cos(3x)$",
+    "$\\cos(3x)$",
+    "$-3\\cos(3x)$",
+    "$3\\sin(3x)$"
+   ],
+   "answer": 0,
+   "explanation": "Outside: sin → cos; inside: $3x$, derivative 3. So $3\\cos(3x)$.",
+   "hint": "Chain rule: multiply by the derivative of 3x."
+  },
+  {
+   "id": "math.drule.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.product"
+   ],
+   "prompt": "$f(x) = (x^2 + 1)(x - 2)$. Find $f'(2)$.",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "$f'(x) = 2x(x - 2) + (x^2 + 1)(1)$. At $x = 2$: $4(0) + 5 = 5$.",
+   "hint": "Product rule, then substitute."
+  },
+  {
+   "id": "math.drule.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.chain",
+    "math.drule.standard"
+   ],
+   "prompt": "Differentiate $\\ln(5x)$.",
+   "options": [
+    "$\\frac{1}{x}$",
+    "$\\frac{5}{x}$",
+    "$\\frac{1}{5x}$",
+    "$5\\ln x$"
+   ],
+   "answer": 0,
+   "explanation": "Chain rule: $\\frac{1}{5x}\\cdot 5 = \\frac1x$. (Also $\\ln(5x) = \\ln 5 + \\ln x$, and $\\ln 5$ is a constant.)",
+   "hint": "Derivative of the inside is 5."
+  },
+  {
+   "id": "math.drule.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.quotient"
+   ],
+   "prompt": "If $y = \\dfrac{x}{x + 1}$, find $\\frac{dy}{dx}$ at $x = 1$.",
+   "answer": 0.25,
+   "tolerance": 0.001,
+   "explanation": "$y' = \\dfrac{1(x + 1) - x(1)}{(x + 1)^2} = \\dfrac{1}{(x + 1)^2} = \\frac14$ at $x = 1$.",
+   "hint": "$\\frac{u'v - uv'}{v^2}$."
+  },
+  {
+   "id": "math.drule.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.chain"
+   ],
+   "prompt": "Find the gradient of $y = e^{2x}$ at $x = 0$.",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "$y' = 2e^{2x}$, and $e^0 = 1$, so the gradient is 2.",
+   "hint": "Chain rule on e^(2x)."
+  },
+  {
+   "id": "math.drule.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.standard"
+   ],
+   "prompt": "Differentiate $5x^4 + \\dfrac{3}{x}$.",
+   "options": [
+    "$20x^3 - \\dfrac{3}{x^2}$",
+    "$20x^3 + \\dfrac{3}{x^2}$",
+    "$5x^3 - 3$",
+    "$20x^3 - \\dfrac{3}{x}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac3x = 3x^{-1}$, which differentiates to $-3x^{-2}$."
+  },
+  {
+   "id": "math.drule.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.chain"
+   ],
+   "prompt": "If $y = (x^2 + 1)^4$, find $\\frac{dy}{dx}$ at $x = 1$.",
+   "answer": 64,
+   "tolerance": 0,
+   "explanation": "$y' = 4(x^2 + 1)^3\\cdot 2x$. At $x = 1$: $4(8)(2) = 64$."
+  },
+  {
+   "id": "math.drule.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.product"
+   ],
+   "prompt": "Differentiate $x^2\\sin x$.",
+   "options": [
+    "$2x\\sin x + x^2\\cos x$",
+    "$2x\\cos x$",
+    "$2x\\sin x - x^2\\cos x$",
+    "$x^2\\cos x$"
+   ],
+   "answer": 0,
+   "explanation": "Product rule: $(2x)(\\sin x) + (x^2)(\\cos x)$."
+  },
+  {
+   "id": "math.drule.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.quotient"
+   ],
+   "prompt": "If $y = \\dfrac{3x - 2}{x + 1}$, find $\\frac{dy}{dx}$ at $x = 0$.",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "$y' = \\dfrac{3(x + 1) - (3x - 2)(1)}{(x + 1)^2} = \\dfrac{5}{(x + 1)^2}$, which is 5 at $x = 0$."
+  },
+  {
+   "id": "math.drule.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.tangent"
+   ],
+   "prompt": "What is the gradient of the tangent to $y = x^3$ at $x = 2$?",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "$y' = 3x^2 = 12$ at $x = 2$."
+  },
+  {
+   "id": "math.drule.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.drule.chain"
+   ],
+   "prompt": "Differentiate $\\cos(x^2)$.",
+   "options": [
+    "$-2x\\sin(x^2)$",
+    "$-\\sin(x^2)$",
+    "$2x\\sin(x^2)$",
+    "$-\\sin(2x)$"
+   ],
+   "answer": 0,
+   "explanation": "Outside: cos → −sin, keep $x^2$; times the derivative of $x^2$, which is $2x$."
+  },
+  {
+   "id": "math.drule.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.drule.product"
+   ],
+   "prompt": "The derivative of a product is the product of the derivatives.",
+   "answer": false,
+   "explanation": "Counter-example: $\\frac{d}{dx}(x\\cdot x) = 2x$, but $(1)(1) = 1$. Use the product rule $u'v + uv'$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.drule.f1",
+   "concept": "math.drule.product",
+   "front": "Product rule",
+   "back": "$(uv)' = u'v + uv'$"
+  },
+  {
+   "id": "math.drule.f2",
+   "concept": "math.drule.quotient",
+   "front": "Quotient rule",
+   "back": "$\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$"
+  },
+  {
+   "id": "math.drule.f3",
+   "concept": "math.drule.chain",
+   "front": "Chain rule in words",
+   "back": "Differentiate the outside, keep the inside, multiply by the derivative of the inside."
+  },
+  {
+   "id": "math.drule.f4",
+   "concept": "math.drule.standard",
+   "front": "Derivatives of $\\sin x$, $\\cos x$, $e^x$, $\\ln x$",
+   "back": "$\\cos x$, $-\\sin x$, $e^x$, $\\frac1x$ (x in radians)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.product-rule",
+   "category": "formula",
+   "name": "Product rule",
+   "formula": "\\frac{d}{dx}(uv) = u'v + uv'",
+   "explanation": "Differentiates a product of two functions.",
+   "example": "d/dx(x² sin x) = 2x sin x + x² cos x."
+  },
+  {
+   "id": "maths.vault.quotient-rule",
+   "category": "formula",
+   "name": "Quotient rule",
+   "formula": "\\frac{d}{dx}\\left(\\frac{u}{v}\\right) = \\frac{u'v - uv'}{v^2}",
+   "explanation": "Differentiates a quotient; the order of the numerator matters.",
+   "example": "d/dx((2x+1)/(x−3)) = −7/(x−3)²."
+  },
+  {
+   "id": "maths.vault.chain-rule",
+   "category": "formula",
+   "name": "Chain rule",
+   "formula": "\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}",
+   "explanation": "Differentiates a function of a function.",
+   "example": "d/dx (3x + 1)⁵ = 15(3x + 1)⁴."
+  }
+ ]
+}

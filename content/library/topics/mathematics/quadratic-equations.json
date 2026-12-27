@@ -1,0 +1,621 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.quadratic-equations",
+ "subject": "mathematics",
+ "module": "mathematics.algebra",
+ "order": 2,
+ "title": "Quadratic equations",
+ "summary": "Solve ax² + bx + c = 0 by factorising and by the quadratic formula, and use the discriminant to count the roots.",
+ "aliases": [
+  "quadratics",
+  "quadratic formula",
+  "almighty formula",
+  "solving quadratics",
+  "discriminant"
+ ],
+ "keywords": [
+  "quadratic",
+  "factorise",
+  "roots",
+  "parabola",
+  "completing the square",
+  "b squared minus 4ac"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "mathematics.linear-equations",
+  {
+   "title": "Expanding and factorising expressions"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Graph widget uses a ≥ 0.5 to avoid division by zero in the vertex readout. Reviewer: check the derivation wording and rounding in worked example 2.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "857e225e745e59a2",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.college-algebra-2e"
+ ],
+ "concepts": [
+  {
+   "id": "math.quad.form",
+   "title": "Standard form of a quadratic",
+   "definition": "$ax^2 + bx + c = 0$ with $a \\neq 0$. Always rearrange to this form, with zero on one side, before solving."
+  },
+  {
+   "id": "math.quad.factorise",
+   "title": "Solving by factorising",
+   "definition": "Write the quadratic as a product of two brackets equal to zero; then each bracket can be set to zero (the zero-product rule)."
+  },
+  {
+   "id": "math.quad.formula",
+   "title": "The quadratic formula",
+   "definition": "$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, which solves any quadratic.",
+   "aliases": [
+    "almighty formula"
+   ]
+  },
+  {
+   "id": "math.quad.discriminant",
+   "title": "The discriminant",
+   "definition": "$b^2 - 4ac$. Positive: two real roots. Zero: one repeated root. Negative: no real roots."
+  },
+  {
+   "id": "math.quad.completing",
+   "title": "Completing the square",
+   "definition": "Rewriting $x^2 + bx$ as $\\left(x + \\frac{b}{2}\\right)^2 - \\frac{b^2}{4}$; the method behind the quadratic formula."
+  },
+  {
+   "id": "math.quad.graph",
+   "title": "Roots and the parabola",
+   "definition": "The real roots of $ax^2 + bx + c = 0$ are the x-coordinates where the parabola $y = ax^2 + bx + c$ crosses the x-axis."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **quadratic equation** can be written as $ax^2 + bx + c = 0$ with $a \\neq 0$. It can have two, one or no real solutions (called **roots**).",
+    "why": "Quadratics describe anything that rises and falls along a curve: a thrown ball, the area of a shape, profit that peaks and then falls. They are also the first equations where you need more than simple inverse operations.",
+    "applications": [
+     "Projectile height and time of flight",
+     "Area and dimension problems",
+     "Maximum profit or minimum cost",
+     "Lens and optics formulas"
+    ],
+    "outcomes": [
+     "Solve a quadratic by factorising",
+     "Use the quadratic formula",
+     "Use the discriminant to decide how many real roots there are",
+     "Connect roots to where a parabola crosses the x-axis"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to be able to solve linear equations and to expand brackets like (x + 2)(x + 3)."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Factorise and use the zero-product rule",
+    "md": "If two numbers multiply to give zero, at least one of them must be zero. That is the **zero-product rule**, and it is why we factorise.\n\nSolve $x^2 + 5x + 6 = 0$:\n\n1. Find two numbers that **multiply** to $+6$ and **add** to $+5$: they are 2 and 3.\n2. Factorise: $(x + 2)(x + 3) = 0$.\n3. Set each bracket to zero: $x = -2$ or $x = -3$.\n\n> The equation must equal **zero** first. $x^2 + 5x = -6$ has to be rearranged before you factorise.",
+    "simpler": "Factorising turns one hard equation into two easy ones. If $(x + 2)(x + 3) = 0$, either $x + 2 = 0$ or $x + 3 = 0$.",
+    "deeper": "When $a \\neq 1$, look for two numbers that multiply to $ac$ and add to $b$, then split the middle term. For $2x^2 + 7x + 3$: $ac = 6$, numbers 6 and 1, so $2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3)$."
+   },
+   {
+    "type": "check",
+    "item": "math.quad.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The quadratic formula",
+    "md": "Many quadratics do not factorise neatly. The **quadratic formula** always works:\n$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$\n\nSolve $2x^2 - 3x - 2 = 0$. Here $a = 2$, $b = -3$, $c = -2$.\n\n- $b^2 - 4ac = 9 - 4(2)(-2) = 9 + 16 = 25$\n- $x = \\dfrac{3 \\pm 5}{4}$, so $x = 2$ or $x = -\\tfrac{1}{2}$.\n\n> Put brackets around negative values when you substitute: $(-3)^2 = 9$, not $-9$."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Derive it: where the formula comes from",
+    "intro": "The formula comes from completing the square on the general quadratic. Reveal one line at a time.",
+    "params": {
+     "steps": [
+      {
+       "math": "ax^2 + bx + c = 0",
+       "why": "Start from the general quadratic, with $a \\neq 0$."
+      },
+      {
+       "math": "x^2 + \\frac{b}{a}x = -\\frac{c}{a}",
+       "why": "Divide every term by $a$ and move the constant to the right."
+      },
+      {
+       "math": "x^2 + \\frac{b}{a}x + \\frac{b^2}{4a^2} = \\frac{b^2}{4a^2} - \\frac{c}{a}",
+       "why": "Add $\\left(\\frac{b}{2a}\\right)^2$ to both sides to complete the square."
+      },
+      {
+       "math": "\\left(x + \\frac{b}{2a}\\right)^2 = \\frac{b^2 - 4ac}{4a^2}",
+       "why": "The left side is now a perfect square; combine the right side over the common denominator 4a²."
+      },
+      {
+       "math": "x + \\frac{b}{2a} = \\pm\\frac{\\sqrt{b^2 - 4ac}}{2a}",
+       "why": "Take the square root of both sides. Both the positive and negative roots square to the same number, hence ±."
+      },
+      {
+       "math": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+       "why": "Subtract $\\frac{b}{2a}$ from both sides."
+      }
+     ]
+    },
+    "alt": "Completing the square on ax² + bx + c = 0: divide by a, add (b/2a)² to both sides, write the left side as (x + b/2a)², take square roots with ±, and rearrange to x = (−b ± √(b² − 4ac)) / 2a."
+   },
+   {
+    "type": "check",
+    "item": "math.quad.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: The discriminant tells you how many roots",
+    "md": "The expression under the square root, $b^2 - 4ac$, is called the **discriminant**.\n\n| $b^2 - 4ac$ | Roots | Graph of $y = ax^2 + bx + c$ |\n|---|---|---|\n| positive | two different real roots | crosses the x-axis twice |\n| zero | one repeated root | touches the x-axis once |\n| negative | no real roots | never meets the x-axis |\n\nYou can tell how many solutions there are **before** solving."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: roots, parabola and discriminant",
+    "intro": "Change $a$, $b$ and $c$. Watch where the parabola meets the x-axis and how the discriminant changes.",
+    "params": {
+     "fn": "a*x^2 + b*x + c",
+     "label": "y = ax² + bx + c",
+     "domain": [
+      -5,
+      5
+     ],
+     "range": [
+      -8,
+      10
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "a",
+       "label": "a",
+       "min": 0.5,
+       "max": 3,
+       "step": 0.5,
+       "value": 1
+      },
+      {
+       "key": "b",
+       "label": "b",
+       "min": -6,
+       "max": 6,
+       "step": 1,
+       "value": 0
+      },
+      {
+       "key": "c",
+       "label": "c",
+       "min": -6,
+       "max": 6,
+       "step": 1,
+       "value": -4
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Discriminant b² − 4ac",
+       "expr": "b^2 - 4*a*c",
+       "dp": 2
+      },
+      {
+       "label": "Axis of symmetry x = −b/2a",
+       "expr": "-b/(2*a)",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set $a = 1$, $b = 0$, $c = -4$.",
+      "when": {
+       "a": 1,
+       "b": 0,
+       "c": -4
+      },
+      "observe": "The parabola crosses at $x = -2$ and $x = 2$. Discriminant $= 0 - 4(1)(-4) = 16 > 0$: two real roots."
+     },
+     {
+      "prompt": "Keep $a = 1$, $b = 0$ and raise $c$ to **0**.",
+      "when": {
+       "a": 1,
+       "b": 0,
+       "c": 0
+      },
+      "observe": "The parabola just touches the axis at $x = 0$. Discriminant $= 0$: one repeated root."
+     },
+     {
+      "prompt": "Now make $c$ positive (try $c = 3$).",
+      "when": {
+       "a": 1,
+       "b": 0,
+       "c": [
+        1,
+        6
+       ]
+      },
+      "observe": "The parabola sits above the axis and never meets it. The discriminant is negative: no real roots."
+     }
+    ],
+    "alt": "Graph of y = ax² + bx + c with sliders for a (0.5 to 3), b and c. With a = 1, b = 0, c = −4 the curve crosses the x-axis at −2 and 2 (discriminant 16). With c = 0 it touches at x = 0 (discriminant 0). With c positive it stays above the axis (discriminant negative, no real roots). The axis of symmetry is x = −b/2a."
+   },
+   {
+    "type": "check",
+    "item": "math.quad.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: factorising",
+    "problem": "Solve $x^2 - x - 6 = 0$.",
+    "steps": [
+     "Find two numbers that multiply to $-6$ and add to $-1$: $-3$ and $+2$.",
+     "Factorise: $(x - 3)(x + 2) = 0$.",
+     "Set each factor to zero: $x = 3$ or $x = -2$.",
+     "Check $x = 3$: $9 - 3 - 6 = 0$. ✓"
+    ],
+    "answer": "$x = 3$ or $x = -2$",
+    "pitfalls": [
+     "Getting the signs the wrong way round: (x + 3)(x − 2) expands to x² + x − 6."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: the formula with an irrational answer",
+    "problem": "Solve $3x^2 + 5x - 1 = 0$, giving answers to 3 decimal places.",
+    "given": [
+     "$a = 3$, $b = 5$, $c = -1$"
+    ],
+    "formula": "$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$",
+    "steps": [
+     "Discriminant: $5^2 - 4(3)(-1) = 25 + 12 = 37$.",
+     "$x = \\dfrac{-5 \\pm \\sqrt{37}}{6}$, and $\\sqrt{37} \\approx 6.083$.",
+     "$x = \\dfrac{-5 + 6.083}{6} \\approx 0.180$ or $x = \\dfrac{-5 - 6.083}{6} \\approx -1.847$."
+    ],
+    "answer": "$x \\approx 0.180$ or $x \\approx -1.847$",
+    "pitfalls": [
+     "Dividing only the square root by 2a instead of the whole numerator."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: an area problem",
+    "problem": "A rectangle is 3 m longer than it is wide, and its area is 40 m². Find its dimensions.",
+    "steps": [
+     "Let the width be $w$; the length is $w + 3$.",
+     "Area: $w(w + 3) = 40$, so $w^2 + 3w - 40 = 0$.",
+     "Factorise: $(w + 8)(w - 5) = 0$, so $w = 5$ or $w = -8$.",
+     "A width cannot be negative, so reject w = −8."
+    ],
+    "answer": "5 m wide and 8 m long",
+    "pitfalls": [
+     "Keeping the negative root when the context makes it impossible."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.quad.p1",
+     "math.quad.p2",
+     "math.quad.p3",
+     "math.quad.p4",
+     "math.quad.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.quad.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "Solve $x^2 - 7x + 12 = 0$.",
+   "options": [
+    "$x = 3$ or $x = 4$",
+    "$x = -3$ or $x = -4$",
+    "$x = 2$ or $x = 6$",
+    "$x = 1$ or $x = 12$"
+   ],
+   "answer": 0,
+   "explanation": "Two numbers that multiply to 12 and add to $-7$ are $-3$ and $-4$: $(x - 3)(x - 4) = 0$, so $x = 3$ or $x = 4$.",
+   "hint": "Which pair multiplies to 12 and adds to −7?"
+  },
+  {
+   "id": "math.quad.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.discriminant"
+   ],
+   "prompt": "Find the discriminant of $x^2 + 4x + 1 = 0$.",
+   "answer": 12,
+   "tolerance": 0,
+   "explanation": "$b^2 - 4ac = 16 - 4(1)(1) = 12$.",
+   "hint": "Use $b^2 - 4ac$ with $a = 1$, $b = 4$, $c = 1$."
+  },
+  {
+   "id": "math.quad.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.discriminant",
+    "math.quad.graph"
+   ],
+   "prompt": "How many real roots does $x^2 + 2x + 5 = 0$ have?",
+   "options": [
+    "Two",
+    "One (repeated)",
+    "None"
+   ],
+   "answer": 2,
+   "explanation": "Discriminant $= 4 - 20 = -16 < 0$, so there are no real roots: the parabola never meets the x-axis.",
+   "hint": "Work out b² − 4ac first."
+  },
+  {
+   "id": "math.quad.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "Solve $x^2 - 9 = 0$.",
+   "options": [
+    "$x = 3$ or $x = -3$",
+    "$x = 3$ only",
+    "$x = 9$",
+    "$x = 81$"
+   ],
+   "answer": 0,
+   "explanation": "Difference of two squares: $(x - 3)(x + 3) = 0$. Both $3^2$ and $(-3)^2$ equal 9.",
+   "hint": "A negative number squared is positive too."
+  },
+  {
+   "id": "math.quad.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "Solve $2x^2 - 8x = 0$. Give the non-zero root.",
+   "answer": 4,
+   "tolerance": 0,
+   "explanation": "Factor out $2x$: $2x(x - 4) = 0$, so $x = 0$ or $x = 4$.",
+   "hint": "Take out the common factor 2x."
+  },
+  {
+   "id": "math.quad.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.discriminant"
+   ],
+   "prompt": "For which value of $k$ does $x^2 + 6x + k = 0$ have exactly one (repeated) root?",
+   "options": [
+    "9",
+    "6",
+    "36",
+    "3"
+   ],
+   "answer": 0,
+   "explanation": "One root when the discriminant is zero: $36 - 4k = 0$, so $k = 9$. Then $x^2 + 6x + 9 = (x + 3)^2$.",
+   "hint": "Set b² − 4ac = 0."
+  },
+  {
+   "id": "math.quad.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "Solve $x^2 + 2x - 15 = 0$. Give the positive root.",
+   "answer": 3,
+   "tolerance": 0,
+   "explanation": "$(x + 5)(x - 3) = 0$, so $x = -5$ or $x = 3$.",
+   "hint": "Numbers that multiply to −15 and add to 2."
+  },
+  {
+   "id": "math.quad.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.formula"
+   ],
+   "prompt": "Use the formula to solve $x^2 - 4x + 1 = 0$. Give the larger root to 2 decimal places.",
+   "answer": 3.73,
+   "tolerance": 0.01,
+   "explanation": "$x = \\dfrac{4 \\pm \\sqrt{16 - 4}}{2} = 2 \\pm \\sqrt{3}$. The larger root is $2 + 1.732 = 3.73$.",
+   "hint": "$a = 1$, $b = -4$, $c = 1$."
+  },
+  {
+   "id": "math.quad.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "Solve $x^2 + x - 12 = 0$.",
+   "options": [
+    "$x = -4$ or $x = 3$",
+    "$x = 4$ or $x = -3$",
+    "$x = -6$ or $x = 2$",
+    "$x = 12$ or $x = -1$"
+   ],
+   "answer": 0,
+   "explanation": "$(x + 4)(x - 3) = 0$, so $x = -4$ or $x = 3$."
+  },
+  {
+   "id": "math.quad.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.discriminant"
+   ],
+   "prompt": "Find the discriminant of $2x^2 - 3x + 4 = 0$.",
+   "answer": -23,
+   "tolerance": 0,
+   "explanation": "$(-3)^2 - 4(2)(4) = 9 - 32 = -23$."
+  },
+  {
+   "id": "math.quad.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.discriminant"
+   ],
+   "prompt": "How many real roots does $4x^2 - 12x + 9 = 0$ have?",
+   "options": [
+    "Two distinct real roots",
+    "One repeated real root",
+    "No real roots"
+   ],
+   "answer": 1,
+   "explanation": "Discriminant $= 144 - 144 = 0$. It is $(2x - 3)^2 = 0$, so $x = 1.5$ twice."
+  },
+  {
+   "id": "math.quad.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.factorise",
+    "math.quad.formula"
+   ],
+   "prompt": "Find the positive root of $2x^2 + x - 6 = 0$.",
+   "answer": 1.5,
+   "tolerance": 0.001,
+   "explanation": "$(2x - 3)(x + 2) = 0$, so $x = 1.5$ or $x = -2$. The formula gives the same: $x = \\frac{-1 \\pm 7}{4}$."
+  },
+  {
+   "id": "math.quad.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.form",
+    "math.quad.factorise"
+   ],
+   "prompt": "A ball's height is $h = 20t - 5t^2$ metres after $t$ seconds. At what time $t > 0$ does it land ($h = 0$)?",
+   "answer": 4,
+   "tolerance": 0,
+   "unit": "s",
+   "explanation": "$20t - 5t^2 = 0 \\Rightarrow 5t(4 - t) = 0$, so $t = 0$ (launch) or $t = 4$ s (landing)."
+  },
+  {
+   "id": "math.quad.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.quad.factorise"
+   ],
+   "prompt": "A student writes: $x^2 = 5x$, so $x = 5$. What did they miss?",
+   "options": [
+    "Dividing by $x$ loses the root $x = 0$; factorise $x(x - 5) = 0$ instead",
+    "Nothing: $x = 5$ is the only answer",
+    "The answer should be $x = -5$",
+    "They should square-root both sides"
+   ],
+   "answer": 0,
+   "explanation": "Dividing by $x$ is only allowed if $x \\neq 0$. Rearranging to $x^2 - 5x = 0$ and factorising gives both roots, $x = 0$ and $x = 5$."
+  },
+  {
+   "id": "math.quad.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.quad.graph"
+   ],
+   "prompt": "The real roots of a quadratic equation are the x-coordinates where its graph crosses (or touches) the x-axis.",
+   "answer": true,
+   "explanation": "At those points y = 0, which is exactly the equation ax² + bx + c = 0."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.quad.f1",
+   "concept": "math.quad.formula",
+   "front": "State the quadratic formula.",
+   "back": "$x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ for $ax^2 + bx + c = 0$, $a \\neq 0$."
+  },
+  {
+   "id": "math.quad.f2",
+   "concept": "math.quad.discriminant",
+   "front": "What does $b^2 - 4ac$ tell you?",
+   "back": "Positive: two real roots. Zero: one repeated root. Negative: no real roots."
+  },
+  {
+   "id": "math.quad.f3",
+   "concept": "math.quad.factorise",
+   "front": "What is the zero-product rule?",
+   "back": "If $pq = 0$, then $p = 0$ or $q = 0$. So set each factor to zero."
+  },
+  {
+   "id": "math.quad.f4",
+   "concept": "math.quad.graph",
+   "front": "What are the roots of a quadratic on its graph?",
+   "back": "The x-intercepts of the parabola $y = ax^2 + bx + c$."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.quadratic-formula",
+   "category": "formula",
+   "name": "Quadratic formula",
+   "formula": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+   "explanation": "Solves any quadratic equation ax² + bx + c = 0 with a ≠ 0.",
+   "example": "2x² − 3x − 2 = 0 gives x = (3 ± 5)/4, so x = 2 or −0.5."
+  },
+  {
+   "id": "maths.vault.discriminant",
+   "category": "definition",
+   "name": "Discriminant",
+   "formula": "b^2 - 4ac",
+   "explanation": "Decides the number of real roots of ax² + bx + c = 0: positive two, zero one (repeated), negative none.",
+   "example": "x² + 2x + 5: 4 − 20 = −16, so no real roots."
+  }
+ ]
+}

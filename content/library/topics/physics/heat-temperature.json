@@ -1,0 +1,524 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.heat-temperature",
+ "subject": "physics",
+ "module": "physics.thermal",
+ "order": 1,
+ "title": "Heat, temperature and the first law of thermodynamics",
+ "summary": "Temperature and internal energy, the Kelvin scale, specific heat capacity, latent heat, heat transfer and the first law of thermodynamics.",
+ "aliases": [
+  "heat and temperature",
+  "specific heat capacity",
+  "latent heat",
+  "thermodynamics",
+  "first law of thermodynamics",
+  "kelvin scale",
+  "heat transfer"
+ ],
+ "keywords": [
+  "temperature",
+  "heat",
+  "internal energy",
+  "kelvin",
+  "specific heat capacity",
+  "latent heat",
+  "conduction",
+  "convection",
+  "radiation",
+  "thermodynamics"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "physics.work-energy-power"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Values: c(water) = 4200 J/(kg·K), L_f(ice) = 3.34 × 10⁵ J/kg, L_v(water) = 2.26 × 10⁶ J/kg, 0 °C = 273 K. The first law is stated as ΔU = Q − W (W = work done by the gas); the lesson flags the alternative sign convention. Reviewer: confirm which convention the course uses.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "ec8a8d0ffb4b9ebf",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.heat.temp",
+   "title": "Temperature, heat and internal energy",
+   "definition": "Temperature measures the average kinetic energy of particles; internal energy is the total energy of the particles; heat is energy transferred because of a temperature difference."
+  },
+  {
+   "id": "phy.heat.kelvin",
+   "title": "The Kelvin scale",
+   "definition": "Absolute temperature: $T(\\text{K}) = \\theta(°\\text{C}) + 273$. 0 K (absolute zero) is the lowest possible temperature."
+  },
+  {
+   "id": "phy.heat.shc",
+   "title": "Specific heat capacity",
+   "definition": "Energy needed to raise 1 kg of a substance by 1 K: $Q = mc\\Delta T$. Water: about 4200 J/(kg·K)."
+  },
+  {
+   "id": "phy.heat.latent",
+   "title": "Latent heat",
+   "definition": "Energy needed to change the state of 1 kg without changing its temperature: $Q = mL$."
+  },
+  {
+   "id": "phy.heat.transfer",
+   "title": "Conduction, convection and radiation",
+   "definition": "Conduction: through a material by particle collisions (best in metals). Convection: by movement of a fluid. Radiation: by infrared waves, even through a vacuum."
+  },
+  {
+   "id": "phy.heat.firstlaw",
+   "title": "First law of thermodynamics",
+   "definition": "$\\Delta U = Q - W$: the change in internal energy equals heat supplied minus work done by the system."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Temperature** measures how hot something is: how fast its particles move on average. **Heat** is energy transferred because of a temperature difference. How much the temperature changes depends on the material's **specific heat capacity**, and changes of state need **latent heat**.",
+    "why": "Cooking, weather, engines, refrigerators, building design and climate all depend on how heat moves and what it does. The first law of thermodynamics is energy conservation applied to heat and work.",
+    "applications": [
+     "Cooking and boiling water",
+     "Car engines and refrigerators",
+     "Insulating buildings",
+     "Weather and sea breezes"
+    ],
+    "outcomes": [
+     "Distinguish temperature, heat and internal energy, and convert °C to K",
+     "Use Q = mcΔT",
+     "Use Q = mL for changes of state",
+     "Describe conduction, convection and radiation, and apply ΔU = Q − W"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should understand energy and work in joules."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Temperature is not heat",
+    "md": "- **Temperature** tells you how fast the particles are moving on average. It is measured in °C or kelvin (K).\n- **Internal energy** is the total energy of all the particles. A bath of warm water has more internal energy than a cup of boiling water, though the cup is hotter.\n- **Heat** is energy that **flows** from hotter to colder objects because of their temperature difference.\n\n**Kelvin scale:** $T(\\text{K}) = \\theta(°\\text{C}) + 273$. At **0 K** (absolute zero, −273 °C) particles have the least possible energy. A change of 1 K equals a change of 1 °C.",
+    "simpler": "Temperature is how hot; heat is energy on the move. A spark is very hot but carries little heat; a warm bath is cooler but holds much more energy.",
+    "deeper": "For an ideal monatomic gas the mean kinetic energy per particle is $\\frac32k_BT$, which is why temperature must be measured on an absolute scale in gas laws. The exact offset is 273.15."
+   },
+   {
+    "type": "check",
+    "item": "phy.heat.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Heating things up and changing state",
+    "md": "**Specific heat capacity** $c$: the energy to warm 1 kg of a substance by 1 K.\n$$Q = mc\\Delta T$$\nWater has a very high value, about **4200 J/(kg·K)**, which is why seas warm and cool slowly. Heating 2 kg of water from 20 °C to 70 °C needs $Q = 2 \\times 4200 \\times 50 = 420\\,000$ J.\n\n**Latent heat** $L$: the energy to change the state of 1 kg **without any change in temperature**.\n$$Q = mL$$\n- melting ice: $L_f \\approx 3.34 \\times 10^5$ J/kg\n- boiling water: $L_v \\approx 2.26 \\times 10^6$ J/kg\n\nWhile ice melts, the energy breaks bonds between molecules instead of speeding them up, so a thermometer in melting ice stays at 0 °C."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "Q = mcΔT, term by term",
+    "intro": "Tap each symbol.",
+    "params": {
+     "math": "Q = m\\,c\\,\\Delta T",
+     "terms": [
+      {
+       "sym": "Q",
+       "name": "Energy transferred",
+       "unit": "joule (J)"
+      },
+      {
+       "sym": "m",
+       "name": "Mass",
+       "unit": "kilogram (kg)"
+      },
+      {
+       "sym": "c",
+       "name": "Specific heat capacity",
+       "unit": "J/(kg·K)",
+       "note": "A property of the material. Water ≈ 4200, aluminium ≈ 900, copper ≈ 390."
+      },
+      {
+       "sym": "\\Delta T",
+       "name": "Temperature change",
+       "unit": "K (or °C, the same size step)",
+       "note": "Final minus initial temperature. It does not apply during a change of state: use Q = mL then."
+      }
+     ]
+    },
+    "alt": "Q = m c ΔT: energy in joules equals mass in kg times specific heat capacity in J/(kg·K) times temperature change in K. Water's c is about 4200. During a change of state use Q = mL instead."
+   },
+   {
+    "type": "check",
+    "item": "phy.heat.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: How heat moves, and the first law",
+    "md": "**Three ways heat travels:**\n- **Conduction:** particles pass energy to neighbours by collisions. Metals conduct well (free electrons); air, wood and plastic are insulators.\n- **Convection:** warm fluid (liquid or gas) expands, becomes less dense and rises, carrying energy with it.\n- **Radiation:** infrared electromagnetic waves. It needs no medium: it is how the Sun heats the Earth.\n\n**The first law of thermodynamics** is energy conservation for heat and work:\n$$\\Delta U = Q - W$$\nwhere $Q$ is heat supplied **to** a gas and $W$ is work done **by** the gas. If a gas absorbs 500 J and does 200 J of work pushing a piston, its internal energy rises by 300 J.\n\n> Some books write $\\Delta U = Q + W$, where $W$ is work done **on** the gas. Both say the same thing; check which convention your course uses."
+   },
+   {
+    "type": "check",
+    "item": "phy.heat.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: boiling the kettle",
+    "problem": "How much energy is needed to heat 2.0 kg of water from 20 °C to 70 °C? How long would an ideal 2.0 kW kettle take?",
+    "steps": [
+     "$\\Delta T = 70 - 20 = 50$ K.",
+     "$Q = mc\\Delta T = 2.0 \\times 4200 \\times 50 = 420\\,000$ J.",
+     "Time $= \\frac{Q}{P} = \\frac{420\\,000}{2000} = 210$ s (3.5 minutes), assuming no heat is lost."
+    ],
+    "answer": "420 kJ; about 210 s with no losses.",
+    "pitfalls": [
+     "Using 70 °C instead of the change of 50 K."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: melting then warming",
+    "problem": "How much energy is needed to turn 0.50 kg of ice at 0 °C into water at 20 °C?",
+    "steps": [
+     "Melt the ice (no temperature change): $Q_1 = mL_f = 0.50 \\times 3.34\\times10^5 = 167\\,000$ J.",
+     "Warm the water: $Q_2 = mc\\Delta T = 0.50 \\times 4200 \\times 20 = 42\\,000$ J.",
+     "Total $= 209\\,000$ J."
+    ],
+    "answer": "About 2.1 × 10⁵ J (209 kJ)",
+    "pitfalls": [
+     "Leaving out the melting stage because the temperature does not change."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: the first law",
+    "problem": "A gas in a cylinder absorbs 500 J of heat and does 200 J of work pushing out a piston. What is the change in its internal energy?",
+    "steps": [
+     "$\\Delta U = Q - W$ with $Q = +500$ J (heat in) and $W = +200$ J (work done by the gas).",
+     "$\\Delta U = 500 - 200 = 300$ J."
+    ],
+    "answer": "Internal energy increases by 300 J (the gas warms up).",
+    "pitfalls": [
+     "Adding the work, which assumes the other sign convention."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.heat.p1",
+     "phy.heat.p2",
+     "phy.heat.p3",
+     "phy.heat.p4",
+     "phy.heat.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.heat.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.kelvin"
+   ],
+   "prompt": "Convert 25 °C to kelvin.",
+   "answer": 298,
+   "tolerance": 0.01,
+   "unit": "K",
+   "explanation": "25 + 273 = 298 K.",
+   "hint": "Add 273."
+  },
+  {
+   "id": "phy.heat.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.shc"
+   ],
+   "prompt": "How much energy is needed to raise the temperature of 1 kg of water by 10 K? (c = 4200 J/(kg·K))",
+   "answer": 42000,
+   "tolerance": 1,
+   "unit": "J",
+   "explanation": "$Q = 1 \\times 4200 \\times 10 = 42\\,000$ J.",
+   "hint": "$Q = mc\\Delta T$."
+  },
+  {
+   "id": "phy.heat.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.latent"
+   ],
+   "prompt": "While a block of ice is melting at 0 °C, its temperature:",
+   "options": [
+    "stays the same",
+    "rises steadily",
+    "falls",
+    "rises, then falls"
+   ],
+   "answer": 0,
+   "explanation": "The energy supplied breaks the bonds holding the solid together (latent heat), so the temperature stays at 0 °C until all the ice has melted.",
+   "hint": "Where does the energy go?"
+  },
+  {
+   "id": "phy.heat.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.kelvin"
+   ],
+   "prompt": "Convert 300 K to degrees Celsius.",
+   "answer": 27,
+   "tolerance": 0.01,
+   "unit": "°C",
+   "explanation": "300 − 273 = 27 °C.",
+   "hint": "Subtract 273."
+  },
+  {
+   "id": "phy.heat.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.shc"
+   ],
+   "prompt": "How much energy is needed to heat 0.5 kg of aluminium by 40 K? (c = 900 J/(kg·K))",
+   "answer": 18000,
+   "tolerance": 1,
+   "unit": "J",
+   "explanation": "$0.5 \\times 900 \\times 40 = 18\\,000$ J.",
+   "hint": "$Q = mc\\Delta T$."
+  },
+  {
+   "id": "phy.heat.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.heat.latent"
+   ],
+   "prompt": "How much energy is needed to boil away 0.2 kg of water already at 100 °C? Give your answer in kJ. (L_v = 2.26 × 10⁶ J/kg)",
+   "answer": 452,
+   "tolerance": 0.5,
+   "unit": "kJ",
+   "explanation": "$Q = mL = 0.2 \\times 2.26\\times10^6 = 452\\,000$ J = 452 kJ.",
+   "hint": "Q = mL."
+  },
+  {
+   "id": "phy.heat.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.transfer"
+   ],
+   "prompt": "How does heat from the Sun reach the Earth?",
+   "options": [
+    "By radiation",
+    "By conduction",
+    "By convection",
+    "By all three equally"
+   ],
+   "answer": 0,
+   "explanation": "Space is almost a vacuum; only radiation (electromagnetic waves) can cross it.",
+   "hint": "Which method needs no medium?"
+  },
+  {
+   "id": "phy.heat.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.heat.shc"
+   ],
+   "prompt": "A 1.2 kg metal block absorbs 10 800 J and its temperature rises by 20 K. What is its specific heat capacity?",
+   "answer": 450,
+   "tolerance": 0.5,
+   "unit": "J/(kg·K)",
+   "explanation": "$c = \\frac{Q}{m\\Delta T} = \\frac{10\\,800}{1.2 \\times 20} = 450$ J/(kg·K).",
+   "hint": "Rearrange Q = mcΔT."
+  },
+  {
+   "id": "phy.heat.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.kelvin"
+   ],
+   "prompt": "Convert −73 °C to kelvin.",
+   "answer": 200,
+   "tolerance": 0.01,
+   "unit": "K",
+   "explanation": "−73 + 273 = 200 K."
+  },
+  {
+   "id": "phy.heat.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.shc"
+   ],
+   "prompt": "How much energy is needed to heat 3 kg of water by 5 K? (c = 4200 J/(kg·K))",
+   "answer": 63000,
+   "tolerance": 1,
+   "unit": "J",
+   "explanation": "3 × 4200 × 5 = 63 000 J."
+  },
+  {
+   "id": "phy.heat.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.heat.transfer"
+   ],
+   "prompt": "A metal bench and a wooden bench are at the same temperature on a cold morning, but the metal feels colder. Why?",
+   "options": [
+    "Metal is a better conductor, so it carries heat away from your hand faster",
+    "The metal is at a lower temperature",
+    "Wood produces its own heat",
+    "Metal has a lower specific heat capacity, so it is colder"
+   ],
+   "answer": 0,
+   "explanation": "Both are at the same temperature. Your skin senses how fast it loses heat, and a good conductor removes heat faster."
+  },
+  {
+   "id": "phy.heat.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.heat.latent"
+   ],
+   "prompt": "How much energy is needed to melt 2 kg of ice at 0 °C? Give your answer in kJ. (L_f = 3.34 × 10⁵ J/kg)",
+   "answer": 668,
+   "tolerance": 0.5,
+   "unit": "kJ",
+   "explanation": "$2 \\times 3.34\\times10^5 = 668\\,000$ J = 668 kJ."
+  },
+  {
+   "id": "phy.heat.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.temp"
+   ],
+   "prompt": "Temperature and heat are the same thing.",
+   "answer": false,
+   "explanation": "Temperature measures how hot an object is (average particle energy); heat is energy transferred because of a temperature difference."
+  },
+  {
+   "id": "phy.heat.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.heat.firstlaw"
+   ],
+   "prompt": "A gas is supplied with 800 J of heat and does 300 J of work on its surroundings. What is the change in its internal energy?",
+   "answer": 500,
+   "tolerance": 0.01,
+   "unit": "J",
+   "explanation": "$\\Delta U = Q - W = 800 - 300 = 500$ J."
+  },
+  {
+   "id": "phy.heat.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.heat.transfer"
+   ],
+   "prompt": "Convection can take place in:",
+   "options": [
+    "liquids and gases",
+    "solids only",
+    "a vacuum",
+    "solids and liquids only"
+   ],
+   "answer": 0,
+   "explanation": "Convection needs a fluid that can flow, carrying energy with it."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.heat.f1",
+   "concept": "phy.heat.kelvin",
+   "front": "Converting °C to K",
+   "back": "$T(\\text{K}) = \\theta(°\\text{C}) + 273$"
+  },
+  {
+   "id": "phy.heat.f2",
+   "concept": "phy.heat.shc",
+   "front": "Specific heat capacity equation",
+   "back": "$Q = mc\\Delta T$"
+  },
+  {
+   "id": "phy.heat.f3",
+   "concept": "phy.heat.latent",
+   "front": "Latent heat equation",
+   "back": "$Q = mL$ (no temperature change during a change of state)"
+  },
+  {
+   "id": "phy.heat.f4",
+   "concept": "phy.heat.firstlaw",
+   "front": "First law of thermodynamics",
+   "back": "$\\Delta U = Q - W$ (W = work done by the system)"
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.specific-heat",
+   "category": "formula",
+   "name": "Specific heat capacity",
+   "formula": "Q = mc\\Delta T",
+   "explanation": "Energy to change the temperature of a mass m; water c ≈ 4200 J/(kg·K).",
+   "example": "2 kg water warmed by 50 K: 420 kJ."
+  },
+  {
+   "id": "physics.vault.latent-heat",
+   "category": "formula",
+   "name": "Latent heat",
+   "formula": "Q = mL",
+   "explanation": "Energy to change state without a temperature change. Ice L_f ≈ 3.34 × 10⁵ J/kg; water L_v ≈ 2.26 × 10⁶ J/kg.",
+   "example": "Melting 0.5 kg of ice: 167 kJ."
+  },
+  {
+   "id": "physics.vault.first-law-thermo",
+   "category": "law",
+   "name": "First law of thermodynamics",
+   "formula": "\\Delta U = Q - W",
+   "explanation": "Energy conservation: change in internal energy = heat supplied − work done by the system.",
+   "example": "500 J in, 200 J work out: ΔU = 300 J."
+  }
+ ]
+}

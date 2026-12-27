@@ -1,0 +1,504 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.work-energy-power",
+ "subject": "physics",
+ "module": "physics.energy",
+ "order": 1,
+ "title": "Work, energy and power",
+ "summary": "Work done by a force, kinetic and gravitational potential energy, conservation of energy, power and efficiency.",
+ "aliases": [
+  "work energy power",
+  "kinetic energy",
+  "potential energy",
+  "conservation of energy",
+  "work done",
+  "efficiency"
+ ],
+ "keywords": [
+  "work",
+  "joule",
+  "kinetic energy",
+  "potential energy",
+  "conservation",
+  "power",
+  "watt",
+  "efficiency"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "physics.newtons-second-law",
+  "physics.scalars-vectors"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "g = 9.8 m/s² unless stated. Reviewer: confirm GPE is treated as mgh near Earth's surface only.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "59060b6186167d99",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.wep.work",
+   "title": "Work done",
+   "definition": "$W = Fs\\cos\\theta$: force × distance moved in the direction of the force. Unit: joule (J)."
+  },
+  {
+   "id": "phy.wep.ke",
+   "title": "Kinetic energy",
+   "definition": "Energy of motion: $E_k = \\frac12mv^2$."
+  },
+  {
+   "id": "phy.wep.gpe",
+   "title": "Gravitational potential energy",
+   "definition": "Energy due to height near Earth's surface: $E_p = mgh$."
+  },
+  {
+   "id": "phy.wep.conservation",
+   "title": "Conservation of energy",
+   "definition": "Energy cannot be created or destroyed, only transferred or converted; the total in a closed system stays constant."
+  },
+  {
+   "id": "phy.wep.power",
+   "title": "Power",
+   "definition": "Rate of doing work or transferring energy: $P = \\frac{W}{t} = Fv$. Unit: watt (W) = J/s."
+  },
+  {
+   "id": "phy.wep.efficiency",
+   "title": "Efficiency",
+   "definition": "$\\text{efficiency} = \\frac{\\text{useful energy (or power) out}}{\\text{total energy (or power) in}} \\times 100\\%$."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Work** is done when a force moves something. **Energy** is the capacity to do work, and it comes in forms such as kinetic (motion) and gravitational potential (height). **Power** is how fast work is done.",
+    "why": "Energy is the most useful idea in physics: it is conserved, so you can predict speeds and heights without tracking every force. Power and efficiency matter for every machine, from kettles to power stations.",
+    "applications": [
+     "Choosing motors and engines (power ratings)",
+     "Roller coasters and hydroelectric dams",
+     "Car safety: energy absorbed in a crash",
+     "Electricity bills and appliance efficiency"
+    ],
+    "outcomes": [
+     "Calculate work done by a force, including at an angle",
+     "Calculate kinetic and gravitational potential energy",
+     "Use conservation of energy to find speeds and heights",
+     "Calculate power and efficiency"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know F = ma and how to find the component of a force in a given direction."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Work done by a force",
+    "md": "Work is done when a force moves its point of application:\n$$W = Fs\\cos\\theta$$\nwhere $\\theta$ is the angle between the force and the direction of motion. Unit: **joule** (1 J = 1 N·m).\n\n- Pulling a suitcase with 50 N at 30° to the floor for 4 m: $W = 50 \\times 4 \\times \\cos30° \\approx 173$ J.\n- A force **perpendicular** to the motion does **no work** ($\\cos90° = 0$).\n- Holding a heavy bag still does no work on the bag: it doesn't move (your muscles still use energy internally).",
+    "simpler": "Work = how hard you push × how far it moves the way you're pushing. No movement, no work.",
+    "deeper": "For a varying force, $W = \\int \\vec F\\cdot d\\vec s$. The work–energy theorem says the net work done on an object equals its change in kinetic energy: $W_{net} = \\Delta E_k$."
+   },
+   {
+    "type": "check",
+    "item": "phy.wep.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Kinetic and potential energy, and conservation",
+    "md": "- **Kinetic energy:** $E_k = \\frac12mv^2$. Doubling the speed **quadruples** the kinetic energy.\n- **Gravitational potential energy:** $E_p = mgh$ for a height change $h$ near Earth's surface.\n\n**Conservation of energy:** energy is never created or destroyed, only transferred. A ball falling from rest (ignoring air resistance) turns $E_p$ into $E_k$:\n$$mgh = \\tfrac12mv^2 \\;\\Rightarrow\\; v = \\sqrt{2gh}$$\nThe mass cancels: from 20 m, any object lands at $\\sqrt{2 \\times 9.8 \\times 20} \\approx 19.8$ m/s."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Derive it: falling speed from energy",
+    "intro": "Follow the energy as an object falls from rest through a height h, with no air resistance.",
+    "params": {
+     "steps": [
+      {
+       "math": "E_{p,\\text{top}} + E_{k,\\text{top}} = E_{p,\\text{bottom}} + E_{k,\\text{bottom}}",
+       "why": "Total energy is conserved."
+      },
+      {
+       "math": "mgh + 0 = 0 + \\tfrac12mv^2",
+       "why": "It starts at rest (no kinetic energy) and we measure height from the bottom."
+      },
+      {
+       "math": "gh = \\tfrac12v^2",
+       "why": "Divide both sides by $m$: the mass cancels."
+      },
+      {
+       "math": "v = \\sqrt{2gh}",
+       "why": "Rearrange. A feather and a stone would land at the same speed in a vacuum."
+      }
+     ]
+    },
+    "alt": "Energy conservation for a fall from rest through height h: mgh at the top equals ½mv² at the bottom. Mass cancels, giving v = √(2gh)."
+   },
+   {
+    "type": "check",
+    "item": "phy.wep.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Power and efficiency",
+    "md": "**Power** is the rate of doing work:\n$$P = \\frac{W}{t} \\qquad \\text{or, for a steady force at speed } v,\\quad P = Fv$$\nUnit: **watt** (1 W = 1 J/s). A 2 kW kettle transfers 2000 J every second.\n\nNo machine is perfect: some input energy is always wasted, usually as heat and sound.\n$$\\text{efficiency} = \\frac{\\text{useful output}}{\\text{total input}} \\times 100\\%$$\nA lamp that takes in 60 J each second and gives out 12 J as light is $\\frac{12}{60} = 20\\%$ efficient."
+   },
+   {
+    "type": "check",
+    "item": "phy.wep.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: lifting a box",
+    "problem": "How much work is done lifting a 15 kg box onto a shelf 2 m higher?",
+    "steps": [
+     "The lifting force equals the weight: $F = mg = 15 \\times 9.8 = 147$ N.",
+     "$W = Fs = 147 \\times 2 = 294$ J. (The same as the gain in $E_p = mgh$.)"
+    ],
+    "answer": "294 J",
+    "pitfalls": [
+     "Using the mass (15) instead of the weight as the force."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a falling ball",
+    "problem": "A 0.5 kg ball is dropped from 20 m. Ignoring air resistance, how fast is it moving just before it lands?",
+    "steps": [
+     "$E_p$ lost $= mgh = 0.5 \\times 9.8 \\times 20 = 98$ J.",
+     "This becomes $E_k$: $\\frac12(0.5)v^2 = 98$, so $v^2 = 392$.",
+     "$v \\approx 19.8$ m/s."
+    ],
+    "answer": "About 19.8 m/s",
+    "pitfalls": [
+     "Forgetting to take the square root."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: motor efficiency",
+    "problem": "A motor lifts an 80 kg load through 12 m in 20 s. The motor takes 600 W of electrical power. Find its useful output power and its efficiency.",
+    "steps": [
+     "Useful work $= mgh = 80 \\times 9.8 \\times 12 = 9408$ J.",
+     "Useful power $= \\frac{9408}{20} = 470.4$ W.",
+     "Efficiency $= \\frac{470.4}{600} \\times 100\\% \\approx 78.4\\%$."
+    ],
+    "answer": "Useful power ≈ 470 W; efficiency ≈ 78%.",
+    "pitfalls": [
+     "Dividing input by output, giving more than 100%."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.wep.p1",
+     "phy.wep.p2",
+     "phy.wep.p3",
+     "phy.wep.p4",
+     "phy.wep.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.wep.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.work"
+   ],
+   "prompt": "A 20 N force pushes a box 5 m in the direction of the force. How much work is done?",
+   "answer": 100,
+   "tolerance": 0.01,
+   "unit": "J",
+   "explanation": "$W = Fs = 20 \\times 5 = 100$ J.",
+   "hint": "$W = Fs$."
+  },
+  {
+   "id": "phy.wep.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.ke"
+   ],
+   "prompt": "What is the kinetic energy of a 2 kg object moving at 3 m/s?",
+   "answer": 9,
+   "tolerance": 0.01,
+   "unit": "J",
+   "explanation": "$\\frac12 \\times 2 \\times 3^2 = 9$ J.",
+   "hint": "Square the speed first."
+  },
+  {
+   "id": "phy.wep.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.power"
+   ],
+   "prompt": "A motor does 1200 J of work in 4 s. What is its power?",
+   "answer": 300,
+   "tolerance": 0.01,
+   "unit": "W",
+   "explanation": "$P = \\frac{1200}{4} = 300$ W.",
+   "hint": "Work ÷ time."
+  },
+  {
+   "id": "phy.wep.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.gpe"
+   ],
+   "prompt": "How much gravitational potential energy does a 60 kg person gain climbing 10 m?",
+   "answer": 5880,
+   "tolerance": 1,
+   "unit": "J",
+   "explanation": "$mgh = 60 \\times 9.8 \\times 10 = 5880$ J.",
+   "hint": "$E_p = mgh$."
+  },
+  {
+   "id": "phy.wep.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wep.work"
+   ],
+   "prompt": "A 40 N force pulls a sledge 10 m along level ground. The force acts at 60° to the ground. How much work does it do?",
+   "answer": 200,
+   "tolerance": 0.1,
+   "unit": "J",
+   "explanation": "$W = Fs\\cos\\theta = 40 \\times 10 \\times \\cos60° = 200$ J.",
+   "hint": "Only the component along the motion does work."
+  },
+  {
+   "id": "phy.wep.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.ke"
+   ],
+   "prompt": "What is the kinetic energy of a 1000 kg car moving at 20 m/s, in kJ?",
+   "answer": 200,
+   "tolerance": 0.1,
+   "unit": "kJ",
+   "explanation": "$\\frac12 \\times 1000 \\times 400 = 200\\,000$ J = 200 kJ.",
+   "hint": "Then divide by 1000."
+  },
+  {
+   "id": "phy.wep.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wep.power"
+   ],
+   "prompt": "A tractor pulls with a steady 500 N force at 3 m/s. What is its power output?",
+   "answer": 1500,
+   "tolerance": 0.1,
+   "unit": "W",
+   "explanation": "$P = Fv = 500 \\times 3 = 1500$ W.",
+   "hint": "$P = Fv$."
+  },
+  {
+   "id": "phy.wep.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.efficiency"
+   ],
+   "prompt": "A machine takes in 2000 J and gives out 1500 J of useful energy. What is its efficiency, as a percentage?",
+   "answer": 75,
+   "tolerance": 0.1,
+   "unit": "%",
+   "explanation": "$\\frac{1500}{2000} \\times 100\\% = 75\\%$.",
+   "hint": "Useful out ÷ total in."
+  },
+  {
+   "id": "phy.wep.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.work"
+   ],
+   "prompt": "A 30 N force moves an object 4 m in its own direction. How much work is done?",
+   "answer": 120,
+   "tolerance": 0.01,
+   "unit": "J",
+   "explanation": "30 × 4 = 120 J."
+  },
+  {
+   "id": "phy.wep.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.ke"
+   ],
+   "prompt": "Find the kinetic energy of a 4 kg ball moving at 5 m/s.",
+   "answer": 50,
+   "tolerance": 0.01,
+   "unit": "J",
+   "explanation": "$\\frac12 \\times 4 \\times 25 = 50$ J."
+  },
+  {
+   "id": "phy.wep.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wep.conservation"
+   ],
+   "prompt": "An object falls 5 m from rest. Ignoring air resistance, what is its speed at the bottom, to 2 decimal places?",
+   "answer": 9.9,
+   "tolerance": 0.02,
+   "unit": "m/s",
+   "explanation": "$v = \\sqrt{2gh} = \\sqrt{98} \\approx 9.90$ m/s."
+  },
+  {
+   "id": "phy.wep.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wep.work"
+   ],
+   "prompt": "A student holds a heavy box perfectly still for one minute. How much work does she do on the box?",
+   "options": [
+    "None: the box does not move",
+    "A lot, because the box is heavy",
+    "Work equal to the box's weight",
+    "Work equal to weight × 60 s"
+   ],
+   "answer": 0,
+   "explanation": "Work needs movement in the direction of the force. Her muscles use chemical energy, but no work is done on the box."
+  },
+  {
+   "id": "phy.wep.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.wep.power",
+    "phy.wep.gpe"
+   ],
+   "prompt": "A 75 kg student runs up stairs with a vertical height of 4 m in 5 s. What is her useful power?",
+   "answer": 588,
+   "tolerance": 0.5,
+   "unit": "W",
+   "explanation": "$P = \\frac{mgh}{t} = \\frac{75 \\times 9.8 \\times 4}{5} = 588$ W."
+  },
+  {
+   "id": "phy.wep.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.ke"
+   ],
+   "prompt": "Doubling an object's speed doubles its kinetic energy.",
+   "answer": false,
+   "explanation": "$E_k \\propto v^2$, so doubling the speed makes the kinetic energy four times larger."
+  },
+  {
+   "id": "phy.wep.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.wep.efficiency"
+   ],
+   "prompt": "A 60 W lamp gives out 12 W as light. What is its efficiency, as a percentage?",
+   "answer": 20,
+   "tolerance": 0.1,
+   "unit": "%",
+   "explanation": "$\\frac{12}{60} \\times 100\\% = 20\\%$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.wep.f1",
+   "concept": "phy.wep.work",
+   "front": "Formula for work done",
+   "back": "$W = Fs\\cos\\theta$ (joules)"
+  },
+  {
+   "id": "phy.wep.f2",
+   "concept": "phy.wep.ke",
+   "front": "Kinetic energy",
+   "back": "$E_k = \\frac12mv^2$"
+  },
+  {
+   "id": "phy.wep.f3",
+   "concept": "phy.wep.gpe",
+   "front": "Gravitational potential energy",
+   "back": "$E_p = mgh$"
+  },
+  {
+   "id": "phy.wep.f4",
+   "concept": "phy.wep.power",
+   "front": "Power",
+   "back": "$P = \\frac{W}{t} = Fv$ (watts)"
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.work-done",
+   "category": "formula",
+   "name": "Work done",
+   "formula": "W = Fs\\cos\\theta",
+   "explanation": "θ is the angle between the force and the displacement. Unit: joule.",
+   "example": "50 N at 30° over 4 m: 173 J."
+  },
+  {
+   "id": "physics.vault.kinetic-energy",
+   "category": "formula",
+   "name": "Kinetic energy",
+   "formula": "E_k = \\tfrac12mv^2",
+   "explanation": "Energy of a moving object; proportional to the square of the speed.",
+   "example": "2 kg at 3 m/s: 9 J."
+  },
+  {
+   "id": "physics.vault.power",
+   "category": "formula",
+   "name": "Power",
+   "formula": "P = \\frac{W}{t} = Fv",
+   "explanation": "Rate of doing work. Unit: watt (J/s).",
+   "example": "1200 J in 4 s: 300 W."
+  }
+ ]
+}

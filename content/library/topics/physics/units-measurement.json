@@ -1,0 +1,525 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.units-measurement",
+ "subject": "physics",
+ "module": "physics.measurement",
+ "order": 1,
+ "title": "Physical quantities, units and dimensions",
+ "summary": "SI base and derived units, prefixes and unit conversion, dimensional analysis, and accuracy, precision and significant figures.",
+ "aliases": [
+  "units",
+  "si units",
+  "dimensions",
+  "dimensional analysis",
+  "physical quantities",
+  "measurement",
+  "significant figures"
+ ],
+ "keywords": [
+  "SI",
+  "base unit",
+  "derived unit",
+  "prefix",
+  "dimension",
+  "homogeneous",
+  "precision",
+  "accuracy",
+  "error"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  {
+   "title": "Powers of ten and standard form"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: confirm the course's significant-figure conventions.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "3b5ebf69257de317",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.units.base",
+   "title": "SI base units",
+   "definition": "The seven units everything else is built from: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd)."
+  },
+  {
+   "id": "phy.units.derived",
+   "title": "Derived units",
+   "definition": "Units made by combining base units, such as the newton (kg·m/s²), joule (kg·m²/s²) and watt (J/s)."
+  },
+  {
+   "id": "phy.units.prefix",
+   "title": "Prefixes and conversion",
+   "definition": "Prefixes scale a unit by a power of ten: kilo 10³, mega 10⁶, milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹."
+  },
+  {
+   "id": "phy.units.dimensions",
+   "title": "Dimensions and homogeneity",
+   "definition": "Writing quantities in terms of mass [M], length [L] and time [T]. Every term in a valid equation must have the same dimensions."
+  },
+  {
+   "id": "phy.units.error",
+   "title": "Accuracy, precision and error",
+   "definition": "Accuracy is closeness to the true value; precision is how closely repeated readings agree. Random errors scatter readings; systematic errors shift them all one way."
+  },
+  {
+   "id": "phy.units.sigfig",
+   "title": "Significant figures",
+   "definition": "The digits that carry meaning in a measured value; a result should not be quoted to more significant figures than the data justify."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Every physical quantity is a **number with a unit**, such as 9.8 m/s². The SI system builds every unit from seven **base units**, and **dimensions** describe what kind of quantity something is (a length, a time, a mass...).",
+    "why": "Units are how scientists and engineers communicate without confusion. Checking units and dimensions is also the fastest way to catch a wrong formula or a wrong answer.",
+    "applications": [
+     "Converting between km/h and m/s",
+     "Checking whether a formula can be right",
+     "Reading datasheets with prefixes like mA, kΩ, MPa",
+     "Reporting lab results with sensible precision"
+    ],
+    "outcomes": [
+     "Name the SI base units and express derived units in base units",
+     "Convert units using prefixes",
+     "Use dimensional analysis to check an equation",
+     "Distinguish accuracy from precision and random from systematic error"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be comfortable with powers of ten such as 10³ and 10⁻⁶ and with standard form (for example 3.0 × 10⁸)."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Base units and derived units",
+    "md": "The SI system has **seven base units**:\n\n| Quantity | Unit |\n|---|---|\n| length | metre (m) |\n| mass | kilogram (kg) |\n| time | second (s) |\n| electric current | ampere (A) |\n| temperature | kelvin (K) |\n| amount of substance | mole (mol) |\n| luminous intensity | candela (cd) |\n\nEvery other unit is **derived** from these. Force = mass × acceleration, so\n$$1\\ \\text{N} = 1\\ \\text{kg·m/s}^2$$\nEnergy = force × distance, so $1\\ \\text{J} = 1\\ \\text{N·m} = 1\\ \\text{kg·m}^2\\text{/s}^2$.",
+    "simpler": "The base units are the building blocks. Every other unit, like the newton or the joule, is just a combination of them.",
+    "deeper": "Since 2019 all seven base units are defined by fixing exact values of constants of nature (for example the speed of light, the Planck constant and the elementary charge), rather than by physical artefacts."
+   },
+   {
+    "type": "check",
+    "item": "phy.units.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Prefixes and conversions",
+    "md": "| Prefix | Symbol | Factor |\n|---|---|---|\n| giga | G | $10^9$ |\n| mega | M | $10^6$ |\n| kilo | k | $10^3$ |\n| centi | c | $10^{-2}$ |\n| milli | m | $10^{-3}$ |\n| micro | μ | $10^{-6}$ |\n| nano | n | $10^{-9}$ |\n\n**Convert by multiplying by \"1\"** written as a ratio of equal amounts:\n$$72\\ \\frac{\\text{km}}{\\text{h}} \\times \\frac{1000\\ \\text{m}}{1\\ \\text{km}} \\times \\frac{1\\ \\text{h}}{3600\\ \\text{s}} = 20\\ \\text{m/s}$$\n\n> Squared and cubed units need the factor squared or cubed: $1\\ \\text{cm}^2 = (10^{-2}\\ \\text{m})^2 = 10^{-4}\\ \\text{m}^2$."
+   },
+   {
+    "type": "check",
+    "item": "phy.units.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Dimensions, and how good a measurement is",
+    "md": "**Dimensions** strip a unit down to mass [M], length [L] and time [T]. Velocity is $[L][T]^{-1}$; acceleration is $[L][T]^{-2}$; force is $[M][L][T]^{-2}$.\n\nAn equation can only be right if every term has the **same dimensions** (it is *homogeneous*). Check $v = u + at$: $[at] = LT^{-2}\\cdot T = LT^{-1}$, the same as $[v]$. ✓\n\nDimensional analysis cannot detect wrong pure numbers (like a missing ½), but it catches many mistakes.\n\n**Accuracy and precision.** Readings of 9.51, 9.52 and 9.51 m/s² for $g$ (true value 9.81) are **precise but not accurate**: a **systematic error** shifts them all. Averaging reduces **random** error, but not systematic error."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Derive it: the pendulum formula from dimensions alone",
+    "intro": "Suppose a pendulum's period $T$ depends only on its length $l$ and on $g$. Dimensional analysis finds how.",
+    "params": {
+     "steps": [
+      {
+       "math": "T = k\\,l^{a}g^{b}",
+       "why": "Guess a power law; $k$ is a pure number (no dimensions)."
+      },
+      {
+       "math": "[T] = [L]^{a}\\left([L][T]^{-2}\\right)^{b}",
+       "why": "Write each quantity's dimensions: $l$ is a length, $g$ is an acceleration."
+      },
+      {
+       "math": "L^{0}T^{1} = L^{a+b}\\,T^{-2b}",
+       "why": "Collect powers of L and T on each side."
+      },
+      {
+       "math": "a + b = 0, \\qquad -2b = 1",
+       "why": "Match the powers of L and of T."
+      },
+      {
+       "math": "b = -\\tfrac12,\\quad a = \\tfrac12 \\;\\Rightarrow\\; T = k\\sqrt{\\frac{l}{g}}",
+       "why": "Dimensions give the form; experiment (or theory) gives $k = 2\\pi$."
+      }
+     ]
+    },
+    "alt": "Assume T = k l^a g^b. Dimensions: T on the left; L^a (L T^−2)^b on the right = L^(a+b) T^(−2b). Matching powers: a + b = 0 and −2b = 1, so b = −1/2 and a = 1/2. Hence T = k√(l/g); experiment shows k = 2π."
+   },
+   {
+    "type": "check",
+    "item": "phy.units.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: the joule in base units",
+    "problem": "Express the joule in SI base units.",
+    "steps": [
+     "Work = force × distance, so $1\\ \\text{J} = 1\\ \\text{N} \\times 1\\ \\text{m}$.",
+     "$1\\ \\text{N} = 1\\ \\text{kg·m·s}^{-2}$.",
+     "So $1\\ \\text{J} = 1\\ \\text{kg·m·s}^{-2} \\times \\text{m} = 1\\ \\text{kg·m}^2\\text{·s}^{-2}$."
+    ],
+    "answer": "$\\text{kg·m}^2\\text{·s}^{-2}$",
+    "pitfalls": [
+     "Writing kg·m/s² (that is the newton)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a density conversion",
+    "problem": "Convert a density of 2.5 g/cm³ to kg/m³.",
+    "steps": [
+     "$2.5\\ \\text{g} = 2.5 \\times 10^{-3}\\ \\text{kg}$.",
+     "$1\\ \\text{cm}^3 = (10^{-2}\\ \\text{m})^3 = 10^{-6}\\ \\text{m}^3$.",
+     "$\\dfrac{2.5\\times10^{-3}\\ \\text{kg}}{10^{-6}\\ \\text{m}^3} = 2.5\\times10^{3}\\ \\text{kg/m}^3$."
+    ],
+    "answer": "2500 kg/m³",
+    "pitfalls": [
+     "Using 10⁻² instead of 10⁻⁶ for cm³ to m³."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: checking an equation",
+    "problem": "Show that $s = ut + \\frac12at^2$ is dimensionally consistent.",
+    "steps": [
+     "$[s] = L$.",
+     "$[ut] = LT^{-1}\\times T = L$.",
+     "$[at^2] = LT^{-2}\\times T^2 = L$; the ½ has no dimensions.",
+     "Every term is a length, so the equation is homogeneous."
+    ],
+    "answer": "Consistent: every term has dimensions of length.",
+    "pitfalls": [
+     "Thinking that a consistent equation must be correct: a wrong number like ¼ instead of ½ would not show up."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.units.p1",
+     "phy.units.p2",
+     "phy.units.p3",
+     "phy.units.p4",
+     "phy.units.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.units.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.base"
+   ],
+   "prompt": "Which of these is an SI base unit?",
+   "options": [
+    "kilogram",
+    "newton",
+    "joule",
+    "litre"
+   ],
+   "answer": 0,
+   "explanation": "The kilogram is one of the seven base units. The newton and joule are derived, and the litre is not an SI unit (1 L = 10⁻³ m³).",
+   "hint": "Base units are not combinations of others."
+  },
+  {
+   "id": "phy.units.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.prefix"
+   ],
+   "prompt": "Convert 72 km/h to m/s.",
+   "answer": 20,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$72 \\times \\frac{1000}{3600} = 20$ m/s. (A shortcut: divide km/h by 3.6.)",
+   "hint": "1 km = 1000 m and 1 h = 3600 s."
+  },
+  {
+   "id": "phy.units.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.dimensions"
+   ],
+   "prompt": "What are the dimensions of velocity?",
+   "options": [
+    "$[L][T]^{-1}$",
+    "$[L][T]^{-2}$",
+    "$[M][L][T]^{-2}$",
+    "$[L]^2[T]^{-1}$"
+   ],
+   "answer": 0,
+   "explanation": "Velocity = displacement ÷ time: a length divided by a time.",
+   "hint": "Metres per second."
+  },
+  {
+   "id": "phy.units.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.prefix"
+   ],
+   "prompt": "How many milliseconds are there in 2.5 s?",
+   "answer": 2500,
+   "tolerance": 0,
+   "unit": "ms",
+   "explanation": "1 s = 1000 ms, so 2.5 s = 2500 ms.",
+   "hint": "milli means 10⁻³."
+  },
+  {
+   "id": "phy.units.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.dimensions",
+    "phy.units.derived"
+   ],
+   "prompt": "What are the dimensions of force?",
+   "options": [
+    "$[M][L][T]^{-2}$",
+    "$[M][L][T]^{-1}$",
+    "$[M][L]^2[T]^{-2}$",
+    "$[L][T]^{-2}$"
+   ],
+   "answer": 0,
+   "explanation": "$F = ma$: mass × acceleration = $[M][L][T]^{-2}$. ($[M][L]^2[T]^{-2}$ is energy.)",
+   "hint": "F = ma."
+  },
+  {
+   "id": "phy.units.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.sigfig"
+   ],
+   "prompt": "How many significant figures are there in 0.00450?",
+   "answer": 3,
+   "tolerance": 0,
+   "explanation": "Leading zeros are not significant; the trailing zero after the 5 is. So 4, 5 and the final 0: three significant figures.",
+   "hint": "Leading zeros only locate the decimal point."
+  },
+  {
+   "id": "phy.units.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.error"
+   ],
+   "prompt": "A student's readings of g are 9.51, 9.52 and 9.51 m/s². The accepted value is 9.81 m/s². The readings are:",
+   "options": [
+    "precise but not accurate (a systematic error)",
+    "accurate but not precise",
+    "both accurate and precise",
+    "neither accurate nor precise (random error)"
+   ],
+   "answer": 0,
+   "explanation": "The readings agree closely (precise) but are all about 0.3 m/s² too low (not accurate). A consistent offset points to a systematic error, for example a mis-measured length.",
+   "hint": "Do they agree with each other? With the true value?"
+  },
+  {
+   "id": "phy.units.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.prefix"
+   ],
+   "prompt": "Convert 1500 cm² to m².",
+   "answer": 0.15,
+   "tolerance": 0.0001,
+   "unit": "m²",
+   "explanation": "$1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2$, so $1500 \\times 10^{-4} = 0.15$ m².",
+   "hint": "Square the conversion factor."
+  },
+  {
+   "id": "phy.units.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.derived"
+   ],
+   "prompt": "Which expresses the watt in SI base units?",
+   "options": [
+    "$\\text{kg·m}^2\\text{·s}^{-3}$",
+    "$\\text{kg·m}^2\\text{·s}^{-2}$",
+    "$\\text{kg·m·s}^{-2}$",
+    "$\\text{kg·m·s}^{-3}$"
+   ],
+   "answer": 0,
+   "explanation": "1 W = 1 J/s = kg·m²·s⁻² ÷ s = kg·m²·s⁻³."
+  },
+  {
+   "id": "phy.units.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.prefix"
+   ],
+   "prompt": "Convert 90 km/h to m/s.",
+   "answer": 25,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "90 ÷ 3.6 = 25 m/s."
+  },
+  {
+   "id": "phy.units.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.dimensions"
+   ],
+   "prompt": "Which equation is dimensionally inconsistent?",
+   "options": [
+    "$v = u + at$",
+    "$s = ut + \\frac12at^2$",
+    "$v^2 = u^2 + 2as$",
+    "$v = u + at^2$"
+   ],
+   "answer": 3,
+   "explanation": "$[at^2] = LT^{-2}\\cdot T^2 = L$, a length, but $[v] = LT^{-1}$. A velocity cannot equal a velocity plus a length."
+  },
+  {
+   "id": "phy.units.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.prefix"
+   ],
+   "prompt": "How many nanometres are there in 0.5 μm?",
+   "answer": 500,
+   "tolerance": 0,
+   "unit": "nm",
+   "explanation": "1 μm = 1000 nm, so 0.5 μm = 500 nm."
+  },
+  {
+   "id": "phy.units.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.error"
+   ],
+   "prompt": "A systematic error can be reduced by averaging many repeated readings.",
+   "answer": false,
+   "explanation": "Averaging reduces random error. A systematic error shifts every reading the same way, so the average is shifted too. It must be found and corrected (for example a zero error)."
+  },
+  {
+   "id": "phy.units.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.units.sigfig"
+   ],
+   "prompt": "Round 0.046872 to 3 significant figures.",
+   "answer": 0.0469,
+   "tolerance": 0.000001,
+   "explanation": "The first significant figure is 4. Keep 4, 6, 8 and round using the next digit (7): 0.0469."
+  },
+  {
+   "id": "phy.units.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.units.derived"
+   ],
+   "prompt": "One pascal (Pa), the unit of pressure, is equal to:",
+   "options": [
+    "$1\\ \\text{N/m}^2$",
+    "$1\\ \\text{N·m}$",
+    "$1\\ \\text{J/s}$",
+    "$1\\ \\text{kg·m/s}$"
+   ],
+   "answer": 0,
+   "explanation": "Pressure = force ÷ area, so 1 Pa = 1 N/m²."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.units.f1",
+   "concept": "phy.units.base",
+   "front": "Name the seven SI base units.",
+   "back": "metre, kilogram, second, ampere, kelvin, mole, candela."
+  },
+  {
+   "id": "phy.units.f2",
+   "concept": "phy.units.prefix",
+   "front": "What do micro (μ) and mega (M) mean?",
+   "back": "micro = 10⁻⁶; mega = 10⁶."
+  },
+  {
+   "id": "phy.units.f3",
+   "concept": "phy.units.dimensions",
+   "front": "Dimensions of force",
+   "back": "$[M][L][T]^{-2}$"
+  },
+  {
+   "id": "phy.units.f4",
+   "concept": "phy.units.error",
+   "front": "Precise vs accurate",
+   "back": "Precise: repeated readings agree. Accurate: readings are close to the true value."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.si-base-units",
+   "category": "unit",
+   "name": "SI base units",
+   "explanation": "metre (length), kilogram (mass), second (time), ampere (current), kelvin (temperature), mole (amount of substance), candela (luminous intensity).",
+   "example": "1 N = 1 kg·m/s² is built from three base units."
+  },
+  {
+   "id": "physics.vault.si-prefixes",
+   "category": "unit",
+   "name": "SI prefixes",
+   "explanation": "G 10⁹, M 10⁶, k 10³, c 10⁻², m 10⁻³, μ 10⁻⁶, n 10⁻⁹.",
+   "example": "4.7 kΩ = 4700 Ω; 25 mA = 0.025 A."
+  }
+ ]
+}

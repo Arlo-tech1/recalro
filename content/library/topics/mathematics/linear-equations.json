@@ -1,0 +1,486 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "mathematics.linear-equations",
+ "subject": "mathematics",
+ "module": "mathematics.algebra",
+ "order": 1,
+ "title": "Linear equations",
+ "summary": "Solve equations in one unknown with the balance method, then solve two equations in two unknowns.",
+ "aliases": [
+  "solving equations",
+  "linear equation",
+  "simultaneous equations",
+  "solve for x"
+ ],
+ "keywords": [
+  "equation",
+  "unknown",
+  "balance",
+  "brackets",
+  "simultaneous",
+  "elimination",
+  "substitution",
+  "algebra"
+ ],
+ "level": "intro",
+ "estMinutes": 25,
+ "prerequisites": [
+  {
+   "title": "Arithmetic with negative numbers"
+  },
+  {
+   "title": "Expanding brackets"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Currency examples use naira. Reviewer: check the word problems for clarity at pre-degree / 100 level.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "4d8e09ea67c5b9ee",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.college-algebra-2e"
+ ],
+ "concepts": [
+  {
+   "id": "math.lin.balance",
+   "title": "The balance method",
+   "definition": "Whatever you do to one side of an equation, you must do to the other, so the two sides stay equal."
+  },
+  {
+   "id": "math.lin.solve",
+   "title": "Solving a linear equation",
+   "definition": "Undoing the operations applied to the unknown, in reverse order, until the unknown is alone on one side."
+  },
+  {
+   "id": "math.lin.brackets",
+   "title": "Brackets and unknowns on both sides",
+   "definition": "Expand brackets and collect the unknown terms on one side before solving."
+  },
+  {
+   "id": "math.lin.fractions",
+   "title": "Equations with fractions",
+   "definition": "Multiply every term by the lowest common denominator to clear the fractions first."
+  },
+  {
+   "id": "math.lin.forming",
+   "title": "Forming equations",
+   "definition": "Translating a word problem into an equation by naming the unknown and writing the relationship described."
+  },
+  {
+   "id": "math.lin.simultaneous",
+   "title": "Simultaneous linear equations",
+   "definition": "Two equations in two unknowns that are true at the same time; their solution is the point where their graphs cross.",
+   "aliases": [
+    "simultaneous equations"
+   ]
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **linear equation** is an equation in which the unknown appears only to the first power, such as $3x + 5 = 20$. Solving it means finding the value of the unknown that makes both sides equal.",
+    "why": "Linear equations are the workhorse of algebra. Nearly every formula you rearrange in physics, chemistry, economics or engineering is solved with exactly these steps.",
+    "applications": [
+     "Rearranging formulas in science",
+     "Working out costs, prices and break-even points",
+     "Mixing solutions to a target concentration",
+     "Finding where two straight-line graphs cross"
+    ],
+    "outcomes": [
+     "Solve a linear equation with the balance method",
+     "Handle brackets, unknowns on both sides and fractions",
+     "Turn a word problem into an equation",
+     "Solve two simultaneous equations by elimination or substitution"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be comfortable with negative numbers and with expanding a bracket such as 3(x + 2) = 3x + 6."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Keep the balance",
+    "md": "An equation is like a balance: the left side weighs the same as the right side. To find the unknown, **undo** what has been done to it, and do the same thing to **both sides** each time.\n\nSolve $3x + 5 = 20$:\n\n1. The last thing done to $x$ was \"add 5\", so subtract 5 from both sides: $3x = 15$.\n2. Before that, $x$ was multiplied by 3, so divide both sides by 3: $x = 5$.\n\n**Check** by substituting back: $3(5) + 5 = 20$. ✓\n\n> Undo operations in the reverse order they were applied, like taking off shoes before socks.",
+    "simpler": "Think of $3x + 5 = 20$ as \"three bags of sweets plus 5 loose sweets make 20 sweets\". Take away the 5 loose ones: three bags hold 15. So one bag holds 5.",
+    "deeper": "Each step replaces the equation with an **equivalent** one (same solution set). Adding the same quantity to both sides, or multiplying both sides by the same **non-zero** number, preserves equivalence. Multiplying by zero does not: it turns any equation into $0 = 0$."
+   },
+   {
+    "type": "check",
+    "item": "math.lin.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Brackets, unknowns on both sides and fractions",
+    "md": "**Brackets:** expand first. $2(x - 3) = x + 4$ becomes $2x - 6 = x + 4$.\n\n**Unknowns on both sides:** move all the $x$ terms to one side. Subtract $x$ from both sides: $x - 6 = 4$, so $x = 10$.\n\n**Fractions:** multiply every term by the lowest common denominator.\n$$\\frac{x+1}{2} = \\frac{x-2}{3}$$\nMultiply both sides by 6: $3(x + 1) = 2(x - 2)$, so $3x + 3 = 2x - 4$ and $x = -7$.\n\n> Multiply **every** term, including terms that have no fraction, or the balance breaks."
+   },
+   {
+    "type": "check",
+    "item": "math.lin.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Two equations, two unknowns",
+    "md": "Sometimes there are two unknowns and two facts about them, for example $x + y = 10$ and $x - y = 4$.\n\n**Elimination:** add or subtract the equations so one unknown disappears. Adding gives $2x = 14$, so $x = 7$. Substitute back: $7 + y = 10$, so $y = 3$.\n\n**Substitution:** rearrange one equation and put it into the other. From $x - y = 4$, $x = y + 4$; then $(y + 4) + y = 10$, so $y = 3$ and $x = 7$.\n\nOn a graph, each equation is a straight line. The solution $(7, 3)$ is the point where the two lines **cross**."
+   },
+   {
+    "type": "check",
+    "item": "math.lin.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: unknowns on both sides",
+    "problem": "Solve $5x - 4 = 2x + 11$.",
+    "steps": [
+     "Subtract $2x$ from both sides to collect the $x$ terms: $3x - 4 = 11$.",
+     "Add 4 to both sides: $3x = 15$.",
+     "Divide both sides by 3: $x = 5$.",
+     "Check: left side $5(5) - 4 = 21$; right side $2(5) + 11 = 21$. ✓"
+    ],
+    "answer": "$x = 5$",
+    "pitfalls": [
+     "Subtracting 2x from one side only.",
+     "Changing the sign of a term when it has not moved across."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: from words to an equation",
+    "problem": "A phone plan costs ₦1,500 a month plus ₦20 for every minute of calls. One month's bill was ₦3,100. How many minutes of calls were made?",
+    "given": [
+     "Fixed charge ₦1,500",
+     "₦20 per minute",
+     "Total ₦3,100"
+    ],
+    "find": "the number of minutes, m",
+    "steps": [
+     "Name the unknown: let $m$ be the number of minutes.",
+     "Write the relationship: fixed charge + charge per minute × minutes = total, so $1500 + 20m = 3100$.",
+     "Subtract 1500 from both sides: $20m = 1600$.",
+     "Divide by 20: $m = 80$."
+    ],
+    "answer": "80 minutes",
+    "pitfalls": [
+     "Dividing 3,100 by 20 straight away and forgetting the fixed charge."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: simultaneous equations by substitution",
+    "problem": "Solve $2x + 3y = 12$ and $x - y = 1$.",
+    "steps": [
+     "Rearrange the simpler equation: $x = y + 1$.",
+     "Substitute into the first: $2(y + 1) + 3y = 12$.",
+     "Expand and simplify: $5y + 2 = 12$, so $y = 2$.",
+     "Find $x$: $x = 2 + 1 = 3$.",
+     "Check in the first equation: $2(3) + 3(2) = 12$. ✓"
+    ],
+    "answer": "$x = 3$, $y = 2$",
+    "pitfalls": [
+     "Forgetting to find the second unknown after finding the first."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "math.lin.p1",
+     "math.lin.p2",
+     "math.lin.p3",
+     "math.lin.p4",
+     "math.lin.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "math.lin.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.solve"
+   ],
+   "prompt": "Solve $4x - 7 = 13$.",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "Add 7 to both sides: $4x = 20$. Divide by 4: $x = 5$.",
+   "hint": "Undo the subtraction first."
+  },
+  {
+   "id": "math.lin.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.brackets"
+   ],
+   "prompt": "Solve $3(x + 2) = 2x + 11$.",
+   "options": [
+    "$x = 5$",
+    "$x = 9$",
+    "$x = 1$",
+    "$x = -5$"
+   ],
+   "answer": 0,
+   "explanation": "Expand: $3x + 6 = 2x + 11$. Subtract $2x$: $x + 6 = 11$, so $x = 5$. (Answer $x = 9$ comes from forgetting to multiply the 2 inside the bracket by 3.)",
+   "hint": "Expand the bracket before anything else."
+  },
+  {
+   "id": "math.lin.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.simultaneous"
+   ],
+   "prompt": "If $x + y = 9$ and $x - y = 3$, what is $x$?",
+   "answer": 6,
+   "tolerance": 0,
+   "explanation": "Add the equations: $2x = 12$, so $x = 6$ (and then $y = 3$).",
+   "hint": "Adding the two equations removes y."
+  },
+  {
+   "id": "math.lin.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.fractions"
+   ],
+   "prompt": "Solve $\\dfrac{x}{4} - 3 = 2$.",
+   "answer": 20,
+   "tolerance": 0,
+   "explanation": "Add 3: $\\frac{x}{4} = 5$. Multiply by 4: $x = 20$.",
+   "hint": "Undo the −3 first, then the ÷4."
+  },
+  {
+   "id": "math.lin.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.solve"
+   ],
+   "prompt": "Solve $7 - 2x = 15$.",
+   "answer": -4,
+   "tolerance": 0,
+   "explanation": "Subtract 7: $-2x = 8$. Divide by −2: $x = -4$.",
+   "hint": "Dividing by a negative number changes the sign."
+  },
+  {
+   "id": "math.lin.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.fractions"
+   ],
+   "prompt": "Solve $\\dfrac{x+3}{2} = \\dfrac{x-1}{4}$.",
+   "options": [
+    "$x = -7$",
+    "$x = 7$",
+    "$x = -5$",
+    "$x = 5$"
+   ],
+   "answer": 0,
+   "explanation": "Multiply both sides by 4: $2(x + 3) = x - 1$, so $2x + 6 = x - 1$ and $x = -7$.",
+   "hint": "Multiply both sides by 4."
+  },
+  {
+   "id": "math.lin.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.forming",
+    "math.lin.simultaneous"
+   ],
+   "prompt": "Two numbers add up to 50 and differ by 12. What is the larger number?",
+   "answer": 31,
+   "tolerance": 0,
+   "explanation": "Let the numbers be $x$ and $y$: $x + y = 50$, $x - y = 12$. Adding: $2x = 62$, so $x = 31$ (and $y = 19$).",
+   "hint": "Write two equations, one for the sum and one for the difference."
+  },
+  {
+   "id": "math.lin.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.forming"
+   ],
+   "prompt": "The sum of three consecutive whole numbers is 72. If the smallest is $n$, which equation finds $n$?",
+   "options": [
+    "$n + (n+1) + (n+2) = 72$",
+    "$3n = 72$",
+    "$n + 2n + 3n = 72$",
+    "$n(n+1)(n+2) = 72$"
+   ],
+   "answer": 0,
+   "explanation": "Consecutive numbers are $n$, $n + 1$ and $n + 2$. Their sum is 72. (Solving gives $3n + 3 = 72$, so $n = 23$: 23 + 24 + 25 = 72.)",
+   "hint": "Consecutive means each is one more than the last."
+  },
+  {
+   "id": "math.lin.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.brackets"
+   ],
+   "prompt": "Solve $6x + 5 = 2x - 11$.",
+   "answer": -4,
+   "tolerance": 0,
+   "explanation": "Subtract $2x$: $4x + 5 = -11$. Subtract 5: $4x = -16$. So $x = -4$."
+  },
+  {
+   "id": "math.lin.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.brackets"
+   ],
+   "prompt": "Solve $2(3x - 1) = 4(x + 2)$.",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "Expand: $6x - 2 = 4x + 8$. Collect: $2x = 10$, so $x = 5$."
+  },
+  {
+   "id": "math.lin.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.fractions"
+   ],
+   "prompt": "Solve $\\dfrac{x}{5} + \\dfrac{x}{2} = 7$.",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "Multiply every term by 10: $2x + 5x = 70$, so $7x = 70$ and $x = 10$."
+  },
+  {
+   "id": "math.lin.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.simultaneous"
+   ],
+   "prompt": "Solve $3x + 2y = 16$ and $x + 2y = 8$.",
+   "options": [
+    "$x = 4,\\ y = 2$",
+    "$x = 2,\\ y = 4$",
+    "$x = 4,\\ y = 4$",
+    "$x = 8,\\ y = 0$"
+   ],
+   "answer": 0,
+   "explanation": "Subtract the second equation from the first: $2x = 8$, so $x = 4$. Then $4 + 2y = 8$, so $y = 2$. ($x = 8, y = 0$ fits the second equation only.)"
+  },
+  {
+   "id": "math.lin.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.forming"
+   ],
+   "prompt": "A taxi charges ₦500 to start plus ₦150 for each kilometre. A ride costs ₦2,300. How many kilometres was the ride?",
+   "answer": 12,
+   "tolerance": 0,
+   "unit": "km",
+   "explanation": "$500 + 150k = 2300$, so $150k = 1800$ and $k = 12$."
+  },
+  {
+   "id": "math.lin.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "math.lin.balance"
+   ],
+   "prompt": "Dividing both sides of an equation by the same non-zero number keeps the equation balanced.",
+   "answer": true,
+   "explanation": "Doing the same operation to both sides keeps them equal, as long as you never divide by zero."
+  },
+  {
+   "id": "math.lin.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "math.lin.balance"
+   ],
+   "prompt": "A student writes: $2x + 6 = 14 \\Rightarrow x + 6 = 7 \\Rightarrow x = 1$. What went wrong?",
+   "options": [
+    "Only 2x was divided by 2; every term must be divided (or subtract 6 first)",
+    "Nothing: x = 1 is correct",
+    "They should have added 6 to both sides",
+    "They should have multiplied by 2"
+   ],
+   "answer": 0,
+   "explanation": "Dividing the left side by 2 gives $x + 3$, not $x + 6$. Correct working: $2x = 8$, so $x = 4$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "math.lin.f1",
+   "concept": "math.lin.balance",
+   "front": "What is the golden rule for solving equations?",
+   "back": "Whatever you do to one side, do exactly the same to the other side."
+  },
+  {
+   "id": "math.lin.f2",
+   "concept": "math.lin.solve",
+   "front": "First step to solve $3x + 5 = 20$?",
+   "back": "Subtract 5 from both sides (undo the last operation), then divide by 3: $x = 5$."
+  },
+  {
+   "id": "math.lin.f3",
+   "concept": "math.lin.fractions",
+   "front": "How do you clear fractions from an equation?",
+   "back": "Multiply every term on both sides by the lowest common denominator."
+  },
+  {
+   "id": "math.lin.f4",
+   "concept": "math.lin.simultaneous",
+   "front": "What does the solution of two simultaneous linear equations represent on a graph?",
+   "back": "The point where the two straight lines cross."
+  }
+ ],
+ "vault": [
+  {
+   "id": "maths.vault.linear-equation",
+   "category": "definition",
+   "name": "Linear equation",
+   "formula": "ax + b = c",
+   "explanation": "An equation in which the unknown appears only to the first power. When a ≠ 0 it has exactly one solution, x = (c − b)/a.",
+   "example": "3x + 5 = 20 gives x = 5."
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "statistics.probability-basics",
+ "subject": "statistics",
+ "module": "statistics.probability",
+ "order": 1,
+ "title": "Basic probability",
+ "summary": "The probability scale, equally likely outcomes, complements, and the addition and multiplication rules.",
+ "aliases": [
+  "probability",
+  "chance",
+  "probability rules",
+  "addition rule",
+  "multiplication rule",
+  "independent events",
+  "mutually exclusive"
+ ],
+ "keywords": [
+  "probability",
+  "outcome",
+  "event",
+  "sample space",
+  "complement",
+  "independent",
+  "mutually exclusive",
+  "expected frequency"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  {
+   "title": "Fractions, decimals and percentages"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Conditional probability and Bayes' theorem are planned for a follow-up lesson. Reviewer: check card-deck examples (standard 52-card deck).",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "55521bdb6feffcdd",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.intro-statistics-2e",
+  "openintro.statistics"
+ ],
+ "concepts": [
+  {
+   "id": "stats.prob.scale",
+   "title": "Probability and the probability scale",
+   "definition": "A number from 0 (impossible) to 1 (certain). With equally likely outcomes, P(A) = favourable ÷ total."
+  },
+  {
+   "id": "stats.prob.space",
+   "title": "Sample space",
+   "definition": "The set of all possible outcomes of an experiment; for one die it is {1, 2, 3, 4, 5, 6}."
+  },
+  {
+   "id": "stats.prob.complement",
+   "title": "Complement",
+   "definition": "The event \"not A\". $P(\\text{not }A) = 1 - P(A)$."
+  },
+  {
+   "id": "stats.prob.addition",
+   "title": "Addition rule",
+   "definition": "$P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$; if A and B are mutually exclusive, the last term is 0.",
+   "aliases": [
+    "or rule"
+   ]
+  },
+  {
+   "id": "stats.prob.multiplication",
+   "title": "Multiplication rule",
+   "definition": "For independent events $P(A \\text{ and } B) = P(A)\\times P(B)$; for dependent events use the probability of B given that A has happened.",
+   "aliases": [
+    "and rule"
+   ]
+  },
+  {
+   "id": "stats.prob.expected",
+   "title": "Expected frequency",
+   "definition": "Expected number of times an event occurs = number of trials × probability."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Probability** measures how likely an event is, on a scale from 0 (impossible) to 1 (certain). When all outcomes are equally likely, $P(A) = \\dfrac{\\text{favourable outcomes}}{\\text{total outcomes}}$.",
+    "why": "Probability underpins statistics, risk, insurance, genetics, quality control and every decision made under uncertainty. It also protects you from common reasoning errors about chance.",
+    "applications": [
+     "Inheritance of genetic traits",
+     "Insurance and risk assessment",
+     "Quality control in manufacturing",
+     "Games, sports analytics and weather forecasts"
+    ],
+    "outcomes": [
+     "Calculate probabilities of equally likely outcomes",
+     "Use the complement rule",
+     "Apply the addition rule (including overlapping events)",
+     "Apply the multiplication rule for independent and dependent events"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should be comfortable adding and multiplying fractions and converting between fractions and decimals."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Measuring chance",
+    "md": "When every outcome is equally likely:\n$$P(A) = \\frac{\\text{number of favourable outcomes}}{\\text{total number of outcomes}}$$\n\nRolling a fair die, the sample space is $\\{1, 2, 3, 4, 5, 6\\}$. The probability of rolling more than 4 is $\\frac26 = \\frac13$.\n\n- Probabilities run from **0** (impossible) to **1** (certain).\n- All the outcomes together add up to 1.\n- So the **complement** is $P(\\text{not } A) = 1 - P(A)$. If $P(\\text{rain}) = 0.35$, then $P(\\text{no rain}) = 0.65$.\n\n**Expected frequency** = trials × probability. In 300 rolls you expect about $300 \\times \\frac16 = 50$ sixes.",
+    "simpler": "Probability is a fraction: the ways you can win divided by all the ways it can go.",
+    "deeper": "This \"classical\" definition needs equally likely outcomes. More generally, probability is any assignment $P$ with $P(\\Omega) = 1$, $P(A) \\geq 0$, and additivity for disjoint events (Kolmogorov's axioms). Relative frequency over many trials estimates it."
+   },
+   {
+    "type": "check",
+    "item": "stats.prob.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: OR: the addition rule",
+    "md": "**Mutually exclusive** events cannot happen together (rolling a 2 and rolling a 5 on one die). Then\n$$P(A \\text{ or } B) = P(A) + P(B)$$\n\nIf the events **can overlap**, you must not count the overlap twice:\n$$P(A \\text{ or } B) = P(A) + P(B) - P(A \\text{ and } B)$$\n\nDrawing one card from a standard 52-card deck, $P(\\text{king or heart}) = \\frac{4}{52} + \\frac{13}{52} - \\frac{1}{52} = \\frac{16}{52} = \\frac{4}{13}$. The king of hearts is subtracted once because it was counted in both groups."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "The addition rule, term by term",
+    "intro": "Tap each term.",
+    "params": {
+     "math": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+     "terms": [
+      {
+       "sym": "P(A \\cup B)",
+       "name": "Probability of A or B (or both)",
+       "note": "The union: at least one of the events happens."
+      },
+      {
+       "sym": "P(A)",
+       "name": "Probability of A"
+      },
+      {
+       "sym": "P(B)",
+       "name": "Probability of B"
+      },
+      {
+       "sym": "P(A \\cap B)",
+       "name": "Probability of A and B together",
+       "note": "The overlap. It was counted twice (once in A, once in B), so subtract it once. It is 0 for mutually exclusive events."
+      }
+     ]
+    },
+    "alt": "P(A or B) = P(A) + P(B) − P(A and B). The overlap P(A and B) is subtracted because it is counted in both P(A) and P(B). For mutually exclusive events the overlap is zero."
+   },
+   {
+    "type": "check",
+    "item": "stats.prob.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: AND: the multiplication rule",
+    "md": "**Independent** events do not affect each other (two separate coin tosses). Then\n$$P(A \\text{ and } B) = P(A)\\times P(B)$$\n$P(\\text{two heads}) = \\frac12 \\times \\frac12 = \\frac14$.\n\n**Dependent** events: the first outcome changes the second. A bag has 3 red and 2 blue balls. Take two **without replacement**:\n$$P(\\text{both red}) = \\frac35 \\times \\frac24 = \\frac{6}{20} = \\frac{3}{10}$$\nAfter one red is removed, only 2 of the remaining 4 balls are red.\n\n> A coin has no memory: after five heads in a row, the next toss is still $\\frac12$ heads. Believing otherwise is the **gambler's fallacy**."
+   },
+   {
+    "type": "check",
+    "item": "stats.prob.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a bag of counters",
+    "problem": "A bag holds 5 red, 3 green and 2 yellow counters. One is picked at random. Find P(green), P(not red) and P(red or yellow).",
+    "steps": [
+     "Total = 5 + 3 + 2 = 10.",
+     "$P(\\text{green}) = \\frac{3}{10}$.",
+     "$P(\\text{not red}) = 1 - \\frac{5}{10} = \\frac12$.",
+     "Red and yellow are mutually exclusive: $P(\\text{red or yellow}) = \\frac{5}{10} + \\frac{2}{10} = \\frac{7}{10}$."
+    ],
+    "answer": "0.3, 0.5 and 0.7",
+    "pitfalls": [
+     "Forgetting to find the total first."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: overlapping events",
+    "problem": "In a class of 40 students, 25 study maths, 18 study physics and 10 study both. A student is chosen at random. What is the probability they study neither?",
+    "steps": [
+     "$P(M \\text{ or } P) = \\frac{25}{40} + \\frac{18}{40} - \\frac{10}{40} = \\frac{33}{40}$.",
+     "$P(\\text{neither}) = 1 - \\frac{33}{40} = \\frac{7}{40}$."
+    ],
+    "answer": "$\\frac{7}{40} = 0.175$",
+    "pitfalls": [
+     "Adding 25 + 18 = 43, which is more than the class, because the 10 were counted twice."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: with and without replacement",
+    "problem": "A bag has 3 red and 2 blue balls. Two are drawn. Find P(both red) (a) with replacement, (b) without replacement.",
+    "steps": [
+     "(a) With replacement the draws are independent: $\\frac35 \\times \\frac35 = \\frac{9}{25} = 0.36$.",
+     "(b) Without replacement: $\\frac35 \\times \\frac24 = \\frac{3}{10} = 0.3$."
+    ],
+    "answer": "(a) 0.36, (b) 0.3",
+    "pitfalls": [
+     "Using 3/5 for the second draw when the first ball was not replaced."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "stats.prob.p1",
+     "stats.prob.p2",
+     "stats.prob.p3",
+     "stats.prob.p4",
+     "stats.prob.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "stats.prob.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.scale"
+   ],
+   "prompt": "A fair six-sided die is rolled. What is the probability of a number greater than 4?",
+   "options": [
+    "$\\frac13$",
+    "$\\frac12$",
+    "$\\frac23$",
+    "$\\frac16$"
+   ],
+   "answer": 0,
+   "explanation": "Two outcomes (5 and 6) out of six: $\\frac26 = \\frac13$.",
+   "hint": "Which numbers are greater than 4?"
+  },
+  {
+   "id": "stats.prob.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.complement"
+   ],
+   "prompt": "The probability that it rains tomorrow is 0.35. What is the probability that it does not rain?",
+   "answer": 0.65,
+   "tolerance": 0.001,
+   "explanation": "$1 - 0.35 = 0.65$.",
+   "hint": "Complement rule."
+  },
+  {
+   "id": "stats.prob.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.multiplication"
+   ],
+   "prompt": "Two fair coins are tossed. What is the probability of two heads?",
+   "options": [
+    "$\\frac14$",
+    "$\\frac12$",
+    "$\\frac13$",
+    "$\\frac34$"
+   ],
+   "answer": 0,
+   "explanation": "Independent: $\\frac12 \\times \\frac12 = \\frac14$. The four equally likely outcomes are HH, HT, TH, TT.",
+   "hint": "List the outcomes."
+  },
+  {
+   "id": "stats.prob.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.scale"
+   ],
+   "prompt": "One card is drawn from a standard 52-card deck. What is the probability it is an ace?",
+   "options": [
+    "$\\frac{1}{13}$",
+    "$\\frac{1}{52}$",
+    "$\\frac{1}{4}$",
+    "$\\frac{4}{13}$"
+   ],
+   "answer": 0,
+   "explanation": "There are 4 aces: $\\frac{4}{52} = \\frac{1}{13}$.",
+   "hint": "How many aces are there?"
+  },
+  {
+   "id": "stats.prob.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.addition"
+   ],
+   "prompt": "A and B are mutually exclusive with P(A) = 0.4 and P(B) = 0.3. Find P(A or B).",
+   "answer": 0.7,
+   "tolerance": 0.001,
+   "explanation": "No overlap, so add: 0.4 + 0.3 = 0.7.",
+   "hint": "Mutually exclusive: just add."
+  },
+  {
+   "id": "stats.prob.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.multiplication"
+   ],
+   "prompt": "A and B are independent with P(A) = 0.5 and P(B) = 0.2. Find P(A and B).",
+   "answer": 0.1,
+   "tolerance": 0.001,
+   "explanation": "Independent: multiply: 0.5 × 0.2 = 0.1.",
+   "hint": "Independent: multiply."
+  },
+  {
+   "id": "stats.prob.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.expected"
+   ],
+   "prompt": "A fair die is rolled 300 times. How many sixes would you expect?",
+   "answer": 50,
+   "tolerance": 0,
+   "explanation": "$300 \\times \\frac16 = 50$.",
+   "hint": "Trials × probability."
+  },
+  {
+   "id": "stats.prob.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.addition"
+   ],
+   "prompt": "P(A) = 0.6, P(B) = 0.5 and P(A and B) = 0.3. Find P(A or B).",
+   "options": [
+    "0.8",
+    "1.1",
+    "0.3",
+    "0.5"
+   ],
+   "answer": 0,
+   "explanation": "0.6 + 0.5 − 0.3 = 0.8. (1.1 is impossible: a probability can't exceed 1.)",
+   "hint": "Subtract the overlap."
+  },
+  {
+   "id": "stats.prob.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.scale"
+   ],
+   "prompt": "An event with probability 0 is:",
+   "options": [
+    "impossible",
+    "unlikely",
+    "certain",
+    "an even chance"
+   ],
+   "answer": 0,
+   "explanation": "0 means it cannot happen; 1 means certain; 0.5 is an even chance."
+  },
+  {
+   "id": "stats.prob.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.addition"
+   ],
+   "prompt": "A fair die is rolled. Find P(an even number or a 5), to 3 decimal places.",
+   "answer": 0.667,
+   "tolerance": 0.005,
+   "explanation": "Even numbers 2, 4, 6 and the number 5 do not overlap: $\\frac36 + \\frac16 = \\frac46 \\approx 0.667$."
+  },
+  {
+   "id": "stats.prob.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.multiplication",
+    "stats.prob.complement"
+   ],
+   "prompt": "A fair die is rolled twice. Find the probability of getting no six at all, to 3 decimal places.",
+   "answer": 0.694,
+   "tolerance": 0.005,
+   "explanation": "$P(\\text{no six}) = \\frac56$ each time, independent: $\\left(\\frac56\\right)^2 = \\frac{25}{36} \\approx 0.694$."
+  },
+  {
+   "id": "stats.prob.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.multiplication"
+   ],
+   "prompt": "Two cards are drawn from a 52-card deck without replacement. What is the probability that both are aces?",
+   "options": [
+    "$\\frac{1}{221}$",
+    "$\\frac{1}{169}$",
+    "$\\frac{1}{26}$",
+    "$\\frac{4}{221}$"
+   ],
+   "answer": 0,
+   "explanation": "$\\frac{4}{52} \\times \\frac{3}{51} = \\frac{12}{2652} = \\frac{1}{221}$. (1/169 would be with replacement.)"
+  },
+  {
+   "id": "stats.prob.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.prob.multiplication"
+   ],
+   "prompt": "Getting heads on one toss of a fair coin makes tails more likely on the next toss.",
+   "answer": false,
+   "explanation": "Tosses are independent: the probability of tails is still 1/2. Thinking otherwise is the gambler's fallacy."
+  },
+  {
+   "id": "stats.prob.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.addition"
+   ],
+   "prompt": "P(A) = 0.7, P(B) = 0.4 and P(A and B) = 0.2. Find P(A or B).",
+   "answer": 0.9,
+   "tolerance": 0.001,
+   "explanation": "0.7 + 0.4 − 0.2 = 0.9."
+  },
+  {
+   "id": "stats.prob.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.prob.addition",
+    "stats.prob.complement"
+   ],
+   "prompt": "Of 50 students, 30 play football, 20 play basketball and 8 play both. What is the probability that a randomly chosen student plays neither?",
+   "answer": 0.16,
+   "tolerance": 0.001,
+   "explanation": "$P(F \\text{ or } B) = \\frac{30 + 20 - 8}{50} = \\frac{42}{50}$, so $P(\\text{neither}) = \\frac{8}{50} = 0.16$."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "stats.prob.f1",
+   "concept": "stats.prob.scale",
+   "front": "Probability of equally likely outcomes",
+   "back": "favourable outcomes ÷ total outcomes, a number from 0 to 1."
+  },
+  {
+   "id": "stats.prob.f2",
+   "concept": "stats.prob.complement",
+   "front": "Complement rule",
+   "back": "P(not A) = 1 − P(A)"
+  },
+  {
+   "id": "stats.prob.f3",
+   "concept": "stats.prob.addition",
+   "front": "Addition rule for overlapping events",
+   "back": "P(A or B) = P(A) + P(B) − P(A and B)"
+  },
+  {
+   "id": "stats.prob.f4",
+   "concept": "stats.prob.multiplication",
+   "front": "Multiplication rule for independent events",
+   "back": "P(A and B) = P(A) × P(B)"
+  }
+ ],
+ "vault": [
+  {
+   "id": "stats.vault.addition-rule",
+   "category": "law",
+   "name": "Addition rule of probability",
+   "formula": "P(A \\cup B) = P(A) + P(B) - P(A \\cap B)",
+   "explanation": "For mutually exclusive events the overlap is 0, so the probabilities simply add.",
+   "example": "P(king or heart) = 4/52 + 13/52 − 1/52 = 4/13."
+  },
+  {
+   "id": "stats.vault.multiplication-rule",
+   "category": "law",
+   "name": "Multiplication rule (independent events)",
+   "formula": "P(A \\cap B) = P(A)\\,P(B)",
+   "explanation": "Holds only if A and B are independent; otherwise use the probability of B given A.",
+   "example": "Two heads: 1/2 × 1/2 = 1/4."
+  }
+ ]
+}

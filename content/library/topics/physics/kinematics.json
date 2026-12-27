@@ -1,0 +1,547 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.kinematics",
+ "subject": "physics",
+ "module": "physics.mechanics",
+ "order": 1,
+ "title": "Motion: velocity, acceleration and projectiles",
+ "summary": "Displacement, velocity and acceleration; motion graphs; the equations of uniformly accelerated motion; free fall and projectiles.",
+ "aliases": [
+  "kinematics",
+  "equations of motion",
+  "suvat",
+  "motion in a straight line",
+  "projectile motion",
+  "free fall",
+  "velocity time graph"
+ ],
+ "keywords": [
+  "displacement",
+  "velocity",
+  "acceleration",
+  "suvat",
+  "free fall",
+  "projectile",
+  "range",
+  "motion graph",
+  "uniform acceleration"
+ ],
+ "level": "intro",
+ "estMinutes": 34,
+ "prerequisites": [
+  "physics.scalars-vectors",
+  "mathematics.linear-equations"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "g = 9.8 m/s² unless stated. Air resistance ignored. Reviewer: check projectile figures (2 dp) and sign conventions.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "936a2ded9319df1a",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.kin.accel",
+   "title": "Velocity and acceleration",
+   "definition": "Velocity is the rate of change of displacement; acceleration is the rate of change of velocity: $a = \\frac{v - u}{t}$, in m/s²."
+  },
+  {
+   "id": "phy.kin.graphs",
+   "title": "Motion graphs",
+   "definition": "The gradient of a displacement–time graph is velocity; the gradient of a velocity–time graph is acceleration; the area under a velocity–time graph is displacement."
+  },
+  {
+   "id": "phy.kin.suvat",
+   "title": "Equations of uniformly accelerated motion",
+   "definition": "$v = u + at$, $s = ut + \\frac12at^2$, $v^2 = u^2 + 2as$, $s = \\frac{(u + v)}{2}t$; valid only when acceleration is constant.",
+   "aliases": [
+    "suvat"
+   ]
+  },
+  {
+   "id": "phy.kin.freefall",
+   "title": "Free fall",
+   "definition": "Motion under gravity alone: acceleration g = 9.8 m/s² downwards, the same for all masses if air resistance is ignored."
+  },
+  {
+   "id": "phy.kin.projectile",
+   "title": "Projectile motion",
+   "definition": "Horizontal velocity stays constant while vertical motion has acceleration g downward; the two are independent and share only the time."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Kinematics** describes motion: where an object is, how fast it is going and how its velocity changes, without asking what causes it. For constant acceleration, four short equations (the **SUVAT equations**) answer almost every question.",
+    "why": "Braking distances, launching rockets, sports science and designing roads and lifts all rely on these equations. They are also the starting point for the rest of mechanics.",
+    "applications": [
+     "Stopping distances and road safety",
+     "Sports: kicking, throwing and jumping",
+     "Launching and landing aircraft",
+     "Free fall and parachutes"
+    ],
+    "outcomes": [
+     "Distinguish speed from velocity and calculate acceleration",
+     "Read velocity and displacement from motion graphs",
+     "Use the SUVAT equations for constant acceleration",
+     "Analyse a projectile by treating horizontal and vertical motion separately"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to rearrange simple equations and resolve a vector into components."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Velocity, acceleration and graphs",
+    "md": "- **Speed** is how fast; **velocity** is speed in a given direction (a vector).\n- **Acceleration** is how quickly velocity changes:\n$$a = \\frac{v - u}{t}$$\nwhere $u$ is the initial velocity and $v$ the final velocity. A car going from 0 to 20 m/s in 5 s accelerates at $4\\ \\text{m/s}^2$.\n\n**Reading graphs**\n- displacement–time: **gradient = velocity**\n- velocity–time: **gradient = acceleration**, and **area under the line = displacement**\n\n> Negative acceleration (deceleration) means the velocity is decreasing in the chosen positive direction.",
+    "simpler": "Acceleration says how many m/s of speed you gain every second. 4 m/s² means 4 m/s faster each second.",
+    "deeper": "In calculus terms, $v = \\frac{ds}{dt}$ and $a = \\frac{dv}{dt} = \\frac{d^2s}{dt^2}$. The SUVAT equations come from integrating a constant $a$ twice: $v = u + at$ and $s = ut + \\frac12at^2$."
+   },
+   {
+    "type": "check",
+    "item": "phy.kin.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The SUVAT equations",
+    "md": "When acceleration is **constant**, five quantities are linked: $s$ (displacement), $u$ (initial velocity), $v$ (final velocity), $a$ (acceleration) and $t$ (time).\n\n$$v = u + at \\qquad s = ut + \\tfrac12at^2 \\qquad v^2 = u^2 + 2as \\qquad s = \\tfrac{(u + v)}{2}\\,t$$\n\n**Method:** list the three quantities you know and the one you want, then choose the equation that contains exactly those four.\n\n**Free fall:** near Earth's surface, ignoring air resistance, every object accelerates downward at $g = 9.8\\ \\text{m/s}^2$, whatever its mass. A stone dropped from rest falls $s = \\frac12(9.8)(2)^2 = 19.6$ m in 2 s."
+   },
+   {
+    "type": "check",
+    "item": "phy.kin.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Projectiles",
+    "md": "A projectile moves sideways and up-and-down **at the same time, independently**:\n- **horizontally:** no force (ignoring air), so constant velocity $u_x = u\\cos\\theta$;\n- **vertically:** starts at $u_y = u\\sin\\theta$ with acceleration $g$ downward.\n\nFor level ground:\n$$T = \\frac{2u\\sin\\theta}{g} \\qquad H = \\frac{u^2\\sin^2\\theta}{2g} \\qquad R = \\frac{u^2\\sin2\\theta}{g}$$\n\nThe range is largest at **45°**, and angles that add up to 90° (such as 30° and 60°) give the same range."
+   },
+   {
+    "type": "visual",
+    "widget": "projectile",
+    "title": "Try it: launch a projectile",
+    "intro": "Set the launch speed and angle, then launch. The readout shows the components, time of flight, maximum height and range.",
+    "params": {
+     "speed": [
+      5,
+      40,
+      1,
+      20,
+      "m/s",
+      0
+     ],
+     "angle": [
+      5,
+      85,
+      1,
+      45,
+      "°",
+      0
+     ],
+     "g": 9.8
+    },
+    "assumptions": [
+     "No air resistance.",
+     "Launched from and landing on level ground.",
+     "g = 9.8 m/s², the same everywhere along the path.",
+     "The projectile is treated as a point (no spin)."
+    ],
+    "tasks": [
+     {
+      "prompt": "Launch at 20 m/s and 45°.",
+      "when": {
+       "v": 20,
+       "deg": 45
+      },
+      "observe": "Range $= \\frac{20^2\\sin90°}{9.8} \\approx 40.8$ m: the largest range for this speed."
+     },
+     {
+      "prompt": "Keep 20 m/s and change the angle to 30°.",
+      "when": {
+       "v": 20,
+       "deg": 30
+      },
+      "observe": "Range $\\approx 35.3$ m and maximum height about 5.1 m."
+     },
+     {
+      "prompt": "Now try 60°.",
+      "when": {
+       "v": 20,
+       "deg": 60
+      },
+      "observe": "The range is the same 35.3 m as at 30°, because sin 120° = sin 60°, but the ball goes much higher (about 15.3 m) and stays in the air longer."
+     }
+    ],
+    "alt": "A projectile launched from level ground with adjustable speed (5 to 40 m/s) and angle (5° to 85°). At 20 m/s and 45° the range is about 40.8 m. At 30° and at 60° the range is the same, about 35.3 m, but the 60° path is higher (15.3 m vs 5.1 m) and takes longer."
+   },
+   {
+    "type": "check",
+    "item": "phy.kin.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: braking to a stop",
+    "problem": "A car travelling at 15 m/s brakes uniformly and stops in 30 m. Find its deceleration and the time it takes to stop.",
+    "given": [
+     "$u = 15$ m/s",
+     "$v = 0$",
+     "$s = 30$ m"
+    ],
+    "find": "$a$ and $t$",
+    "steps": [
+     "Use $v^2 = u^2 + 2as$: $0 = 225 + 60a$, so $a = -3.75\\ \\text{m/s}^2$.",
+     "Use $v = u + at$: $0 = 15 - 3.75t$, so $t = 4$ s."
+    ],
+    "answer": "Deceleration $3.75\\ \\text{m/s}^2$; stopping time 4 s.",
+    "pitfalls": [
+     "Dropping the minus sign, then getting a negative time."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: thrown straight up",
+    "problem": "A ball is thrown straight up at 14.7 m/s. How high does it go, and when does it return to the thrower's hand?",
+    "steps": [
+     "At the top $v = 0$. Taking up as positive, $a = -9.8$. $v^2 = u^2 + 2as$: $0 = 14.7^2 - 2(9.8)s$, so $s = \\frac{216.09}{19.6} \\approx 11.0$ m.",
+     "Time to the top: $0 = 14.7 - 9.8t$, so $t = 1.5$ s.",
+     "The fall back down takes the same time, so it returns after 3.0 s."
+    ],
+    "answer": "About 11.0 m high; back in the hand after 3.0 s.",
+    "pitfalls": [
+     "Using a = +9.8 when up has been chosen as positive."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: a kicked ball",
+    "problem": "A ball is kicked at 25 m/s at 40° above level ground. Find the time of flight and the range.",
+    "steps": [
+     "$u_x = 25\\cos40° \\approx 19.15$ m/s; $u_y = 25\\sin40° \\approx 16.07$ m/s.",
+     "Time of flight: $T = \\frac{2u_y}{g} = \\frac{32.14}{9.8} \\approx 3.28$ s.",
+     "Range: $R = u_xT \\approx 19.15 \\times 3.28 \\approx 62.8$ m.",
+     "Check: $R = \\frac{u^2\\sin80°}{g} = \\frac{625 \\times 0.9848}{9.8} \\approx 62.8$ m. ✓"
+    ],
+    "answer": "About 3.28 s in the air and a range of about 62.8 m.",
+    "pitfalls": [
+     "Using the full speed 25 m/s for the horizontal motion."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.kin.p1",
+     "phy.kin.p2",
+     "phy.kin.p3",
+     "phy.kin.p4",
+     "phy.kin.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.kin.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.accel"
+   ],
+   "prompt": "A car accelerates uniformly from rest to 20 m/s in 5 s. What is its acceleration?",
+   "answer": 4,
+   "tolerance": 0.01,
+   "unit": "m/s²",
+   "explanation": "$a = \\frac{20 - 0}{5} = 4\\ \\text{m/s}^2$.",
+   "hint": "$a = (v - u)/t$."
+  },
+  {
+   "id": "phy.kin.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.freefall",
+    "phy.kin.suvat"
+   ],
+   "prompt": "A stone is dropped from rest and falls for 2 s. How far does it fall? (g = 9.8 m/s², no air resistance)",
+   "answer": 19.6,
+   "tolerance": 0.05,
+   "unit": "m",
+   "explanation": "$s = ut + \\frac12at^2 = 0 + \\frac12(9.8)(4) = 19.6$ m.",
+   "hint": "u = 0."
+  },
+  {
+   "id": "phy.kin.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.graphs"
+   ],
+   "prompt": "On a velocity–time graph, the area under the line gives:",
+   "options": [
+    "the displacement",
+    "the acceleration",
+    "the speed",
+    "the force"
+   ],
+   "answer": 0,
+   "explanation": "Area = velocity × time = displacement. The gradient gives acceleration.",
+   "hint": "What is velocity × time?"
+  },
+  {
+   "id": "phy.kin.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.accel"
+   ],
+   "prompt": "A train slows from 30 m/s to 10 m/s in 8 s. What is its acceleration?",
+   "answer": -2.5,
+   "tolerance": 0.01,
+   "unit": "m/s²",
+   "explanation": "$a = \\frac{10 - 30}{8} = -2.5\\ \\text{m/s}^2$ (a deceleration of 2.5 m/s²).",
+   "hint": "Final minus initial."
+  },
+  {
+   "id": "phy.kin.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.suvat"
+   ],
+   "prompt": "An object starts from rest and accelerates at 2 m/s² for 6 s. How far does it travel?",
+   "answer": 36,
+   "tolerance": 0.01,
+   "unit": "m",
+   "explanation": "$s = \\frac12(2)(6^2) = 36$ m.",
+   "hint": "$s = ut + \\frac12at^2$ with $u = 0$."
+  },
+  {
+   "id": "phy.kin.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.kin.freefall",
+    "phy.kin.suvat"
+   ],
+   "prompt": "An object is dropped from a height of 45 m. How fast is it moving just before it hits the ground, to 1 decimal place?",
+   "answer": 29.7,
+   "tolerance": 0.1,
+   "unit": "m/s",
+   "explanation": "$v^2 = 0 + 2(9.8)(45) = 882$, so $v \\approx 29.7$ m/s.",
+   "hint": "No time given: use v² = u² + 2as."
+  },
+  {
+   "id": "phy.kin.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.projectile"
+   ],
+   "prompt": "Ignoring air resistance, what happens to a projectile's horizontal velocity during its flight?",
+   "options": [
+    "It stays constant",
+    "It decreases steadily",
+    "It increases steadily",
+    "It is zero at the highest point"
+   ],
+   "answer": 0,
+   "explanation": "No horizontal force acts, so the horizontal velocity does not change. (It is the vertical velocity that is zero at the top.)",
+   "hint": "Is there a horizontal force?"
+  },
+  {
+   "id": "phy.kin.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.kin.projectile"
+   ],
+   "prompt": "A ball is launched at 30 m/s at 45° over level ground. Find its range, to 1 decimal place.",
+   "answer": 91.8,
+   "tolerance": 0.1,
+   "unit": "m",
+   "explanation": "$R = \\frac{u^2\\sin90°}{g} = \\frac{900}{9.8} \\approx 91.8$ m.",
+   "hint": "$R = u^2\\sin2\\theta/g$."
+  },
+  {
+   "id": "phy.kin.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.accel"
+   ],
+   "prompt": "A car speeds up from 12 m/s to 24 m/s in 4 s. What is its acceleration?",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "m/s²",
+   "explanation": "$\\frac{24 - 12}{4} = 3\\ \\text{m/s}^2$."
+  },
+  {
+   "id": "phy.kin.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.suvat"
+   ],
+   "prompt": "An object starts from rest and accelerates at 3 m/s² for 5 s. What is its final velocity?",
+   "answer": 15,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$v = 0 + 3(5) = 15$ m/s."
+  },
+  {
+   "id": "phy.kin.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.kin.suvat"
+   ],
+   "prompt": "An object has u = 10 m/s and a = 2 m/s². What is its velocity after travelling 24 m?",
+   "answer": 14,
+   "tolerance": 0.01,
+   "unit": "m/s",
+   "explanation": "$v^2 = 100 + 2(2)(24) = 196$, so $v = 14$ m/s."
+  },
+  {
+   "id": "phy.kin.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.graphs"
+   ],
+   "prompt": "The gradient of a displacement–time graph gives:",
+   "options": [
+    "velocity",
+    "acceleration",
+    "distance",
+    "force"
+   ],
+   "answer": 0,
+   "explanation": "Gradient = change in displacement ÷ change in time = velocity."
+  },
+  {
+   "id": "phy.kin.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.kin.freefall"
+   ],
+   "prompt": "A ball is thrown straight up at 19.6 m/s. How long does it take to reach its highest point?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "s",
+   "explanation": "At the top $v = 0$: $0 = 19.6 - 9.8t$, so $t = 2$ s."
+  },
+  {
+   "id": "phy.kin.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.projectile"
+   ],
+   "prompt": "On level ground with no air resistance, which launch angle gives the greatest range?",
+   "options": [
+    "45°",
+    "30°",
+    "60°",
+    "90°"
+   ],
+   "answer": 0,
+   "explanation": "$R \\propto \\sin2\\theta$, which is largest (1) when $2\\theta = 90°$."
+  },
+  {
+   "id": "phy.kin.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.kin.freefall"
+   ],
+   "prompt": "Without air resistance, a heavy ball and a light ball dropped together from the same height land at the same time.",
+   "answer": true,
+   "explanation": "All objects in free fall have the same acceleration g, whatever their mass."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.kin.f1",
+   "concept": "phy.kin.suvat",
+   "front": "The four SUVAT equations",
+   "back": "$v = u + at$; $s = ut + \\frac12at^2$; $v^2 = u^2 + 2as$; $s = \\frac{u+v}{2}t$"
+  },
+  {
+   "id": "phy.kin.f2",
+   "concept": "phy.kin.graphs",
+   "front": "What does the area under a velocity–time graph give?",
+   "back": "The displacement."
+  },
+  {
+   "id": "phy.kin.f3",
+   "concept": "phy.kin.projectile",
+   "front": "Why can horizontal and vertical motion be treated separately?",
+   "back": "They are independent: gravity acts only vertically, so horizontal velocity stays constant. They share the same time."
+  },
+  {
+   "id": "phy.kin.f4",
+   "concept": "phy.kin.freefall",
+   "front": "Acceleration in free fall near Earth",
+   "back": "g ≈ 9.8 m/s² downward, the same for all masses (no air resistance)."
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.suvat",
+   "category": "formula",
+   "name": "Equations of uniformly accelerated motion",
+   "formula": "v = u + at;\\ s = ut + \\tfrac12at^2;\\ v^2 = u^2 + 2as",
+   "explanation": "Valid only when the acceleration is constant. s displacement, u initial velocity, v final velocity, a acceleration, t time.",
+   "example": "From rest at 2 m/s² for 6 s: s = 36 m."
+  },
+  {
+   "id": "physics.vault.projectile-range",
+   "category": "formula",
+   "name": "Range of a projectile (level ground)",
+   "formula": "R = \\frac{u^2\\sin2\\theta}{g}",
+   "explanation": "Ignoring air resistance; greatest at θ = 45°.",
+   "example": "20 m/s at 45°: R ≈ 40.8 m."
+  }
+ ]
+}

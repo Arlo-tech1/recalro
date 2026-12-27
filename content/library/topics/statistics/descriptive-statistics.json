@@ -1,0 +1,517 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "statistics.descriptive-statistics",
+ "subject": "statistics",
+ "module": "statistics.descriptive",
+ "order": 1,
+ "title": "Averages and spread",
+ "summary": "Mean, median and mode; range and standard deviation; outliers and how to choose a suitable summary.",
+ "aliases": [
+  "mean median mode",
+  "averages",
+  "standard deviation",
+  "measures of central tendency",
+  "measures of dispersion",
+  "variance",
+  "range"
+ ],
+ "keywords": [
+  "mean",
+  "median",
+  "mode",
+  "range",
+  "variance",
+  "standard deviation",
+  "outlier",
+  "spread",
+  "average"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  {
+   "title": "Basic arithmetic and square roots"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Uses the population SD (divide by n) in examples and mentions the sample SD (n − 1). Reviewer: confirm the course convention.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "001132e635f8abb9",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.intro-statistics-2e",
+  "openintro.statistics"
+ ],
+ "concepts": [
+  {
+   "id": "stats.desc.mean",
+   "title": "Mean",
+   "definition": "The sum of the values divided by how many there are: $\\bar{x} = \\frac{\\sum x}{n}$."
+  },
+  {
+   "id": "stats.desc.median",
+   "title": "Median",
+   "definition": "The middle value when the data is in order (the mean of the two middle values if there is an even number)."
+  },
+  {
+   "id": "stats.desc.mode",
+   "title": "Mode",
+   "definition": "The most frequent value. There can be more than one mode, or none."
+  },
+  {
+   "id": "stats.desc.range",
+   "title": "Range",
+   "definition": "Largest value minus smallest value: a simple but outlier-sensitive measure of spread."
+  },
+  {
+   "id": "stats.desc.sd",
+   "title": "Variance and standard deviation",
+   "definition": "The standard deviation measures the typical distance of values from the mean: $\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}}$ (divide by $n - 1$ for a sample)."
+  },
+  {
+   "id": "stats.desc.outlier",
+   "title": "Outliers and choosing an average",
+   "definition": "An outlier is a value far from the rest. It drags the mean but barely affects the median."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Descriptive statistics summarise a set of data with a few numbers: an **average** (where the data is centred) and a measure of **spread** (how varied the data is).",
+    "why": "Reports, research papers and news stories all summarise data this way. Choosing the right summary, and spotting a misleading one, is a core skill in every subject.",
+    "applications": [
+     "Comparing exam results between classes",
+     "Quality control: is a process consistent?",
+     "Reporting incomes, prices and populations",
+     "Lab experiments: averaging repeated measurements"
+    ],
+    "outcomes": [
+     "Calculate the mean, median and mode",
+     "Calculate the range and the standard deviation",
+     "Explain what a standard deviation tells you",
+     "Choose an appropriate average when there are outliers"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You only need arithmetic and the ability to find a square root with a calculator."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Three kinds of average",
+    "md": "For the data $3, 7, 7, 8, 10$:\n\n- **Mean:** add up and divide by how many. $\\frac{3 + 7 + 7 + 8 + 10}{5} = \\frac{35}{5} = 7$.\n- **Median:** the middle value of the **ordered** list: 7. With an even count, average the two middle values: for $1, 3, 5, 7$ the median is $\\frac{3 + 5}{2} = 4$.\n- **Mode:** the most common value: 7.\n\nHere all three agree, but often they do not, and the differences tell you something about the data.",
+    "simpler": "The mean shares everything out equally. The median is the person standing in the middle of a line ordered by height. The mode is the most popular answer.",
+    "deeper": "The mean minimises the sum of squared deviations $\\sum(x - c)^2$; the median minimises the sum of absolute deviations $\\sum|x - c|$. That is one way to see why the mean is pulled more strongly by extreme values."
+   },
+   {
+    "type": "check",
+    "item": "stats.desc.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Measuring spread",
+    "md": "Two classes can have the same mean but very different spreads.\n\n- **Range** = largest − smallest. Quick, but a single extreme value changes it.\n- **Standard deviation** ($\\sigma$): the typical distance of the values from the mean.\n\nTo find it: subtract the mean from each value, square, average the squares (this is the **variance**), then take the square root.\n\nData: $2, 4, 4, 4, 5, 5, 7, 9$. Mean $= 40/8 = 5$.\n\nSquared deviations: $9, 1, 1, 1, 0, 0, 4, 16$, total 32. Variance $= 32/8 = 4$, so $\\sigma = 2$.\n\n> For a **sample** used to estimate a population, divide by $n - 1$ instead of $n$. Check which your course uses."
+   },
+   {
+    "type": "visual",
+    "widget": "formula",
+    "title": "Standard deviation, term by term",
+    "intro": "Tap each symbol.",
+    "params": {
+     "math": "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}}",
+     "terms": [
+      {
+       "sym": "\\sigma",
+       "name": "Standard deviation",
+       "unit": "same units as the data",
+       "note": "Small: data bunched near the mean. Large: data spread out."
+      },
+      {
+       "sym": "x - \\bar{x}",
+       "name": "Deviation",
+       "note": "How far one value is from the mean. Deviations always sum to zero, which is why we square them."
+      },
+      {
+       "sym": "\\sum",
+       "name": "Sum",
+       "note": "Add up the squared deviations for every value."
+      },
+      {
+       "sym": "n",
+       "name": "Number of values",
+       "note": "Use n − 1 instead when estimating a population's SD from a sample."
+      }
+     ]
+    },
+    "alt": "Standard deviation sigma equals the square root of the sum of squared deviations (x minus the mean) divided by n. It has the same units as the data. Use n − 1 for a sample estimate."
+   },
+   {
+    "type": "check",
+    "item": "stats.desc.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Outliers and choosing a summary",
+    "md": "An **outlier** is a value far from the rest. Six incomes (₦ thousands per month): $40, 45, 50, 55, 60, 900$.\n\n- Mean $= \\frac{1150}{6} \\approx 191.7$: higher than five of the six people earn.\n- Median $= \\frac{50 + 55}{2} = 52.5$: a fair \"typical\" value.\n\n| Use | when |\n|---|---|\n| mean | data is roughly symmetric, no extreme values |\n| median | data is skewed or has outliers (incomes, house prices) |\n| mode | categories, or \"most popular\" (shoe sizes, favourite subjects) |"
+   },
+   {
+    "type": "check",
+    "item": "stats.desc.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: all three averages and the range",
+    "problem": "Test scores: 55, 62, 70, 70, 81, 90. Find the mean, median, mode and range.",
+    "steps": [
+     "Sum = 55 + 62 + 70 + 70 + 81 + 90 = 428, so mean = 428 ÷ 6 ≈ 71.3.",
+     "Six values, already ordered: median = (70 + 70) ÷ 2 = 70.",
+     "Mode = 70 (it appears twice).",
+     "Range = 90 − 55 = 35."
+    ],
+    "answer": "Mean ≈ 71.3, median 70, mode 70, range 35",
+    "pitfalls": [
+     "Finding the median without putting the data in order first."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: standard deviation",
+    "problem": "Find the (population) standard deviation of 1, 3, 5.",
+    "steps": [
+     "Mean = 9 ÷ 3 = 3.",
+     "Deviations: −2, 0, 2. Squares: 4, 0, 4. Sum = 8.",
+     "Variance = 8 ÷ 3 ≈ 2.667.",
+     "$\\sigma = \\sqrt{2.667} \\approx 1.633$."
+    ],
+    "answer": "σ ≈ 1.63",
+    "pitfalls": [
+     "Forgetting to take the square root at the end (that gives the variance)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: finding a missing value",
+    "problem": "The mean of five numbers is 12. Four of them are 10, 11, 13 and 15. Find the fifth.",
+    "steps": [
+     "Total of all five = 5 × 12 = 60.",
+     "Total of the four known = 10 + 11 + 13 + 15 = 49.",
+     "Fifth number = 60 − 49 = 11."
+    ],
+    "answer": "11",
+    "pitfalls": [
+     "Averaging the four known numbers instead of using the total."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "stats.desc.p1",
+     "stats.desc.p2",
+     "stats.desc.p3",
+     "stats.desc.p4",
+     "stats.desc.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "stats.desc.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.mean"
+   ],
+   "prompt": "Find the mean of 4, 8, 6, 10, 2.",
+   "answer": 6,
+   "tolerance": 0,
+   "explanation": "Sum 30, divided by 5 = 6.",
+   "hint": "Add them, divide by how many."
+  },
+  {
+   "id": "stats.desc.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.median"
+   ],
+   "prompt": "Find the median of 9, 3, 5, 12, 7, 1.",
+   "answer": 6,
+   "tolerance": 0,
+   "explanation": "Ordered: 1, 3, 5, 7, 9, 12. The two middle values are 5 and 7, so the median is 6.",
+   "hint": "Order first; even number of values."
+  },
+  {
+   "id": "stats.desc.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.mode"
+   ],
+   "prompt": "What is the mode of 2, 3, 3, 5, 5, 5, 8?",
+   "options": [
+    "5",
+    "3",
+    "4.4",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "5 appears three times, more than any other value.",
+   "hint": "Most frequent."
+  },
+  {
+   "id": "stats.desc.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.range"
+   ],
+   "prompt": "Find the range of 12, 7, 19, 3, 15.",
+   "answer": 16,
+   "tolerance": 0,
+   "explanation": "19 − 3 = 16.",
+   "hint": "Largest minus smallest."
+  },
+  {
+   "id": "stats.desc.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.mean"
+   ],
+   "prompt": "The mean of 10 numbers is 8. An eleventh number, 19, is added. What is the new mean?",
+   "answer": 9,
+   "tolerance": 0,
+   "explanation": "Old total 80; new total 99; 99 ÷ 11 = 9.",
+   "hint": "Work with totals."
+  },
+  {
+   "id": "stats.desc.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.mode",
+    "stats.desc.outlier"
+   ],
+   "prompt": "A shoe shop wants to know which size to stock most of. Which average should it use?",
+   "options": [
+    "Mode",
+    "Mean",
+    "Median",
+    "Range"
+   ],
+   "answer": 0,
+   "explanation": "The mode is the most popular size. A mean size such as 41.3 isn't a size you can stock.",
+   "hint": "Which average gives an actual size?"
+  },
+  {
+   "id": "stats.desc.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.sd"
+   ],
+   "prompt": "Find the population standard deviation of 1, 3, 5, to 2 decimal places.",
+   "answer": 1.63,
+   "tolerance": 0.01,
+   "explanation": "Mean 3; squared deviations 4, 0, 4; variance $8/3$; $\\sigma \\approx 1.63$.",
+   "hint": "Mean, deviations, square, average, square root."
+  },
+  {
+   "id": "stats.desc.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.sd",
+    "stats.desc.mean"
+   ],
+   "prompt": "5 is added to every value in a data set. What happens?",
+   "options": [
+    "The mean rises by 5; the standard deviation is unchanged",
+    "Both rise by 5",
+    "The mean is unchanged; the SD rises by 5",
+    "Both are unchanged"
+   ],
+   "answer": 0,
+   "explanation": "Every value shifts by 5, so the centre moves by 5, but the distances between values (the spread) are unchanged.",
+   "hint": "Does shifting change the spacing?"
+  },
+  {
+   "id": "stats.desc.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.mean"
+   ],
+   "prompt": "Find the mean of 15, 20, 25, 30, 35, 40.",
+   "answer": 27.5,
+   "tolerance": 0.001,
+   "explanation": "Sum 165 ÷ 6 = 27.5."
+  },
+  {
+   "id": "stats.desc.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.median"
+   ],
+   "prompt": "Find the median of 8, 2, 6, 4, 10.",
+   "answer": 6,
+   "tolerance": 0,
+   "explanation": "Ordered: 2, 4, 6, 8, 10. Middle value 6."
+  },
+  {
+   "id": "stats.desc.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.outlier"
+   ],
+   "prompt": "A data set has one extreme outlier. Which average best represents a typical value?",
+   "options": [
+    "Median",
+    "Mean",
+    "Range",
+    "Standard deviation"
+   ],
+   "answer": 0,
+   "explanation": "The median depends on the middle of the ordered data, so one extreme value barely moves it. Range and SD measure spread, not average."
+  },
+  {
+   "id": "stats.desc.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.sd"
+   ],
+   "prompt": "Find the population variance of 2, 4, 6, 8.",
+   "answer": 5,
+   "tolerance": 0.001,
+   "explanation": "Mean 5; squared deviations 9, 1, 1, 9 (sum 20); variance 20 ÷ 4 = 5."
+  },
+  {
+   "id": "stats.desc.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.mean"
+   ],
+   "prompt": "The mean of 5 numbers is 12. Four of them are 9, 11, 14 and 16. Find the fifth.",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "Total 60; known total 50; fifth = 10."
+  },
+  {
+   "id": "stats.desc.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "stats.desc.sd"
+   ],
+   "prompt": "A standard deviation can be negative.",
+   "answer": false,
+   "explanation": "It is the square root of an average of squares, so it is never negative. It is zero only when all values are equal."
+  },
+  {
+   "id": "stats.desc.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "stats.desc.sd"
+   ],
+   "prompt": "Set A: 48, 50, 52. Set B: 10, 50, 90. Which statement is true?",
+   "options": [
+    "They have the same mean, but B has a much larger standard deviation",
+    "A has the larger standard deviation",
+    "They have different means",
+    "They have the same standard deviation"
+   ],
+   "answer": 0,
+   "explanation": "Both have mean 50, but B's values are much further from 50."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "stats.desc.f1",
+   "concept": "stats.desc.mean",
+   "front": "How do you find the mean?",
+   "back": "Add all the values and divide by how many there are."
+  },
+  {
+   "id": "stats.desc.f2",
+   "concept": "stats.desc.median",
+   "front": "How do you find the median of an even number of values?",
+   "back": "Order them and take the mean of the two middle values."
+  },
+  {
+   "id": "stats.desc.f3",
+   "concept": "stats.desc.sd",
+   "front": "What does the standard deviation measure?",
+   "back": "The typical distance of the data from the mean: the spread."
+  },
+  {
+   "id": "stats.desc.f4",
+   "concept": "stats.desc.outlier",
+   "front": "Which average resists outliers?",
+   "back": "The median."
+  }
+ ],
+ "vault": [
+  {
+   "id": "stats.vault.mean",
+   "category": "formula",
+   "name": "Mean",
+   "formula": "\\bar{x} = \\frac{\\sum x}{n}",
+   "explanation": "Sum of the values divided by the number of values.",
+   "example": "Mean of 3, 7, 7, 8, 10 = 35/5 = 7."
+  },
+  {
+   "id": "stats.vault.standard-deviation",
+   "category": "formula",
+   "name": "Standard deviation (population)",
+   "formula": "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}}",
+   "explanation": "Typical distance from the mean. For a sample estimate, divide by n − 1.",
+   "example": "2, 4, 4, 4, 5, 5, 7, 9 has σ = 2."
+  }
+ ]
+}

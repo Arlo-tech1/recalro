@@ -1,0 +1,542 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "physics.electricity-circuits",
+ "subject": "physics",
+ "module": "physics.electricity",
+ "order": 1,
+ "title": "Current, voltage, resistance and circuits",
+ "summary": "Charge and current, potential difference, resistance and Ohm's law, series and parallel circuits, and electrical power and energy.",
+ "aliases": [
+  "electricity",
+  "ohm's law",
+  "current electricity",
+  "series and parallel circuits",
+  "resistance",
+  "electric circuits",
+  "electrical power"
+ ],
+ "keywords": [
+  "current",
+  "charge",
+  "voltage",
+  "potential difference",
+  "resistance",
+  "ohm",
+  "series",
+  "parallel",
+  "power",
+  "kWh"
+ ],
+ "level": "intro",
+ "estMinutes": 32,
+ "prerequisites": [
+  "mathematics.linear-equations"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Mains examples use 230 V and an illustrative tariff of ₦200 per kWh. Reviewer: update the tariff or remove it if preferred.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "ad28a16338351f81",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.university-physics-1"
+ ],
+ "concepts": [
+  {
+   "id": "phy.elec.current",
+   "title": "Charge and current",
+   "definition": "Current is the rate of flow of charge: $I = \\frac{Q}{t}$. Unit: ampere (A) = coulomb per second."
+  },
+  {
+   "id": "phy.elec.pd",
+   "title": "Potential difference",
+   "definition": "Energy transferred per unit charge: $V = \\frac{W}{Q}$. Unit: volt (V) = joule per coulomb."
+  },
+  {
+   "id": "phy.elec.ohm",
+   "title": "Resistance and Ohm's law",
+   "definition": "$R = \\frac{V}{I}$, in ohms (Ω). Ohm's law: for an ohmic conductor at constant temperature, $I \\propto V$."
+  },
+  {
+   "id": "phy.elec.series",
+   "title": "Series circuits",
+   "definition": "One path: the same current everywhere, voltages add up, $R_{total} = R_1 + R_2 + \\dots$"
+  },
+  {
+   "id": "phy.elec.parallel",
+   "title": "Parallel circuits",
+   "definition": "Several branches: the same voltage across each branch, currents add up, $\\frac{1}{R_{total}} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots$"
+  },
+  {
+   "id": "phy.elec.power",
+   "title": "Electrical power and energy",
+   "definition": "$P = IV = I^2R = \\frac{V^2}{R}$; energy $E = Pt$, in joules or kilowatt-hours."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "An electric **current** is a flow of charge. A **potential difference** (voltage) pushes it round a circuit, and **resistance** opposes it. For many conductors these are linked by **Ohm's law**, $V = IR$.",
+    "why": "Every phone, lamp, motor and computer is a circuit. Understanding current, voltage and resistance lets you design and troubleshoot circuits, choose fuses and work out electricity costs.",
+    "applications": [
+     "Household wiring, fuses and safety",
+     "Electricity bills (kWh)",
+     "Electronics and sensor circuits",
+     "Battery life of devices"
+    ],
+    "outcomes": [
+     "Relate current to charge and time",
+     "Use V = IR",
+     "Find total resistance, current and voltage in series and parallel circuits",
+     "Calculate electrical power and energy, including in kWh"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You only need to rearrange simple formulas. No previous electricity is assumed."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Current and potential difference",
+    "md": "**Current** is the rate at which charge flows:\n$$I = \\frac{Q}{t}$$\n1 ampere means 1 coulomb of charge passing each second. In metal wires the moving charges are electrons; by convention, current is drawn flowing from **+ to −**.\n\n**Potential difference** (p.d., or voltage) is the energy given to (or used by) each coulomb of charge:\n$$V = \\frac{W}{Q}$$\n1 volt = 1 joule per coulomb. A 9 V battery gives each coulomb 9 J of energy.\n\nAmmeters go **in series** (in the path of the current); voltmeters go **in parallel** (across a component).",
+    "simpler": "Think of water in pipes: current is how much water flows per second; voltage is the pressure pushing it; resistance is how narrow the pipe is.",
+    "deeper": "Current in a wire is $I = nAqv_d$, where $n$ is the number of charge carriers per m³, $A$ the cross-section and $v_d$ the drift speed, often under 1 mm/s even though signals travel near the speed of light."
+   },
+   {
+    "type": "check",
+    "item": "phy.elec.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Resistance and Ohm's law",
+    "md": "**Resistance** is how strongly a component opposes current:\n$$R = \\frac{V}{I} \\qquad\\text{or}\\qquad V = IR$$\nmeasured in **ohms** (Ω). 12 V across a 4 Ω resistor drives $I = \\frac{12}{4} = 3$ A.\n\n**Ohm's law:** for a metal at constant temperature, current is proportional to voltage, so the I–V graph is a straight line through the origin. Such conductors are **ohmic**.\n\nA filament lamp is **not** ohmic: as it heats up, its resistance rises, so its I–V graph curves."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: current against voltage for a resistor",
+    "intro": "For an ohmic resistor, $I = V/R$. The graph shows current (vertical) against voltage (horizontal). Change the resistance.",
+    "params": {
+     "fn": "x/R",
+     "label": "I = V / R",
+     "domain": [
+      0,
+      12
+     ],
+     "range": [
+      0,
+      6
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "R",
+       "label": "Resistance R (Ω)",
+       "min": 1,
+       "max": 20,
+       "step": 1,
+       "value": 4
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Current at 12 V (A)",
+       "expr": "12/R",
+       "dp": 2
+      },
+      {
+       "label": "Gradient of the line = 1/R",
+       "expr": "1/R",
+       "dp": 3
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set R = 4 Ω.",
+      "when": {
+       "R": 4
+      },
+      "observe": "At 12 V the current is 3 A. The line is straight: double the voltage, double the current."
+     },
+     {
+      "prompt": "Now increase R to 12 Ω.",
+      "when": {
+       "R": 12
+      },
+      "observe": "Only 1 A flows at 12 V and the line is flatter: a steeper I–V line means lower resistance."
+     }
+    ],
+    "alt": "Current–voltage graph for an ohmic resistor: a straight line through the origin with gradient 1/R. With R = 4 Ω the current at 12 V is 3 A; with R = 12 Ω it is 1 A and the line is flatter."
+   },
+   {
+    "type": "check",
+    "item": "phy.elec.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Series, parallel, power and energy",
+    "md": "**Series** (one loop):\n- the **same current** flows through every component;\n- the battery's voltage is **shared**: $V = V_1 + V_2$;\n- $R_{total} = R_1 + R_2$.\n\n**Parallel** (separate branches):\n- each branch has the **same voltage**;\n- the currents **add**: $I = I_1 + I_2$;\n- $\\dfrac{1}{R_{total}} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}$, so the total is **less than the smallest** resistor.\n\n**Power and energy:** $P = IV$ (and also $I^2R$ or $V^2/R$). Energy $E = Pt$. Electricity is sold in **kilowatt-hours**: 1 kWh is 1 kW for 1 hour $= 3.6 \\times 10^6$ J."
+   },
+   {
+    "type": "check",
+    "item": "phy.elec.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a series circuit",
+    "problem": "A 4 Ω and an 8 Ω resistor are connected in series to a 12 V battery. Find the current and the voltage across each resistor.",
+    "steps": [
+     "$R_{total} = 4 + 8 = 12$ Ω.",
+     "$I = \\frac{V}{R} = \\frac{12}{12} = 1$ A, the same through both.",
+     "$V_4 = IR = 1 \\times 4 = 4$ V and $V_8 = 1 \\times 8 = 8$ V.",
+     "Check: 4 + 8 = 12 V. ✓"
+    ],
+    "answer": "1 A; 4 V across the 4 Ω resistor and 8 V across the 8 Ω resistor.",
+    "pitfalls": [
+     "Using the battery voltage (12 V) across each resistor separately."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: the same resistors in parallel",
+    "problem": "The 4 Ω and 8 Ω resistors are now connected in parallel to the 12 V battery. Find the current in each branch and the total resistance.",
+    "steps": [
+     "Each branch has 12 V: $I_4 = \\frac{12}{4} = 3$ A and $I_8 = \\frac{12}{8} = 1.5$ A.",
+     "Total current: 3 + 1.5 = 4.5 A.",
+     "$\\frac{1}{R} = \\frac14 + \\frac18 = \\frac38$, so $R \\approx 2.67$ Ω. Check: $\\frac{12}{2.67} \\approx 4.5$ A. ✓"
+    ],
+    "answer": "3 A and 1.5 A; total resistance about 2.67 Ω.",
+    "pitfalls": [
+     "Forgetting to take the reciprocal at the end (3/8 is 1/R, not R)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: running a kettle",
+    "problem": "A 2.0 kW kettle runs for 3 minutes on a 230 V supply. Find the current, the energy used, and the cost at ₦200 per kWh.",
+    "steps": [
+     "$I = \\frac{P}{V} = \\frac{2000}{230} \\approx 8.7$ A.",
+     "Energy $= Pt = 2.0\\ \\text{kW} \\times 0.05\\ \\text{h} = 0.10$ kWh (that is $2000 \\times 180 = 3.6\\times10^5$ J).",
+     "Cost = 0.10 × ₦200 = ₦20."
+    ],
+    "answer": "About 8.7 A, 0.10 kWh, costing about ₦20.",
+    "pitfalls": [
+     "Multiplying kW by minutes instead of hours."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "phy.elec.p1",
+     "phy.elec.p2",
+     "phy.elec.p3",
+     "phy.elec.p4",
+     "phy.elec.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "phy.elec.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.current"
+   ],
+   "prompt": "30 C of charge passes a point in 10 s. What is the current?",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "A",
+   "explanation": "$I = \\frac{Q}{t} = \\frac{30}{10} = 3$ A.",
+   "hint": "I = Q/t."
+  },
+  {
+   "id": "phy.elec.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.ohm"
+   ],
+   "prompt": "A 9 V battery is connected across a 3 Ω resistor. What current flows?",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "A",
+   "explanation": "$I = \\frac{V}{R} = \\frac93 = 3$ A.",
+   "hint": "Rearrange V = IR."
+  },
+  {
+   "id": "phy.elec.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.elec.parallel"
+   ],
+   "prompt": "What is the total resistance of a 6 Ω and a 3 Ω resistor in parallel?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "Ω",
+   "explanation": "$\\frac1R = \\frac16 + \\frac13 = \\frac36$, so $R = 2$ Ω.",
+   "hint": "Add the reciprocals, then take the reciprocal."
+  },
+  {
+   "id": "phy.elec.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.ohm"
+   ],
+   "prompt": "A lamp has 6 V across it and a current of 0.5 A. What is its resistance?",
+   "answer": 12,
+   "tolerance": 0.01,
+   "unit": "Ω",
+   "explanation": "$R = \\frac{V}{I} = \\frac{6}{0.5} = 12$ Ω.",
+   "hint": "R = V/I."
+  },
+  {
+   "id": "phy.elec.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.series"
+   ],
+   "prompt": "Find the total resistance of 2 Ω, 3 Ω and 5 Ω resistors in series.",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "Ω",
+   "explanation": "In series, add: 2 + 3 + 5 = 10 Ω.",
+   "hint": "Series: add."
+  },
+  {
+   "id": "phy.elec.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.parallel"
+   ],
+   "prompt": "Find the total resistance of two 10 Ω resistors in parallel.",
+   "answer": 5,
+   "tolerance": 0.01,
+   "unit": "Ω",
+   "explanation": "$\\frac1R = \\frac{1}{10} + \\frac{1}{10} = \\frac15$, so $R = 5$ Ω. (Two equal resistors in parallel give half of one.)",
+   "hint": "Equal resistors in parallel."
+  },
+  {
+   "id": "phy.elec.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.power"
+   ],
+   "prompt": "A heater runs from a 230 V supply and draws 4 A. What is its power?",
+   "answer": 920,
+   "tolerance": 0.1,
+   "unit": "W",
+   "explanation": "$P = IV = 4 \\times 230 = 920$ W.",
+   "hint": "P = IV."
+  },
+  {
+   "id": "phy.elec.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.elec.parallel"
+   ],
+   "prompt": "A second identical bulb is connected in parallel with a bulb already lit by a battery. What happens to the total current from the battery?",
+   "options": [
+    "It increases",
+    "It decreases",
+    "It stays the same",
+    "It drops to zero"
+   ],
+   "answer": 0,
+   "explanation": "Adding a parallel branch lowers the total resistance, so more current flows from the battery. Each bulb still gets the full battery voltage.",
+   "hint": "Does the total resistance go up or down?"
+  },
+  {
+   "id": "phy.elec.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.current"
+   ],
+   "prompt": "240 C of charge flows through a lamp in 2 minutes. What is the current?",
+   "answer": 2,
+   "tolerance": 0.01,
+   "unit": "A",
+   "explanation": "$t = 120$ s, so $I = \\frac{240}{120} = 2$ A."
+  },
+  {
+   "id": "phy.elec.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.ohm"
+   ],
+   "prompt": "A 15 Ω resistor carries a current of 0.4 A. What is the voltage across it?",
+   "answer": 6,
+   "tolerance": 0.01,
+   "unit": "V",
+   "explanation": "V = IR = 0.4 × 15 = 6 V."
+  },
+  {
+   "id": "phy.elec.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.elec.parallel"
+   ],
+   "prompt": "Find the total resistance of a 12 Ω and a 4 Ω resistor in parallel.",
+   "answer": 3,
+   "tolerance": 0.01,
+   "unit": "Ω",
+   "explanation": "$\\frac1R = \\frac{1}{12} + \\frac14 = \\frac{4}{12}$, so $R = 3$ Ω."
+  },
+  {
+   "id": "phy.elec.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.series"
+   ],
+   "prompt": "In a series circuit:",
+   "options": [
+    "the current is the same everywhere",
+    "the voltage is the same across every component",
+    "the total resistance is less than the smallest resistor",
+    "each component has its own separate path"
+   ],
+   "answer": 0,
+   "explanation": "There is only one path, so the same current flows through every component; the voltage is shared."
+  },
+  {
+   "id": "phy.elec.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.elec.power"
+   ],
+   "prompt": "A current of 2 A flows through a 5 Ω resistor. How much power does it dissipate?",
+   "answer": 20,
+   "tolerance": 0.01,
+   "unit": "W",
+   "explanation": "$P = I^2R = 4 \\times 5 = 20$ W."
+  },
+  {
+   "id": "phy.elec.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "phy.elec.parallel"
+   ],
+   "prompt": "The total resistance of resistors in parallel is always less than the smallest individual resistance.",
+   "answer": true,
+   "explanation": "Each branch adds another path for the current, so the combination conducts better than any single branch."
+  },
+  {
+   "id": "phy.elec.a7",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "phy.elec.power"
+   ],
+   "prompt": "How many kWh does a 100 W bulb use in 10 hours?",
+   "answer": 1,
+   "tolerance": 0.001,
+   "unit": "kWh",
+   "explanation": "0.1 kW × 10 h = 1 kWh."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "phy.elec.f1",
+   "concept": "phy.elec.current",
+   "front": "Current in terms of charge",
+   "back": "$I = Q/t$ (amperes)"
+  },
+  {
+   "id": "phy.elec.f2",
+   "concept": "phy.elec.ohm",
+   "front": "Ohm's law",
+   "back": "$V = IR$ (at constant temperature, for ohmic conductors)"
+  },
+  {
+   "id": "phy.elec.f3",
+   "concept": "phy.elec.parallel",
+   "front": "Resistors in parallel",
+   "back": "$\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$; the total is less than the smallest."
+  },
+  {
+   "id": "phy.elec.f4",
+   "concept": "phy.elec.power",
+   "front": "Electrical power",
+   "back": "$P = IV = I^2R = V^2/R$"
+  }
+ ],
+ "vault": [
+  {
+   "id": "physics.vault.ohms-law",
+   "category": "law",
+   "name": "Ohm's law",
+   "formula": "V = IR",
+   "explanation": "For an ohmic conductor at constant temperature, current is proportional to voltage.",
+   "example": "12 V across 4 Ω gives 3 A."
+  },
+  {
+   "id": "physics.vault.resistors-combination",
+   "category": "formula",
+   "name": "Resistors in series and parallel",
+   "formula": "R_s = R_1 + R_2;\\ \\tfrac{1}{R_p} = \\tfrac{1}{R_1} + \\tfrac{1}{R_2}",
+   "explanation": "Series resistances add; in parallel the reciprocals add.",
+   "example": "4 Ω and 8 Ω: 12 Ω in series, 2.67 Ω in parallel."
+  },
+  {
+   "id": "physics.vault.electrical-power",
+   "category": "formula",
+   "name": "Electrical power",
+   "formula": "P = IV = I^2R = \\frac{V^2}{R}",
+   "explanation": "Rate of energy transfer in a component. Energy E = Pt.",
+   "example": "230 V, 4 A: 920 W."
+  }
+ ]
+}
