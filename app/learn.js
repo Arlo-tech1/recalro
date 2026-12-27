@@ -287,31 +287,40 @@
       vault: (raw.vault || []).filter((v) => v.name && v.detail).map((v, i) => ({ id: `${id}.v${i + 1}`, category: v.category, name: v.name, explanation: v.detail })),
     };
   }
-  async function generateAI(query, level, btn) {
+  const aiError = (res, data) => res.status === 401 ? "Sign in to use Recalro AI." : res.status === 429 ? "You've reached today's Recalro AI limit. It resets tomorrow; reviewed lessons, your flashcards and practice still work." : res.status === 422 ? "Recalro AI only builds lessons on academic topics. Try naming the subject and the idea you want to learn, for example \u201cphotosynthesis in biology\u201d." : res.status === 413 ? "That conversation is too long to turn into one lesson." : data.error || (res.status >= 500 ? "Recalro AI isn't available right now. Try again in a moment; nothing was used from your daily limit if it failed before starting." : "Recalro couldn't build that lesson.");
+  /* opts.context: tutor messages [{role, content}] for "Save as lesson"; opts.source: where the lesson came from. */
+  async function generateAI(query, level, btn, opts = {}) {
+    if (navigator.onLine === false) throw Object.assign(new Error("You're offline. Connect to the internet to build an AI lesson; your saved lessons still work offline."), { status: 0 });
     const headers = await authHeaders();
-    const res = await fetch("/api/teach", { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify({ topic: query, level }) });
+    let res;
+    try { res = await fetch("/api/teach", { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify({ topic: query, level, ...(opts.context ? { context: opts.context } : {}) }) }); }
+    catch { throw Object.assign(new Error("The connection dropped before Recalro AI answered. Check your internet and try again."), { status: 0 }); }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const msg = res.status === 401 ? "Sign in to use Recalro AI." : res.status === 429 ? "You've reached today's Recalro AI limit. It resets tomorrow; reviewed lessons and past questions are still available." : data.error || (res.status >= 500 ? "Recalro AI isn't available right now. Try again in a moment." : "Recalro couldn't build that lesson.");
-      throw Object.assign(new Error(msg), { status: res.status });
-    }
+    if (!res.ok) throw Object.assign(new Error(aiError(res, data)), { status: res.status });
     const id = "ai-" + R.uid(), topic = fromAI(id, query, data.lesson, level);
     if (!topic.items.some((i) => i.use === "check") || topic.items.filter((i) => i.use === "assess").length < 3) throw new Error("Recalro AI returned an incomplete lesson. Try rephrasing your topic.");
+    if (opts.source) topic.source = opts.source;
     const all = L().ai;
-    all[id] = { id, query, level, title: topic.title, subject: data.lesson.subject || "", topic, createdAt: now(), updatedAt: now() };
-    // Keep stored AI lessons bounded (they sync with your account). Progress in the activity log is kept.
-    const ids = Object.values(all).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || "")).map((a) => a.id);
-    ids.slice(12).forEach((old) => { delete all[old]; delete L().sessions[old]; });
+    all[id] = { id, query, level, title: topic.title, subject: data.lesson.subject || "", topic, source: opts.source || null, saved: !!opts.source, createdAt: now(), updatedAt: now() };
+    pruneAI();
     R.save();
     return id;
   }
+  /* Stored AI lessons sync with the account, so they are bounded: the 12 most recent generated lessons plus up to
+     20 lessons the student saved from the tutor. Progress in the activity log is always kept. */
+  function pruneAI() {
+    const all = L().ai, byDate = (a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || "");
+    const drop = [...Object.values(all).filter((a) => !a.saved).sort(byDate).slice(12), ...Object.values(all).filter((a) => a.saved).sort(byDate).slice(20)];
+    drop.forEach((a) => { delete all[a.id]; delete L().sessions[a.id]; });
+  }
+  const savedFrom = (chatId, upto) => Object.values(L().ai).find((a) => a.source?.kind === "tutor" && a.source.chat === chatId && a.source.upto === upto) || null;
   function teachCardHTML(query, { prominent }) {
     return `<section class="lx-teach ${prominent ? "is-prominent" : ""}" data-teach-card>
       <div class="lx-teach-head"><span class="lx-teach-ic">${icon("sparkles")}</span><div>
         <h3>${prominent ? `No reviewed lesson on “${esc(query)}” yet` : "Want it explained another way?"}</h3>
         <p>${prominent ? "Recalro AI can build an interactive lesson for you now: explanation, worked example, quick checks, practice and a mastery check." : "Generate a separate AI lesson on this topic."}</p></div></div>
       <p class="lx-ai-note">${icon("info")}<span><b>AI-generated, not reviewed by an academic.</b> It can contain mistakes; check important facts against your course materials. Uses one of your daily Recalro AI requests.</span></p>
-      <div class="lx-teach-row">${ui.segmented("teachLevel", [["simple", "Simpler"], ["standard", "Standard"], ["deeper", "Deeper"]], "standard")}
+      <div class="lx-teach-row">${ui.segmented("teachLevel", [["simple", "Beginner"], ["standard", "Standard"], ["deeper", "Advanced"]], "standard")}
         <button type="button" class="btn ${prominent ? "btn-primary" : "btn-soft"}" data-teach="${esc(query)}">${icon("sparkles")}<span>Teach me with AI</span></button></div>
       <p class="lx-err" data-teach-err hidden></p></section>`;
   }
@@ -604,7 +613,7 @@
     view.innerHTML = libraryLoading();
     getTopic(kind, id).then((topic) => {
       if (!view.isConnected) return;
-      if (!topic) { view.innerHTML = ui.empty({ icon: "book", title: kind === "ai" ? "This AI lesson isn't saved on this device" : "This lesson isn't available", body: kind === "ai" ? "AI lessons are kept for your 12 most recent topics." : "It may not have been published yet.", action: ui.link("Back to Learn", "learn") }); return; }
+      if (!topic) { view.innerHTML = ui.empty({ icon: "book", title: kind === "ai" ? "This AI lesson isn't saved on this device" : "This lesson isn't available", body: kind === "ai" ? "Recalro keeps your 12 most recent AI lessons and up to 20 lessons saved from the tutor." : "It may not have been published yet.", action: ui.link("Back to Learn", "learn") }); return; }
       Player(view, ctx, topic);
     }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this lesson", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
   }
@@ -639,6 +648,48 @@
           <ul>${u.topics.map((id) => { const p = topicProgress(id), here = id === topic.id, t = R.library.topicSummary(id); return `<li class="lx-cur-topic is-${p.state} ${here ? "is-here" : ""}"><a href="${lessonHref(id, cur)}" ${here ? 'aria-current="page"' : ""}>${icon(STATE[p.state].icon)}<span>${esc(t?.title || id)}</span><small>${t?.estMinutes || ""}${t?.estMinutes ? " min" : ""}</small></a>
               ${here ? `<ol class="lx-cur-steps">${steps.map((st2, i) => ["explain", "visual", "worked", "assess"].includes(st2.type) ? `<li class="${i === sess.step ? "is-on" : i <= (sess.seen || 0) ? "is-seen" : ""}"><button type="button" data-step="${i}">${esc(st2.label)}</button></li>` : "").join("")}</ol>` : ""}</li>`; }).join("")}
             ${u.planned.map((title) => `<li class="lx-cur-topic is-planned"><a href="#/app/learn/search?q=${encodeURIComponent(title)}" title="Not written yet: search or ask AI to teach it">${icon("clock")}<span>${esc(title)}</span><small>Not written yet</small></a></li>`).join("")}</ul></details></li>`; }).join("")}</ol>`;
+    }
+    const inMastery = () => steps[sess.step]?.type === "assess" && !!sess.assess && !sess.assess.finishedAt;
+    /* Follow-up questions open in a sheet over the lesson, so the student never loses their place.
+       Each question is one Recalro AI tutor request; answers are labelled as unreviewed AI. */
+    function openFollowUp(prefill = "") {
+      const step = steps[sess.step], list = (sess.followups = sess.followups || []);
+      const stepText = (R.$("#lxStep", view)?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1500);
+      const isQuestion = ["check", "practice"].includes(step.type) && !sess.answers[step.item]?.tries?.length;
+      const msgHTML = (m) => m.role === "user" ? `<div class="lx-fu-q"><p>${esc(m.content)}</p></div>` : `<div class="lx-fu-a ${m.error ? "is-error" : ""}">${m.error ? `<p>${icon("info")} ${esc(m.content)}</p>` : `<span class="lx-badge is-ai">${icon("sparkles")}Recalro AI · not reviewed</span><div class="lx-md">${R.md(m.content)}</div>`}</div>`;
+      R.sheet({ title: "Ask about this step", cls: "lx-fu-sheet", body: `
+        <p class="muted small">${esc(topic.title)} · ${esc(step.label)}. You'll stay on this step.</p>
+        <div class="lx-fu-thread" data-fu-thread aria-live="polite">${list.map(msgHTML).join("") || `<p class="muted small" data-fu-empty>Ask anything you're unsure about, for example "Why is that step allowed?" or "Can you give another example?"${isQuestion ? " The tutor will give hints for the question on screen rather than the answer." : ""}</p>`}</div>
+        <form class="lx-fu-form" data-fu-form><label for="lxFuText" class="sr-only">Your question</label><textarea id="lxFuText" rows="2" maxlength="1500" placeholder="Type your question…" required>${esc(prefill)}</textarea>
+          <button type="submit" class="btn btn-primary btn-sm">${icon("arrow-up")}<span>Ask</span></button></form>
+        <p class="lx-ai-note">${icon("info")}<span>Each question uses one of your daily Recalro AI requests. Answers are AI-generated and not reviewed.</span> <a href="${tutorHref(`I'm learning "${topic.title}" (step: ${step.label}). Help me with this part.`)}">Open the full tutor</a></p>`,
+        onOpen: (d) => {
+          const thread = R.$("[data-fu-thread]", d), form = R.$("[data-fu-form]", d), ta = R.$("textarea", form), btn = R.$("button", form);
+          const scroll = () => { thread.scrollTop = thread.scrollHeight; };
+          R.math?.render?.(thread); scroll();
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const text = ta.value.trim(); if (!text || btn.disabled) return;
+            R.$("[data-fu-empty]", thread)?.remove();
+            list.push({ role: "user", content: text }); thread.insertAdjacentHTML("beforeend", msgHTML(list[list.length - 1]));
+            ta.value = ""; btn.disabled = true; btn.classList.add("is-loading"); scroll();
+            let reply;
+            try {
+              if (navigator.onLine === false) throw Object.assign(new Error("You're offline. Your question is kept here; ask again when you're connected."), { keep: true });
+              const primer = `I'm studying the lesson "${topic.title}"${topic.ai ? " (an AI-generated lesson)" : ""}. I'm on the step "${step.label}". This is what the step shows:\n\n${stepText}${isQuestion ? "\n\nThis step contains a question I have to answer myself: give hints and explain the idea, but do not tell me which option or value is correct." : ""}`;
+              const history = [{ role: "user", content: primer }, { role: "assistant", content: "Understood. What would you like to know?" }, ...list.slice(0, -1).filter((m) => !m.error).slice(-8)];
+              const res = await fetch("/api/tutor", { method: "POST", headers: { "Content-Type": "application/json", ...(await authHeaders()) }, body: JSON.stringify({ message: text, subject: topic.subjectTitle || R.library.subject?.(topic.subject)?.title || topic.title, mode: "ask", history }) }).catch(() => { throw new Error("The connection dropped before the tutor answered. Try again."); });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(res.status === 401 ? "Sign in to ask the tutor." : res.status === 429 ? "You've reached today's Recalro AI limit. It resets tomorrow; the lesson itself keeps working." : data.error || "The tutor couldn't answer right now. Try again in a moment.");
+              reply = { role: "assistant", content: String(data.answer || "").slice(0, 8000) };
+            } catch (err) { reply = { role: "assistant", content: err.message, error: true }; if (err.keep) ta.value = text; }
+            list.push(reply); list.splice(0, Math.max(0, list.length - 20)); touch(sess);
+            thread.insertAdjacentHTML("beforeend", msgHTML(reply)); R.math?.render?.(thread);
+            btn.disabled = false; btn.classList.remove("is-loading"); scroll(); ta.focus();
+          });
+          ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+          setTimeout(() => ta.focus(), 50);
+        } });
     }
     function openCurriculumSheet() {
       R.sheet({ title: "Curriculum", cls: "lx-cur-sheet", body: `<div class="lx-cur-wrap">${curriculumHTML()}</div>`, onOpen: (d) => {
@@ -696,7 +747,7 @@
             ${cur ? `<button type="button" class="btn btn-ghost btn-sm" data-curr aria-expanded="${!ws.collapsed}">${icon("map")}<span>Curriculum</span></button>` : ""}
             <button type="button" class="btn btn-ghost btn-sm" data-bookmark aria-pressed="${bookmarked()}">${icon("bookmark")}<span>${bookmarked() ? "Bookmarked" : "Bookmark"}</span></button>
             <button type="button" class="btn btn-ghost btn-sm" data-notes aria-expanded="${notesOpen}" aria-controls="lxNotes">${icon("note")}<span>Notes${note ? " ·" : ""}</span></button>
-            <a class="btn btn-ghost btn-sm" href="${tutorHref(`I'm learning "${topic.title}" (step: ${step.label}). Help me with this part.`)}">${icon("sparkles")}<span>Ask tutor</span></a>
+            <button type="button" class="btn btn-ghost btn-sm" data-followup ${inMastery() ? 'disabled aria-disabled="true" title="Paused during the mastery check"' : ""}>${icon("sparkles")}<span>${inMastery() ? "Tutor paused" : "Ask a question"}</span></button>
           </div>
           ${notesOpen ? `<div class="lx-notes" id="lxNotes"><label for="lxNoteText">My notes on ${esc(topic.title)}</label><textarea id="lxNoteText" rows="5" placeholder="Write what you want to remember, in your own words.">${esc(note)}</textarea><small>Saved automatically to your account.</small></div>` : ""}
           ${topic.ai ? `<p class="lx-ai-note is-banner">${icon("sparkles")}<span><b>AI-generated lesson.</b> Not reviewed by an academic, so it may contain mistakes. Check important facts against your course materials.${topic.uncertainty ? ` <em>Note from Recalro AI: ${esc(topic.uncertainty)}</em>` : ""}</span></p>` : ""}
@@ -732,9 +783,9 @@
         const lv = sess.level || "standard", has = { simpler: !!b.simpler, deeper: !!b.deeper };
         const body = lv === "simple" && b.simpler ? b.simpler : lv === "deeper" && b.deeper ? `${b.md}\n\n**Going deeper**\n\n${b.deeper}` : b.md;
         return `<h2>${esc(b.title || "Explanation")}</h2>
-          ${has.simpler || has.deeper ? `<div class="lx-level">${ui.segmented("lxLevel", [["simple", "Simpler"], ["standard", "Standard"], ["deeper", "Deeper"]].filter(([v]) => v === "standard" || (v === "simple" ? has.simpler : has.deeper)), lv)}</div>` : ""}
+          ${has.simpler || has.deeper ? `<div class="lx-level">${ui.segmented("lxLevel", [["simple", "Beginner"], ["standard", "Standard"], ["deeper", "Advanced"]].filter(([v]) => v === "standard" || (v === "simple" ? has.simpler : has.deeper)), lv)}</div>` : ""}
           <div class="lx-md">${md(body)}</div>
-          <p class="lx-ask"><a href="${tutorHref(`I'm learning "${topic.title}" (${b.title || "explanation"}). Can you explain this part another way, with a different example?`)}">${icon("sparkles")}Still unclear? Ask the tutor about this step</a></p>`;
+          <p class="lx-ask"><button type="button" class="link-btn" data-followup data-ask="Can you explain this part another way, with a different example?">${icon("sparkles")}Still unclear? Ask about this step</button></p>`;
       }
       if (step.type === "check" || step.type === "practice") {
         const item = items.get(step.item), st = sess.answers[item.id];
@@ -745,7 +796,7 @@
           ${step.type === "check" ? `<p class="muted small">A quick question to check the idea before moving on.</p>` : ""}
           ${itemHTML(item, st, { picked: picked[item.id] })}
           ${wrong ? `<div class="lx-after">${candidate ? `<button type="button" class="btn btn-primary" data-similar="${esc(item.id)}">${icon("target")}<span>Try a similar question</span></button>` : ""}
-            <a class="btn btn-ghost" href="${tutorHref(`I'm learning "${topic.title}". I answered this question wrong:\n${item.prompt}\nMy answer: ${String(st.tries[st.tries.length - 1].value)}. The correct answer: ${item.type === "mcq" ? item.options[item.answer] : item.type === "truefalse" ? String(item.answer) : item.type === "numeric" ? item.answer : item.accept[0]}.\nPlease explain the idea behind it simply, then give me one more example.`)}">${icon("sparkles")}<span>Ask the tutor</span></a></div>` : ""}
+            <button type="button" class="btn btn-ghost" data-followup data-ask="I got this question wrong. Please explain the idea behind the correct answer simply, then give me one more example.">${icon("sparkles")}<span>Ask why</span></button></div>` : ""}
           ${sim ? `<div class="lx-similar"><h3>${icon("target")}Similar question</h3>${itemHTML(sim, sess.answers[sim.id], { picked: picked[sim.id] })}</div>` : ""}`;
       }
       if (step.type === "worked") {
@@ -856,6 +907,7 @@
         if (i >= 0) list.splice(i, 1); else list.unshift({ id: R.uid(), topic: topic.id, step: sess.step, label: steps[sess.step].label, title: topic.title, course: cur?.kind === "course" ? cur.id : null, at: now() });
         list.splice(50); R.save(); R.toast(i >= 0 ? "Bookmark removed." : "Bookmarked. Find it on the Library home.", { icon: "bookmark" }); return draw(false);
       }
+      const fu = t.closest("[data-followup]"); if (fu) return inMastery() ? null : openFollowUp(fu.dataset.ask || "");
       if (t.closest("[data-notes]")) { notesOpen = !notesOpen; draw(false); if (notesOpen) R.$("#lxNoteText", view)?.focus(); return; }
       if (t.closest("[data-next]")) return go(sess.step + 1);
       if (t.closest("[data-prev]")) return go(sess.step - 1);
@@ -965,6 +1017,6 @@
   }
   R.learn = { dashboardHTML, attachDashboard, recommendations, pastqLink, weakConcepts, topicProgress, continueList,
     // Shared with Quick Practice, the Exam Simulator, Exam Readiness and Save as Lesson (app/learn-practice.js, app/tutor.js).
-    engine: { L, grade, itemHTML, readValue, recordAnswer, answerText, correctText, topicProgress, conceptStats, weakConcepts, evidence, statePill, STATE, reviewBadge, md, mdi, getTopic, topicTitle, lessonRoute, topicRoute, shuffle, fromAI, generateAI, authHeaders },
+    engine: { L, grade, itemHTML, readValue, recordAnswer, answerText, correctText, topicProgress, conceptStats, weakConcepts, evidence, statePill, STATE, reviewBadge, md, mdi, getTopic, topicTitle, lessonRoute, topicRoute, shuffle, fromAI, generateAI, savedFrom, authHeaders },
     _test: { grade, parseNum, normText, fromAI, buildSteps, conceptStats } };
 })();

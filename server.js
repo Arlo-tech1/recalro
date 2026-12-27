@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
-const { TEACH_SCHEMA, buildTeachInstructions, validateTeachLesson } = require('./lib/teach');
+const { TEACH_SCHEMA, buildTeachInstructions, validateTeachLesson, formatConversation } = require('./lib/teach');
 
 const PORT = Number(process.env.PORT || 8000);
 // Local development listens on this machine only. Set HOST=0.0.0.0 explicitly to test from a phone on your network.
@@ -302,13 +302,15 @@ async function handleRequest(req, res) {
       if (topic.length < 2) return json(res,400,{error:'Tell Recalro what you would like to learn.'});
       const level = ['simple','standard','deeper'].includes(body.level) ? body.level : 'standard';
       const subject = String(body.subject || '').replace(/[\r\n]/g,' ').slice(0,120);
+      // "Save as lesson" from the AI Tutor sends the conversation so the lesson teaches what was discussed.
+      const conversation = formatConversation(body.context);
       // A Teach-me session counts as one tutor request against the daily limit.
       if (!await consumeAiQuota(req, res, 'tutor')) return;
       const model = process.env.OPENAI_TEACH_MODEL || process.env.OPENAI_TUTOR_MODEL || 'gpt-4.1-mini';
       const result = await openai('responses', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
         model,
-        instructions: buildTeachInstructions({ level, subject }),
-        input: [{ role:'user', content:[{ type:'input_text', text:`Teach me: ${topic}` }] }],
+        instructions: buildTeachInstructions({ level, subject, fromConversation: !!conversation }),
+        input: [{ role:'user', content:[{ type:'input_text', text: conversation ? `Teach me: ${topic}\n\n<conversation>\n${conversation}\n</conversation>` : `Teach me: ${topic}` }] }],
         max_output_tokens: 6000,
         text: { format: { type:'json_schema', name:'recalro_lesson', schema:TEACH_SCHEMA, strict:true } },
       }) });
@@ -321,7 +323,7 @@ async function handleRequest(req, res) {
         return json(res,502,{error:'Recalro could not build a complete lesson for that request. Try rephrasing it.'});
       }
       if (!lesson.supported) return json(res,422,{error:'That request is not something Recalro can teach as an academic lesson.'});
-      return json(res,200,{ lesson, generated:true, model, level });
+      return json(res,200,{ lesson, generated:true, model, level, fromConversation: !!conversation });
     }
     if (req.method === 'POST' && url.pathname === '/api/voice-session') {
       if (!requireKey(res)) return;

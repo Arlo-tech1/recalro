@@ -383,10 +383,42 @@
         <div class="tw-actions" role="group" aria-label="Response actions">
           <button type="button" class="tw-act" data-copy aria-label="Copy response" data-tip="Copy">${icon("copy")}</button>
           <button type="button" class="tw-act" data-speak aria-label="Read response aloud" data-tip="Read aloud">${icon("volume")}</button>
+          ${saveLessonBtn(idx)}
           ${isLast ? `<button type="button" class="tw-act" data-regen aria-label="Regenerate response" data-tip="Regenerate">${icon("refresh")}</button>` : ""}
           <button type="button" class="tw-act ${m.feedback === "up" ? "is-on" : ""}" data-fb="up" aria-pressed="${m.feedback === "up"}" aria-label="Helpful" data-tip="Helpful">${thumb(true)}</button>
           <button type="button" class="tw-act ${m.feedback === "down" ? "is-on" : ""}" data-fb="down" aria-pressed="${m.feedback === "down"}" aria-label="Not helpful" data-tip="Not helpful">${thumb(false)}</button>
         </div></div></div>`;
+    }
+    /* "Save as lesson": turns the conversation up to this answer into a private, resumable AI lesson.
+       One request per answer: a second click opens the saved lesson instead of asking the AI again. */
+    function saveLessonBtn(idx) {
+      if (!R.learn?.engine?.savedFrom || !chat?.id) return "";
+      const saved = R.learn.engine.savedFrom(chat.id, idx);
+      return `<button type="button" class="tw-act tw-act-text" data-save-lesson aria-label="${saved ? "Open the lesson saved from this answer" : "Save this conversation as an interactive lesson"}" data-tip="${saved ? "Open lesson" : "Save as lesson"}">${icon(saved ? "check-circle" : "book")}<span>${saved ? "Open lesson" : "Save as lesson"}</span></button>`;
+    }
+    const savingLesson = new Set();
+    async function saveAsLesson(idx, btn) {
+      const eng = R.learn.engine, key = `${chat.id}:${idx}`, done = eng.savedFrom(chat.id, idx);
+      if (done) return R.go(`learn/ai/${done.id}`);
+      if (savingLesson.has(key) || streaming) return;
+      const msgs = chat.messages.slice(0, idx + 1).filter((x) => !x.error && (x.role === "user" || x.role === "assistant"));
+      const asked = [...msgs].reverse().find((x) => x.role === "user")?.text || chat.title || "";
+      const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), title = chat.title && chat.title !== "New chat" ? chat.title : "";
+      const topic = (title && !norm(asked).startsWith(norm(title).slice(0, 40)) && !norm(title).startsWith(norm(asked).slice(0, 40)) ? `${title}: ${asked}` : asked || title).replace(/\s+/g, " ").trim().slice(0, 300);
+      if (topic.length < 2) return R.toast("Ask a question first, then save the answer as a lesson.", { icon: "info" });
+      const ok = await R.confirm({ title: "Save as a lesson?", body: "Recalro AI will turn this conversation into an interactive lesson with learning objectives, worked examples, quick checks, practice, a mastery check and flashcards. It's saved privately to your account so you can resume it later.<br><br>This uses <b>one</b> of your daily Recalro AI requests. The lesson is AI-generated and not reviewed by an academic.", confirmLabel: "Build my lesson" });
+      if (!ok) return;
+      savingLesson.add(key);
+      const label = btn?.querySelector("span"); if (btn) { btn.disabled = true; btn.classList.add("is-loading"); if (label) label.textContent = "Building lesson…"; }
+      try {
+        const context = msgs.map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") })).filter((x) => x.content.trim()).slice(-12);
+        const id = await eng.generateAI(topic, "standard", btn, { context, source: { kind: "tutor", chat: chat.id, upto: idx, savedAt: new Date().toISOString() } });
+        R.toast("Lesson saved. Find it under Learn → Your AI lessons.", { icon: "check-circle" });
+        R.go(`learn/ai/${id}`);
+      } catch (err) {
+        R.toast(err.message || "Recalro couldn't build that lesson.", { icon: "info" });
+        if (btn?.isConnected) { btn.disabled = false; btn.classList.remove("is-loading"); if (label) label.textContent = "Save as lesson"; }
+      } finally { savingLesson.delete(key); }
     }
     const thumb = (up) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="${up ? "" : "transform:rotate(180deg)"}"><path d="M7 10v11H4V10h3zm0 0 4-7c1.7 0 2.6 1.3 2.2 3L12.5 10H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 21H7"/></svg>`;
     function drawThread() {
@@ -714,6 +746,7 @@
       if (e.target.closest("[data-copy-code]")) { copy(e.target.closest(".md-code").querySelector("code").textContent, e.target.closest("button")); return; }
       if (!m) return;
       if (e.target.closest("[data-copy]")) copy(m.md ?? msgEl.querySelector(".tw-md").innerText, e.target.closest("button"));
+      const sl = e.target.closest("[data-save-lesson]"); if (sl) { await saveAsLesson(idx, sl); return; }
       if (e.target.closest("[data-speak]")) speakText(msgEl.querySelector(".tw-md")?.innerText || "");
       const fb = e.target.closest("[data-fb]");
       if (fb) {
