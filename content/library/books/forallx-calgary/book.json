@@ -1,0 +1,54 @@
+{
+  "schema": "recalro.book/1",
+  "id": "forallx-calgary",
+  "source": "openlogic.forallx-calgary",
+  "title": "forall x: Calgary",
+  "subtitle": "An Introduction to Formal Logic",
+  "authors": [
+    "P. D. Magnus",
+    "Tim Button",
+    "Aaron Thomas-Bolduc",
+    "Richard Zach"
+  ],
+  "subject": "logic",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sourceUrl": "https://forallx.openlogicproject.org/",
+  "sourceRepository": "https://github.com/rzach/forallx-yyc",
+  "sourceFile": "forallx-yyc-what.tex",
+  "sourceCommit": "bf49bdbad28f7567e3d0283078f38bb68e30dc99",
+  "sourceSha256": "6e4a3d7e77a3a169293068df3e3444b5bf7f0a53b6aabb62053e88381ffe5204",
+  "importedOn": "2026-12-28",
+  "attribution": "From forall x: Calgary by P. D. Magnus, Tim Button, Aaron Thomas-Bolduc and Richard Zach (Open Logic Project), remixed from forall x: Cambridge by Tim Button and forall x by P. D. Magnus, licensed under CC BY 4.0.",
+  "changes": "Part I (chapters 1–3) only. Converted from the LaTeX source to Recalro's reader format: cross-references written out as text, footnotes shown inline as notes, boxed definitions shown as callouts, argument layouts shown as lists with ∴ before the conclusion, and exercise numbering simplified. The authors' wording is otherwise unchanged. Not endorsed by the authors or the Open Logic Project.",
+  "scope": "Only Part I is imported. The upstream README says the full book also includes material from forall x: Lorain County Remix and A Modal Logic Primer used with permission (not under CC BY); that permission does not pass to Recalro, so check the provenance of any later chapter before importing it.",
+  "chapters": [
+    {
+      "id": "arguments",
+      "n": 1,
+      "title": "Arguments",
+      "file": "01-arguments.md",
+      "topics": [
+        "logic.critical-thinking"
+      ]
+    },
+    {
+      "id": "scope-of-logic",
+      "n": 2,
+      "title": "The scope of logic",
+      "file": "02-scope-of-logic.md",
+      "topics": [
+        "logic.critical-thinking"
+      ]
+    },
+    {
+      "id": "other-logical-notions",
+      "n": 3,
+      "title": "Other logical notions",
+      "file": "03-other-logical-notions.md",
+      "topics": [
+        "logic.critical-thinking"
+      ]
+    }
+  ]
+}

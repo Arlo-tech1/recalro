@@ -553,3 +553,65 @@ body.dark .lx-badge.is-ai { color: #B3ABF5; }
 .lx-fu-form .btn { min-height: 44px; }
 .lx-fu-sheet .lx-ai-note { margin-top: 10px; }
 .lx-ask .link-btn { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+
+/* ---------- Textbook reader ---------- */
+.lx-books { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.lx-bookcard { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink) !important; }
+.lx-bookcard:hover { border-color: var(--teal); }
+.lx-bookcard > span:last-child { display: grid; gap: 3px; min-width: 0; }
+.lx-bookcard small { color: var(--text-2); overflow-wrap: anywhere; }
+.lx-bookcard-ic { flex: none; display: grid; place-items: center; width: 40px; height: 52px; border-radius: 6px; background: var(--teal-50); color: var(--teal-600); border: 1px solid var(--line); }
+.lx-book-head .lx-best-actions { margin-top: 12px; }
+.lx-booksearch { display: flex; gap: 8px; margin-top: 14px; }
+.lx-booksearch input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; }
+.lx-booksearch input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+.lx-toc { list-style: none; margin: 0; padding: 0; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+.lx-toc li + li { border-top: 1px solid var(--line); }
+.lx-toc a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; min-height: 52px; text-decoration: none; }
+.lx-toc a:hover { background: var(--surface-2); }
+.lx-toc a > span:nth-child(2) { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.lx-toc b { color: var(--ink); }
+.lx-toc small { color: var(--text-2); overflow-wrap: anywhere; }
+.lx-toc-n { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); color: var(--text-2); font-weight: 700; font-size: 13px; }
+.lx-toc .lx-state { flex: none; }
+.lx-attrib { margin: 14px 0; padding: 10px 12px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font-size: 13px; }
+.lx-attrib p { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.lx-attrib p + p { margin-top: 6px; display: block; }
+.lx-attrib .ic { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.lx-ext.is-internal { background: var(--surface); }
+.lx-ext.is-internal:hover { border-color: var(--teal); }
+
+.lx-reader-bar { position: sticky; top: calc(var(--tb-h) + 4px); z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 10px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.lx-reader-bar .lx-crumb { display: inline-flex; align-items: center; gap: 4px; min-width: 0; min-height: 40px; padding: 0 6px; text-decoration: none; font-weight: 600; }
+.lx-reader-bar .lx-crumb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lx-reader-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.lx-reader { max-width: 720px; margin: 0 auto; }
+.lx-reader-view .lx-reader-bar { max-width: 760px; margin-inline: auto; }
+#app .lx-reader-body p { margin: 0 0 1em; }
+.lx-reader header h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.15; margin: 4px 0 6px; }
+.lx-reader header h1:focus { outline: none; }
+.lx-reader-toc { margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.lx-reader-toc summary { cursor: pointer; padding: 10px 12px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.lx-reader-toc ul { margin: 0; padding: 0 12px 10px 30px; display: grid; gap: 2px; }
+.linkish { background: none; border: 0; padding: 6px 0; min-height: 32px; font: inherit; color: var(--teal-600); text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.lx-resume { margin: 10px 0; }
+.lx-reader-body { font-size: 17px; line-height: 1.7; color: var(--ink); overflow-wrap: break-word; }
+.lx-reader-body h2 { font-size: 22px; margin: 34px 0 10px; scroll-margin-top: calc(var(--tb-h) + 64px); }
+.lx-reader-body h2:focus { outline: none; }
+.lx-reader-body ul { padding-left: 1.4em; }
+.lx-reader-body .md-callout { font-size: 16px; }
+.lx-reader-end { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+.lx-reader-practice h2 { font-size: 18px; margin: 0 0 4px; }
+.lx-reader-practice { display: grid; gap: 8px; }
+.lx-reader-done { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lx-reader-done p { display: flex; gap: 8px; align-items: center; margin: 0; color: var(--teal-600); font-weight: 600; }
+.lx-reader-nav { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.lx-reader-nav .btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.25; padding-block: 9px; }
+.lx-reader-nav .btn svg { flex: none; }
+@media (max-width: 520px) {
+  .lx-reader-bar .btn span { display: none; }
+  .lx-reader-body { font-size: 16.5px; }
+  .lx-reader-nav { flex-direction: column; }
+  .lx-reader-nav .btn { justify-content: space-between; }
+}
+.lx-attrib .muted, .lx-book-head .muted, .lx-reader-practice .muted { color: var(--text-2); }

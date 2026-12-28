@@ -12,6 +12,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const pub = createRequire(import.meta.url)("../../lib/publication.js");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = path.join(ROOT, "content/library");
@@ -53,6 +56,7 @@ const pastqMapFile = path.join(SRC, "maps/pastq-concepts.json");
 const pastqMap = fs.existsSync(pastqMapFile) ? readJson(pastqMapFile) || {} : {};
 const topicFiles = walk(path.join(SRC, "topics"));
 const courseFiles = walk(path.join(SRC, "courses"));
+const BOOKS_SRC = path.join(SRC, "books");
 
 /* ---------- sources ---------- */
 const sources = new Map();
@@ -198,6 +202,48 @@ for (const file of courseFiles) {
 }
 for (const [key, target] of Object.entries(pastqMap.concepts || {})) if (target && !topics.has(target.topic)) err(pastqMapFile, `${key} maps to unknown topic ${target.topic}`);
 
+/* ---------- books (hosted open textbooks) ----------
+   content/library/books/<id>/book.json + one Markdown file per chapter. A book may be hosted only if
+   its source is verified for hosting, adaptation, commercial use and AI processing (checked above for
+   use "host"). The published build includes a book only when content/publication/clearance.json
+   lists it under books.cleared with a permission reference, approver and date; the preview build
+   includes every valid book. */
+const clearedBooks = new Set(pub.loadClearance().books.map((b) => b.id));
+const books = [];
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+for (const dir of fs.existsSync(BOOKS_SRC) ? fs.readdirSync(BOOKS_SRC, { withFileTypes: true }).filter((d) => d.isDirectory()) : []) {
+  const file = path.join(BOOKS_SRC, dir.name, "book.json");
+  if (!fs.existsSync(file)) { err(path.join(BOOKS_SRC, dir.name), "missing book.json"); continue; }
+  const b = readJson(file);
+  if (!b) continue;
+  if (b.id !== dir.name || !ID.test(b.id)) err(file, `book id must match its folder name (${dir.name})`);
+  for (const f of ["title", "source", "license", "licenseUrl", "sourceUrl", "attribution", "changes", "importedOn"]) if (!str(b[f])) err(file, `missing ${f}`);
+  if (!Array.isArray(b.authors) || !b.authors.length) err(file, "authors must be a non-empty array");
+  if (!subjects.has(b.subject)) err(file, `unknown subject ${b.subject}`);
+  const s = sources.get(b.source);
+  if (!s) err(file, `unknown source ${b.source}`);
+  else if (s.use !== "host" || !VERIFIED.has(s.verification) || !s.permissions?.host) err(file, `source ${b.source} is not verified for hosting (use "host" with publisher-verified or written permission)`);
+  else if (s.license !== b.license) err(file, `licence ${b.license} does not match source licence ${s.license}`);
+  const seen = new Set();
+  b.chapters = (b.chapters || []).map((ch) => {
+    if (!str(ch.id) || !ID.test(ch.id) || seen.has(ch.id)) err(file, `chapter has a missing, invalid or duplicate id ${JSON.stringify(ch.id)}`);
+    seen.add(ch.id);
+    if (!str(ch.title)) err(file, `chapter ${ch.id}: missing title`);
+    for (const tid of ch.topics || []) if (!topics.has(tid)) err(file, `chapter ${ch.id} links unknown topic ${tid}`);
+    const mdFile = path.join(BOOKS_SRC, dir.name, ch.file || "");
+    const md = str(ch.file) && fs.existsSync(mdFile) ? fs.readFileSync(mdFile, "utf8") : "";
+    if (!md.trim()) err(file, `chapter ${ch.id}: chapter file ${ch.file} is missing or empty`);
+    const leftover = md.match(/\\[a-zA-Z]+(?![a-zA-Z])/g)?.filter((m) => !/^\\(frac|sqrt|cdot|times|ldots|dots|land|lor|neg|to|in|leq|geq|neq|text|mathrm|alpha|beta|forall|exists|vee|wedge)$/.test(m));
+    if (leftover?.length) err(mdFile, `unconverted LaTeX: ${[...new Set(leftover)].slice(0, 5).join(" ")}`);
+    if (/<\/?[a-z][^>]*>/i.test(md.replace(/\$[^$]*\$/g, ""))) err(mdFile, "raw HTML is not allowed in chapter text");
+    const sections = [...md.matchAll(/^## (.+)$/gm)].map((m) => ({ id: slug(m[1]), title: m[1].trim() }));
+    return { ...ch, md, sections, words: plain(md).split(/\s+/).filter(Boolean).length };
+  });
+  if (!b.chapters.length) err(file, "a book needs at least one chapter");
+  b.file = file;
+  books.push(b);
+}
+
 if (errors.length) {
   console.error(`Library build failed with ${errors.length} error(s):\n- ${errors.join("\n- ")}`);
   process.exit(1);
@@ -239,7 +285,26 @@ for (const s of sources.values()) for (const ch of s.chapters || []) {
   const t = includedIds.has(ch.topic) ? topics.get(ch.topic) : null; // never leak draft titles, aliases or keywords into published docs
   docs.push({ id: `chapter:${s.id}:${ch.topic}`, kind: "reading", source: s.id, topic: includedIds.has(ch.topic) ? ch.topic : null, subject: t?.subject || null, title: ch.title, aliases: t ? [t.title, ...(t.aliases || [])] : [String(ch.topic || "").split(".").pop().replace(/-/g, " ")].filter(Boolean), snippet: `${s.title} · ${s.publisher} · ${s.license} · external link`, text: clip(`${s.title} ${t ? `${t.title} ${(t.keywords || []).join(" ")}` : ""}`, 400), url: ch.url });
 }
-for (const s of sources.values()) docs.push({ id: `source:${s.id}`, kind: "reading", source: s.id, subject: s.subject || null, title: s.title, aliases: [], snippet: `${s.publisher} · ${s.license}${s.use === "link-only" ? " · external link" : ""}`, text: clip(`${s.title} ${(s.topics || []).join(" ")} ${s.subjectTitle || ""}`, 400) });
+for (const s of sources.values()) docs.push({ id: `source:${s.id}`, kind: s.book && (DRAFTS || clearedBooks.has(s.book)) ? "book" : "reading", source: s.id, subject: s.subject || null, title: s.title, aliases: [], snippet: `${s.publisher} · ${s.license}${s.book && (DRAFTS || clearedBooks.has(s.book)) ? " · read in Recalro" : " · external link"}`, book: s.book && (DRAFTS || clearedBooks.has(s.book)) ? s.book : undefined, text: clip(`${s.title} ${(s.topics || []).join(" ")} ${s.subjectTitle || ""}`, 400) });
+
+/* Hosted books: drafts build has every valid book; the published build only cleared ones. */
+const includedBooks = books.filter((b) => DRAFTS || clearedBooks.has(b.id));
+const liveTopics = (ids) => (ids || []).filter((id) => includedIds.has(id)); // never link a withheld lesson from a published chapter
+const topicBooks = {};
+for (const b of includedBooks) for (const ch of b.chapters) {
+  const where = `${b.title}, chapter ${ch.n ?? ""}`.replace(/, chapter $/, "");
+  docs.push({ id: `book:${b.id}:${ch.id}`, kind: "book", book: b.id, chapter: ch.id, subject: b.subject, title: ch.title, aliases: [], snippet: `${where} · ${b.license} · read in Recalro`, text: clip(plain(ch.md), 900) });
+  for (const sec of ch.sections.filter((x) => !/^practice exercises$/i.test(x.title))) {
+    const body = ch.md.split(/^## /m).find((p) => p.startsWith(`${sec.title}\n`)) || "";
+    docs.push({ id: `book:${b.id}:${ch.id}#${sec.id}`, kind: "book", book: b.id, chapter: ch.id, section: sec.id, subject: b.subject, title: `${sec.title} — ${ch.title}`, aliases: [], snippet: `${where} · ${b.license}`, text: clip(plain(body), 600) });
+  }
+  for (const tid of liveTopics(ch.topics)) (topicBooks[tid] ||= []).push({ book: b.id, chapter: ch.id, title: ch.title, bookTitle: b.title });
+}
+const bookSummary = (b) => ({
+  id: b.id, title: b.title, subtitle: b.subtitle || "", authors: b.authors, subject: b.subject, license: b.license, licenseUrl: b.licenseUrl,
+  sourceUrl: b.sourceUrl, attribution: b.attribution, changes: b.changes,
+  chapters: b.chapters.map((ch) => ({ id: ch.id, n: ch.n ?? null, title: ch.title, words: ch.words, minutes: Math.max(1, Math.round(ch.words / 200)), sections: ch.sections, topics: liveTopics(ch.topics) })),
+});
 
 if (errors.length) { console.error(`Library build failed with ${errors.length} error(s):\n- ${errors.join("\n- ")}`); process.exit(1); }
 
@@ -255,10 +320,12 @@ const index = {
   topicCourses: Object.fromEntries([...includedIds].map((id) => [id, courses.filter((c) => (c.units || []).some((u) => (u.topics || []).includes(id))).map((c) => c.id)]).filter(([, v]) => v.length)),
   pastqConcepts: Object.fromEntries(Object.entries(pastqMap.concepts || {}).filter(([, v]) => v && includedIds.has(v.topic))),
   lexicon,
+  books: includedBooks.map((b) => ({ id: b.id, title: b.title, subject: b.subject, license: b.license, chapters: b.chapters.length })),
+  topicBooks,
 };
 const sourcesOut = { schema: "recalro.sources/1", sources: [...sources.values()] };
 
-const report = `${included.length} topic(s) [${DRAFTS ? "preview" : "published only"}], ${docs.length} search docs, ${sources.size} sources, ${courses.length} course map(s). ${topics.size - included.length} topic(s) withheld (not published).`;
+const report = `${included.length} topic(s) [${DRAFTS ? "preview" : "published only"}], ${docs.length} search docs, ${sources.size} sources, ${courses.length} course map(s), ${includedBooks.length} book(s). ${topics.size - included.length} topic(s) and ${books.length - includedBooks.length} book(s) withheld (not published or not cleared).`;
 if (CHECK) { console.log(`Library OK: ${report}`); process.exit(0); }
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "topics"), { recursive: true });
@@ -268,6 +335,18 @@ fs.writeFileSync(path.join(OUT, "sources.json"), JSON.stringify(sourcesOut));
 for (const t of included) {
   const { file, ...rest } = t;
   fs.writeFileSync(path.join(OUT, "topics", `${t.id}.json`), JSON.stringify(rest));
+}
+fs.mkdirSync(path.join(OUT, "books"), { recursive: true });
+fs.writeFileSync(path.join(OUT, "books", "index.json"), JSON.stringify({ schema: "recalro.books/1", books: includedBooks.map(bookSummary) }));
+for (const b of includedBooks) {
+  fs.mkdirSync(path.join(OUT, "books", b.id), { recursive: true });
+  b.chapters.forEach((ch, i) => {
+    const near = (c) => (c ? { id: c.id, n: c.n ?? null, title: c.title } : null);
+    fs.writeFileSync(path.join(OUT, "books", b.id, `${ch.id}.json`), JSON.stringify({
+      schema: "recalro.book-chapter/1", book: b.id, id: ch.id, n: ch.n ?? null, title: ch.title, md: ch.md, sections: ch.sections,
+      topics: liveTopics(ch.topics), prev: near(b.chapters[i - 1]), next: near(b.chapters[i + 1]),
+    }));
+  });
 }
 console.log(`Library written to ${path.relative(ROOT, OUT)}: ${report}`);
 for (const w of warn) console.warn(`warning: ${w}`);

@@ -345,7 +345,7 @@
   /* ======================= Pages ======================= */
   R.page("learn", {
     title: "Learn",
-    crumb: (ctx) => ({ search: "Search", subject: "Subject", course: "Course", topic: "Topic", lesson: "Lesson", ai: "AI lesson" }[ctx.sub[0]] || null),
+    crumb: (ctx) => ({ search: "Search", subject: "Subject", course: "Course", topic: "Topic", lesson: "Lesson", ai: "AI lesson", book: ctx.sub[2] ? "Chapter" : "Textbook" }[ctx.sub[0]] || null),
     render(view, ctx) {
       const [kind, id] = ctx.sub;
       view.classList.add("lx");
@@ -360,6 +360,7 @@
         if (kind === "course") return renderCourse(view, id);
         if (kind === "topic") return renderTopic(view, id);
         if (kind === "lesson") return renderPlayer(view, ctx, "lesson", id);
+        if (kind === "book") return ctx.sub[2] ? renderChapter(view, ctx, id, ctx.sub[2]) : renderBook(view, id, ctx);
         return renderHome(view);
       };
       R.library.load().then(draw).then(() => fillPq(view)).catch(() => { if (!view.isConnected) return; if (kind === "search" || !kind) draw(); else view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load the library", body: "Check your connection and try again.", action: ui.btn("Try again", { icon: "refresh", attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
@@ -404,8 +405,10 @@
           : `<div class="lx-empty-lib">${icon("book")}<div><b>Reviewed lessons are on their way</b><p>Recalro's own lessons appear here once an academic reviewer has approved them. Meanwhile, search any topic for an AI-generated lesson (clearly labelled), or practise verified past questions.</p><a class="btn btn-soft btn-sm" href="#/app/pastq">${icon("cap")}<span>Past questions</span></a></div></div>`}
       </section>
       ${courses.length ? `<section class="lx-section"><h2>Courses</h2><div class="lx-courses">${courses.map(courseCard).join("")}</div></section>` : ""}
+      <div data-books-slot></div>
       ${ai.length ? `<section class="lx-section"><h2>Your AI lessons</h2><div class="lx-cont">${ai.map((a) => { const p = topicProgress(a.id, a.topic); return `<a class="lx-ccard" href="#/app/learn/ai/${a.id}"><span class="lx-badge is-ai">${icon("sparkles")}AI</span><b>${esc(a.title)}</b><small>${statePill(p)} · ${R.relTime(a.updatedAt)}</small></a>`; }).join("")}</div></section>` : ""}
       <section class="lx-section lx-uploads"><p>${icon("upload")}<span>Studying from your own notes? <a href="#/app/subjects">Add a subject and upload materials</a>.</span></p></section>`;
+    if (ready) fillBooks(view);
   }
   function continueCard(s, p) {
     const t = R.library.topicSummary(s.key) || { title: L().ai[s.key]?.title };
@@ -465,6 +468,7 @@
         <a class="btn btn-ghost" href="${tutorHref(`Help me understand ${t.title}.`)}">${icon("sparkles")}<span>Ask the tutor</span></a>
       </div>
       ${partOfCourse(t.id)}
+      ${bookLinksHTML(t.id, { card: false })}
       ${chapters.length ? `<div class="lx-reading"><b>Read more (external textbooks)</b>${chapters.map(readingLink).join("")}</div>` : ""}
       ${related.length ? `<p class="lx-related">Related: ${related.map((x) => `<a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a>`).join(" · ")}</p>` : ""}
     </section>`;
@@ -497,6 +501,7 @@
       else if (d.kind === "practice") href = `#/app/learn/lesson/${d.topic}?item=${encodeURIComponent(d.item)}`;
       else if (d.kind === "course") href = `#/app/learn/course/${d.course}`;
       else if (d.kind === "pastq") href = `#/app/pastq/course/${d.pastqCourse}`;
+      else if (d.kind === "book") href = d.chapter ? chapterHref(d.book, d.chapter, d.section) : `#/app/learn/book/${d.book}`;
       else if (d.kind === "reading") { href = d.url || "#"; ext = true; }
       const where = steps && d.kind !== "lesson" ? `<em>${esc(steps.title)}</em>` : "";
       return `<li><a href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ""}><span><b>${R.texText(d.title)}</b>${body}${where}</span>${icon(ext ? "arrow-up-right" : "chevron-right")}</a></li>`;
@@ -568,11 +573,143 @@
           <section class="card lx-card"><h2>Concepts</h2><ul class="lx-concepts">${t.concepts.map((c) => { const st = conceptStats(c.id, ev); return `<li><div><b>${esc(c.title)}</b><small>${mdi(c.definition)}</small></div><span class="lx-cstate ${st.weak ? "is-weak" : st.independent >= 2 ? "is-ok" : ""}">${st.weak ? "Needs work" : st.independent >= 2 ? "Answering well" : st.attempts ? "Practising" : "Not tried"}</span></li>`; }).join("")}</ul></section>
           ${(t.prerequisites || []).length ? `<section class="card lx-card"><h2>Before you start</h2><ul class="lx-list">${t.prerequisites.map((x) => typeof x === "string" ? `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>` : `<li>${esc(x.title)} <a class="muted small" href="#/app/learn/search?q=${encodeURIComponent(x.title)}">find</a></li>`).join("")}</ul></section>` : ""}
           <section class="card lx-card"><h2>In this lesson</h2><ul class="lx-includes"><li>${icon("book")}${R.plural(steps.filter((s) => s.type === "explain").length, "explanation")}</li><li>${icon("edit")}${R.plural(steps.filter((s) => s.type === "worked").length, "worked example")}</li><li>${icon("zap")}${R.plural(t.items.filter((i) => i.use !== "assess").length, "check and practice question", "checks and practice questions")}</li><li>${icon("target")}Mastery check (${t.lesson.blocks.find((b) => b.type === "assess")?.count || 0} questions)</li><li>${icon("cards")}${R.plural((t.flashcards || []).length, "flashcard")}</li><li>${icon("archive")}${R.plural((t.vault || []).length, "vault entry", "vault entries")}</li></ul></section>
+          ${bookLinksHTML(t.id, { card: true })}
           ${chapters.length ? `<section class="card lx-card"><h2>Further reading</h2><p class="muted small">External textbooks, opened on the publisher's site.</p><div class="lx-reading">${chapters.map(readingLink).join("")}</div></section>` : ""}
           ${related.length ? `<section class="card lx-card"><h2>Related topics</h2><ul class="lx-list">${related.map((x) => `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>`).join("")}</ul></section>` : ""}
         </div>`;
     }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this lesson", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
   }
+
+  /* ======================= Textbook reader =======================
+     Hosted open textbooks (content/library/books). Reading is tracked as "read" progress per chapter; it never
+     counts towards understanding or mastery, which come only from answering questions in lessons. */
+  const READ_DONE = 0.95;
+  const reading = () => (L().reading = L().reading || {});
+  const bookMarks = () => (L().bookMarks = L().bookMarks || []);
+  const secSlug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const chapterHref = (book, ch, sec) => `#/app/learn/book/${book}/${ch}${sec ? `?s=${encodeURIComponent(sec)}` : ""}`;
+  const readState = (book, ch) => reading()[`${book}/${ch}`] || null;
+  const readPill = (r) => (r?.done ? `<span class="lx-state is-completed">${icon("check")}Read</span>` : r?.pct > 0.02 ? `<span class="lx-state is-viewed">${icon("book")}${Math.round(r.pct * 100)}% read</span>` : `<span class="lx-state is-new">${icon("book")}Not started</span>`);
+  function bookAttribution(b, { full }) {
+    return `<aside class="lx-attrib" aria-label="Source and licence">
+      <p>${icon("info")}<span>${esc(b.attribution)} <a href="${esc(b.licenseUrl)}" target="_blank" rel="noopener noreferrer license">${esc(b.license)}</a> · <a href="${esc(b.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original book</a></span></p>
+      ${full ? `<p class="muted small"><b>Changes:</b> ${esc(b.changes)}</p>` : ""}</aside>`;
+  }
+  const textbooksHTML = (list) => `<div class="lx-books">${list.map((b) => {
+    const done = b.chapters.filter((c) => readState(b.id, c.id)?.done).length;
+    return `<a class="lx-bookcard" href="#/app/learn/book/${b.id}"><span class="lx-bookcard-ic">${icon("book")}</span><span><b>${esc(b.title)}</b>${b.subtitle ? `<small>${esc(b.subtitle)}</small>` : ""}<small>${esc(b.authors.join(", "))} · ${esc(b.license)}</small><small>${R.plural(b.chapters.length, "chapter")}${done ? ` · ${done} read` : ""}</small></span></a>`;
+  }).join("")}</div>`;
+  function fillBooks(view) {
+    const slot = R.$("[data-books-slot]", view);
+    if (!slot) return;
+    R.library.books().then((list) => { if (slot.isConnected && list.length) slot.innerHTML = `<section class="lx-section"><h2>Textbooks</h2><p class="muted small">Open textbooks you can read here, with lessons to practise each chapter.</p>${textbooksHTML(list)}</section>`; }).catch(() => {});
+  }
+
+  function renderBook(view, bookId, ctx) {
+    R.library.books().then((list) => {
+      if (!view.isConnected) return;
+      const b = list.find((x) => x.id === bookId);
+      if (!b) { view.innerHTML = ui.empty({ icon: "book", title: "This textbook isn't available", body: "It may not have been cleared for publication yet.", action: ui.link("Back to Learn", "learn") }); return; }
+      const q = (ctx.query.q || "").trim();
+      const hits = q ? R.library.searchBook(b.id, q) : [];
+      const marks = bookMarks().filter((m) => m.book === b.id).slice(0, 6);
+      const lastKey = Object.values(reading()).filter((r) => r.book === b.id).sort((x, y) => (y.updatedAt || "").localeCompare(x.updatedAt || ""))[0];
+      const resume = lastKey && b.chapters.find((c) => c.id === lastKey.chapter);
+      const done = b.chapters.filter((c) => readState(b.id, c.id)?.done).length;
+      view.innerHTML = `
+        <section class="lx-topic-head lx-book-head">
+          <p class="eyebrow">Textbook · ${esc(R.library.subject(b.subject)?.title || "")}</p>
+          <h1>${esc(b.title)}</h1>${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ""}
+          <p class="muted small">${esc(b.authors.join(", "))}</p>
+          <div class="lx-best-meta"><span>${icon("book")}${R.plural(b.chapters.length, "chapter")}</span><span>${icon("check")}${done} read</span><span>${icon("clock")}About ${b.chapters.reduce((n, c) => n + c.minutes, 0)} min</span></div>
+          <div class="lx-best-actions"><a class="btn btn-primary" href="${chapterHref(b.id, (resume || b.chapters[0]).id)}">${icon("play")}<span>${resume ? `Continue: ${esc(resume.title)}` : "Start reading"}</span></a></div>
+          <form class="lx-booksearch" data-booksearch role="search"><label class="sr-only" for="lxBookQ">Search this textbook</label><input id="lxBookQ" name="q" type="search" value="${esc(q)}" placeholder="Search this textbook" autocomplete="off"><button class="btn btn-soft" type="submit">${icon("search")}<span>Search</span></button></form>
+        </section>
+        ${q ? `<section class="lx-group"><h3>${icon("search")}${hits.length ? `${R.plural(hits.length, "match", "matches")} for “${esc(q)}”` : `Nothing in this textbook matches “${esc(q)}”`}</h3>${hits.length ? `<ul>${hits.map((d) => `<li><a href="${chapterHref(b.id, d.chapter, d.section)}"><span><b>${esc(d.title)}</b><small>${esc(clipText(d.text, 140))}</small></span>${icon("chevron-right")}</a></li>`).join("")}</ul>` : ""}</section>` : ""}
+        ${marks.length ? `<section class="lx-section"><h2>Your bookmarks</h2><ul class="lx-marks">${marks.map((m) => `<li><a href="${chapterHref(m.book, m.chapter, m.section)}">${icon("bookmark")}<span><b>${esc(m.label)}</b><small>${esc(m.title)}</small></span></a></li>`).join("")}</ul></section>` : ""}
+        <section class="lx-section"><h2>Contents</h2><ol class="lx-toc">${b.chapters.map((c) => `<li><a href="${chapterHref(b.id, c.id)}"><span class="lx-toc-n">${c.n ?? ""}</span><span><b>${esc(c.title)}</b><small>${c.minutes} min read${c.sections.length ? ` · ${R.plural(c.sections.length, "section")}` : ""}</small></span>${readPill(readState(b.id, c.id))}</a></li>`).join("")}</ol></section>
+        ${bookAttribution(b, { full: true })}`;
+      view.addEventListener("submit", (e) => { const f = e.target.closest("[data-booksearch]"); if (!f) return; e.preventDefault(); const v = new FormData(f).get("q").trim(); R.go(`learn/book/${b.id}${v ? `?q=${encodeURIComponent(v)}` : ""}`); });
+    }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this textbook", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+  }
+  const clipText = (s, n) => { const t = String(s || "").replace(/\s+/g, " ").trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+
+  function renderChapter(view, ctx, bookId, chapterId) {
+    R.library.chapter(bookId, chapterId).then((res) => {
+      if (!view.isConnected) return;
+      if (!res) { view.innerHTML = ui.empty({ icon: "book", title: "This chapter isn't available", body: "It may not have been cleared for publication yet.", action: ui.link("Back to Learn", "learn") }); return; }
+      const { book: b, chapter: ch } = res, key = `${b.id}/${ch.id}`;
+      const rec = () => (reading()[key] = reading()[key] || { book: b.id, chapter: ch.id, pct: 0, done: false, updatedAt: now() });
+      const saved = readState(b.id, ch.id);
+      const lessons = (ch.topics || []).filter((id) => R.library.topicSummary(id));
+      view.classList.add("lx-reader-view");
+      const draw = () => {
+        const r = readState(b.id, ch.id);
+        view.innerHTML = `
+          <nav class="lx-reader-bar" aria-label="Textbook">
+            <a class="lx-crumb" href="#/app/learn/book/${b.id}">${icon("chevron-left")}<span>${esc(b.title)}</span></a>
+            <span class="lx-reader-tools"><span data-readpill>${readPill(r)}</span>
+              <button type="button" class="btn btn-ghost btn-sm" data-bookmark-sec aria-label="Bookmark the section you are reading">${icon("bookmark")}<span>Bookmark</span></button></span>
+          </nav>
+          <article class="lx-reader" aria-labelledby="lxChTitle">
+            <header><p class="eyebrow">${ch.n != null ? `Chapter ${ch.n}` : "Chapter"} · ${Math.max(1, Math.round((b.chapters.find((c) => c.id === ch.id)?.words || 0) / 200))} min read</p><h1 id="lxChTitle" tabindex="-1">${esc(ch.title)}</h1>
+              ${bookAttribution(b, { full: false })}
+              ${ch.sections.length > 1 ? `<details class="lx-reader-toc"><summary>In this chapter</summary><ul>${ch.sections.map((s) => `<li><button type="button" class="linkish" data-jump="${esc(s.id)}">${esc(s.title)}</button></li>`).join("")}</ul></details>` : ""}
+              ${r && !r.done && r.pct > 0.08 && !ctx.query.s ? `<p class="lx-resume"><button type="button" class="btn btn-soft btn-sm" data-resume>${icon("play")}<span>Resume where you left off (${Math.round(r.pct * 100)}%)</span></button></p>` : ""}
+            </header>
+            <div class="lx-reader-body lx-md" data-chbody>${md(ch.md)}</div>
+            <footer class="lx-reader-end">
+              ${lessons.length ? `<section class="lx-reader-practice"><h2>Practise what you read</h2><p class="muted small">Reading counts as reading progress only. Understanding and mastery come from answering questions in a lesson.</p>${lessons.map((id) => { const t = R.library.topicSummary(id), p = topicProgress(id); return `<a class="lx-ccard" href="#/app/learn/lesson/${id}"><b>${esc(t.title)}</b><small>${statePill(p)} · ${t.estMinutes} min lesson</small></a>`; }).join("")}</section>` : ""}
+              <div class="lx-reader-done">${r?.done ? `<p>${icon("check-circle")}<span>You've read this chapter.</span></p>` : `<button type="button" class="btn btn-soft" data-mark-read>${icon("check")}<span>Mark chapter as read</span></button>`}
+                <a class="btn btn-ghost" href="${tutorHref(`I'm reading "${ch.title}" in ${b.title}. Help me understand it.`)}">${icon("sparkles")}<span>Ask the tutor</span></a></div>
+              <div class="lx-reader-nav">${ch.prev ? `<a class="btn btn-soft" href="${chapterHref(b.id, ch.prev.id)}">${icon("arrow-left")}<span>${ch.prev.n != null ? `${ch.prev.n}. ` : ""}${esc(ch.prev.title)}</span></a>` : "<span></span>"}
+                ${ch.next ? `<a class="btn btn-primary" href="${chapterHref(b.id, ch.next.id)}"><span>${ch.next.n != null ? `${ch.next.n}. ` : ""}${esc(ch.next.title)}</span>${icon("arrow-right")}</a>` : `<a class="btn btn-soft" href="#/app/learn/book/${b.id}">${icon("book")}<span>Back to contents</span></a>`}</div>
+              ${bookAttribution(b, { full: true })}
+            </footer>
+          </article>`;
+        // Section anchors match the build's section ids.
+        R.$$("[data-chbody] h2", view).forEach((h) => { h.id = `sec-${secSlug(h.textContent)}`; h.tabIndex = -1; });
+      };
+      draw();
+      const body = () => R.$("[data-chbody]", view);
+      const jump = (id, focus = true) => { const h = R.$(`#sec-${CSS.escape(id)}`, view); if (!h) return; h.scrollIntoView({ block: "start", behavior: R.reducedMotion?.() ? "auto" : "smooth" }); if (focus) h.focus({ preventScroll: true }); };
+      const fraction = () => { const el = body(); if (!el) return 0; const r = el.getBoundingClientRect(), h = r.height - window.innerHeight * 0.6; return h <= 0 ? 1 : Math.max(0, Math.min(1, -r.top / h)); };
+      const current = () => { let cur = null; for (const h of R.$$("[data-chbody] h2", view)) if (h.getBoundingClientRect().top < 120) cur = h; return cur; };
+      const updatePill = () => { const el = R.$("[data-readpill]", view); if (el) el.innerHTML = readPill(readState(b.id, ch.id)); };
+      let ticking = false, lastSave = 0;
+      const onScroll = () => {
+        if (!view.isConnected) return window.removeEventListener("scroll", onScroll);
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          const f = fraction(), r = rec();
+          if (f > r.pct + 0.01) { r.pct = Math.round(f * 100) / 100; r.updatedAt = now(); if (f >= READ_DONE && !r.done) { r.done = true; r.doneAt = now(); R.save(); draw(); return; } if (Date.now() - lastSave > 1500) { lastSave = Date.now(); R.save(); } updatePill(); }
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      if (ctx.query.s) requestAnimationFrame(() => jump(ctx.query.s));
+      else R.$("#lxChTitle", view)?.focus({ preventScroll: true });
+      if (!saved) { rec(); R.save(); }
+      view.addEventListener("click", (e) => {
+        const t = e.target;
+        const j = t.closest("[data-jump]"); if (j) return jump(j.dataset.jump);
+        if (t.closest("[data-resume]")) { const el = body(), r = readState(b.id, ch.id); if (el && r) { const top = el.getBoundingClientRect().top + window.scrollY, h = el.offsetHeight - window.innerHeight * 0.6; window.scrollTo({ top: top + r.pct * Math.max(0, h), behavior: R.reducedMotion?.() ? "auto" : "smooth" }); } t.closest(".lx-resume")?.remove(); return; }
+        if (t.closest("[data-mark-read]")) { const r = rec(); r.done = true; r.pct = Math.max(r.pct, 1); r.doneAt = r.updatedAt = now(); R.save(); R.toast("Chapter marked as read.", { icon: "check" }); return draw(); }
+        if (t.closest("[data-bookmark-sec]")) {
+          const h = current(), sec = h ? h.id.replace(/^sec-/, "") : null, label = h ? h.textContent.trim() : ch.title;
+          const id = `${b.id}/${ch.id}#${sec || ""}`, list = bookMarks(), i = list.findIndex((m) => m.id === id);
+          if (i >= 0) list.splice(i, 1); else list.unshift({ id, book: b.id, chapter: ch.id, section: sec, label, title: `${b.title}${ch.n != null ? `, chapter ${ch.n}` : ""}`, at: now() });
+          list.splice(50); R.save(); R.toast(i >= 0 ? `Bookmark removed: ${label}.` : `Bookmarked “${label}”. Find it on the textbook's contents page.`, { icon: "bookmark" });
+        }
+      });
+    }).catch(() => { if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this chapter", body: "Check your connection and try again.", action: ui.btn("Try again", { attrs: "data-retry" }) }); view.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) R.refresh(); }); });
+  }
+  const bookLinksHTML = (topicId, { card }) => {
+    const links = R.library.topicBooks(topicId);
+    if (!links.length) return "";
+    const items = links.map((l) => `<a class="lx-ext is-internal" href="${chapterHref(l.book, l.chapter)}">${icon("book")}<span><b>${esc(l.title)}</b><small>${esc(l.bookTitle)} · ${readState(l.book, l.chapter)?.done ? "read" : "read in Recalro"}</small></span></a>`).join("");
+    return card ? `<section class="card lx-card"><h2>Read in the textbook</h2><p class="muted small">Open textbook chapters on this topic, inside Recalro.</p><div class="lx-reading">${items}</div></section>` : `<div class="lx-reading"><b>Read in the textbook</b>${items}</div>`;
+  };
 
   /* ---------------- Visual teaching components (app/viz.js, loaded on demand) ---------------- */
   let vizPromise = null;

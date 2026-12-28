@@ -166,7 +166,7 @@
   // On localhost, localStorage "recalro-library" = "published" previews exactly what the live site serves.
   const FORCE_PUBLISHED = LOCAL && (() => { try { return localStorage.getItem("recalro-library") === "published"; } catch { return false; } })();
   const BASES = LOCAL && !FORCE_PUBLISHED ? ["/data/library-preview/", "/data/library/"] : ["/data/library/"];
-  const lib = { state: "idle", base: null, index: null, docs: [], engine: null, promise: null, topics: new Map(), sources: null, error: null };
+  const lib = { state: "idle", base: null, index: null, docs: [], engine: null, promise: null, topics: new Map(), sources: null, books: null, chapters: new Map(), error: null };
   const getJSON = async (url) => { const r = await fetch(url, { cache: "no-cache", credentials: "same-origin" }); if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status }); return r.json(); };
 
   function load() {
@@ -196,6 +196,20 @@
     if (!lib.sources) lib.sources = getJSON(`${lib.base}sources.json`).then((d) => new Map((d.sources || []).map((s) => [s.id, s]))).catch((e) => { lib.sources = null; throw e; });
     return lib.sources;
   }
+  /* Hosted open textbooks. Only books the build included are listed (the published build includes cleared books only). */
+  async function books() {
+    await load();
+    if (!lib.books) lib.books = getJSON(`${lib.base}books/index.json`).then((d) => d.books || []).catch((e) => { lib.books = null; if (e.status === 404) return []; throw e; });
+    return lib.books;
+  }
+  async function chapter(bookId, chapterId) {
+    const list = await books();
+    const b = list.find((x) => x.id === bookId);
+    if (!b || !b.chapters.some((c) => c.id === chapterId)) return null;
+    const key = `${bookId}/${chapterId}`;
+    if (!lib.chapters.has(key)) lib.chapters.set(key, getJSON(`${lib.base}books/${encodeURIComponent(bookId)}/${encodeURIComponent(chapterId)}.json`).catch((e) => { lib.chapters.delete(key); throw e; }));
+    return { book: b, chapter: await lib.chapters.get(key) };
+  }
 
   const KIND = {
     lesson: { label: "Lessons", icon: "book" },
@@ -205,9 +219,10 @@
     practice: { label: "Practice questions", icon: "zap" },
     course: { label: "Courses", icon: "cap" },
     pastq: { label: "Past questions", icon: "clipboard" },
+    book: { label: "In the textbooks", icon: "book" },
     reading: { label: "Further reading (external)", icon: "arrow-up-right" },
   };
-  const ORDER = { default: ["lesson", "concept", "formula", "example", "practice", "course", "pastq", "reading"], definition: ["concept", "lesson", "formula", "example", "practice", "reading", "course", "pastq"], formula: ["formula", "lesson", "concept", "example", "practice", "reading", "course", "pastq"], example: ["example", "lesson", "practice", "concept", "formula", "reading", "course", "pastq"], practice: ["practice", "pastq", "lesson", "example", "concept", "formula", "course", "reading"], pastq: ["pastq", "course", "practice", "lesson", "concept", "example", "formula", "reading"] };
+  const ORDER = { default: ["lesson", "concept", "formula", "example", "practice", "book", "course", "pastq", "reading"], definition: ["concept", "lesson", "book", "formula", "example", "practice", "reading", "course", "pastq"], formula: ["formula", "lesson", "concept", "example", "practice", "book", "reading", "course", "pastq"], example: ["example", "lesson", "practice", "concept", "formula", "book", "reading", "course", "pastq"], practice: ["practice", "pastq", "lesson", "example", "concept", "formula", "book", "course", "reading"], pastq: ["pastq", "course", "practice", "lesson", "concept", "example", "formula", "book", "reading"] };
 
   /* Search, grouped for display, with the best-matching topic pulled out as the hero. */
   function search(query) {
@@ -226,7 +241,7 @@
 
   const LIBRARY_STATES = { "ai-draft": "AI draft · not yet reviewed", "awaiting-review": "Awaiting academic review", "corrections-required": "Being corrected", "academically-verified": "Academically verified · not yet published", "approved-for-publication": "Approved · not yet published", published: "Reviewed" };
   R.library = {
-    load, topic, sources, search,
+    load, topic, sources, search, books, chapter,
     state: () => lib.state,
     ready: () => lib.state === "ready",
     mode: () => lib.index?.mode || null,
@@ -238,6 +253,8 @@
     lessonCount: (subjectId) => (lib.index?.subjects?.find((s) => s.id === subjectId)?.modules || []).reduce((n, m) => n + m.topics.length, 0),
     course: (id) => lib.index?.courses?.find((c) => c.id === id || c.pastqCourse === id) || null,
     forPastq: (course, concept) => { const hit = lib.index?.pastqConcepts?.[`${course}:${concept}`]; return hit && lib.index.topics[hit.topic] ? hit : null; },
+    searchBook: (bookId, q) => (lib.state === "ready" ? lib.engine.search(q).results.map((x) => x.doc).filter((d) => d.kind === "book" && d.book === bookId).slice(0, 12) : []),
+    topicBooks: (topicId) => lib.index?.topicBooks?.[topicId] || [],
     chapterLinks: (topicId) => lib.docs.filter((d) => d.kind === "reading" && d.url && d.id.endsWith(`:${topicId}`)),
     reviewLabel: (state) => LIBRARY_STATES[state] || state,
     kinds: KIND,

@@ -270,8 +270,8 @@
       "url": "https://forallx.openlogicproject.org/",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "licenseEvidenceUrl": "https://forallx.openlogicproject.org/",
-      "licenseCheckedOn": "2026-12-27",
+      "licenseEvidenceUrl": "https://github.com/rzach/forallx-yyc/blob/bf49bdbad28f7567e3d0283078f38bb68e30dc99/LICENSE.md",
+      "licenseCheckedOn": "2026-12-28",
       "verification": "verified-publisher",
       "permissions": {
         "host": true,
@@ -281,12 +281,13 @@
         "download": true,
         "aiProcessing": true
       },
-      "use": "link-only",
+      "use": "host",
       "attribution": "forall x: Calgary by Richard Zach and Aaron Thomas-Bolduc, based on work by P. D. Magnus and Tim Button (Open Logic Project), CC BY 4.0.",
-      "restrictions": "None beyond CC BY 4.0 attribution found on the licence page. Pin the exact edition (and recheck third-party figures) before importing into the reader.",
+      "restrictions": "CC BY 4.0: attribution and a statement of changes are required (both are in content/library/books/forallx-calgary/book.json and shown in the reader). The full book also contains material used with permission (forall x: Lorain County Remix; A Modal Logic Primer) that is NOT under CC BY; only Part I is imported.",
       "readyToImport": true,
       "chapters": [],
-      "authorsNote": "Remix of forall x by P. D. Magnus and forall x: Cambridge by Tim Button (both CC BY 4.0), per the project page."
+      "authorsNote": "Remix of forall x by P. D. Magnus and forall x: Cambridge by Tim Button (both CC BY 4.0), per the project page.",
+      "book": "forallx-calgary"
     },
     {
       "id": "openintro.statistics",
