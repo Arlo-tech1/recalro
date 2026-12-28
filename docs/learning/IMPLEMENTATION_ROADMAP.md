@@ -1,23 +1,38 @@
 # Recalro: Learning System Implementation Roadmap
 
-Date: 26 December 2026 · Status: **approved 27 December 2026; implementation under way in development.** Updated 27 December 2026.
+Date: 26 December 2026 · Status: **approved 27 December 2026; implementation under way in development.** Updated 28 December 2026.
 
-## Implementation status (27 December 2026)
+## Implementation status (28 December 2026)
 
-The owner approved D1–D6 as recommended: commercial; owner arranges reviewers; content as files in git; KaTeX; GST 118 first, plus foundational topics in other subjects; permission requests drafted but not sent. Work follows the approved order A–H, which replaces the phase numbering below where they differ. Full detail and test results are in `DEVELOPMENT_PROGRESS.md`.
+The owner approved D1–D6 as recommended:
+- commercial;
+- the owner arranges reviewers;
+- content as files in git;
+- KaTeX;
+- GST 118 first, plus foundational topics in other subjects;
+- permission requests drafted but not sent.
+
+Work follows the approved order A–H, which replaces the phase numbering below where they differ. Full detail and test results are in `DEVELOPMENT_PROGRESS.md`. Everything is committed on `feature/intelligent-learning-ecosystem`; **nothing is pushed or deployed**.
 
 | Approved phase | Maps to | Status |
 |---|---|---|
-| A. Critical blockers | Phase 0 | ✅ in dev (quota, deletion, caps, static allow-list, headers, sync merge). Production steps listed in `PRODUCTION_CHANGES.md`, not applied |
-| B. Content foundation | Phase 2 | ✅ engine, schemas, validator, review gate, source registry |
-| C. Library + global search | Phase 3 | ✅ |
-| D. Universal guided engine | Phase 4 | ✅ reviewed lessons and AI Teach-me share one player |
-| E. GST 118 pilot + Maths, Physics | Phase 2/4 content | 🟡 5 topics drafted (`ai-draft`), awaiting academic review |
-| F. Integration | Phases 5–6 | 🟡 dashboard, weakness, quests, vault, flashcards, past questions, tutor done; readiness, Quick Practice/Exam Simulator, tutor-to-session not yet |
-| G. Mobile, performance, accessibility | Phase 7 | 🟡 responsive checks done; accessibility audit and throttled timing not yet |
-| H. End-to-end testing | Phase 7 | ✅ for everything runnable locally; Supabase and live OpenAI paths unverified |
+| A. Critical blockers | Phase 0 | ✅ in dev. Production steps in `PRODUCTION_CHANGES.md`, not applied; migration 0003 runbook ready. |
+| B. Content foundation | Phase 2 | ✅ engine, schemas, validator, review gate and workflow tool, source registry, publication gate |
+| C. Library + global search | Phase 3 | ✅ includes textbook sections |
+| D. Universal guided engine | Phase 4 | ✅ reviewed lessons and AI Teach-me share one player; tutor conversations can be saved as lessons |
+| E. Content | Phase 2/4 content | 🟡 52 lessons drafted across 9 subjects (`ai-draft`), awaiting academic review; 1 open textbook (*forall x*, Part I) hosted and withheld pending clearance |
+| F. Integration | Phases 5–6 | ✅ dashboard, weakness, quests, vault, flashcards, past questions, tutor, Quick Practice, Exam Simulator, Exam Readiness; course workspace |
+| G. Mobile, performance, accessibility | Phase 7 | ✅ WCAG 2.2 AA automated audit and fixes; throttled timing; 390 px sweep of all lessons. Screen-reader and real-device testing still to do. |
+| H. End-to-end testing | Phase 7 | ✅ for everything runnable locally. Supabase and live OpenAI paths unverified: `STAGING_TEST_PLAN.md`, blocked on staging access. |
 
-**Next:** academic review of the 5 drafts → publish; the next 9 topics (ids reserved); remaining GST 118 units (biology and life, chemistry and matter, health and disease, environment, energy); readiness integration; accessibility audit.
+**Next:**
+1. Academic review of the 52 drafts, then publishing.
+2. Owner clearance of the textbook.
+3. Staging verification.
+4. Production steps in order.
+5. Upload architecture (`UPLOAD_ARCHITECTURE.md`).
+6. Code loading per route.
+7. The remaining GST 118 units, once the official outline is verified.
 
 Estimates assume one experienced full-stack developer. Content authoring and academic review run in parallel and are tracked separately. Phase numbers follow §18 of the brief, with a Phase 0 added for prerequisites from the earlier audit.
 

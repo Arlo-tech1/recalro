@@ -187,3 +187,17 @@ Mastery decays. When predicted recall drops below the threshold, the state retur
 **States** (as in the brief): draft → awaiting academic review → verified → approved for publication → published → archived. Nothing moves to published automatically.
 
 **Errata.** A "Report a problem" button on every block files a structured report. Fixes bump the version; mastery evidence remains valid unless the reviewer marks the item "answer changed".
+
+**As built (28 December 2026).**
+- The workflow is the `npm run review` tool (`ACADEMIC_REVIEW_WORKFLOW.md`). Each step records who, when, the version and a content hash, so an edited lesson can't ride on an earlier review.
+- Publication is enforced by a deny-by-default gate (`lib/publication.js`) and a public build that audits its own output (`tools/build-public.mjs`).
+
+## 8. Textbook reader (as built)
+
+Open textbooks are a separate content type from lessons. They are not reviewed through the lesson workflow; they are cleared per book.
+
+- **Source:** `content/library/books/<id>/book.json` (licence, attribution, statement of changes, pinned source commit and hash, chapters → linked topic ids) plus one `R.md` Markdown file per chapter. The build rejects a book unless its `sources.json` entry is `use: "host"` with publisher-verified permission for hosting, adaptation, commercial use and AI processing.
+- **Build output:** `books/index.json`, `books/<id>/<chapter>.json` (text, sections, prev/next, linked topics that are themselves published), section-level search docs (`kind: "book"`), and `index.topicBooks` for "Read in the textbook" links. The published build includes only books cleared in `content/publication/clearance.json`.
+- **Routes:** `#/app/learn/book/<id>` shows the contents, in-book search and bookmarks; `#/app/learn/book/<id>/<chapter>?s=<section>` shows the chapter.
+- **Progress:** the student's furthest reading point per chapter is kept in `learn.reading[<book>/<chapter>]`, as `{pct, done, updatedAt}`. Bookmarks are in `learn.bookMarks` (records with ids, capped at 50). Both sync through the existing state merge: newer record wins, lists are unioned by id.
+- **Rule:** reading is tracked as "read" only. It never creates a lesson session, answer evidence, understanding or mastery. Chapters link to their practice lessons, where evidence is recorded.
