@@ -650,6 +650,13 @@
             ${u.planned.map((title) => `<li class="lx-cur-topic is-planned"><a href="#/app/learn/search?q=${encodeURIComponent(title)}" title="Not written yet: search or ask AI to teach it">${icon("clock")}<span>${esc(title)}</span><small>Not written yet</small></a></li>`).join("")}</ul></details></li>`; }).join("")}</ol>`;
     }
     const inMastery = () => steps[sess.step]?.type === "assess" && !!sess.assess && !sess.assess.finishedAt;
+    // Code blocks in lessons (rendered by R.md) carry a Copy button; the tutor page has its own handler.
+    async function copyCode(btn) {
+      const text = btn.closest(".md-code")?.querySelector("code")?.textContent || "";
+      try { await navigator.clipboard.writeText(text); }
+      catch { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+      R.toast("Code copied.", { icon: "copy" });
+    }
     /* Follow-up questions open in a sheet over the lesson, so the student never loses their place.
        Each question is one Recalro AI tutor request; answers are labelled as unreviewed AI. */
     function openFollowUp(prefill = "") {
@@ -900,6 +907,7 @@
     view.addEventListener("click", (e) => {
       const t = e.target;
       if (t.closest("[data-viz]")) return; // interactive components handle their own controls
+      const copyBtn = t.closest("[data-copy-code]"); if (copyBtn) return copyCode(copyBtn);
       const stepBtn = t.closest("[data-step]"); if (stepBtn) return go(+stepBtn.dataset.step);
       if (t.closest("[data-curr]")) { if (window.matchMedia("(max-width: 1023px)").matches) openCurriculumSheet(); else { ws.collapsed = !ws.collapsed; R.save(); draw(false); } return; }
       if (t.closest("[data-bookmark]")) {

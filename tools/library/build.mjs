@@ -29,6 +29,7 @@ const BLOCK_TYPES = new Set(["intro", "prereq", "explain", "check", "worked", "p
 // Interactive components implemented in app/viz.js. Simulations must state their model assumptions.
 const VIZ_WIDGETS = new Set(["graph", "force-cart", "gear-train", "projectile", "sequence", "derivation", "formula", "timeline"]);
 const VIZ_SIMULATIONS = new Set(["force-cart", "gear-train", "projectile"]);
+const GRAPH_RESERVED = new Set(["x", "e", "pi", "sin", "cos", "tan", "exp", "ln", "log", "sqrt", "abs"]);
 const VAULT_CATEGORIES = new Set(["formula", "law", "definition", "date", "principle", "constant", "unit"]);
 const ID = /^[a-z0-9][a-z0-9.-]*[a-z0-9]$/;
 
@@ -147,6 +148,8 @@ for (const file of topicFiles) {
       if (VIZ_SIMULATIONS.has(b.widget) && !(Array.isArray(b.assumptions) && b.assumptions.length)) err(file, `simulation "${b.title}" must list its model assumptions`);
       for (const tk of b.tasks || []) if (!str(tk.prompt) || (tk.when != null && (typeof tk.when !== "object" || Array.isArray(tk.when)))) err(file, `visual block "${b.title}": each task needs a prompt and an optional "when" object`);
       if (b.widget === "graph" && !(str(b.params?.fn) || (Array.isArray(b.params?.functions) && b.params.functions.every((f) => str(f.fn))))) err(file, `graph "${b.title}" needs params.fn or params.functions`);
+      // The expression parser in app/viz.js resolves these names before slider values, so a slider with one of them would be silently ignored.
+      if (b.widget === "graph") for (const s of b.params?.sliders || []) if (GRAPH_RESERVED.has(s.key)) err(file, `graph "${b.title}": slider key "${s.key}" is reserved by the expression parser; rename it`);
       if (b.widget === "sequence" && !(Array.isArray(b.params?.items) && b.params.items.length >= 3)) err(file, `sequence "${b.title}" needs at least 3 items`);
       if (b.widget === "derivation" && !(Array.isArray(b.params?.steps) && b.params.steps.every((x) => str(x.math)))) err(file, `derivation "${b.title}" needs steps with math`);
       if (b.widget === "formula" && !(str(b.params?.math) && Array.isArray(b.params?.terms) && b.params.terms.length)) err(file, `formula "${b.title}" needs math and terms`);

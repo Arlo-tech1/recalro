@@ -243,6 +243,9 @@ body.dark .lx-badge.is-ai { color: #B3ABF5; }
 .lx-note { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--text-2); margin: 8px 0 0; }
 .lx-note .ic { width: 16px; height: 16px; flex: none; margin-top: 2px; }
 .lx-after { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* Long labels (e.g. "Next lesson: <title>") wrap instead of pushing past a phone screen. */
+.lx-after .btn { max-width: 100%; white-space: normal; line-height: 1.25; text-align: left; padding-block: 9px; }
+.lx-after .btn svg { flex: none; }
 .lx-similar { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line-2); }
 .lx-similar h3 { margin-top: 0; color: var(--teal-600); }
 
