@@ -148,7 +148,7 @@
 .tw-input textarea { flex: 1; min-height: 40px !important; max-height: 220px; padding: 9px 4px !important; border: 0 !important; box-shadow: none !important; background: transparent !important; resize: none !important; font-size: 16px !important; line-height: 1.5; }
 .tw-tool { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; color: var(--text-2); cursor: pointer; }
 .tw-tool:hover { background: var(--surface-2); color: var(--ink); }
-.tw-tool:focus-within { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); }
+.tw-tool:focus-within { outline: 3px solid var(--teal); }
 .tw-send { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 0; border-radius: 50%; background: var(--teal-600); color: var(--on-teal); cursor: pointer; transition: transform .15s var(--spring), background .2s, opacity .2s; }
 .tw-send .ic { width: 19px; height: 19px; stroke-width: 2.4; }
 .tw-send:disabled { opacity: .35; cursor: default; }

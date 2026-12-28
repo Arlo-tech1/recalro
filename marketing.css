@@ -26,7 +26,7 @@
   --mk-surface-2: #F2F6F6;
   --mk-ink: #151C20;
   --mk-text: #4F5C60;
-  --mk-muted: #66737A;
+  --mk-muted: #5F6B71;
   --mk-line: #E3EAEA;
   --mk-glass: rgba(255, 255, 255, .78);
   --mk-glass-line: rgba(255, 255, 255, .6);
@@ -215,9 +215,9 @@
   background: #FFFFFF; color: #151C20; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
 }
 .mk-hcard-back { transform: rotateY(180deg); background: linear-gradient(160deg, #E9F7F6, #FFFFFF 70%); }
-.mk-hcard-face small { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #66737A; }
+.mk-hcard-face small { font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: #5F6B71; }
 .mk-hcard-face b { font: 700 19px/1.4 Manrope, sans-serif; letter-spacing: -.01em; }
-.mk-hcard-face em { font-style: normal; font-size: 12px; color: #66737A; }
+.mk-hcard-face em { font-style: normal; font-size: 12px; color: #5F6B71; }
 .mk-hcard:focus-visible { outline: 3px solid rgba(95, 208, 199, .7); outline-offset: 4px; border-radius: 22px; }
 .mk-live-actions { display: grid; gap: 8px; margin-top: 14px; min-height: 52px; }
 .mk-reveal-btn {

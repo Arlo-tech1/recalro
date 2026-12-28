@@ -137,7 +137,7 @@
         const lang = m[1], code = []; i++;
         while (i < lines.length && !lines[i].startsWith("```")) code.push(lines[i++]);
         i++;
-        out.push(`<div class="md-code"><div class="md-code-head"><span>${esc(lang || "code")}</span><button type="button" class="md-copy" data-copy-code>${icon("copy")}Copy</button></div><pre><code>${esc(code.join("\n"))}</code></pre></div>`);
+        out.push(`<div class="md-code"><div class="md-code-head"><span>${esc(lang || "code")}</span><button type="button" class="md-copy" data-copy-code>${icon("copy")}Copy</button></div><pre tabindex="0" aria-label="${esc(lang || "code")} code, scrollable"><code>${esc(code.join("\n"))}</code></pre></div>`);
         continue;
       }
       if (line.trim().startsWith("$$")) {
@@ -153,7 +153,7 @@
         const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
         const headRow = cells(line); i += 2; const rows = [];
         while (i < lines.length && isTable(lines[i])) rows.push(cells(lines[i++]));
-        out.push(`<div class="md-table"><table><thead><tr>${headRow.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        out.push(`<div class="md-table" tabindex="0" role="region" aria-label="Table, scrollable"><table><thead><tr>${headRow.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         continue;
       }
       if (line.startsWith(">!")) { // reveal-on-tap answer (used by quizzes)

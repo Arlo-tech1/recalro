@@ -232,22 +232,23 @@
 
   /* ---------- Tooltips (any [data-tip], hover + keyboard focus) ---------- */
   const tip = document.createElement("div");
-  tip.className = "r-tip"; tip.setAttribute("role", "tooltip");
+  tip.className = "r-tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("aria-hidden", "true"); // hidden from assistive tech while empty
   if (document.body) document.body.append(tip); else document.addEventListener("DOMContentLoaded", () => document.body.append(tip));
   const showTip = (el) => {
     const text = el.getAttribute("data-tip"); if (!text) return;
     tip.innerHTML = text.replace(/\n/g, "<br>");
-    tip.classList.add("show");
+    tip.classList.add("show"); tip.removeAttribute("aria-hidden");
     const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
     let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
     if (y < 8) y = r.bottom + 8;
     x = R.clamp(x, 8, window.innerWidth - t.width - 8);
     tip.style.transform = `translate(${x}px, ${y}px)`;
   };
-  const hideTip = () => tip.classList.remove("show");
+  const hideTip = () => { tip.classList.remove("show"); tip.setAttribute("aria-hidden", "true"); };
   document.addEventListener("pointerover", (e) => { const el = e.target.closest?.("[data-tip]"); if (el) showTip(el); else hideTip(); });
   document.addEventListener("focusin", (e) => { const el = e.target.closest?.("[data-tip]"); if (el) showTip(el); else hideTip(); });
   document.addEventListener("scroll", hideTip, true);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tip.classList.contains("show")) hideTip(); }); // dismissible (WCAG 1.4.13)
 
   /* ---------- Reward motion ---------- */
   R.countUp = (el, to, { from = Number(el?.dataset.value || 0), dur = 700, fmt = R.fmt } = {}) => {

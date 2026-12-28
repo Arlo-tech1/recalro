@@ -343,7 +343,7 @@
       const mins = D.MINUTES.find((m) => m.v === S.minutes);
       if (S.verify.confirmationPending) return `
         <div class="sw-welcome">
-          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo.png" alt="" width="1254" height="1254"></div>
+          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo-256.png" alt="" width="256" height="256"></div>
           <span class="sw-kicker">One last step</span>
           <h1 id="sw-title-7" tabindex="-1">Check your email to finish.</h1>
           <p class="sw-greet">We sent a confirmation link to <b>${esc(S.account.email)}</b>. Open it to verify your address, then sign in to continue.</p>
@@ -351,7 +351,7 @@
         </div>`;
       return `
         <div class="sw-welcome">
-          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo.png" alt="" width="1254" height="1254"></div>
+          <div class="sw-welcome-mark" aria-hidden="true"><span class="sw-orbit"></span><span class="sw-orbit sw-orbit-2"></span><img src="assets/recalro-logo-256.png" alt="" width="256" height="256"></div>
           <span class="sw-kicker">Welcome to Recalro</span>
           <h1 id="sw-title-7" tabindex="-1">Your next chapter starts here.</h1>
           <p class="sw-greet">Welcome, <b>${esc(firstName())}</b>. ${where ? `Your learning space for <b>${esc(where)}</b> is ready.` : "Your learning space is ready."}${mins ? ` We'll aim for <b>${esc(mins.label)}</b> a day.` : ""}</p>

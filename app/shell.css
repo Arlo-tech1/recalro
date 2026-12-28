@@ -239,7 +239,7 @@ select.is-enhanced { display: none !important; }
 .theme-card { display: grid; gap: 10px; padding: 10px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--surface); transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
 .theme-opt:hover .theme-card { transform: translateY(-2px); }
 .theme-opt input:checked + .theme-card { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 22%, transparent); }
-.theme-opt input:focus-visible + .theme-card { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; }
+.theme-opt input:focus-visible + .theme-card { outline: 3px solid var(--teal); outline-offset: 2px; }
 .theme-prev { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 11px; overflow: hidden; border: 1px solid var(--line); }
 .theme-prev i { position: absolute; border-radius: 4px; }
 .tp-side { left: 0; top: 0; bottom: 0; width: 18%; border-radius: 0 !important; }

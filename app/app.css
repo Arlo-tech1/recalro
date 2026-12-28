@@ -1,19 +1,19 @@
 /* ==========================================================================
    Recalro application design system
    Brand: teal #14A09F (primary), orange #F77503 (rewards & gamification)
-   Neutral: #F8FAFA light bg, #151C20 dark bg, #899395 secondary text
+   Neutral: #F8FAFA light bg, #151C20 dark bg, #636E71 secondary text (was #899395; darkened to 4.5:1 for WCAG AA)
    Type: Manrope (headings), DM Sans (interface)
    Contrast notes: white text on #14A09F is 3.2:1, so buttons use the deeper
-   --teal-600 (5.0:1). Orange text uses --orange-ink. #899395 is reserved for
+   --teal-600 (5.0:1). Orange text uses --orange-ink (#A84D00, 5.2:1 on --orange-50). --text-3 is for
    non-essential meta text; body copy uses --text-2.
    ========================================================================== */
 
 :root {
   --teal: #14A09F; --teal-600: #0B7C7B; --teal-700: #08605F; --teal-300: #6FD0CE; --teal-100: #CDEEED; --teal-50: #E9F7F6;
-  --orange: #F77503; --orange-ink: #B85500; --orange-300: #FFB370; --orange-100: #FFE0C4; --orange-50: #FFF3E8;
+  --orange: #F77503; --orange-ink: #A84D00; --orange-300: #FFB370; --orange-100: #FFE0C4; --orange-50: #FFF3E8;
   --bg: #F8FAFA; --surface: #FFFFFF; --surface-2: #F2F6F6; --surface-3: #E9EFEF;
   --line: #E3EAEA; --line-2: #D2DCDC;
-  --ink: #151C20; --text-2: #4F5C60; --text-3: #899395;
+  --ink: #151C20; --text-2: #4F5C60; --text-3: #636E71;
   --on-teal: #FFFFFF; --on-orange: #1A0E00; --on-status: #FFFFFF; /* text on filled teal / orange / good-bad */
   --good: #1E8E5A; --bad: #C2412D; --warn: #B7791F; --bad-50: #FDEDEA; --good-50: #E8F6EE;
   --s0: #14A09F; --s1: #6E62D9; --s2: #D9467A; --s3: #B8860B; /* validated categorical palette (light) */
@@ -46,7 +46,8 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--tb-h) + 16px); scroll-padding-bottom: 24px; } /* keep focused fields clear of the sticky top bar (WCAG 2.4.11) */
+@media (max-width: 767px) { html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); } } /* and of the bottom tab bar */
 body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 body:has(#app:not(.hidden)) { background: var(--bg); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -59,7 +60,7 @@ img, svg { display: block; max-width: 100%; }
 .arrow-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ic.bad { color: var(--bad); } .ic.good { color: var(--good); }
-:focus-visible { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; } /* solid: 3.2:1 on white, 5.4:1 on dark (WCAG 1.4.11) */
 kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--surface); font: 600 11px "DM Sans", sans-serif; color: var(--text-2); }
 #app h1, #app h2, #app h3, .r-dialog h2, .r-dialog h3 { font-family: Manrope, system-ui, sans-serif; margin: 0; letter-spacing: -.02em; }
 #app p { margin: 0; }
@@ -159,7 +160,7 @@ body.dark .chip-btn.is-on { color: #05201F; }
 .switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-1); transition: transform .25s var(--spring); }
 .switch input:checked + .switch-ui { background: var(--teal-600); }
 .switch input:checked + .switch-ui::after { transform: translateX(18px); }
-.switch input:focus-visible + .switch-ui { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 2px; }
+.switch input:focus-visible + .switch-ui { outline: 3px solid var(--teal); outline-offset: 2px; }
 .switch small { color: var(--text-3); font-weight: 500; }
 .search { position: relative; display: flex; align-items: center; min-width: 240px; }
 .search.grow { flex: 1; }
@@ -643,7 +644,7 @@ a.stat:hover { border-color: var(--line-2); transform: translateY(-2px); box-sha
 .dropzone .ic { width: 34px; height: 34px; color: var(--teal-600); }
 .dropzone small { color: var(--text-3); }
 .dropzone:hover, .dropzone.is-over { border-color: var(--teal); background: var(--teal-50); }
-.dropzone:focus-within { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); }
+.dropzone:focus-within { outline: 3px solid var(--teal); }
 .materials { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
 .materials li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--r); border: 1px solid var(--line); flex-wrap: wrap; }
 .materials li > div { flex: 1; min-width: 160px; }
@@ -1007,7 +1008,7 @@ body.dark .msg-user .msg-text { color: #05201F; }
 .group-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s; }
 .group-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 .group-card-link { display: flex; flex: 1; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
-.group-card-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--teal) 55%, transparent); outline-offset: 4px; border-radius: 8px; }
+.group-card-link:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 8px; }
 .gc-top { display: flex; justify-content: space-between; align-items: center; }
 .gc-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg, var(--teal), var(--teal-600)); color: var(--on-teal); }
 .group-card h3 { font-size: 17px; }
