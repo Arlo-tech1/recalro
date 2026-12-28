@@ -1,0 +1,579 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.algorithms",
+ "subject": "computer-science",
+ "module": "computer-science.foundations",
+ "order": 2,
+ "title": "Algorithms: searching, sorting and efficiency",
+ "summary": "What an algorithm is and its properties; pseudocode and flowcharts; linear and binary search; bubble sort; and comparing efficiency with Big O.",
+ "aliases": [
+  "algorithms",
+  "algorithm",
+  "flowchart",
+  "flowcharts",
+  "pseudocode",
+  "linear search",
+  "binary search",
+  "bubble sort",
+  "sorting algorithms",
+  "searching algorithms",
+  "big o",
+  "algorithm efficiency"
+ ],
+ "keywords": [
+  "step",
+  "finite",
+  "unambiguous",
+  "input",
+  "output",
+  "decision",
+  "iteration",
+  "comparison",
+  "swap",
+  "pass",
+  "sorted list",
+  "O(n)",
+  "O(log n)",
+  "O(n²)"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "computer-science.intro-computing",
+  {
+   "title": "Logarithms (helpful, not essential)"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: flowchart symbol names vary slightly between syllabuses (e.g. terminator vs terminal).",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "53332024ed2fa432",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.algo.definition",
+   "title": "Algorithm",
+   "definition": "A finite sequence of clear, unambiguous steps that takes input and produces output to solve a problem."
+  },
+  {
+   "id": "cs.algo.represent",
+   "title": "Pseudocode and flowcharts",
+   "definition": "Pseudocode writes steps in structured, language-neutral English; flowcharts use symbols: oval (start/stop), parallelogram (input/output), rectangle (process), diamond (decision)."
+  },
+  {
+   "id": "cs.algo.linear",
+   "title": "Linear search",
+   "definition": "Check each item in turn from the start until the target is found or the list ends. Works on unsorted lists."
+  },
+  {
+   "id": "cs.algo.binary",
+   "title": "Binary search",
+   "definition": "On a sorted list, repeatedly compare the target with the middle item and discard the half that cannot contain it."
+  },
+  {
+   "id": "cs.algo.sort",
+   "title": "Bubble sort",
+   "definition": "Repeatedly step through the list comparing adjacent items and swapping them if they are in the wrong order, until a pass makes no swaps."
+  },
+  {
+   "id": "cs.algo.efficiency",
+   "title": "Efficiency and Big O",
+   "definition": "How the number of steps grows with input size n: linear search O(n), binary search O(log n), bubble sort O(n²)."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "An **algorithm** is a precise, step-by-step set of instructions for solving a problem. Before writing code, programmers design algorithms using **pseudocode** or **flowcharts**, then compare how **efficient** different algorithms are.",
+    "why": "The right algorithm can make a program millions of times faster. Search engines, maps, banking and social media all rely on efficient searching and sorting.",
+    "applications": [
+     "Looking up a word in a sorted dictionary (binary search)",
+     "Sorting results by price or date",
+     "Route-finding apps",
+     "Planning any task as clear steps"
+    ],
+    "outcomes": [
+     "State the properties of a good algorithm",
+     "Represent algorithms with pseudocode and flowcharts",
+     "Carry out linear search, binary search and bubble sort",
+     "Compare algorithms using Big O notation"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "No programming is needed. Knowing that log₂ 1024 = 10 helps with binary search."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What makes a good algorithm",
+    "md": "A recipe or a set of directions is an algorithm. For computers, a good algorithm must be:\n- **Finite**: it must stop after a limited number of steps.\n- **Definite (unambiguous)**: each step has exactly one meaning.\n- **Input and output**: it takes data in and produces a result.\n- **Effective**: every step can actually be carried out.\n\n**Pseudocode** (find the largest of a list):\n```text\nlargest ← first item of list\nFOR each item IN list\n    IF item > largest THEN\n        largest ← item\n    ENDIF\nENDFOR\nOUTPUT largest\n```\n\n**Flowchart symbols**\n| Symbol | Meaning |\n|---|---|\n| oval (terminator) | start or stop |\n| parallelogram | input or output |\n| rectangle | process (a calculation or action) |\n| diamond | decision (yes/no question) |\n| arrow | flow of control |",
+    "simpler": "An algorithm is a list of steps clear enough that anyone (or any computer) following it gets the same result, and it must finish.",
+    "deeper": "Some problems have no algorithm at all: Alan Turing proved in 1936 that no algorithm can decide, for every program and input, whether that program will eventually stop (the halting problem)."
+   },
+   {
+    "type": "check",
+    "item": "cs.algo.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Searching",
+    "md": "**Linear search**: start at the first item and check each in turn.\n- Works on **any** list, sorted or not.\n- Worst case: checks **every** item. For $n$ items, up to $n$ comparisons.\n\n**Binary search**: only for a **sorted** list.\n1. Look at the **middle** item.\n2. If it is the target, stop.\n3. If the target is smaller, repeat on the **left half**; if larger, on the **right half**.\n4. Stop when found, or when no items are left.\n\nEach comparison **halves** the list, so the worst case is about $\\log_2 n$ comparisons (rounded up, plus one). A sorted list of 1000 items needs at most **10**; a million items needs about **20**."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: linear versus binary search",
+    "intro": "Choose the length of a sorted list, $N$, and compare the worst-case number of comparisons. Switch between the two curves with the menu; notice the very different scales.",
+    "params": {
+     "functions": [
+      {
+       "label": "Linear search: up to N comparisons",
+       "fn": "x"
+      },
+      {
+       "label": "Binary search: about log₂(N + 1) comparisons",
+       "fn": "log(x + 1)/log(2)"
+      }
+     ],
+     "domain": [
+      1,
+      1000
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "N",
+       "label": "List length N",
+       "min": 1,
+       "max": 1000,
+       "step": 1,
+       "value": 16
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Linear search, worst case",
+       "expr": "N",
+       "dp": 0
+      },
+      {
+       "label": "Binary search, log₂(N + 1) (round up)",
+       "expr": "log(N + 1)/log(2)",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set N = 16.",
+      "when": {
+       "N": 16
+      },
+      "observe": "Linear search may need 16 comparisons; binary search needs at most 5 (log₂ 17 ≈ 4.09, rounded up)."
+     },
+     {
+      "prompt": "Set N = 100.",
+      "when": {
+       "N": 100
+      },
+      "observe": "Linear: up to 100. Binary: at most 7 (log₂ 101 ≈ 6.66)."
+     },
+     {
+      "prompt": "Push N to 1000.",
+      "when": {
+       "N": 1000
+      },
+      "observe": "Linear: up to 1000. Binary: at most 10. Ten times more data added only 3 comparisons: that is logarithmic growth."
+     }
+    ],
+    "alt": "Two graphs of worst-case comparisons against list length N up to 1000. Linear search is a straight line: N comparisons. Binary search grows very slowly, about log₂(N + 1) rounded up: 5 for 16 items, 7 for 100, 10 for 1000."
+   },
+   {
+    "type": "check",
+    "item": "cs.algo.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Bubble sort and Big O",
+    "md": "**Bubble sort** puts a list in order:\n1. Compare the first two items; **swap** them if they are in the wrong order.\n2. Move along one place and repeat to the end of the list. That is one **pass**: the largest item has \"bubbled\" to the end.\n3. Repeat passes until a whole pass makes **no swaps**.\n\nOne pass on [5, 1, 4, 2, 8]: swap 5,1 → [1, 5, 4, 2, 8]; swap 5,4 → [1, 4, 5, 2, 8]; swap 5,2 → [1, 4, 2, 5, 8]; 5,8 fine. After pass 1: **[1, 4, 2, 5, 8]**.\n\nBubble sort is simple but slow on big lists: about $n^2$ comparisons. Faster sorts such as **merge sort** take about $n \\log_2 n$.\n\n**Big O notation** describes how the work grows as the input size $n$ grows:\n| Big O | Name | Example |\n|---|---|---|\n| $O(1)$ | constant | look up the first item |\n| $O(\\log n)$ | logarithmic | binary search |\n| $O(n)$ | linear | linear search |\n| $O(n \\log n)$ | linearithmic | merge sort |\n| $O(n^2)$ | quadratic | bubble sort |"
+   },
+   {
+    "type": "check",
+    "item": "cs.algo.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a binary search",
+    "problem": "Use binary search to find 23 in [3, 8, 12, 17, 23, 31, 42]. How many comparisons are needed?",
+    "steps": [
+     "Middle of 7 items is the 4th: 17. 23 > 17, so search [23, 31, 42]. (1 comparison)",
+     "Middle is 31. 23 < 31, so search [23]. (2)",
+     "Middle is 23: found. (3)"
+    ],
+    "answer": "Found after 3 comparisons",
+    "pitfalls": [
+     "Trying binary search on an unsorted list; the halves would not be meaningful."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: bubble sort passes",
+    "problem": "Show the list [5, 1, 4, 2, 8] after each pass of bubble sort until it is sorted.",
+    "steps": [
+     "Pass 1: [1, 4, 2, 5, 8] (3 swaps).",
+     "Pass 2: 1,4 fine; swap 4,2 → [1, 2, 4, 5, 8]; rest fine (1 swap).",
+     "Pass 3: no swaps, so the algorithm stops."
+    ],
+    "answer": "Sorted after 3 passes: [1, 2, 4, 5, 8]",
+    "pitfalls": [
+     "Stopping after the list looks sorted without a final pass with no swaps (the algorithm only knows it is sorted then)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: worst case for binary search",
+    "problem": "What is the maximum number of comparisons binary search needs for a sorted list of 1000 items?",
+    "steps": [
+     "Each comparison halves the list. $2^{10} = 1024 \\ge 1000$ but $2^9 = 512 < 1000$.",
+     "So at most 10 comparisons."
+    ],
+    "answer": "10",
+    "pitfalls": [
+     "Answering 500 (half the list)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.algo.p1",
+     "cs.algo.p2",
+     "cs.algo.p3",
+     "cs.algo.p4",
+     "cs.algo.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.algo.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.algo.represent"
+   ],
+   "prompt": "In a flowchart, which symbol represents a decision?",
+   "options": [
+    "Diamond",
+    "Rectangle",
+    "Oval",
+    "Parallelogram"
+   ],
+   "answer": 0,
+   "explanation": "A diamond has yes/no exits. Rectangles are processes, ovals start/stop, parallelograms input/output.",
+   "hint": "It has two exits."
+  },
+  {
+   "id": "cs.algo.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.algo.binary"
+   ],
+   "prompt": "What must be true of a list before binary search can be used?",
+   "options": [
+    "It must be sorted",
+    "It must contain numbers only",
+    "It must have an even number of items",
+    "It must be short"
+   ],
+   "answer": 0,
+   "explanation": "Binary search discards half the list based on order, so the list must be sorted.",
+   "hint": "How do you know which half to discard?"
+  },
+  {
+   "id": "cs.algo.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.sort"
+   ],
+   "prompt": "What is [3, 1, 2] after one pass of bubble sort (ascending)?",
+   "options": [
+    "[1, 2, 3]",
+    "[1, 3, 2]",
+    "[3, 2, 1]",
+    "[2, 1, 3]"
+   ],
+   "answer": 0,
+   "explanation": "Swap 3,1 → [1, 3, 2]; swap 3,2 → [1, 2, 3].",
+   "hint": "Compare neighbours left to right."
+  },
+  {
+   "id": "cs.algo.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.algo.definition"
+   ],
+   "prompt": "Which is NOT a required property of an algorithm?",
+   "options": [
+    "It must be written in a programming language",
+    "It must be finite",
+    "Each step must be unambiguous",
+    "It must produce output"
+   ],
+   "answer": 0,
+   "explanation": "Algorithms can be written in pseudocode, flowcharts or plain language; code is one way to express them.",
+   "hint": "Can an algorithm exist before any code?"
+  },
+  {
+   "id": "cs.algo.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.linear"
+   ],
+   "prompt": "In the worst case, how many comparisons does linear search need for a list of 250 items?",
+   "answer": 250,
+   "tolerance": 0,
+   "explanation": "If the target is last or missing, every item is checked.",
+   "hint": "Worst case: check them all."
+  },
+  {
+   "id": "cs.algo.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.binary"
+   ],
+   "prompt": "What is the maximum number of comparisons binary search needs for a sorted list of 100 items?",
+   "answer": 7,
+   "tolerance": 0,
+   "explanation": "$2^6 = 64 < 100 \\le 128 = 2^7$, so 7.",
+   "hint": "Smallest power of 2 at least as big as the list."
+  },
+  {
+   "id": "cs.algo.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.efficiency"
+   ],
+   "prompt": "Which has the best (slowest-growing) efficiency for large inputs?",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O(n²)",
+    "O(n log n)"
+   ],
+   "answer": 0,
+   "explanation": "Logarithmic growth is the slowest of these; doubling n adds only one step.",
+   "hint": "Which grows slowest?"
+  },
+  {
+   "id": "cs.algo.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.linear"
+   ],
+   "prompt": "Linear search works on unsorted lists.",
+   "answer": true,
+   "explanation": "It simply checks each item in turn, so order does not matter.",
+   "hint": "Does it rely on order?"
+  },
+  {
+   "id": "cs.algo.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.algo.represent"
+   ],
+   "prompt": "In a flowchart, which symbol represents input or output?",
+   "options": [
+    "Parallelogram",
+    "Diamond",
+    "Rectangle",
+    "Oval"
+   ],
+   "answer": 0,
+   "explanation": "Parallelograms are used for input and output."
+  },
+  {
+   "id": "cs.algo.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.binary"
+   ],
+   "prompt": "Binary search for 8 in [1, 3, 5, 8, 9, 12, 15]: which item is compared first?",
+   "options": [
+    "8",
+    "1",
+    "15",
+    "9"
+   ],
+   "answer": 0,
+   "explanation": "The middle (4th) of 7 items is 8, found immediately."
+  },
+  {
+   "id": "cs.algo.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.efficiency"
+   ],
+   "prompt": "The worst-case efficiency of bubble sort is:",
+   "options": [
+    "O(n²)",
+    "O(n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "answer": 0,
+   "explanation": "Up to about n passes of about n comparisons each."
+  },
+  {
+   "id": "cs.algo.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.algo.binary"
+   ],
+   "prompt": "About how many comparisons does binary search need, at most, for a sorted list of 1 000 000 items?",
+   "answer": 20,
+   "tolerance": 0,
+   "explanation": "$2^{20} = 1\\,048\\,576 \\ge 1\\,000\\,000$, and $2^{19} = 524\\,288$ is too small, so 20."
+  },
+  {
+   "id": "cs.algo.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.sort"
+   ],
+   "prompt": "When does bubble sort stop?",
+   "options": [
+    "After a complete pass with no swaps",
+    "After exactly one pass",
+    "When the first item is the smallest",
+    "After n² swaps"
+   ],
+   "answer": 0,
+   "explanation": "A pass without swaps proves every neighbouring pair is in order."
+  },
+  {
+   "id": "cs.algo.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.algo.definition"
+   ],
+   "prompt": "An algorithm that might run forever on some input is still a correct algorithm.",
+   "answer": false,
+   "explanation": "Algorithms must be finite: they must stop after a limited number of steps."
+  },
+  {
+   "id": "cs.algo.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.algo.linear",
+    "cs.algo.binary"
+   ],
+   "prompt": "A list of 10 unsorted names will be searched just once. Which approach is sensible?",
+   "options": [
+    "Linear search: sorting first would take more work than it saves",
+    "Binary search immediately",
+    "Bubble sort, then binary search, always",
+    "Neither can work"
+   ],
+   "answer": 0,
+   "explanation": "Binary search needs a sorted list; sorting costs more than one linear search of 10 items."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.algo.f1",
+   "concept": "cs.algo.definition",
+   "front": "Properties of an algorithm",
+   "back": "Finite, unambiguous, has input and output, effective."
+  },
+  {
+   "id": "cs.algo.f2",
+   "concept": "cs.algo.binary",
+   "front": "Binary search requirement and efficiency",
+   "back": "Sorted list; O(log n), about log₂ n comparisons."
+  },
+  {
+   "id": "cs.algo.f3",
+   "concept": "cs.algo.sort",
+   "front": "How bubble sort works",
+   "back": "Compare neighbours, swap if out of order; repeat passes until no swaps. O(n²)."
+  },
+  {
+   "id": "cs.algo.f4",
+   "concept": "cs.algo.represent",
+   "front": "Flowchart symbols",
+   "back": "Oval start/stop, parallelogram I/O, rectangle process, diamond decision."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.search-efficiency",
+   "category": "principle",
+   "name": "Search efficiency",
+   "explanation": "Linear search: up to n comparisons, any list, O(n). Binary search: sorted list only, at most about log₂ n + 1 comparisons, O(log n).",
+   "example": "1000 sorted items: linear up to 1000, binary at most 10."
+  },
+  {
+   "id": "cs.vault.big-o",
+   "category": "definition",
+   "name": "Big O notation",
+   "explanation": "Describes how an algorithm's running time grows with input size n, ignoring constant factors: O(1) < O(log n) < O(n) < O(n log n) < O(n²).",
+   "example": "Bubble sort is O(n²)."
+  }
+ ]
+}

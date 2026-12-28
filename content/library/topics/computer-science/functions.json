@@ -1,0 +1,525 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.functions",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 5,
+ "title": "Functions and modular programming",
+ "summary": "Defining and calling functions, parameters and arguments, return values versus printing, local and global scope, built-in functions, why programs are split into functions, and an introduction to recursion.",
+ "aliases": [
+  "functions",
+  "procedures",
+  "subroutines",
+  "subprograms",
+  "def",
+  "parameters",
+  "arguments",
+  "return",
+  "return value",
+  "scope",
+  "local variable",
+  "global variable",
+  "recursion",
+  "modular programming"
+ ],
+ "keywords": [
+  "def",
+  "call",
+  "return",
+  "parameter",
+  "argument",
+  "local",
+  "global",
+  "built-in",
+  "decomposition",
+  "reuse",
+  "base case",
+  "factorial"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "computer-science.loops"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. Some syllabuses distinguish procedures (no return value) from functions; noted in the text.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "9fc9de9bb99988c2",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.func.define",
+   "title": "Defining and calling",
+   "definition": "def name(parameters): defines a function; name(arguments) calls it, running its body."
+  },
+  {
+   "id": "cs.func.params",
+   "title": "Parameters and arguments",
+   "definition": "Parameters are the names in the definition; arguments are the actual values passed in a call."
+  },
+  {
+   "id": "cs.func.return",
+   "title": "Return values",
+   "definition": "return sends a value back to the caller and ends the function. A function without return gives back None. Printing only displays a value; it does not return it."
+  },
+  {
+   "id": "cs.func.scope",
+   "title": "Scope",
+   "definition": "Variables created inside a function are local: they exist only while it runs. Global variables are created outside any function."
+  },
+  {
+   "id": "cs.func.modular",
+   "title": "Decomposition and reuse",
+   "definition": "Breaking a problem into functions makes code easier to write, read, test, reuse and share among a team."
+  },
+  {
+   "id": "cs.func.recursion",
+   "title": "Recursion",
+   "definition": "A function that calls itself on a smaller version of the problem. It needs a base case that stops the recursion."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **function** is a named block of code that does one job. You **define** it once and **call** it whenever you need it, passing in values (**arguments**) and getting a result back (**return value**).",
+    "why": "Functions keep programs short, readable and testable. Large software is built from thousands of small functions, written and tested separately.",
+    "applications": [
+     "A calculate_tax() function reused across an app",
+     "Libraries of ready-made functions (maths, dates, graphics)",
+     "Team projects where each person writes different functions",
+     "Testing each part of a program on its own"
+    ],
+    "outcomes": [
+     "Define and call functions with parameters",
+     "Explain the difference between return and print",
+     "Explain local and global scope",
+     "Explain the benefits of decomposition and trace a simple recursive function"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need variables, selection and loops."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Defining and calling a function",
+    "md": "```python\ndef greet(name):            # name is a parameter\n    print(\"Hello,\", name)\n\ngreet(\"Amina\")              # \"Amina\" is an argument\ngreet(\"Tunde\")\n```\n- `def` starts the **definition**; the indented lines are the function's **body**.\n- Nothing happens until the function is **called**.\n- **Parameters** are placeholders in the definition; **arguments** are the actual values given in each call.\n\nPython has many **built-in** functions you already use: `print()`, `input()`, `len()`, `int()`, `round()`, `max()`.",
+    "simpler": "A function is a mini-program with a name. You write it once, then use it by name as often as you like, giving it different inputs.",
+    "deeper": "Functions are values in Python: you can store them in variables and pass them to other functions, for example sorted(names, key=len)."
+   },
+   {
+    "type": "check",
+    "item": "cs.func.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Return values and scope",
+    "md": "```python\ndef area(length, width):\n    return length * width\n\na = area(3, 4)       # a is 12\nprint(area(5, 2) + 1)  # 11\n```\n`return` **sends a value back** to where the function was called, so it can be stored or used in a calculation. Compare:\n```python\ndef area_printed(length, width):\n    print(length * width)   # shows 12 but returns None\n\nx = area_printed(3, 4)      # prints 12; x is None\n```\n(Some languages call a block that returns nothing a **procedure**.)\n\n**Scope.** Variables created inside a function are **local**: they exist only while the function runs and cannot be seen outside it.\n```python\ndef double(n):\n    result = n * 2\n    return result\n\ndouble(5)\nprint(result)   # NameError: result is local to double\n```\nVariables made outside functions are **global**. Prefer passing values in as arguments and returning results, rather than changing globals."
+   },
+   {
+    "type": "check",
+    "item": "cs.func.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Why use functions, and recursion",
+    "md": "**Benefits of decomposition into functions**\n- **Readability**: `calculate_gpa(results)` says what it does.\n- **Reuse**: write once, call many times, even in other programs.\n- **Testing**: check each function on its own.\n- **Teamwork**: different people can write different functions.\n- **Maintenance**: fix a bug in one place.\n\n**Recursion**: a function that calls **itself** on a smaller problem. Every recursive function needs a **base case** that stops it.\n```python\ndef factorial(n):\n    if n == 1:            # base case\n        return 1\n    return n * factorial(n - 1)   # recursive case\n```\n$4! = 4 \\times 3 \\times 2 \\times 1 = 24$. Without the base case the calls would never stop (Python raises a RecursionError)."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Trace it: how factorial(4) unwinds",
+    "intro": "Follow the recursive calls down to the base case, then the results back up.",
+    "params": {
+     "steps": [
+      {
+       "math": "\\texttt{factorial(4)} = 4 \\times \\texttt{factorial(3)}",
+       "why": "4 is not the base case, so the function calls itself with 3 and waits."
+      },
+      {
+       "math": "\\texttt{factorial(3)} = 3 \\times \\texttt{factorial(2)}",
+       "why": "Another call, another wait."
+      },
+      {
+       "math": "\\texttt{factorial(2)} = 2 \\times \\texttt{factorial(1)}",
+       "why": "Still not the base case."
+      },
+      {
+       "math": "\\texttt{factorial(1)} = 1",
+       "why": "Base case reached: no more calls. Now each waiting call can finish."
+      },
+      {
+       "math": "2 \\times 1 = 2,\\quad 3 \\times 2 = 6,\\quad 4 \\times 6 = 24",
+       "why": "The results return back up the chain. factorial(4) = 24."
+      }
+     ]
+    },
+    "alt": "factorial(4) calls factorial(3), which calls factorial(2), which calls factorial(1). factorial(1) is the base case and returns 1. Then factorial(2) returns 2 × 1 = 2, factorial(3) returns 3 × 2 = 6 and factorial(4) returns 4 × 6 = 24."
+   },
+   {
+    "type": "check",
+    "item": "cs.func.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: writing a function",
+    "problem": "Write a function that returns the average of three numbers, and use it.",
+    "steps": [
+     "Define it with three parameters and return the result: `def average(a, b, c): return (a + b + c) / 3`.",
+     "Call it: `print(average(60, 75, 90))`."
+    ],
+    "answer": "```python\ndef average(a, b, c):\n    return (a + b + c) / 3\n\nprint(average(60, 75, 90))   # 75.0\n```",
+    "pitfalls": [
+     "Printing inside the function instead of returning, so the result cannot be reused."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: tracing a call",
+    "problem": "What does this print?\n\n```python\ndef f(x):\n    y = x + 2\n    return y * 3\n\nprint(f(4) - f(1))\n```",
+    "steps": [
+     "f(4): y = 6, returns 18.",
+     "f(1): y = 3, returns 9.",
+     "18 − 9 = 9."
+    ],
+    "answer": "9",
+    "pitfalls": [
+     "Thinking y keeps its value between calls; it is local and recreated each call."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: return vs print",
+    "problem": "Why does `total = show_sum(2, 3) * 2` fail if `show_sum` only prints its answer?",
+    "steps": [
+     "`show_sum` prints 5 but returns `None`.",
+     "`None * 2` is a TypeError.",
+     "Fix: `return a + b` instead of `print(a + b)`; then total is 10."
+    ],
+    "answer": "A function that only prints gives back None, which cannot be multiplied. Return the value instead.",
+    "pitfalls": [
+     "Seeing the 5 on screen and assuming it was returned."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.func.p1",
+     "cs.func.p2",
+     "cs.func.p3",
+     "cs.func.p4",
+     "cs.func.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.func.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.func.params"
+   ],
+   "prompt": "In `def greet(name):` and the call `greet(\"Ada\")`, what is `\"Ada\"`?",
+   "options": [
+    "An argument",
+    "A parameter",
+    "A return value",
+    "A local function"
+   ],
+   "answer": 0,
+   "explanation": "The value passed in a call is an argument; name is the parameter.",
+   "hint": "Definition vs call."
+  },
+  {
+   "id": "cs.func.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.return"
+   ],
+   "prompt": "What is stored in `x` after `def sq(n): return n * n` and `x = sq(6)`?",
+   "options": [
+    "36",
+    "None",
+    "6",
+    "n * n"
+   ],
+   "answer": 0,
+   "explanation": "The function returns 6 × 6 = 36.",
+   "hint": "return sends the value back."
+  },
+  {
+   "id": "cs.func.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.recursion"
+   ],
+   "prompt": "What is essential in every recursive function?",
+   "options": [
+    "A base case that stops the recursion",
+    "A while loop",
+    "A global variable",
+    "At least two parameters"
+   ],
+   "answer": 0,
+   "explanation": "Without a base case the function calls itself forever.",
+   "hint": "When does it stop?"
+  },
+  {
+   "id": "cs.func.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.func.define"
+   ],
+   "prompt": "Which keyword starts a function definition in Python?",
+   "options": [
+    "def",
+    "function",
+    "func",
+    "define"
+   ],
+   "answer": 0,
+   "explanation": "`def name(parameters):`",
+   "hint": "Short for define."
+  },
+  {
+   "id": "cs.func.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.scope"
+   ],
+   "prompt": "A variable created inside a function is:",
+   "options": [
+    "local: it exists only while the function runs",
+    "global: usable anywhere",
+    "a parameter",
+    "permanent"
+   ],
+   "answer": 0,
+   "explanation": "Local variables disappear when the function returns.",
+   "hint": "Where can it be seen?"
+  },
+  {
+   "id": "cs.func.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.return"
+   ],
+   "prompt": "What does `print(add(2, 3) * add(1, 1))` show, if `def add(a, b): return a + b`?",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "add(2, 3) = 5 and add(1, 1) = 2; 5 × 2 = 10.",
+   "hint": "Work out each call first."
+  },
+  {
+   "id": "cs.func.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.return"
+   ],
+   "prompt": "A function that prints a value also returns it.",
+   "answer": false,
+   "explanation": "Printing only displays it; without return the function gives back None.",
+   "hint": "What does the caller receive?"
+  },
+  {
+   "id": "cs.func.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.recursion"
+   ],
+   "prompt": "Using the recursive `factorial` function, what is `factorial(5)`?",
+   "answer": 120,
+   "tolerance": 0,
+   "explanation": "5 × 4 × 3 × 2 × 1 = 120.",
+   "hint": "Multiply down to 1."
+  },
+  {
+   "id": "cs.func.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.func.modular"
+   ],
+   "prompt": "Which is a benefit of splitting a program into functions?",
+   "options": [
+    "Code can be reused and tested in parts",
+    "The program always runs faster",
+    "Variables no longer need names",
+    "It removes all bugs"
+   ],
+   "answer": 0,
+   "explanation": "Decomposition helps reuse, testing, readability and teamwork."
+  },
+  {
+   "id": "cs.func.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.return"
+   ],
+   "prompt": "`def f(x): return 2 * x + 1`. What is `f(f(2))`?",
+   "answer": 11,
+   "tolerance": 0,
+   "explanation": "f(2) = 5, then f(5) = 11."
+  },
+  {
+   "id": "cs.func.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.scope"
+   ],
+   "prompt": "`def g(): t = 5` then `g()` then `print(t)` (with no other t). What happens?",
+   "options": [
+    "A NameError: t is local to g",
+    "It prints 5",
+    "It prints None",
+    "It prints 0"
+   ],
+   "answer": 0,
+   "explanation": "t only exists inside g while it runs."
+  },
+  {
+   "id": "cs.func.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.func.define"
+   ],
+   "prompt": "When does the code inside a function run?",
+   "options": [
+    "Each time the function is called",
+    "When it is defined",
+    "Only once, at the start of the program",
+    "Never"
+   ],
+   "answer": 0,
+   "explanation": "Defining only creates the function; calling runs it."
+  },
+  {
+   "id": "cs.func.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.func.recursion"
+   ],
+   "prompt": "`def s(n): return 0 if n == 0 else n + s(n - 1)`. What is `s(4)`?",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "4 + 3 + 2 + 1 + 0 = 10."
+  },
+  {
+   "id": "cs.func.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.params"
+   ],
+   "prompt": "How many parameters does `def volume(l, w, h):` have?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "It depends on the call"
+   ],
+   "answer": 0,
+   "explanation": "l, w and h."
+  },
+  {
+   "id": "cs.func.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.func.return"
+   ],
+   "prompt": "`return` ends the function immediately.",
+   "answer": true,
+   "explanation": "Any code after a return that runs is skipped."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.func.f1",
+   "concept": "cs.func.params",
+   "front": "Parameter vs argument",
+   "back": "Parameter: name in the definition. Argument: value passed in the call."
+  },
+  {
+   "id": "cs.func.f2",
+   "concept": "cs.func.return",
+   "front": "return vs print",
+   "back": "return gives a value back to the caller; print only displays it (and returns None)."
+  },
+  {
+   "id": "cs.func.f3",
+   "concept": "cs.func.scope",
+   "front": "Local variable",
+   "back": "Created inside a function; exists only while it runs."
+  },
+  {
+   "id": "cs.func.f4",
+   "concept": "cs.func.recursion",
+   "front": "Base case",
+   "back": "The condition that stops a recursive function calling itself."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.function-terms",
+   "category": "definition",
+   "name": "Function terminology",
+   "explanation": "def defines a function; parameters are names in the definition; arguments are values in a call; return sends a value back; local variables exist only inside the function.",
+   "example": "def area(l, w): return l * w; area(3, 4) → 12."
+  }
+ ]
+}

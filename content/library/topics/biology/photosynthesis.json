@@ -1,0 +1,603 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.photosynthesis",
+ "subject": "biology",
+ "module": "biology.energy",
+ "order": 1,
+ "title": "Photosynthesis",
+ "summary": "The word and balanced equations, chloroplasts and chlorophyll, light-dependent and light-independent reactions, limiting factors, leaf adaptations and the starch test.",
+ "aliases": [
+  "photosynthesis",
+  "limiting factors",
+  "light dependent reaction",
+  "calvin cycle",
+  "light independent reaction",
+  "chlorophyll",
+  "starch test",
+  "leaf structure"
+ ],
+ "keywords": [
+  "chloroplast",
+  "glucose",
+  "carbon dioxide",
+  "oxygen",
+  "light intensity",
+  "stomata",
+  "palisade",
+  "thylakoid",
+  "stroma",
+  "ATP",
+  "NADPH",
+  "endothermic"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "biology.cell-structure"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: the limiting-factor visual uses a sharp Blackman-type model in arbitrary units; confirm depth required for light-dependent/independent reactions.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "9007a7c3d84bc631",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.photo.equation",
+   "title": "Photosynthesis equation",
+   "definition": "$6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\xrightarrow{\\text{light, chlorophyll}} \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$. It is endothermic: light energy is stored as chemical energy."
+  },
+  {
+   "id": "bio.photo.chloroplast",
+   "title": "Chloroplasts and chlorophyll",
+   "definition": "Chlorophyll, a green pigment in chloroplasts, absorbs mainly red and blue light and reflects green."
+  },
+  {
+   "id": "bio.photo.stages",
+   "title": "The two stages",
+   "definition": "Light-dependent reactions (thylakoid membranes) split water, release oxygen and make ATP and NADPH. The light-independent reactions (Calvin cycle, in the stroma) use them to fix CO₂ into sugar."
+  },
+  {
+   "id": "bio.photo.limiting",
+   "title": "Limiting factors",
+   "definition": "The factor in shortest supply limits the rate: light intensity, carbon dioxide concentration or temperature."
+  },
+  {
+   "id": "bio.photo.leaf",
+   "title": "Leaf adaptations",
+   "definition": "Broad, thin leaves with many chloroplasts in palisade cells, air spaces, and stomata controlled by guard cells for gas exchange."
+  },
+  {
+   "id": "bio.photo.uses",
+   "title": "Uses of glucose and the starch test",
+   "definition": "Glucose is used for respiration, stored as starch, and converted into cellulose, proteins, fats and oils. Iodine turns blue-black where starch is present."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Photosynthesis** is how plants, algae and some bacteria use **light energy** to make glucose from carbon dioxide and water, releasing oxygen.",
+    "why": "Almost every food chain starts with photosynthesis, and it produces the oxygen we breathe. Understanding its limiting factors lets farmers grow more food in greenhouses.",
+    "applications": [
+     "Greenhouse farming with extra light, heat and CO₂",
+     "Understanding crop yields and food security",
+     "The carbon cycle and climate change",
+     "Biofuels from plants and algae"
+    ],
+    "outcomes": [
+     "Write the word and balanced equations for photosynthesis",
+     "Describe where and how photosynthesis happens",
+     "Explain how light, CO₂ and temperature limit the rate",
+     "Describe leaf adaptations and the starch test"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to know what chloroplasts are and that plant cells have cell walls and vacuoles."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The equation and where it happens",
+    "md": "$$\\text{carbon dioxide} + \\text{water} \\xrightarrow{\\text{light, chlorophyll}} \\text{glucose} + \\text{oxygen}$$\n$$6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2$$\n\n- It takes place in **chloroplasts**, mainly in the **palisade** cells near the top of the leaf.\n- **Chlorophyll** absorbs light, mostly red and blue (green is reflected, which is why leaves look green).\n- It is **endothermic**: energy from light is stored in glucose.\n- CO₂ enters through **stomata** by diffusion; water comes up from the roots in the **xylem**; oxygen leaves through the stomata.\n\n**What the glucose is used for:** respiration; stored as **starch** (insoluble, so it doesn't affect osmosis); made into **cellulose** for cell walls; combined with nitrates to make **proteins**; converted into fats and oils for storage in seeds.",
+    "simpler": "Plants take in carbon dioxide and water, use sunlight to turn them into sugar, and give out oxygen.",
+    "deeper": "Experiments with the isotope oxygen-18 showed that the oxygen released comes from water, not from CO₂."
+   },
+   {
+    "type": "check",
+    "item": "bio.photo.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Two stages, and the limiting factors",
+    "md": "**Light-dependent reactions** (on the **thylakoid membranes**): light energy splits water (**photolysis**), releasing **oxygen**, and makes **ATP** and **NADPH**.\n\n**Light-independent reactions** (the **Calvin cycle**, in the **stroma**): the enzyme RuBisCO fixes **CO₂**, and ATP and NADPH are used to make sugar. These are enzyme-controlled, so they depend on temperature.\n\n**Limiting factors.** The rate is held back by whichever factor is in shortest supply:\n- **Light intensity**: more light, faster rate, until something else limits it.\n- **Carbon dioxide concentration**: about 0.04% in air, often limiting on bright days.\n- **Temperature**: affects enzymes; above an optimum (often around 25–35 °C) enzymes denature and the rate falls.\n\nLight intensity follows an **inverse square law**: $I \\propto \\dfrac{1}{d^2}$. Moving a lamp twice as far away gives a quarter of the intensity."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: which factor is limiting?",
+    "intro": "The graph shows rate of photosynthesis against light intensity. Change the light intensity and the carbon dioxide concentration and find out which one is holding the rate back.",
+    "params": {
+     "fn": "(0.1*x + 100*C - abs(0.1*x - 100*C))/2",
+     "label": "rate (arbitrary units) against light intensity",
+     "domain": [
+      0,
+      100
+     ],
+     "range": [
+      0,
+      13
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "L",
+       "label": "Light intensity (arbitrary units)",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "value": 20
+      },
+      {
+       "key": "C",
+       "label": "CO₂ concentration (%)",
+       "min": 0.02,
+       "max": 0.12,
+       "step": 0.01,
+       "value": 0.04
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Rate",
+       "expr": "(0.1*L + 100*C - abs(0.1*L - 100*C))/2",
+       "dp": 1
+      },
+      {
+       "label": "Rate that light alone allows",
+       "expr": "0.1*L",
+       "dp": 1
+      },
+      {
+       "label": "Rate that CO₂ alone allows",
+       "expr": "100*C",
+       "dp": 1
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "With CO₂ at 0.04%, set light intensity to 20.",
+      "when": {
+       "L": 20,
+       "C": 0.04
+      },
+      "observe": "Rate 2. Light allows only 2, while CO₂ would allow 4: light is the limiting factor. The graph is still rising here."
+     },
+     {
+      "prompt": "Raise light intensity to 80, keeping CO₂ at 0.04%.",
+      "when": {
+       "L": 80,
+       "C": 0.04
+      },
+      "observe": "Rate 4, on the flat part of the graph. Light would allow 8 but CO₂ allows only 4: now CO₂ is limiting."
+     },
+     {
+      "prompt": "Keep light at 80 and increase CO₂ to 0.10%.",
+      "when": {
+       "L": 80,
+       "C": 0.1
+      },
+      "observe": "The plateau rises and the rate doubles to 8: extra CO₂ helps only when CO₂ is the limiting factor. This is why some greenhouses add CO₂."
+     },
+     {
+      "prompt": "Now drop light back to 20 with CO₂ still at 0.10%.",
+      "when": {
+       "L": 20,
+       "C": 0.1
+      },
+      "observe": "Rate falls back to 2: in dim light, extra CO₂ makes no difference because light is limiting again."
+     }
+    ],
+    "alt": "Graph of photosynthesis rate against light intensity: it rises in a straight line, then levels off at a plateau whose height depends on CO₂ concentration. At CO₂ 0.04%: rate 2 at light 20 (light limiting), rate 4 at light 80 (CO₂ limiting). At CO₂ 0.10%: rate 8 at light 80, but still only 2 at light 20.",
+    "assumptions": [
+     "Sharp limiting-factor model: the rate equals whichever factor allows the lower rate.",
+     "Rates and light intensity are in arbitrary units.",
+     "Temperature is constant and not limiting; water is plentiful."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "bio.photo.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Leaves are adapted, and testing for starch",
+    "md": "| Feature | How it helps |\n|---|---|\n| broad, flat | large surface area to absorb light |\n| thin | short diffusion distance for gases |\n| palisade layer packed with chloroplasts near the top | absorbs the most light |\n| spongy layer with air spaces | gases diffuse to and from cells |\n| stomata (mainly on the lower surface), opened and closed by guard cells | let CO₂ in and O₂ out; close to save water |\n| veins (xylem and phloem) | bring water; carry sugars away |\n\n**Testing a leaf for starch**\n1. Boil the leaf in water (kills it and breaks membranes).\n2. Warm it in ethanol in a water bath, **no flame**, to remove chlorophyll.\n3. Rinse in water to soften.\n4. Add iodine solution: **blue-black** means starch; orange-brown means none.\n\nVariegated leaves (green and white) show starch only in the green parts: chlorophyll is needed. A plant kept in the dark for 48 hours (**destarched**) shows that light is needed."
+   },
+   {
+    "type": "check",
+    "item": "bio.photo.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: inverse square law",
+    "problem": "A lamp 10 cm from a pondweed is moved to 20 cm. By what factor does the light intensity change?",
+    "steps": [
+     "$I \\propto \\frac{1}{d^2}$, and the distance doubles.",
+     "$\\frac{I_2}{I_1} = \\frac{10^2}{20^2} = \\frac{100}{400} = \\frac14$."
+    ],
+    "answer": "It falls to a quarter.",
+    "pitfalls": [
+     "Saying it halves; intensity depends on the square of distance."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: reading a limiting factor",
+    "problem": "On a graph, the rate of photosynthesis rises with light intensity, then levels off. Raising CO₂ makes the curve level off higher. What limits the rate on the flat part at low CO₂?",
+    "steps": [
+     "On the flat part, more light makes no difference, so light is not limiting.",
+     "Raising CO₂ raises the plateau, so CO₂ was limiting."
+    ],
+    "answer": "Carbon dioxide concentration (or possibly temperature if CO₂ made no difference).",
+    "pitfalls": [
+     "Saying light is limiting on the flat part of the curve."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: masses from the equation",
+    "problem": "What mass of carbon dioxide is needed to make 180 g of glucose? (C = 12, H = 1, O = 16)",
+    "steps": [
+     "$M(\\text{C}_6\\text{H}_{12}\\text{O}_6) = 180$ g/mol, so 180 g is 1 mol.",
+     "The equation needs 6 mol CO₂ per mol glucose.",
+     "$6 \\times 44 = 264$ g."
+    ],
+    "answer": "264 g",
+    "pitfalls": [
+     "Using a 1 : 1 ratio."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.photo.p1",
+     "bio.photo.p2",
+     "bio.photo.p3",
+     "bio.photo.p4",
+     "bio.photo.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.photo.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.equation"
+   ],
+   "prompt": "Which are the products of photosynthesis?",
+   "options": [
+    "Glucose and oxygen",
+    "Carbon dioxide and water",
+    "Glucose and carbon dioxide",
+    "Oxygen and water"
+   ],
+   "answer": 0,
+   "explanation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.",
+   "hint": "Carbon dioxide and water are what goes in."
+  },
+  {
+   "id": "bio.photo.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.limiting"
+   ],
+   "prompt": "On a bright, warm day, increasing the light further does not increase the rate of photosynthesis. The most likely limiting factor is:",
+   "options": [
+    "carbon dioxide concentration",
+    "light intensity",
+    "the amount of chlorophyll in the soil",
+    "oxygen concentration"
+   ],
+   "answer": 0,
+   "explanation": "If more light makes no difference, light is not limiting. CO₂ (about 0.04% in air) is the usual limit on bright days.",
+   "hint": "If light is not the limit, what else is used?"
+  },
+  {
+   "id": "bio.photo.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.uses"
+   ],
+   "prompt": "What colour does iodine solution turn if starch is present?",
+   "options": [
+    "Blue-black",
+    "Orange-brown",
+    "Green",
+    "Red"
+   ],
+   "answer": 0,
+   "explanation": "Iodine stays orange-brown without starch and turns blue-black with it.",
+   "hint": "Orange-brown is its own colour."
+  },
+  {
+   "id": "bio.photo.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.chloroplast"
+   ],
+   "prompt": "Why do leaves look green?",
+   "options": [
+    "Chlorophyll reflects green light",
+    "Chlorophyll absorbs green light",
+    "Leaves contain green glucose",
+    "Stomata are green"
+   ],
+   "answer": 0,
+   "explanation": "Chlorophyll absorbs mainly red and blue light and reflects green.",
+   "hint": "We see the colour that is not absorbed."
+  },
+  {
+   "id": "bio.photo.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.limiting"
+   ],
+   "prompt": "A lamp is moved from 30 cm to 10 cm from a plant. By what factor does the light intensity increase?",
+   "answer": 9,
+   "tolerance": 0,
+   "explanation": "$\\left(\\frac{30}{10}\\right)^2 = 9$.",
+   "hint": "Inverse square law."
+  },
+  {
+   "id": "bio.photo.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.stages"
+   ],
+   "prompt": "Where do the light-dependent reactions take place?",
+   "options": [
+    "Thylakoid membranes of the chloroplast",
+    "Stroma of the chloroplast",
+    "Mitochondria",
+    "Cytoplasm"
+   ],
+   "answer": 0,
+   "explanation": "Chlorophyll is in the thylakoid membranes; the Calvin cycle happens in the stroma.",
+   "hint": "Where is chlorophyll?"
+  },
+  {
+   "id": "bio.photo.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.equation"
+   ],
+   "prompt": "The oxygen released in photosynthesis comes from water.",
+   "answer": true,
+   "explanation": "Photolysis of water in the light-dependent reactions releases oxygen; this was shown with oxygen-18 labelling.",
+   "hint": "Which reactant is split by light?"
+  },
+  {
+   "id": "bio.photo.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.uses"
+   ],
+   "prompt": "Why is ethanol used in the starch test?",
+   "options": [
+    "To remove chlorophyll so the colour change can be seen",
+    "To kill the leaf",
+    "To turn starch into glucose",
+    "To soften the leaf"
+   ],
+   "answer": 0,
+   "explanation": "Boiling in water kills the leaf; ethanol removes the green chlorophyll that would hide the iodine colour.",
+   "hint": "What would mask the blue-black colour?"
+  },
+  {
+   "id": "bio.photo.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.equation"
+   ],
+   "prompt": "Photosynthesis is:",
+   "options": [
+    "endothermic, storing light energy as chemical energy",
+    "exothermic, releasing heat",
+    "a form of respiration",
+    "only carried out by animals"
+   ],
+   "answer": 0,
+   "explanation": "Energy is taken in from light and stored in glucose."
+  },
+  {
+   "id": "bio.photo.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.leaf"
+   ],
+   "prompt": "Through which structures does carbon dioxide enter a leaf?",
+   "options": [
+    "Stomata",
+    "Xylem",
+    "Palisade cells",
+    "Root hairs"
+   ],
+   "answer": 0,
+   "explanation": "Stomata, opened by guard cells, let CO₂ diffuse in."
+  },
+  {
+   "id": "bio.photo.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.limiting"
+   ],
+   "prompt": "Why does the rate of photosynthesis fall at very high temperatures?",
+   "options": [
+    "Enzymes denature",
+    "Light intensity falls",
+    "Carbon dioxide stops diffusing",
+    "Chlorophyll turns red"
+   ],
+   "answer": 0,
+   "explanation": "The light-independent reactions are enzyme-controlled; above the optimum, enzymes change shape and stop working."
+  },
+  {
+   "id": "bio.photo.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.photo.equation"
+   ],
+   "prompt": "How many moles of oxygen are released when 0.5 mol of glucose is made by photosynthesis?",
+   "answer": 3,
+   "tolerance": 0,
+   "unit": "mol",
+   "explanation": "The ratio glucose : O₂ is 1 : 6, so 0.5 × 6 = 3 mol."
+  },
+  {
+   "id": "bio.photo.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.uses"
+   ],
+   "prompt": "Plants store glucose as starch because starch is:",
+   "options": [
+    "insoluble, so it does not affect osmosis",
+    "sweeter",
+    "smaller than glucose",
+    "a protein"
+   ],
+   "answer": 0,
+   "explanation": "Soluble glucose would draw water into cells by osmosis; insoluble starch does not."
+  },
+  {
+   "id": "bio.photo.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.photo.leaf"
+   ],
+   "prompt": "Palisade cells contain many chloroplasts.",
+   "answer": true,
+   "explanation": "They are near the upper surface and packed with chloroplasts to absorb as much light as possible."
+  },
+  {
+   "id": "bio.photo.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.photo.stages"
+   ],
+   "prompt": "The light-independent reactions (Calvin cycle) use:",
+   "options": [
+    "ATP and NADPH from the light-dependent reactions to fix CO₂",
+    "oxygen to break down glucose",
+    "light directly to split water",
+    "starch to make CO₂"
+   ],
+   "answer": 0,
+   "explanation": "The Calvin cycle in the stroma uses ATP and NADPH to turn CO₂ into sugar."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.photo.f1",
+   "concept": "bio.photo.equation",
+   "front": "Balanced equation for photosynthesis",
+   "back": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light, chlorophyll)"
+  },
+  {
+   "id": "bio.photo.f2",
+   "concept": "bio.photo.limiting",
+   "front": "Three limiting factors",
+   "back": "Light intensity, CO₂ concentration, temperature."
+  },
+  {
+   "id": "bio.photo.f3",
+   "concept": "bio.photo.stages",
+   "front": "Where do the two stages happen?",
+   "back": "Light-dependent: thylakoids. Light-independent (Calvin cycle): stroma."
+  },
+  {
+   "id": "bio.photo.f4",
+   "concept": "bio.photo.uses",
+   "front": "Starch test result",
+   "back": "Iodine turns blue-black if starch is present."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.photosynthesis-equation",
+   "category": "formula",
+   "name": "Photosynthesis",
+   "formula": "6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2",
+   "explanation": "Requires light and chlorophyll; endothermic; takes place in chloroplasts.",
+   "example": "264 g of CO₂ makes 180 g of glucose."
+  },
+  {
+   "id": "biology.vault.inverse-square-light",
+   "category": "law",
+   "name": "Inverse square law for light",
+   "formula": "I \\propto \\frac{1}{d^2}",
+   "explanation": "Light intensity is inversely proportional to the square of the distance from the source.",
+   "example": "Doubling the distance gives a quarter of the intensity."
+  }
+ ]
+}

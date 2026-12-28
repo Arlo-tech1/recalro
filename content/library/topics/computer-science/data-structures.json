@@ -1,0 +1,549 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.data-structures",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 6,
+ "title": "Data structures: lists, strings, dictionaries, stacks and queues",
+ "summary": "Lists (arrays) with zero-based indexing, slicing and common operations, strings as sequences, 2D lists, dictionaries of key–value pairs, and stacks (LIFO) and queues (FIFO).",
+ "aliases": [
+  "data structures",
+  "arrays",
+  "lists",
+  "list",
+  "array",
+  "dictionary",
+  "dictionaries",
+  "stack",
+  "stacks",
+  "queue",
+  "queues",
+  "lifo",
+  "fifo",
+  "2d array",
+  "two dimensional array",
+  "indexing",
+  "slicing"
+ ],
+ "keywords": [
+  "index",
+  "zero-based",
+  "append",
+  "len()",
+  "slice",
+  "key",
+  "value",
+  "push",
+  "pop",
+  "enqueue",
+  "dequeue",
+  "peek",
+  "record"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "computer-science.loops",
+  "computer-science.functions"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. Python lists are used as arrays; fixed-size arrays in other languages are noted but not covered.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "240562d04511a81f",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.ds.lists",
+   "title": "Lists (arrays)",
+   "definition": "An ordered collection accessed by index, starting at 0. len() gives the number of items; append() adds to the end."
+  },
+  {
+   "id": "cs.ds.slicing",
+   "title": "Indexing and slicing",
+   "definition": "list[i] is the item at index i; list[-1] is the last item; list[a:b] is the items from index a up to but not including b."
+  },
+  {
+   "id": "cs.ds.strings",
+   "title": "Strings as sequences",
+   "definition": "A string is a sequence of characters that can be indexed, sliced and looped over, but not changed in place (strings are immutable)."
+  },
+  {
+   "id": "cs.ds.twod",
+   "title": "Two-dimensional lists",
+   "definition": "A list of lists, like a table: grid[row][col]."
+  },
+  {
+   "id": "cs.ds.dict",
+   "title": "Dictionaries",
+   "definition": "A collection of key–value pairs, looked up by key rather than by position, such as {\"Ada\": 85}."
+  },
+  {
+   "id": "cs.ds.stackqueue",
+   "title": "Stacks and queues",
+   "definition": "A stack is last in, first out (LIFO): push adds to the top, pop removes from the top. A queue is first in, first out (FIFO): enqueue at the back, dequeue from the front."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **data structure** organises many values under one name so they can be stored and used efficiently. **Lists** keep items in order, **dictionaries** look values up by key, and **stacks** and **queues** control the order items are taken out.",
+    "why": "Real programs handle collections: class lists, shopping baskets, browser history, print jobs. Choosing the right structure makes code simpler and faster.",
+    "applications": [
+     "A list of student scores",
+     "A dictionary of word meanings or phone contacts",
+     "The undo feature (a stack)",
+     "Print jobs and customer service lines (queues)"
+    ],
+    "outcomes": [
+     "Create, index, slice and loop through lists",
+     "Treat strings as sequences of characters",
+     "Use dictionaries to store key–value pairs",
+     "Explain and trace stacks (LIFO) and queues (FIFO)"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need loops and functions."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Lists and indexing",
+    "md": "```python\nscores = [72, 85, 64, 90]\nprint(scores[0])     # 72   (first item: index 0)\nprint(scores[-1])    # 90   (last item)\nprint(len(scores))   # 4\nscores.append(58)    # [72, 85, 64, 90, 58]\nscores[2] = 66       # change an item: [72, 85, 66, 90, 58]\n```\n**Indexes start at 0**, so the last valid index is `len(list) - 1`. `scores[5]` here would be an **IndexError**.\n\n**Slicing** takes part of a list: `list[a:b]` gives indexes a up to but **not including** b. `scores[1:3]` is `[85, 66]`.\n\n**Looping**:\n```python\ntotal = 0\nfor s in scores:\n    total = total + s\nprint(total / len(scores))   # the average\n```",
+    "simpler": "A list is a numbered row of boxes. The numbering starts at 0, so the first box is box 0.",
+    "deeper": "Python lists are dynamic arrays: reading or changing an item by index takes constant time, O(1), and appending is usually O(1), but inserting at the front is O(n) because every item must shift."
+   },
+   {
+    "type": "check",
+    "item": "cs.ds.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Strings, 2D lists and dictionaries",
+    "md": "**Strings are sequences** of characters:\n```python\nword = \"Recalro\"\nprint(word[0], word[-1], len(word))   # R o 7\nprint(word[0:3])                       # Rec\nfor ch in word: ...                    # visit each character\n```\nStrings are **immutable**: `word[0] = \"D\"` is an error; build a new string instead.\n\n**2D lists** store tables as a list of rows:\n```python\ngrid = [[1, 2, 3],\n        [4, 5, 6]]\nprint(grid[1][2])    # 6  (row 1, column 2)\n```\n\n**Dictionaries** store **key–value pairs** and look values up by key, not position:\n```python\nages = {\"Ada\": 19, \"Bola\": 21}\nprint(ages[\"Bola\"])        # 21\nages[\"Chidi\"] = 20         # add a new pair\nprint(\"Ada\" in ages)       # True\n```\nKeys must be unique. Use a dictionary when you look things up by a name or code."
+   },
+   {
+    "type": "check",
+    "item": "cs.ds.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Stacks and queues",
+    "md": "Both are lists with **rules about where items are added and removed**.\n\n**Stack: last in, first out (LIFO)**, like a pile of plates.\n- **push**: add to the top; **pop**: remove from the top; **peek**: look at the top.\n- Uses: undo history, the browser Back button, function calls (the call stack).\n```python\nstack = []\nstack.append(3)   # push\nstack.append(7)\ntop = stack.pop() # 7\n```\n\n**Queue: first in, first out (FIFO)**, like a line at a bank.\n- **enqueue**: join at the back; **dequeue**: leave from the front.\n- Uses: print jobs, processes waiting for the CPU, customer service.\n```python\nfrom collections import deque\nqueue = deque()\nqueue.append(\"Ada\")      # enqueue\nqueue.append(\"Bola\")\nfirst = queue.popleft()  # \"Ada\"\n```"
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Trace it: a stack in action",
+    "intro": "Start with an empty stack and follow each operation. The top of the stack is on the right.",
+    "params": {
+     "steps": [
+      {
+       "math": "\\texttt{push(3)} \\qquad [\\,3\\,]",
+       "why": "3 goes on the empty stack."
+      },
+      {
+       "math": "\\texttt{push(7)} \\qquad [\\,3,\\ 7\\,]",
+       "why": "7 goes on top of 3."
+      },
+      {
+       "math": "\\texttt{pop()} \\rightarrow 7 \\qquad [\\,3\\,]",
+       "why": "Last in, first out: 7 was added last, so it comes off first."
+      },
+      {
+       "math": "\\texttt{push(5)} \\qquad [\\,3,\\ 5\\,]",
+       "why": "5 becomes the new top."
+      },
+      {
+       "math": "\\texttt{peek()} \\rightarrow 5 \\qquad [\\,3,\\ 5\\,]",
+       "why": "Peek looks at the top without removing it. A queue doing the same operations would have given out 3 first instead."
+      }
+     ]
+    },
+    "alt": "Stack trace. push 3: [3]. push 7: [3, 7]. pop returns 7, leaving [3]. push 5: [3, 5]. peek returns 5 and leaves [3, 5]. The last item added is always the first removed (LIFO)."
+   },
+   {
+    "type": "check",
+    "item": "cs.ds.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: indexing and slicing",
+    "problem": "`nums = [4, 8, 15, 16, 23, 42]`. Find `nums[0]`, `nums[-1]`, `nums[1:3]` and `len(nums)`.",
+    "steps": [
+     "Index 0 is the first item: 4.",
+     "Index −1 is the last: 42.",
+     "Slice 1:3 takes indexes 1 and 2: [8, 15].",
+     "Six items: len is 6."
+    ],
+    "answer": "4, 42, [8, 15], 6",
+    "pitfalls": [
+     "Including index 3 in the slice."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: counting with a dictionary",
+    "problem": "Count how many times each letter appears in \"banana\".",
+    "steps": [
+     "Start with an empty dictionary `counts = {}`.",
+     "For each letter: if it is already a key, add 1; otherwise set it to 1."
+    ],
+    "answer": "```python\ncounts = {}\nfor ch in \"banana\":\n    if ch in counts:\n        counts[ch] = counts[ch] + 1\n    else:\n        counts[ch] = 1\nprint(counts)   # {'b': 1, 'a': 3, 'n': 2}\n```",
+    "pitfalls": [
+     "Using a list with 26 slots and calculating positions by hand; a dictionary is simpler."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: stack or queue?",
+    "problem": "Which structure suits (a) a printer receiving documents from many users, (b) a text editor's undo button?",
+    "steps": [
+     "(a) Documents should print in the order they were sent: first in, first out, a queue.",
+     "(b) Undo reverses the most recent action first: last in, first out, a stack."
+    ],
+    "answer": "(a) Queue. (b) Stack.",
+    "pitfalls": [
+     "Mixing up LIFO and FIFO."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.ds.p1",
+     "cs.ds.p2",
+     "cs.ds.p3",
+     "cs.ds.p4",
+     "cs.ds.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.ds.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.ds.lists",
+    "cs.ds.slicing"
+   ],
+   "prompt": "If `colours = [\"red\", \"green\", \"blue\"]`, what is `colours[1]`?",
+   "options": [
+    "`\"green\"`",
+    "`\"red\"`",
+    "`\"blue\"`",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "Indexes start at 0, so index 1 is the second item.",
+   "hint": "The first item is index 0."
+  },
+  {
+   "id": "cs.ds.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.dict"
+   ],
+   "prompt": "With `prices = {\"pen\": 200, \"book\": 1500}`, what is `prices[\"book\"]`?",
+   "options": [
+    "1500",
+    "200",
+    "\"book\"",
+    "An error"
+   ],
+   "answer": 0,
+   "explanation": "A dictionary returns the value stored under the key.",
+   "hint": "Look up by key."
+  },
+  {
+   "id": "cs.ds.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.ds.stackqueue"
+   ],
+   "prompt": "Which structure is first in, first out?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Dictionary",
+    "String"
+   ],
+   "answer": 0,
+   "explanation": "A queue serves items in the order they arrived (FIFO); a stack is LIFO.",
+   "hint": "Think of a line at a bank."
+  },
+  {
+   "id": "cs.ds.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.ds.lists"
+   ],
+   "prompt": "What is `len([3, 6, 9, 12, 15])`?",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "Five items.",
+   "hint": "Count the items."
+  },
+  {
+   "id": "cs.ds.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.slicing"
+   ],
+   "prompt": "What is `[10, 20, 30, 40, 50][1:4]`?",
+   "options": [
+    "[20, 30, 40]",
+    "[10, 20, 30, 40]",
+    "[20, 30, 40, 50]",
+    "[30, 40]"
+   ],
+   "answer": 0,
+   "explanation": "Indexes 1, 2 and 3; 4 is excluded.",
+   "hint": "Up to but not including the end index."
+  },
+  {
+   "id": "cs.ds.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.strings"
+   ],
+   "prompt": "What is `\"python\"[-2]`?",
+   "options": [
+    "`\"o\"`",
+    "`\"n\"`",
+    "`\"h\"`",
+    "`\"p\"`"
+   ],
+   "answer": 0,
+   "explanation": "−1 is the last character (n), so −2 is o.",
+   "hint": "Count back from the end."
+  },
+  {
+   "id": "cs.ds.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.stackqueue"
+   ],
+   "prompt": "Push A, push B, push C onto a stack, then pop once. Which item is removed?",
+   "options": [
+    "C",
+    "A",
+    "B",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "Last in, first out: C was added last.",
+   "hint": "LIFO."
+  },
+  {
+   "id": "cs.ds.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.twod"
+   ],
+   "prompt": "If `grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]`, what is `grid[2][0]`?",
+   "answer": 7,
+   "tolerance": 0,
+   "explanation": "Row 2 is [7, 8, 9]; column 0 is 7.",
+   "hint": "Row first, then column."
+  },
+  {
+   "id": "cs.ds.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.ds.lists"
+   ],
+   "prompt": "In Python, the index of the first item in a list is:",
+   "options": [
+    "0",
+    "1",
+    "−1",
+    "It depends on the list"
+   ],
+   "answer": 0,
+   "explanation": "Python lists are zero-indexed."
+  },
+  {
+   "id": "cs.ds.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.lists"
+   ],
+   "prompt": "`a = [5, 6, 7]`, then `a.append(8)`. What is `a`?",
+   "options": [
+    "[5, 6, 7, 8]",
+    "[8, 5, 6, 7]",
+    "[5, 6, 7]",
+    "8"
+   ],
+   "answer": 0,
+   "explanation": "append adds to the end."
+  },
+  {
+   "id": "cs.ds.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.stackqueue"
+   ],
+   "prompt": "Enqueue A, B, C into an empty queue, then dequeue once. Which item is removed?",
+   "options": [
+    "A",
+    "C",
+    "B",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "First in, first out: A arrived first."
+  },
+  {
+   "id": "cs.ds.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.strings"
+   ],
+   "prompt": "Why does `s = \"cat\"` then `s[0] = \"b\"` cause an error?",
+   "options": [
+    "Strings are immutable",
+    "Index 0 does not exist",
+    "\"b\" is not a string",
+    "s is a list"
+   ],
+   "answer": 0,
+   "explanation": "Strings cannot be changed in place; use `s = \"b\" + s[1:]`."
+  },
+  {
+   "id": "cs.ds.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.stackqueue"
+   ],
+   "prompt": "Which application naturally uses a stack?",
+   "options": [
+    "The undo feature in an editor",
+    "A queue of print jobs",
+    "Customers waiting at a bank",
+    "Processing orders in the order received"
+   ],
+   "answer": 0,
+   "explanation": "Undo reverses the most recent action first: LIFO."
+  },
+  {
+   "id": "cs.ds.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.ds.lists"
+   ],
+   "prompt": "What is printed? `t = 0`; `for x in [2, 4, 6, 8]: t = t + x`; `print(t / len([2, 4, 6, 8]))`",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "Total 20, four items: 20 / 4 = 5.0."
+  },
+  {
+   "id": "cs.ds.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.ds.dict"
+   ],
+   "prompt": "Each key in a Python dictionary must be unique.",
+   "answer": true,
+   "explanation": "Assigning to an existing key replaces its value."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.ds.f1",
+   "concept": "cs.ds.slicing",
+   "front": "list[a:b]",
+   "back": "Items from index a up to but not including b; indexes start at 0."
+  },
+  {
+   "id": "cs.ds.f2",
+   "concept": "cs.ds.dict",
+   "front": "Dictionary",
+   "back": "Key–value pairs looked up by key: d[key]."
+  },
+  {
+   "id": "cs.ds.f3",
+   "concept": "cs.ds.stackqueue",
+   "front": "Stack vs queue",
+   "back": "Stack: LIFO (push/pop at top). Queue: FIFO (enqueue at back, dequeue at front)."
+  },
+  {
+   "id": "cs.ds.f4",
+   "concept": "cs.ds.strings",
+   "front": "Are Python strings mutable?",
+   "back": "No: strings are immutable; build a new string instead."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.lifo-fifo",
+   "category": "definition",
+   "name": "Stacks and queues",
+   "explanation": "Stack: last in, first out (LIFO); push and pop at the top. Queue: first in, first out (FIFO); enqueue at the back, dequeue at the front.",
+   "example": "Undo uses a stack; print jobs use a queue."
+  },
+  {
+   "id": "cs.vault.zero-indexing",
+   "category": "principle",
+   "name": "Zero-based indexing",
+   "explanation": "Python lists and strings number their items from 0; the last index is len − 1, and negative indexes count from the end (−1 is the last).",
+   "example": "[4, 8, 15][0] = 4; [4, 8, 15][-1] = 15."
+  }
+ ]
+}

@@ -1,0 +1,595 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.ecology",
+ "subject": "biology",
+ "module": "biology.evolution",
+ "order": 2,
+ "title": "Ecology: ecosystems, energy flow and cycles",
+ "summary": "Ecological terms, biotic and abiotic factors, sampling, food chains and webs, energy transfer and ecological pyramids, the carbon and nitrogen cycles, and interactions between organisms.",
+ "aliases": [
+  "ecology",
+  "ecosystem",
+  "ecosystems",
+  "food chain",
+  "food web",
+  "energy flow",
+  "ecological pyramids",
+  "pyramid of biomass",
+  "carbon cycle",
+  "nitrogen cycle",
+  "trophic levels",
+  "symbiosis"
+ ],
+ "keywords": [
+  "habitat",
+  "population",
+  "community",
+  "niche",
+  "producer",
+  "consumer",
+  "decomposer",
+  "biotic",
+  "abiotic",
+  "quadrat",
+  "capture-recapture",
+  "mutualism",
+  "parasitism",
+  "predation",
+  "competition"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "biology.photosynthesis",
+  "biology.respiration"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: energy transfer efficiency stated as about 10% (typically 5–20%); confirm the figure used in assessments.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "db28d04ee25bbd19",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.eco.terms",
+   "title": "Ecological terms",
+   "definition": "Habitat: where an organism lives. Population: all of one species in an area. Community: all the populations in an area. Ecosystem: a community plus its non-living environment. Niche: an organism's role in the ecosystem."
+  },
+  {
+   "id": "bio.eco.factors",
+   "title": "Biotic and abiotic factors",
+   "definition": "Biotic factors are living (predators, competitors, disease, food); abiotic factors are non-living (light, temperature, water, pH, soil minerals)."
+  },
+  {
+   "id": "bio.eco.chains",
+   "title": "Food chains, webs and trophic levels",
+   "definition": "Producers (plants) → primary consumers (herbivores) → secondary consumers → tertiary consumers. Decomposers break down dead material. Food webs link many chains."
+  },
+  {
+   "id": "bio.eco.energy",
+   "title": "Energy transfer",
+   "definition": "Only about 10% of the energy at one trophic level is passed to the next; the rest is lost as heat from respiration, in movement, and in uneaten parts and waste."
+  },
+  {
+   "id": "bio.eco.pyramids",
+   "title": "Ecological pyramids",
+   "definition": "Pyramids of numbers, biomass and energy show each trophic level. Pyramids of energy are always pyramid-shaped; pyramids of numbers can be inverted."
+  },
+  {
+   "id": "bio.eco.cycles",
+   "title": "Carbon and nitrogen cycles",
+   "definition": "Carbon is removed from the air by photosynthesis and returned by respiration, decomposition and combustion. Nitrogen is fixed by bacteria and lightning, converted to nitrates, used by plants, and returned by decomposers and denitrifying bacteria."
+  },
+  {
+   "id": "bio.eco.interactions",
+   "title": "Interactions between organisms",
+   "definition": "Predation, competition (within and between species), mutualism (both benefit), parasitism (one benefits, the host is harmed) and commensalism."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Ecology** studies how organisms interact with each other and with their environment. Energy flows through ecosystems along food chains, while elements such as carbon and nitrogen are recycled.",
+    "why": "Ecology explains why there are few top predators, how farming and pollution affect wildlife, why fertilisers work, and how human activity changes the carbon cycle and climate.",
+    "applications": [
+     "Designing sustainable fisheries and farms",
+     "Understanding climate change through the carbon cycle",
+     "Using legumes and fertilisers to supply nitrogen",
+     "Conservation and estimating population sizes"
+    ],
+    "outcomes": [
+     "Use ecological terms and distinguish biotic and abiotic factors",
+     "Construct food chains and calculate energy transfer efficiency",
+     "Explain the shapes of ecological pyramids",
+     "Describe the carbon and nitrogen cycles and interactions between organisms"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need photosynthesis (producers make glucose) and respiration (organisms release energy and CO₂)."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Ecosystems and their factors",
+    "md": "| Term | Meaning |\n|---|---|\n| habitat | the place where an organism lives |\n| population | all the organisms of one species in an area |\n| community | all the populations of different species in an area |\n| ecosystem | a community together with its non-living environment |\n| niche | an organism's role: what it eats, where and when it is active |\n\n**Biotic factors** (living): food supply, predators, competitors, disease, parasites.\n**Abiotic factors** (non-living): light intensity, temperature, water, soil pH and minerals, wind, oxygen levels in water.\n\n**Sampling.** Count plants with **quadrats** placed at random (or along a **transect** to see change across a habitat). For moving animals, use **capture–recapture**: mark $n_1$ animals, release them, later catch $n_2$, of which $m$ are marked:\n$$\\text{population estimate} = \\frac{n_1 \\times n_2}{m}$$",
+    "simpler": "An ecosystem is all the living things in a place plus the things that aren't alive, like water, light and soil.",
+    "deeper": "Capture–recapture (the Lincoln–Petersen index) assumes marks are not lost, marking does not affect survival, the population is closed, and marked animals mix randomly before recapture."
+   },
+   {
+    "type": "check",
+    "item": "bio.eco.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Food chains and energy flow",
+    "md": "$$\\text{grass} \\rightarrow \\text{grasshopper} \\rightarrow \\text{frog} \\rightarrow \\text{snake} \\rightarrow \\text{hawk}$$\nArrows show the **direction of energy flow**. Each step is a **trophic level**: producer, primary consumer (herbivore), secondary consumer, tertiary consumer. **Decomposers** (bacteria and fungi) break down dead organisms and waste at every level.\n\nOnly about **10%** of the energy at one level reaches the next (often between 5% and 20%). The rest is lost:\n- as **heat** from respiration;\n- in **movement** and keeping warm;\n- in parts **not eaten** (roots, bones) and **not digested** (faeces), which pass to decomposers;\n- in excretory waste (urine).\n\n$$\\text{efficiency} = \\frac{\\text{energy transferred to next level}}{\\text{energy at this level}} \\times 100\\%$$\n\nBecause so much energy is lost, food chains rarely have more than **four or five** levels, and there are far fewer top predators than herbivores.\n\n**Pyramids**\n- **Numbers**: can be inverted (one oak tree supports thousands of caterpillars).\n- **Biomass** (dry mass): usually pyramid-shaped.\n- **Energy**: **always** pyramid-shaped, because energy is lost at every level."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: how much energy reaches the top?",
+    "intro": "Producers capture 10 000 kJ. Change the transfer efficiency between levels and watch how quickly the energy runs out up the food chain.",
+    "params": {
+     "fn": "10000*(eff/100)^(x - 1)",
+     "label": "energy (kJ) at each trophic level",
+     "domain": [
+      1,
+      5
+     ],
+     "range": [
+      0,
+      10500
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "eff",
+       "label": "Transfer efficiency (%)",
+       "min": 5,
+       "max": 20,
+       "step": 1,
+       "value": 10
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Primary consumers (kJ)",
+       "expr": "10000*eff/100",
+       "dp": 0
+      },
+      {
+       "label": "Secondary consumers (kJ)",
+       "expr": "10000*(eff/100)^2",
+       "dp": 1
+      },
+      {
+       "label": "Tertiary consumers (kJ)",
+       "expr": "10000*(eff/100)^3",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set the efficiency to 10%.",
+      "when": {
+       "eff": 10
+      },
+      "observe": "10 000 → 1000 → 100 → 10 kJ. A tertiary consumer gets only 0.1% of the energy the producers captured."
+     },
+     {
+      "prompt": "Raise the efficiency to 20%.",
+      "when": {
+       "eff": 20
+      },
+      "observe": "Primary consumers get 2000 kJ but tertiary consumers still only 80 kJ: even generous transfers leave little for the top."
+     },
+     {
+      "prompt": "Lower it to 5%.",
+      "when": {
+       "eff": 5
+      },
+      "observe": "Tertiary consumers get 1.25 kJ. Tiny amounts like this are why food chains rarely have more than four or five levels."
+     }
+    ],
+    "alt": "Graph of energy against trophic level, starting at 10 000 kJ for producers and falling steeply. At 10% efficiency: 1000 kJ for primary, 100 kJ for secondary, 10 kJ for tertiary consumers. At 20%: 2000, 400, 80 kJ. At 5%: 500, 25, 1.25 kJ.",
+    "assumptions": [
+     "The same transfer efficiency applies at every level.",
+     "Producers capture 10 000 kJ; the levels are discrete (the curve between them is only a guide).",
+     "Energy entering from other food chains is ignored."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "bio.eco.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Cycles and interactions",
+    "md": "**The carbon cycle**\n- **Removed from the air** by **photosynthesis** (CO₂ becomes glucose in producers).\n- Passed along food chains when organisms are eaten.\n- **Returned to the air** by **respiration** (all organisms), **decomposition** (decomposers respire), and **combustion** of fuels and forests.\n- Some carbon is locked away for millions of years in **fossil fuels**; burning them adds CO₂ faster than it is removed, raising atmospheric levels.\n\n**The nitrogen cycle.** Plants need nitrogen to make **proteins**, but cannot use N₂ gas directly.\n- **Nitrogen fixation**: N₂ is converted to ammonium or nitrates by **nitrogen-fixing bacteria** (some free in soil, some, like *Rhizobium*, in **root nodules** of legumes such as beans and clover), by **lightning**, and industrially by the Haber process.\n- **Decomposition**: decomposers turn proteins in dead matter and waste into **ammonium**.\n- **Nitrification**: nitrifying bacteria turn ammonium into nitrites, then **nitrates**, which plants absorb.\n- **Denitrification**: denitrifying bacteria in waterlogged, airless soils turn nitrates back into N₂.\n\n**Interactions**\n| Interaction | Effect | Example |\n|---|---|---|\n| predation | predator +, prey − | lions and zebra |\n| competition | both − | weeds and crops competing for light |\n| mutualism | both + | *Rhizobium* and legumes; bees and flowers |\n| parasitism | parasite +, host − | tapeworm in a human |\n| commensalism | one +, other unaffected | barnacles on a whale |"
+   },
+   {
+    "type": "check",
+    "item": "bio.eco.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: transfer efficiency",
+    "problem": "Grass captures 20 000 kJ. The rabbits that eat it gain 1500 kJ. Calculate the efficiency of transfer.",
+    "steps": [
+     "$\\text{efficiency} = \\frac{1500}{20\\,000} \\times 100$.",
+     "$= 7.5\\%$."
+    ],
+    "answer": "7.5%",
+    "pitfalls": [
+     "Dividing the wrong way (20 000 ÷ 1500)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: capture–recapture",
+    "problem": "40 snails are marked and released. Later, 50 are caught, of which 8 are marked. Estimate the population.",
+    "formula": "$N = \\dfrac{n_1 \\times n_2}{m}$",
+    "steps": [
+     "$N = \\frac{40 \\times 50}{8} = \\frac{2000}{8}$."
+    ],
+    "answer": "About 250 snails",
+    "pitfalls": [
+     "Adding the numbers caught instead of using the ratio."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: a food web",
+    "problem": "In a food web, foxes eat rabbits, and both rabbits and caterpillars eat grass. Predict what happens to the caterpillar population if foxes are removed.",
+    "steps": [
+     "With no foxes, fewer rabbits are eaten, so the rabbit population rises.",
+     "More rabbits eat more grass.",
+     "Caterpillars have less grass, so their population is likely to fall (competition for food)."
+    ],
+    "answer": "Caterpillar numbers are likely to fall, because more rabbits compete with them for grass.",
+    "pitfalls": [
+     "Thinking that removing a predator affects only its direct prey."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.eco.p1",
+     "bio.eco.p2",
+     "bio.eco.p3",
+     "bio.eco.p4",
+     "bio.eco.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.eco.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.eco.factors"
+   ],
+   "prompt": "Which is an abiotic factor?",
+   "options": [
+    "Temperature",
+    "Predators",
+    "Disease",
+    "Competition for mates"
+   ],
+   "answer": 0,
+   "explanation": "Abiotic factors are non-living: temperature, light, water, pH.",
+   "hint": "A-biotic = not living."
+  },
+  {
+   "id": "bio.eco.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.energy"
+   ],
+   "prompt": "Plants in a food chain capture 50 000 kJ. With 10% transfer at each step, how much energy reaches the secondary consumers?",
+   "answer": 500,
+   "tolerance": 0,
+   "unit": "kJ",
+   "explanation": "50 000 → 5000 (primary) → 500 (secondary).",
+   "hint": "Two transfers."
+  },
+  {
+   "id": "bio.eco.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.cycles"
+   ],
+   "prompt": "Which process removes carbon dioxide from the atmosphere?",
+   "options": [
+    "Photosynthesis",
+    "Respiration",
+    "Combustion",
+    "Decomposition"
+   ],
+   "answer": 0,
+   "explanation": "Photosynthesis fixes CO₂ into glucose. The others return CO₂ to the air.",
+   "hint": "Which process uses CO₂?"
+  },
+  {
+   "id": "bio.eco.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.eco.terms"
+   ],
+   "prompt": "All the organisms of one species living in an area form a:",
+   "options": [
+    "population",
+    "community",
+    "ecosystem",
+    "habitat"
+   ],
+   "answer": 0,
+   "explanation": "A community includes all species; an ecosystem includes the non-living environment too.",
+   "hint": "One species only."
+  },
+  {
+   "id": "bio.eco.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.energy"
+   ],
+   "prompt": "A herbivore population receives 3000 kJ and its predators receive 300 kJ. What is the efficiency of transfer?",
+   "answer": 10,
+   "tolerance": 0.01,
+   "unit": "%",
+   "explanation": "$\\frac{300}{3000} \\times 100 = 10\\%$.",
+   "hint": "Transferred ÷ available × 100."
+  },
+  {
+   "id": "bio.eco.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.pyramids"
+   ],
+   "prompt": "Which type of ecological pyramid can never be inverted?",
+   "options": [
+    "Pyramid of energy",
+    "Pyramid of numbers",
+    "Pyramid of biomass",
+    "All can be inverted"
+   ],
+   "answer": 0,
+   "explanation": "Energy is lost at every level, so each level always has less than the one below.",
+   "hint": "What is always lost at each step?"
+  },
+  {
+   "id": "bio.eco.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.cycles"
+   ],
+   "prompt": "What do nitrogen-fixing bacteria in root nodules do?",
+   "options": [
+    "Convert nitrogen gas into nitrogen compounds plants can use",
+    "Convert nitrates into nitrogen gas",
+    "Break down proteins into ammonium",
+    "Absorb nitrates from the soil"
+   ],
+   "answer": 0,
+   "explanation": "They fix N₂ into ammonium compounds. Denitrifying bacteria do the reverse.",
+   "hint": "Fix = turn N₂ into compounds."
+  },
+  {
+   "id": "bio.eco.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.terms"
+   ],
+   "prompt": "30 beetles are marked and released. Later 40 are caught, of which 6 are marked. Estimate the population.",
+   "answer": 200,
+   "tolerance": 0,
+   "explanation": "$\\frac{30 \\times 40}{6} = 200$.",
+   "hint": "n₁ × n₂ ÷ m."
+  },
+  {
+   "id": "bio.eco.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.eco.chains"
+   ],
+   "prompt": "In a food chain, the arrows show:",
+   "options": [
+    "the direction of energy flow",
+    "which organism eats the arrow's target",
+    "the number of organisms",
+    "the flow of oxygen"
+   ],
+   "answer": 0,
+   "explanation": "Arrows point from the organism eaten to the organism that eats it: the way energy moves."
+  },
+  {
+   "id": "bio.eco.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.energy"
+   ],
+   "prompt": "Why are food chains rarely longer than five trophic levels?",
+   "options": [
+    "Too little energy is left to support another level",
+    "Top predators are too large",
+    "Producers cannot make enough oxygen",
+    "Decomposers eat the top predators"
+   ],
+   "answer": 0,
+   "explanation": "With about 10% passed on each time, little energy remains after four or five transfers."
+  },
+  {
+   "id": "bio.eco.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.interactions"
+   ],
+   "prompt": "Rhizobium bacteria get sugars from bean plants, and the plants get nitrogen compounds. This relationship is:",
+   "options": [
+    "mutualism",
+    "parasitism",
+    "predation",
+    "competition"
+   ],
+   "answer": 0,
+   "explanation": "Both partners benefit."
+  },
+  {
+   "id": "bio.eco.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.cycles"
+   ],
+   "prompt": "Which process in the nitrogen cycle converts ammonium into nitrates?",
+   "options": [
+    "Nitrification",
+    "Nitrogen fixation",
+    "Denitrification",
+    "Decomposition"
+   ],
+   "answer": 0,
+   "explanation": "Nitrifying bacteria oxidise ammonium to nitrites and then nitrates."
+  },
+  {
+   "id": "bio.eco.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.eco.energy"
+   ],
+   "prompt": "Producers capture 80 000 kJ. Transfer efficiency is 10% at each step. How much energy reaches the tertiary consumers?",
+   "answer": 80,
+   "tolerance": 0,
+   "unit": "kJ",
+   "explanation": "80 000 → 8000 → 800 → 80 kJ (three transfers)."
+  },
+  {
+   "id": "bio.eco.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.eco.pyramids"
+   ],
+   "prompt": "A pyramid of numbers can be inverted, for example when a single tree supports many insects.",
+   "answer": true,
+   "explanation": "Numbers ignore size, so one large producer can support many small consumers."
+  },
+  {
+   "id": "bio.eco.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.eco.energy"
+   ],
+   "prompt": "Which is NOT a way energy is lost between trophic levels?",
+   "options": [
+    "Photosynthesis",
+    "Heat from respiration",
+    "Undigested material in faeces",
+    "Parts of the organism not eaten"
+   ],
+   "answer": 0,
+   "explanation": "Photosynthesis captures energy at the producer level; the others are losses."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.eco.f1",
+   "concept": "bio.eco.terms",
+   "front": "Population, community, ecosystem",
+   "back": "Population: one species. Community: all species. Ecosystem: community + non-living environment."
+  },
+  {
+   "id": "bio.eco.f2",
+   "concept": "bio.eco.energy",
+   "front": "Typical energy transfer between trophic levels",
+   "back": "About 10% (range 5–20%)."
+  },
+  {
+   "id": "bio.eco.f3",
+   "concept": "bio.eco.cycles",
+   "front": "Processes returning CO₂ to the air",
+   "back": "Respiration, decomposition, combustion."
+  },
+  {
+   "id": "bio.eco.f4",
+   "concept": "bio.eco.interactions",
+   "front": "Mutualism vs parasitism",
+   "back": "Mutualism: both benefit. Parasitism: parasite benefits, host harmed."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.energy-transfer-efficiency",
+   "category": "formula",
+   "name": "Energy transfer efficiency",
+   "formula": "\\text{efficiency} = \\frac{\\text{energy transferred}}{\\text{energy available}} \\times 100\\%",
+   "explanation": "Typically about 10% between trophic levels.",
+   "example": "1500 kJ from 20 000 kJ: 7.5%."
+  },
+  {
+   "id": "biology.vault.capture-recapture",
+   "category": "formula",
+   "name": "Capture–recapture estimate",
+   "formula": "N = \\frac{n_1 \\times n_2}{m}",
+   "explanation": "n₁ marked and released; n₂ caught later; m of those were marked.",
+   "example": "40 × 50 ÷ 8 = 250."
+  }
+ ]
+}

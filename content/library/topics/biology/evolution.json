@@ -1,0 +1,577 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.evolution",
+ "subject": "biology",
+ "module": "biology.evolution",
+ "order": 1,
+ "title": "Evolution and natural selection",
+ "summary": "Evidence for evolution, variation and mutation, natural selection, Lamarck's rejected idea, speciation, and evolution observed today in antibiotic resistance.",
+ "aliases": [
+  "evolution",
+  "natural selection",
+  "darwin",
+  "theory of evolution",
+  "survival of the fittest",
+  "lamarck",
+  "lamarckism",
+  "speciation",
+  "antibiotic resistance",
+  "evidence for evolution",
+  "darwinism"
+ ],
+ "keywords": [
+  "variation",
+  "mutation",
+  "adaptation",
+  "fossil",
+  "homologous structures",
+  "vestigial",
+  "selection pressure",
+  "isolation",
+  "species",
+  "peppered moth",
+  "galapagos"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "biology.mendelian-genetics"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: timeline dates checked against standard histories (Lamarck 1809; Darwin–Wallace 1858; Origin 1859; Mendel 1866; rediscovery 1900; Hardy–Weinberg 1908; Huxley 1942; Watson–Crick 1953; Grant finch studies from 1973).",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "9a18248784d7db2e",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.evo.evidence",
+   "title": "Evidence for evolution",
+   "definition": "Fossils, homologous and vestigial structures, similarities in DNA and proteins, and evolution observed directly (for example antibiotic resistance)."
+  },
+  {
+   "id": "bio.evo.variation",
+   "title": "Variation and mutation",
+   "definition": "Individuals in a population differ. Genetic variation comes from mutation (the original source of new alleles), meiosis and random fertilisation."
+  },
+  {
+   "id": "bio.evo.selection",
+   "title": "Natural selection",
+   "definition": "Individuals with characteristics better suited to the environment are more likely to survive and reproduce, passing on their alleles, so those alleles become more common over generations."
+  },
+  {
+   "id": "bio.evo.lamarck",
+   "title": "Lamarck's theory",
+   "definition": "The rejected idea that characteristics acquired during a lifetime (such as stretched necks) are passed to offspring. Acquired changes do not alter the DNA of gametes."
+  },
+  {
+   "id": "bio.evo.speciation",
+   "title": "Speciation",
+   "definition": "The formation of a new species, usually after populations are isolated and evolve differently until they can no longer interbreed to produce fertile offspring."
+  },
+  {
+   "id": "bio.evo.resistance",
+   "title": "Antibiotic resistance",
+   "definition": "A random mutation makes a bacterium resistant; antibiotics kill non-resistant bacteria; resistant ones survive and multiply, so the population becomes resistant."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Evolution** is the change in the inherited characteristics of a population over many generations. **Natural selection**, proposed by Darwin and Wallace, is the main mechanism: individuals better suited to their environment survive and reproduce more, passing on their alleles.",
+    "why": "Evolution is the unifying idea of biology. It explains the diversity of life and has urgent practical uses: antibiotic resistance, pesticide resistance and the evolution of viruses all follow its rules.",
+    "applications": [
+     "Why we must finish antibiotic courses and limit their use",
+     "Pesticide and herbicide resistance in agriculture",
+     "Tracking new virus variants",
+     "Selective breeding of crops and livestock"
+    ],
+    "outcomes": [
+     "Describe evidence for evolution",
+     "Explain natural selection step by step",
+     "Contrast Darwin's and Lamarck's explanations",
+     "Explain speciation and antibiotic resistance"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need the ideas of genes, alleles and inheritance."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The evidence",
+    "md": "**Evolution**: the change in inherited characteristics of a population over time. The evidence comes from many independent directions:\n\n- **Fossils** show organisms changing over millions of years, with simpler life in older rocks and transitional forms (such as *Archaeopteryx*, with features of both reptiles and birds).\n- **Homologous structures**: the same basic bone pattern (the **pentadactyl limb**) appears in a human arm, a whale's flipper, a bat's wing and a horse's leg, pointing to a common ancestor.\n- **Vestigial structures**: reduced organs with little or no use, such as the remains of hip bones in whales.\n- **Molecular evidence**: the more closely related two species are, the more similar their DNA and protein sequences. Humans and chimpanzees share about 98–99% of their DNA sequence.\n- **Observed evolution**: antibiotic-resistant bacteria, pesticide-resistant insects, and changes in finch beaks measured on the Galápagos Islands.",
+    "simpler": "Fossils, similar bone patterns in different animals and similar DNA all show that living things are related and have changed over time.",
+    "deeper": "Evolution is also described mathematically: the Hardy–Weinberg principle (1908) says allele frequencies stay constant in a population without selection, mutation, migration or genetic drift, so changes in frequency measure evolution in action."
+   },
+   {
+    "type": "check",
+    "item": "bio.evo.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Natural selection",
+    "md": "Charles Darwin and Alfred Russel Wallace independently proposed **natural selection** (presented together in 1858; Darwin's *On the Origin of Species* followed in 1859).\n\n1. **Variation**: individuals in a population differ, partly because of their genes. New alleles arise by **mutation**.\n2. **Overproduction**: more offspring are produced than the environment can support.\n3. **Competition**: individuals compete for food, mates and territory, and face predators and disease.\n4. **Survival of the better adapted**: those with useful characteristics are more likely to survive and **reproduce**.\n5. **Inheritance**: they pass on the alleles for those characteristics.\n6. **Change over generations**: the useful alleles become more common in the population.\n\n**Lamarck's idea (rejected).** Jean-Baptiste Lamarck (1809) proposed that characteristics acquired during life are inherited: giraffes stretched their necks reaching leaves, and their young were born with longer necks. This is wrong: changes to the body during life do not change the DNA in gametes. (A bodybuilder's children are not born muscular.)\n\nDarwin's explanation: giraffes varied in neck length; those with longer necks reached more food in droughts, survived and bred more, so alleles for long necks became more common."
+   },
+   {
+    "type": "visual",
+    "widget": "timeline",
+    "title": "Explore: how the theory developed",
+    "intro": "Step through key moments in the history of evolutionary theory.",
+    "params": {
+     "events": [
+      {
+       "date": "1809",
+       "title": "Lamarck's theory",
+       "detail": "Jean-Baptiste Lamarck proposed that characteristics acquired during life are passed on. The idea that species change was important; the mechanism was wrong."
+      },
+      {
+       "date": "1858",
+       "title": "Darwin and Wallace",
+       "detail": "Papers by Charles Darwin and Alfred Russel Wallace on natural selection were presented together at the Linnean Society in London."
+      },
+      {
+       "date": "1859",
+       "title": "On the Origin of Species",
+       "detail": "Darwin published his evidence: variation, the struggle for existence and natural selection, drawing on his voyage on HMS Beagle and years of study."
+      },
+      {
+       "date": "1866",
+       "title": "Mendel's pea experiments",
+       "detail": "Gregor Mendel published the rules of inheritance, explaining how characteristics pass on unchanged. His work was largely ignored for 34 years."
+      },
+      {
+       "date": "1900",
+       "title": "Mendel rediscovered",
+       "detail": "Hugo de Vries, Carl Correns and Erich von Tschermak independently rediscovered Mendel's work, starting modern genetics."
+      },
+      {
+       "date": "1908",
+       "title": "Hardy–Weinberg principle",
+       "detail": "G. H. Hardy and Wilhelm Weinberg showed how allele frequencies behave in a population, giving a way to measure evolution mathematically."
+      },
+      {
+       "date": "1942",
+       "title": "The modern synthesis",
+       "detail": "Julian Huxley's 'Evolution: The Modern Synthesis' named the combination of natural selection with Mendelian and population genetics."
+      },
+      {
+       "date": "1953",
+       "title": "Structure of DNA",
+       "detail": "James Watson and Francis Crick, using X-ray data from Rosalind Franklin and Maurice Wilkins, described the double helix: the molecular basis of inheritance and mutation."
+      },
+      {
+       "date": "1973 onwards",
+       "title": "Evolution measured in the wild",
+       "detail": "Peter and Rosemary Grant began decades of study of Galápagos finches, measuring beak size changing across generations after droughts."
+      }
+     ]
+    },
+    "alt": "Timeline: 1809 Lamarck proposes inheritance of acquired characteristics. 1858 Darwin and Wallace present natural selection. 1859 Darwin publishes On the Origin of Species. 1866 Mendel publishes the rules of inheritance. 1900 Mendel's work rediscovered. 1908 Hardy–Weinberg principle. 1942 Huxley names the modern synthesis. 1953 Watson and Crick, with Franklin's and Wilkins's data, describe DNA's structure. From 1973 the Grants measure evolution in Galápagos finches."
+   },
+   {
+    "type": "check",
+    "item": "bio.evo.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: New species and evolution today",
+    "md": "A **species** is a group of organisms that can interbreed to produce **fertile** offspring. (A horse and a donkey produce a mule, which is infertile, so they are separate species.)\n\n**Speciation**, usually:\n1. A population is split by a barrier (a river, mountain range or sea): **isolation**.\n2. The two groups face **different conditions** and get different **mutations**.\n3. Natural selection favours different alleles in each.\n4. Over many generations they become so different they **can no longer interbreed** to produce fertile offspring: new species.\n\nDarwin's **Galápagos finches** are a classic example: one ancestral species from the mainland gave rise to many species with beaks suited to different foods.\n\n**Antibiotic resistance: evolution you can watch**\n1. A random **mutation** makes one bacterium resistant to an antibiotic.\n2. The antibiotic kills the non-resistant bacteria.\n3. The resistant bacterium survives and **reproduces rapidly**, passing on the allele.\n4. The population becomes resistant (for example MRSA).\n\nTo slow this: prescribe antibiotics only when needed (never for viral infections), finish the course, and limit their use in farming.\n\n**Selective (artificial) breeding** works the same way, but humans choose which individuals breed."
+   },
+   {
+    "type": "check",
+    "item": "bio.evo.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: the peppered moth",
+    "problem": "Before the Industrial Revolution most peppered moths near Manchester were pale; by the late 1800s most were dark. After clean-air laws in the 1950s, pale moths became common again. Explain.",
+    "steps": [
+     "There was variation: pale and dark forms exist, caused by different alleles.",
+     "Soot blackened tree trunks, so dark moths were better camouflaged and fewer were eaten by birds.",
+     "Dark moths survived and reproduced more, so the dark allele became more common.",
+     "When air became cleaner and trunks lighter, pale moths had the advantage again."
+    ],
+    "answer": "Natural selection by bird predation favoured whichever form was better camouflaged.",
+    "pitfalls": [
+     "Saying the moths 'turned dark to hide': individuals did not change; the population's allele frequencies did."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: antibiotic resistance",
+    "problem": "Explain why a patient who stops taking antibiotics early may help resistant bacteria spread.",
+    "steps": [
+     "The first doses kill the most sensitive bacteria.",
+     "Stopping early leaves the more resistant ones alive.",
+     "They multiply and can be passed to other people, so a larger proportion of the population is resistant."
+    ],
+    "answer": "Stopping early lets the most resistant bacteria survive and multiply.",
+    "pitfalls": [
+     "Saying the patient 'becomes resistant': it is the bacteria that become resistant."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: Lamarck vs Darwin",
+    "problem": "Explain the long necks of giraffes according to Lamarck and according to Darwin. Which is supported by evidence?",
+    "steps": [
+     "Lamarck: giraffes stretched their necks to reach high leaves; the longer neck was passed on.",
+     "Darwin: neck length varied; longer-necked giraffes reached more food, survived and reproduced more, passing on their alleles.",
+     "Changes acquired during life do not alter the DNA in sperm and eggs, so Lamarck's mechanism does not work."
+    ],
+    "answer": "Darwin's natural selection is supported; acquired characteristics are not inherited.",
+    "pitfalls": [
+     "Writing that giraffes 'needed' long necks so they grew them."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.evo.p1",
+     "bio.evo.p2",
+     "bio.evo.p3",
+     "bio.evo.p4",
+     "bio.evo.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.evo.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.evo.evidence"
+   ],
+   "prompt": "The same bone pattern in a human arm, a bat's wing and a whale's flipper is evidence of:",
+   "options": [
+    "a common ancestor",
+    "Lamarck's theory",
+    "the animals doing the same job",
+    "speciation by isolation"
+   ],
+   "answer": 0,
+   "explanation": "These homologous structures (the pentadactyl limb) are best explained by descent from a common ancestor.",
+   "hint": "Same structure, different jobs."
+  },
+  {
+   "id": "bio.evo.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.evo.selection"
+   ],
+   "prompt": "In natural selection, which individuals are most likely to pass on their alleles?",
+   "options": [
+    "Those best adapted to their environment",
+    "The largest individuals",
+    "Those that try hardest",
+    "All individuals equally"
+   ],
+   "answer": 0,
+   "explanation": "Better-adapted individuals survive and reproduce more, so their alleles become more common.",
+   "hint": "Survival and reproduction."
+  },
+  {
+   "id": "bio.evo.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.speciation"
+   ],
+   "prompt": "Two populations are considered separate species when:",
+   "options": [
+    "they can no longer interbreed to produce fertile offspring",
+    "they look different",
+    "they live in different places",
+    "they eat different food"
+   ],
+   "answer": 0,
+   "explanation": "Reproductive isolation defines a species, not appearance or location.",
+   "hint": "Think of horses and donkeys."
+  },
+  {
+   "id": "bio.evo.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.variation"
+   ],
+   "prompt": "What is the original source of new alleles?",
+   "options": [
+    "Mutation",
+    "Natural selection",
+    "Competition",
+    "Isolation"
+   ],
+   "answer": 0,
+   "explanation": "Mutation creates new alleles; meiosis and fertilisation reshuffle existing ones; selection then acts on the variation.",
+   "hint": "Selection chooses; it does not create."
+  },
+  {
+   "id": "bio.evo.p2",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.lamarck"
+   ],
+   "prompt": "A bodybuilder's children inherit the muscles their parent developed by training.",
+   "answer": false,
+   "explanation": "Acquired characteristics do not change the DNA in gametes, so they are not inherited. This is why Lamarck's theory was rejected.",
+   "hint": "Does training change sperm or egg DNA?"
+  },
+  {
+   "id": "bio.evo.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.resistance"
+   ],
+   "prompt": "Why should antibiotics not be used to treat a cold?",
+   "options": [
+    "Colds are caused by viruses, which antibiotics do not kill, and overuse selects for resistant bacteria",
+    "Antibiotics make colds worse",
+    "Colds are caused by bacteria that are always resistant",
+    "Antibiotics only work in winter"
+   ],
+   "answer": 0,
+   "explanation": "Antibiotics act on bacteria, not viruses. Unnecessary use gives resistant bacteria an advantage.",
+   "hint": "What causes a cold?"
+  },
+  {
+   "id": "bio.evo.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.evo.evidence"
+   ],
+   "prompt": "Which is NOT evidence for evolution?",
+   "options": [
+    "Organisms changing their bodies during life to suit the environment",
+    "Fossils",
+    "Similar DNA sequences in related species",
+    "Antibiotic-resistant bacteria"
+   ],
+   "answer": 0,
+   "explanation": "That is Lamarck's idea of acquired change, not evidence. The rest are genuine evidence.",
+   "hint": "Which describes the rejected theory?"
+  },
+  {
+   "id": "bio.evo.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.evo.speciation"
+   ],
+   "prompt": "Put the steps of speciation in order: (1) populations can no longer interbreed; (2) a barrier separates a population; (3) different alleles are selected in each group.",
+   "options": [
+    "2, 3, 1",
+    "1, 2, 3",
+    "3, 2, 1",
+    "2, 1, 3"
+   ],
+   "answer": 0,
+   "explanation": "Isolation first, then different selection and mutation, finally reproductive isolation.",
+   "hint": "What must happen first?"
+  },
+  {
+   "id": "bio.evo.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.evo.selection"
+   ],
+   "prompt": "Who proposed the theory of evolution by natural selection?",
+   "options": [
+    "Charles Darwin and Alfred Russel Wallace",
+    "Jean-Baptiste Lamarck",
+    "Gregor Mendel",
+    "Watson and Crick"
+   ],
+   "answer": 0,
+   "explanation": "Darwin and Wallace presented it together in 1858."
+  },
+  {
+   "id": "bio.evo.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.resistance"
+   ],
+   "prompt": "In the evolution of antibiotic resistance, the antibiotic acts as:",
+   "options": [
+    "a selection pressure",
+    "a mutagen that causes resistance",
+    "a source of variation",
+    "a food source for bacteria"
+   ],
+   "answer": 0,
+   "explanation": "Resistance arises by random mutation; the antibiotic then selects for it by killing non-resistant bacteria."
+  },
+  {
+   "id": "bio.evo.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.evidence"
+   ],
+   "prompt": "Remains of hip bones in whales are an example of:",
+   "options": [
+    "vestigial structures",
+    "homologous structures with full function",
+    "acquired characteristics",
+    "artificial selection"
+   ],
+   "answer": 0,
+   "explanation": "Vestigial structures are reduced remnants of organs that were functional in ancestors."
+  },
+  {
+   "id": "bio.evo.a4",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.evo.selection"
+   ],
+   "prompt": "Individual organisms evolve during their lifetime.",
+   "answer": false,
+   "explanation": "Populations evolve over generations as allele frequencies change; individuals do not."
+  },
+  {
+   "id": "bio.evo.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.selection"
+   ],
+   "prompt": "Which is a correct statement of natural selection?",
+   "options": [
+    "Individuals with advantageous inherited variations survive and reproduce more, so those alleles increase in frequency",
+    "Organisms develop the features they need",
+    "The strongest individual always survives",
+    "Mutations happen because the organism needs them"
+   ],
+   "answer": 0,
+   "explanation": "Mutations are random; selection acts on existing inherited variation."
+  },
+  {
+   "id": "bio.evo.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.evo.speciation"
+   ],
+   "prompt": "A horse and a donkey produce a mule, which is infertile. This shows that horses and donkeys are:",
+   "options": [
+    "separate species",
+    "the same species",
+    "the same subspecies",
+    "hybrids of each other"
+   ],
+   "answer": 0,
+   "explanation": "Their offspring are not fertile, so they do not meet the definition of one species."
+  },
+  {
+   "id": "bio.evo.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.evo.evidence"
+   ],
+   "prompt": "Species A and B differ by 2% in a protein sequence; A and C differ by 15%. What does this suggest?",
+   "options": [
+    "A is more closely related to B than to C",
+    "A is more closely related to C",
+    "All three are equally related",
+    "B evolved from C"
+   ],
+   "answer": 0,
+   "explanation": "Fewer differences suggest a more recent common ancestor."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.evo.f1",
+   "concept": "bio.evo.selection",
+   "front": "Steps of natural selection",
+   "back": "Variation → overproduction → competition → better adapted survive and reproduce → alleles inherited → more common over generations."
+  },
+  {
+   "id": "bio.evo.f2",
+   "concept": "bio.evo.lamarck",
+   "front": "Why was Lamarck's theory rejected?",
+   "back": "Acquired characteristics do not change the DNA of gametes, so they are not inherited."
+  },
+  {
+   "id": "bio.evo.f3",
+   "concept": "bio.evo.speciation",
+   "front": "Definition of a species",
+   "back": "Organisms that can interbreed to produce fertile offspring."
+  },
+  {
+   "id": "bio.evo.f4",
+   "concept": "bio.evo.resistance",
+   "front": "How does antibiotic resistance spread?",
+   "back": "Random mutation; antibiotic kills non-resistant bacteria; resistant ones survive and multiply."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.natural-selection",
+   "category": "principle",
+   "name": "Natural selection",
+   "explanation": "Individuals with inherited characteristics better suited to the environment are more likely to survive and reproduce, so the alleles for those characteristics become more common over generations.",
+   "example": "Antibiotic-resistant bacteria; peppered moths."
+  },
+  {
+   "id": "biology.vault.species",
+   "category": "definition",
+   "name": "Species",
+   "explanation": "A group of similar organisms that can interbreed to produce fertile offspring.",
+   "example": "Horse and donkey are separate species: mules are infertile."
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.mitosis-meiosis",
+ "subject": "biology",
+ "module": "biology.cells",
+ "order": 2,
+ "title": "Cell division: mitosis and meiosis",
+ "summary": "The cell cycle, the stages and purpose of mitosis, meiosis and how it creates variation, and a comparison of the two.",
+ "aliases": [
+  "cell division",
+  "mitosis",
+  "meiosis",
+  "cell cycle",
+  "mitosis and meiosis",
+  "prophase metaphase anaphase telophase",
+  "crossing over",
+  "haploid and diploid"
+ ],
+ "keywords": [
+  "chromosome",
+  "chromatid",
+  "centromere",
+  "spindle",
+  "interphase",
+  "cytokinesis",
+  "gamete",
+  "diploid",
+  "haploid",
+  "independent assortment"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "biology.cell-structure"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: interphase subphases (G1, S, G2) and meiosis I/II stage names; confirm required depth.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "653e5dc603558535",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.div.cycle",
+   "title": "The cell cycle",
+   "definition": "Interphase (growth and DNA replication), then mitosis (division of the nucleus), then cytokinesis (division of the cytoplasm)."
+  },
+  {
+   "id": "bio.div.mitosis",
+   "title": "Mitosis",
+   "definition": "Nuclear division producing two genetically identical diploid cells, in four stages: prophase, metaphase, anaphase and telophase."
+  },
+  {
+   "id": "bio.div.chromosomes",
+   "title": "Chromosomes, chromatids and ploidy",
+   "definition": "After DNA replication each chromosome is two identical sister chromatids joined at a centromere. Diploid (2n) cells have two sets of chromosomes; haploid (n) cells have one. Humans: 2n = 46."
+  },
+  {
+   "id": "bio.div.meiosis",
+   "title": "Meiosis",
+   "definition": "Two successive divisions producing four genetically different haploid cells (gametes)."
+  },
+  {
+   "id": "bio.div.variation",
+   "title": "Sources of variation in meiosis",
+   "definition": "Crossing over (swapping sections between homologous chromosomes) and independent assortment (random orientation of chromosome pairs), plus random fertilisation."
+  },
+  {
+   "id": "bio.div.compare",
+   "title": "Mitosis versus meiosis",
+   "definition": "Mitosis: one division, two identical diploid cells, for growth and repair. Meiosis: two divisions, four different haploid cells, for sexual reproduction."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Cells divide in two ways. **Mitosis** makes two genetically identical cells for growth and repair. **Meiosis** makes four genetically different sex cells (gametes) with half the chromosome number.",
+    "why": "Mitosis explains how you grew from one cell and how wounds heal; when it runs out of control, the result is cancer. Meiosis explains why siblings are different and how chromosome numbers stay constant across generations.",
+    "applications": [
+     "Understanding cancer and chemotherapy",
+     "Plant cuttings and cloning",
+     "IVF and genetic counselling",
+     "Explaining Down syndrome (an error in meiosis)"
+    ],
+    "outcomes": [
+     "Describe the cell cycle and the stages of mitosis",
+     "State the purposes of mitosis",
+     "Describe meiosis and explain how it produces variation",
+     "Compare mitosis and meiosis"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to know that the nucleus contains chromosomes made of DNA."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Chromosomes and the cell cycle",
+    "md": "Human body cells contain **46 chromosomes in 23 pairs**: one set from each parent. A cell with two sets is **diploid** ($2n = 46$); a gamete with one set is **haploid** ($n = 23$).\n\nThe **cell cycle** has three main phases:\n1. **Interphase** (most of the cycle): the cell grows, makes more organelles and **copies its DNA** (S phase). Each chromosome becomes two identical **sister chromatids** joined at a **centromere**.\n2. **Mitosis**: the nucleus divides.\n3. **Cytokinesis**: the cytoplasm divides, giving two cells.",
+    "simpler": "Before dividing, the cell copies all its chromosomes. Then it splits the copies equally into two new cells.",
+    "deeper": "Checkpoints at G1, G2 and during metaphase stop the cycle if DNA is damaged or chromosomes are not attached to the spindle. Mutations in checkpoint genes such as p53 are common in cancers."
+   },
+   {
+    "type": "check",
+    "item": "bio.div.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The stages of mitosis",
+    "md": "| Stage | What happens |\n|---|---|\n| **Prophase** | Chromosomes condense and become visible; the nuclear membrane breaks down; spindle fibres form. |\n| **Metaphase** | Chromosomes line up across the **middle** (equator) of the cell, attached to spindle fibres at their centromeres. |\n| **Anaphase** | Centromeres split; sister chromatids are pulled to **opposite poles**. |\n| **Telophase** | A nuclear membrane forms round each set; chromosomes uncoil. |\n\nThen **cytokinesis** splits the cell. The result: **two genetically identical diploid cells**.\n\nMitosis is used for **growth**, **repair** of damaged tissue, replacing worn-out cells, and **asexual reproduction** (for example plant runners and cuttings). Uncontrolled mitosis forms a tumour.\n\nMemory aid: **PMAT**: Prophase, Metaphase (Middle), Anaphase (Apart), Telophase (Two nuclei)."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: order the stages",
+    "intro": "Put the stages of one complete cell cycle in order, starting from a cell that has just formed.",
+    "params": {
+     "prompt": "First stage at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "inter",
+       "label": "Interphase",
+       "detail": "The cell grows and copies its DNA: each chromosome becomes two sister chromatids."
+      },
+      {
+       "id": "pro",
+       "label": "Prophase",
+       "detail": "Chromosomes condense; the nuclear membrane breaks down; spindle fibres form."
+      },
+      {
+       "id": "meta",
+       "label": "Metaphase",
+       "detail": "Chromosomes line up across the middle of the cell on the spindle."
+      },
+      {
+       "id": "ana",
+       "label": "Anaphase",
+       "detail": "Sister chromatids are pulled apart to opposite poles."
+      },
+      {
+       "id": "telo",
+       "label": "Telophase",
+       "detail": "New nuclear membranes form round the two sets of chromosomes."
+      },
+      {
+       "id": "cyto",
+       "label": "Cytokinesis",
+       "detail": "The cytoplasm divides: two genetically identical daughter cells."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: interphase (growth and DNA replication), prophase (chromosomes condense, nuclear membrane breaks down), metaphase (chromosomes line up at the middle), anaphase (chromatids pulled to opposite poles), telophase (two new nuclei form), cytokinesis (cytoplasm divides into two identical cells)."
+   },
+   {
+    "type": "check",
+    "item": "bio.div.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Meiosis and variation",
+    "md": "**Meiosis** happens in the reproductive organs (testes, ovaries, anthers, ovules) to make **gametes**.\n- After DNA replication, the cell divides **twice** (meiosis I and meiosis II).\n- **Meiosis I** separates the **pairs** of homologous chromosomes, halving the number; **meiosis II** separates sister chromatids.\n- Result: **four haploid cells**, all **genetically different**.\n\n**Where the variation comes from**\n1. **Crossing over** (prophase I): homologous chromosomes swap sections, making new combinations of alleles.\n2. **Independent assortment** (metaphase I): each pair lines up randomly, so with 23 pairs there are $2^{23} \\approx 8.4$ million possible combinations.\n3. **Random fertilisation**: any sperm can fuse with any egg. Fertilisation restores the diploid number.\n\n| | Mitosis | Meiosis |\n|---|---|---|\n| divisions | 1 | 2 |\n| cells made | 2 | 4 |\n| chromosome number | diploid (same as parent) | haploid (half) |\n| genetically | identical | different |\n| purpose | growth, repair, asexual reproduction | gametes for sexual reproduction |"
+   },
+   {
+    "type": "check",
+    "item": "bio.div.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: chromosome numbers",
+    "problem": "A human skin cell divides by mitosis, and a cell in the testis divides by meiosis. How many chromosomes are in each daughter cell?",
+    "steps": [
+     "Mitosis keeps the chromosome number: each of the 2 skin cells has 46.",
+     "Meiosis halves it: each of the 4 sperm cells has 23."
+    ],
+    "answer": "Mitosis: 46 each (2 cells). Meiosis: 23 each (4 cells).",
+    "pitfalls": [
+     "Halving at each of meiosis's two divisions (46 → 23 → 11.5); the number halves only in meiosis I."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: counting chromatids",
+    "problem": "How many chromatids are in a human cell at metaphase of mitosis?",
+    "steps": [
+     "DNA was copied in interphase, so each of the 46 chromosomes is two sister chromatids.",
+     "$46 \\times 2 = 92$ chromatids."
+    ],
+    "answer": "92 chromatids (46 chromosomes)",
+    "pitfalls": [
+     "Answering 46: that counts chromosomes, not chromatids."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: independent assortment",
+    "problem": "An organism has 2n = 6. How many genetically different gametes can independent assortment alone produce?",
+    "steps": [
+     "2n = 6 means 3 pairs of chromosomes (n = 3).",
+     "Each pair can line up two ways: $2^3 = 8$ combinations."
+    ],
+    "answer": "8 (before counting crossing over, which adds many more)",
+    "pitfalls": [
+     "Using 2⁶ (counting chromosomes instead of pairs)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.div.p1",
+     "bio.div.p2",
+     "bio.div.p3",
+     "bio.div.p4",
+     "bio.div.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.div.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.cycle"
+   ],
+   "prompt": "In which phase of the cell cycle is DNA copied?",
+   "options": [
+    "Interphase",
+    "Prophase",
+    "Anaphase",
+    "Cytokinesis"
+   ],
+   "answer": 0,
+   "explanation": "DNA replication happens during interphase (the S phase), before mitosis begins.",
+   "hint": "It happens before division starts."
+  },
+  {
+   "id": "bio.div.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "During which stage of mitosis do chromosomes line up across the middle of the cell?",
+   "options": [
+    "Metaphase",
+    "Prophase",
+    "Anaphase",
+    "Telophase"
+   ],
+   "answer": 0,
+   "explanation": "Metaphase: M for middle.",
+   "hint": "PMAT."
+  },
+  {
+   "id": "bio.div.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.meiosis",
+    "bio.div.compare"
+   ],
+   "prompt": "Meiosis produces:",
+   "options": [
+    "four genetically different haploid cells",
+    "two genetically identical diploid cells",
+    "four identical diploid cells",
+    "two different haploid cells"
+   ],
+   "answer": 0,
+   "explanation": "Two divisions give four cells, each with half the chromosome number and a different combination of alleles.",
+   "hint": "Gametes have half the chromosomes."
+  },
+  {
+   "id": "bio.div.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "Which is NOT a purpose of mitosis?",
+   "options": [
+    "Producing gametes",
+    "Growth",
+    "Repairing damaged tissue",
+    "Asexual reproduction"
+   ],
+   "answer": 0,
+   "explanation": "Gametes are made by meiosis.",
+   "hint": "Which process halves chromosome number?"
+  },
+  {
+   "id": "bio.div.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.chromosomes"
+   ],
+   "prompt": "How many chromosomes are in a human egg cell?",
+   "answer": 23,
+   "tolerance": 0,
+   "explanation": "Gametes are haploid: 46 ÷ 2 = 23.",
+   "hint": "Haploid = one set."
+  },
+  {
+   "id": "bio.div.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "What happens in anaphase of mitosis?",
+   "options": [
+    "Sister chromatids are pulled to opposite poles",
+    "Chromosomes condense",
+    "Nuclear membranes re-form",
+    "DNA is replicated"
+   ],
+   "answer": 0,
+   "explanation": "Spindle fibres shorten, splitting each chromosome's two chromatids apart.",
+   "hint": "A for apart."
+  },
+  {
+   "id": "bio.div.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.variation"
+   ],
+   "prompt": "Crossing over happens during mitosis.",
+   "answer": false,
+   "explanation": "Crossing over happens in prophase I of meiosis, between homologous chromosomes. Mitosis keeps daughter cells identical.",
+   "hint": "Which division creates variation?"
+  },
+  {
+   "id": "bio.div.p5",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.variation"
+   ],
+   "prompt": "An organism has 4 pairs of chromosomes. How many chromosome combinations in gametes can independent assortment produce?",
+   "answer": 16,
+   "tolerance": 0,
+   "explanation": "$2^4 = 16$.",
+   "hint": "2 to the power of the number of pairs."
+  },
+  {
+   "id": "bio.div.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "Daughter cells produced by mitosis are:",
+   "options": [
+    "genetically identical to the parent cell",
+    "haploid",
+    "genetically different from each other",
+    "gametes"
+   ],
+   "answer": 0,
+   "explanation": "Mitosis copies the chromosomes exactly into two diploid cells."
+  },
+  {
+   "id": "bio.div.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "The correct order of the stages of mitosis is:",
+   "options": [
+    "prophase, metaphase, anaphase, telophase",
+    "metaphase, prophase, anaphase, telophase",
+    "prophase, anaphase, metaphase, telophase",
+    "telophase, anaphase, metaphase, prophase"
+   ],
+   "answer": 0,
+   "explanation": "PMAT."
+  },
+  {
+   "id": "bio.div.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.chromosomes"
+   ],
+   "prompt": "How many chromatids are in a human cell at metaphase of mitosis?",
+   "answer": 92,
+   "tolerance": 0,
+   "explanation": "46 replicated chromosomes, each of two chromatids: 92."
+  },
+  {
+   "id": "bio.div.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.variation"
+   ],
+   "prompt": "Which process does NOT add genetic variation?",
+   "options": [
+    "Mitosis",
+    "Crossing over",
+    "Independent assortment",
+    "Random fertilisation"
+   ],
+   "answer": 0,
+   "explanation": "Mitosis produces identical cells. The other three shuffle alleles."
+  },
+  {
+   "id": "bio.div.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.div.meiosis"
+   ],
+   "prompt": "Fertilisation restores the diploid chromosome number.",
+   "answer": true,
+   "explanation": "Two haploid gametes (23 + 23) fuse to form a diploid zygote (46)."
+  },
+  {
+   "id": "bio.div.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.div.mitosis"
+   ],
+   "prompt": "Uncontrolled mitosis can lead to:",
+   "options": [
+    "a tumour",
+    "a gamete",
+    "crossing over",
+    "haploid cells"
+   ],
+   "answer": 0,
+   "explanation": "When cell division is no longer regulated, cells divide repeatedly and form a mass called a tumour, which may be cancerous."
+  },
+  {
+   "id": "bio.div.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.div.meiosis"
+   ],
+   "prompt": "In which division of meiosis are homologous chromosomes separated?",
+   "options": [
+    "Meiosis I",
+    "Meiosis II",
+    "Both",
+    "Neither: only chromatids separate"
+   ],
+   "answer": 0,
+   "explanation": "Meiosis I separates homologous pairs (halving the number); meiosis II separates sister chromatids."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.div.f1",
+   "concept": "bio.div.mitosis",
+   "front": "Stages of mitosis",
+   "back": "Prophase, metaphase, anaphase, telophase (then cytokinesis)."
+  },
+  {
+   "id": "bio.div.f2",
+   "concept": "bio.div.compare",
+   "front": "Products of mitosis vs meiosis",
+   "back": "Mitosis: 2 identical diploid cells. Meiosis: 4 different haploid cells."
+  },
+  {
+   "id": "bio.div.f3",
+   "concept": "bio.div.variation",
+   "front": "Two sources of variation in meiosis",
+   "back": "Crossing over and independent assortment."
+  },
+  {
+   "id": "bio.div.f4",
+   "concept": "bio.div.chromosomes",
+   "front": "Human diploid and haploid numbers",
+   "back": "2n = 46; n = 23."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.mitosis-vs-meiosis",
+   "category": "principle",
+   "name": "Mitosis vs meiosis",
+   "explanation": "Mitosis: one division, two genetically identical diploid cells, for growth, repair and asexual reproduction. Meiosis: two divisions, four genetically different haploid gametes, for sexual reproduction.",
+   "example": "Skin cell (mitosis) vs sperm cell (meiosis)."
+  }
+ ]
+}

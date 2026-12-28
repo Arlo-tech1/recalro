@@ -1,0 +1,550 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.intro-computing",
+ "subject": "computer-science",
+ "module": "computer-science.foundations",
+ "order": 1,
+ "title": "Introduction to computing",
+ "summary": "What a computer is, the input–process–output–storage model, hardware (CPU, memory, storage), the fetch–decode–execute cycle, system and application software, and the generations of computers.",
+ "aliases": [
+  "introduction to computing",
+  "introduction to computers",
+  "computer fundamentals",
+  "what is a computer",
+  "hardware and software",
+  "cpu",
+  "fetch decode execute",
+  "computer memory",
+  "generations of computers",
+  "operating system"
+ ],
+ "keywords": [
+  "input",
+  "output",
+  "processing",
+  "storage",
+  "RAM",
+  "ROM",
+  "ALU",
+  "control unit",
+  "register",
+  "von Neumann",
+  "operating system",
+  "application software",
+  "byte"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  {
+   "title": "No prior knowledge needed"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: generation boundaries vary between textbooks; confirm the course's preferred dates. Storage units use SI prefixes (1 KB = 1000 bytes) with KiB noted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "6dae2c7b836e4e14",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.intro.definition",
+   "title": "What a computer is",
+   "definition": "An electronic device that accepts input, processes it under the control of a stored program, produces output and stores data and results."
+  },
+  {
+   "id": "cs.intro.hardware",
+   "title": "Hardware",
+   "definition": "The physical components: input and output devices, the processor (CPU), main memory and secondary storage."
+  },
+  {
+   "id": "cs.intro.cpu",
+   "title": "The CPU and the fetch–decode–execute cycle",
+   "definition": "The central processing unit, with its control unit, arithmetic logic unit (ALU) and registers, repeatedly fetches an instruction from memory, decodes it and executes it."
+  },
+  {
+   "id": "cs.intro.memory",
+   "title": "Memory and storage",
+   "definition": "RAM is fast, volatile working memory; ROM is non-volatile and holds start-up instructions; secondary storage (SSD, hard disk, flash) keeps data permanently."
+  },
+  {
+   "id": "cs.intro.software",
+   "title": "Software",
+   "definition": "System software (operating system, utilities, drivers, translators) runs the computer; application software does tasks for users (word processors, browsers, games)."
+  },
+  {
+   "id": "cs.intro.history",
+   "title": "Generations of computers",
+   "definition": "Computers developed from vacuum tubes to transistors, integrated circuits and microprocessors, each generation smaller, faster, cheaper and more reliable."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **computer** is an electronic device that takes in **input**, **processes** it according to a stored program, produces **output** and **stores** data. It is made of **hardware** (the physical parts) controlled by **software** (the programs).",
+    "why": "Every field now depends on computers. Knowing what happens inside one helps you choose devices, understand performance, and write better programs later.",
+    "applications": [
+     "Choosing a laptop: processor, RAM and storage",
+     "Understanding why a phone slows down when memory is full",
+     "Troubleshooting hardware and software problems",
+     "Foundations for programming courses"
+    ],
+    "outcomes": [
+     "Describe the input–process–output–storage model",
+     "Describe the CPU, memory and storage and their roles",
+     "Explain the fetch–decode–execute cycle",
+     "Distinguish system software from application software"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "No computing background is assumed."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What a computer does",
+    "md": "Every computer, from a phone to a supercomputer, follows the same pattern:\n\n**Input → Processing → Output**, with **Storage** alongside.\n\n| Stage | What happens | Examples |\n|---|---|---|\n| input | data enters the computer | keyboard, mouse, microphone, camera, sensor, touchscreen |\n| processing | the CPU follows program instructions to work on the data | calculating, sorting, comparing |\n| output | results are presented | monitor, printer, speaker |\n| storage | data and programs are kept for later | SSD, hard disk, USB flash drive, cloud |\n\nA **touchscreen** is both an input and an output device.\n\nThe key idea that makes computers general-purpose is the **stored program**: instructions are kept in memory alongside data, so changing the program changes what the machine does. This is the **von Neumann architecture** (described in 1945).",
+    "simpler": "A computer takes something in, works on it, gives a result out, and can save things for later.",
+    "deeper": "In the von Neumann design, instructions and data share one memory and one bus, which can become a bottleneck. The Harvard architecture, used in many microcontrollers, keeps them in separate memories."
+   },
+   {
+    "type": "check",
+    "item": "cs.intro.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Inside the machine",
+    "md": "**The CPU** (central processing unit) is the \"brain\":\n- **Control unit (CU)**: directs the flow of data and decodes instructions.\n- **Arithmetic logic unit (ALU)**: does calculations and comparisons.\n- **Registers**: tiny, very fast storage inside the CPU, such as the **program counter**, which holds the address of the next instruction.\n\nIts speed depends on the **clock speed** (instructions timed in GHz, billions of cycles per second), the number of **cores**, and the size of its **cache** (fast memory on the chip).\n\n**The fetch–decode–execute cycle** repeats billions of times a second:\n1. **Fetch** the next instruction from memory (at the address in the program counter), then increment the program counter.\n2. **Decode** it: the control unit works out what it means.\n3. **Execute** it: for example the ALU adds two numbers.\n\n**Memory and storage**\n| | RAM | ROM | Secondary storage |\n|---|---|---|---|\n| keeps data with power off? | no (volatile) | yes | yes |\n| typical use | programs and data in use now | start-up (boot) instructions | files, programs, operating system |\n| speed | fast | fast | slower |"
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: one turn of the fetch–decode–execute cycle",
+    "intro": "Put the steps the CPU takes to run one instruction in order.",
+    "params": {
+     "prompt": "First step at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "pc",
+       "label": "The program counter supplies the address of the next instruction",
+       "detail": "The program counter is a register that always holds where the next instruction is in memory."
+      },
+      {
+       "id": "fetch",
+       "label": "The instruction is fetched from memory into the CPU",
+       "detail": "It travels from RAM to the CPU along the data bus."
+      },
+      {
+       "id": "inc",
+       "label": "The program counter is increased to point to the following instruction",
+       "detail": "So the CPU is ready for the next cycle (unless the instruction is a jump)."
+      },
+      {
+       "id": "decode",
+       "label": "The control unit decodes the instruction",
+       "detail": "It works out what operation is needed and what data it uses."
+      },
+      {
+       "id": "exec",
+       "label": "The instruction is executed",
+       "detail": "For example the ALU adds two numbers, or a value is stored in memory. Then the cycle repeats."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: the program counter supplies the address of the next instruction; the instruction is fetched from memory into the CPU; the program counter is incremented; the control unit decodes the instruction; the instruction is executed (for example by the ALU), and the cycle repeats."
+   },
+   {
+    "type": "check",
+    "item": "cs.intro.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Software, data units and a short history",
+    "md": "**System software** runs and maintains the computer:\n- the **operating system** (Windows, macOS, Linux, Android, iOS) manages memory, running programs, files, devices, security, and provides the user interface;\n- **utilities** (antivirus, backup, compression), **device drivers**, and **translators** (compilers and interpreters).\n\n**Application software** does jobs for the user: word processors, spreadsheets, browsers, games.\n\n**Units of data.** A **bit** is a single 0 or 1. A **byte** is 8 bits.\n| Unit | Size |\n|---|---|\n| kilobyte (KB) | 1000 bytes |\n| megabyte (MB) | 1000 KB |\n| gigabyte (GB) | 1000 MB |\n| terabyte (TB) | 1000 GB |\n(Some systems use 1024 instead; strictly those are KiB, MiB, GiB.)\n\n**Generations of computers** (dates approximate)\n| Generation | Technology | Example |\n|---|---|---|\n| 1st (1940s–1950s) | vacuum tubes | ENIAC (1945) |\n| 2nd (late 1950s–1960s) | transistors | IBM 1401 |\n| 3rd (1960s–1970s) | integrated circuits | IBM System/360 |\n| 4th (1971 onwards) | microprocessors | Intel 4004 (1971); personal computers |\nEach generation was smaller, faster, cheaper, more reliable and used less power."
+   },
+   {
+    "type": "check",
+    "item": "cs.intro.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: classifying devices",
+    "problem": "Classify each as input, output, storage or both input and output: keyboard, printer, SSD, touchscreen, microphone.",
+    "steps": [
+     "Keyboard and microphone send data in: input.",
+     "Printer presents results: output.",
+     "SSD keeps data: storage.",
+     "Touchscreen displays and senses touch: both input and output."
+    ],
+    "answer": "Input: keyboard, microphone. Output: printer. Storage: SSD. Both: touchscreen.",
+    "pitfalls": [
+     "Calling a hard disk or SSD 'memory'; it is secondary storage."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: storage capacity",
+    "problem": "How many 5 MB photos fit on a 4 GB memory card? (Use 1 GB = 1000 MB.)",
+    "steps": [
+     "4 GB = 4 × 1000 = 4000 MB.",
+     "4000 ÷ 5 = 800."
+    ],
+    "answer": "800 photos",
+    "pitfalls": [
+     "Dividing 4 by 5 without converting units."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: why RAM?",
+    "problem": "A computer has a 1 TB SSD. Why does it still need RAM?",
+    "steps": [
+     "The CPU needs the program and data it is working on right now, very quickly.",
+     "RAM is much faster to access than secondary storage, so programs are loaded from the SSD into RAM to run.",
+     "RAM is volatile, so the SSD is needed to keep things when the power is off."
+    ],
+    "answer": "RAM is fast working memory for running programs; the SSD is slower, permanent storage. They do different jobs.",
+    "pitfalls": [
+     "Thinking more storage speeds up a computer the way more RAM can."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.intro.p1",
+     "cs.intro.p2",
+     "cs.intro.p3",
+     "cs.intro.p4",
+     "cs.intro.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.intro.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.definition",
+    "cs.intro.hardware"
+   ],
+   "prompt": "Which is an output device?",
+   "options": [
+    "Printer",
+    "Keyboard",
+    "Scanner",
+    "Microphone"
+   ],
+   "answer": 0,
+   "explanation": "A printer presents results. The others send data into the computer.",
+   "hint": "Which one gives results out?"
+  },
+  {
+   "id": "cs.intro.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.cpu"
+   ],
+   "prompt": "Which part of the CPU carries out calculations and comparisons?",
+   "options": [
+    "Arithmetic logic unit (ALU)",
+    "Control unit",
+    "Program counter",
+    "RAM"
+   ],
+   "answer": 0,
+   "explanation": "The ALU does arithmetic and logical comparisons; the control unit directs and decodes.",
+   "hint": "Arithmetic and logic."
+  },
+  {
+   "id": "cs.intro.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.software"
+   ],
+   "prompt": "Which of these is system software?",
+   "options": [
+    "An operating system",
+    "A word processor",
+    "A web browser",
+    "A game"
+   ],
+   "answer": 0,
+   "explanation": "The operating system manages the computer's resources. The others are applications.",
+   "hint": "Which one runs the computer itself?"
+  },
+  {
+   "id": "cs.intro.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.memory"
+   ],
+   "prompt": "What happens to the contents of RAM when the computer is switched off?",
+   "options": [
+    "They are lost",
+    "They are saved to ROM",
+    "They stay in RAM",
+    "They move to the CPU"
+   ],
+   "answer": 0,
+   "explanation": "RAM is volatile: it needs power to keep data.",
+   "hint": "Volatile memory."
+  },
+  {
+   "id": "cs.intro.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.memory"
+   ],
+   "prompt": "What is ROM typically used for?",
+   "options": [
+    "Storing the start-up (boot) instructions",
+    "Holding programs that are currently running",
+    "Storing the user's photos",
+    "Speeding up the internet"
+   ],
+   "answer": 0,
+   "explanation": "ROM is non-volatile and holds firmware that starts the computer.",
+   "hint": "It must survive power-off and rarely changes."
+  },
+  {
+   "id": "cs.intro.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.software"
+   ],
+   "prompt": "How many bits are in 4 bytes?",
+   "answer": 32,
+   "tolerance": 0,
+   "unit": "bits",
+   "explanation": "1 byte = 8 bits, so 4 × 8 = 32.",
+   "hint": "1 byte = 8 bits."
+  },
+  {
+   "id": "cs.intro.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.cpu"
+   ],
+   "prompt": "The program counter holds the address of the next instruction to be fetched.",
+   "answer": true,
+   "explanation": "That is its job; it is incremented after each fetch.",
+   "hint": "Think about what 'counter' tracks."
+  },
+  {
+   "id": "cs.intro.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.history"
+   ],
+   "prompt": "Which technology defines the fourth generation of computers?",
+   "options": [
+    "Microprocessors",
+    "Vacuum tubes",
+    "Transistors",
+    "Integrated circuits"
+   ],
+   "answer": 0,
+   "explanation": "From 1971 (the Intel 4004) a whole CPU fitted on one chip: the microprocessor.",
+   "hint": "A CPU on a single chip."
+  },
+  {
+   "id": "cs.intro.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.definition"
+   ],
+   "prompt": "The four basic functions of a computer are:",
+   "options": [
+    "input, processing, output and storage",
+    "typing, printing, saving and deleting",
+    "hardware, software, data and users",
+    "fetch, decode, execute and store only"
+   ],
+   "answer": 0,
+   "explanation": "The IPO model plus storage."
+  },
+  {
+   "id": "cs.intro.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.cpu"
+   ],
+   "prompt": "In the fetch–decode–execute cycle, which unit decodes the instruction?",
+   "options": [
+    "Control unit",
+    "ALU",
+    "RAM",
+    "Hard disk"
+   ],
+   "answer": 0,
+   "explanation": "The control unit interprets the instruction and directs the other parts."
+  },
+  {
+   "id": "cs.intro.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.software"
+   ],
+   "prompt": "How many 2 MB songs fit in 1 GB? (1 GB = 1000 MB)",
+   "answer": 500,
+   "tolerance": 0,
+   "explanation": "1000 ÷ 2 = 500."
+  },
+  {
+   "id": "cs.intro.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.software"
+   ],
+   "prompt": "Which is a function of an operating system?",
+   "options": [
+    "Managing memory and running programs",
+    "Editing photographs",
+    "Writing essays",
+    "Browsing the web"
+   ],
+   "answer": 0,
+   "explanation": "Operating systems manage memory, processes, files, devices and security; the others are application tasks."
+  },
+  {
+   "id": "cs.intro.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.hardware"
+   ],
+   "prompt": "Which device is both an input and an output device?",
+   "options": [
+    "Touchscreen",
+    "Speaker",
+    "Mouse",
+    "Printer"
+   ],
+   "answer": 0,
+   "explanation": "It displays output and senses touch as input."
+  },
+  {
+   "id": "cs.intro.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.intro.memory"
+   ],
+   "prompt": "Secondary storage such as an SSD keeps data when the power is off.",
+   "answer": true,
+   "explanation": "It is non-volatile, used for files and installed programs."
+  },
+  {
+   "id": "cs.intro.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.intro.definition"
+   ],
+   "prompt": "The stored-program (von Neumann) idea means:",
+   "options": [
+    "instructions are kept in memory alongside data",
+    "programs are wired permanently into the hardware",
+    "data is stored only on paper tape",
+    "the CPU has no memory"
+   ],
+   "answer": 0,
+   "explanation": "Because the program is in memory, loading a different program changes what the computer does."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.intro.f1",
+   "concept": "cs.intro.definition",
+   "front": "IPO model",
+   "back": "Input → Processing → Output, plus Storage."
+  },
+  {
+   "id": "cs.intro.f2",
+   "concept": "cs.intro.cpu",
+   "front": "Fetch–decode–execute",
+   "back": "Fetch the instruction (PC address, then increment PC), decode it (CU), execute it (e.g. ALU)."
+  },
+  {
+   "id": "cs.intro.f3",
+   "concept": "cs.intro.memory",
+   "front": "RAM vs ROM",
+   "back": "RAM: volatile working memory. ROM: non-volatile, boot instructions."
+  },
+  {
+   "id": "cs.intro.f4",
+   "concept": "cs.intro.software",
+   "front": "System vs application software",
+   "back": "System runs the computer (OS, utilities); applications do user tasks."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.data-units",
+   "category": "unit",
+   "name": "Units of data",
+   "explanation": "1 byte = 8 bits; KB = 1000 bytes, MB = 1000 KB, GB = 1000 MB, TB = 1000 GB (binary prefixes KiB, MiB, GiB use 1024).",
+   "example": "4 GB card holds 800 photos of 5 MB."
+  },
+  {
+   "id": "cs.vault.fetch-decode-execute",
+   "category": "principle",
+   "name": "Fetch–decode–execute cycle",
+   "explanation": "The CPU repeatedly fetches an instruction from the memory address in the program counter (then increments it), decodes it in the control unit and executes it.",
+   "example": "An ADD instruction is executed by the ALU."
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.conditionals",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 3,
+ "title": "Selection: Boolean logic and if statements",
+ "summary": "Boolean values, comparison and logical operators, truth tables, and making decisions with if, elif and else, including nested conditions and the order of tests.",
+ "aliases": [
+  "conditionals",
+  "selection",
+  "if statements",
+  "if else",
+  "elif",
+  "boolean logic",
+  "logical operators",
+  "comparison operators",
+  "truth tables",
+  "decision making in programming"
+ ],
+ "keywords": [
+  "True",
+  "False",
+  "==",
+  "!=",
+  "<",
+  ">=",
+  "and",
+  "or",
+  "not",
+  "nested if",
+  "indentation",
+  "condition"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "computer-science.variables-data-types"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. The grading bands (70/60/50/45/40) are a common university scheme used as an example; confirm with the course.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "597f5a46e40f89d4",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.cond.boolean",
+   "title": "Boolean values and conditions",
+   "definition": "A Boolean is True or False. A condition is an expression that evaluates to a Boolean, such as age >= 18."
+  },
+  {
+   "id": "cs.cond.comparison",
+   "title": "Comparison operators",
+   "definition": "== equal to, != not equal to, <, >, <=, >=. Note that = assigns but == compares."
+  },
+  {
+   "id": "cs.cond.logical",
+   "title": "Logical operators and truth tables",
+   "definition": "and is True only if both sides are True; or is True if at least one side is True; not reverses a value."
+  },
+  {
+   "id": "cs.cond.ifelse",
+   "title": "if, elif and else",
+   "definition": "if runs a block when its condition is True; elif tests further conditions only if earlier ones were False; else runs when none were True. Blocks are marked by indentation."
+  },
+  {
+   "id": "cs.cond.order",
+   "title": "Order of conditions",
+   "definition": "In an if/elif chain only the first True branch runs, so more specific or higher thresholds must be tested first."
+  },
+  {
+   "id": "cs.cond.nested",
+   "title": "Nested selection",
+   "definition": "An if statement inside another if statement, for decisions that depend on earlier decisions."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Selection** lets a program choose what to do. It tests a **condition** (an expression that is True or False) and runs different code depending on the result.",
+    "why": "Almost every useful program makes decisions: checking a password, giving a grade, applying a discount, validating input.",
+    "applications": [
+     "Checking a PIN or password",
+     "Awarding grades from scores",
+     "Applying discounts and shipping rules",
+     "Validating that input is in range"
+    ],
+    "outcomes": [
+     "Write conditions with comparison operators",
+     "Combine conditions with and, or and not, using truth tables",
+     "Use if, elif and else correctly",
+     "Order tests correctly and trace a selection statement"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need variables, data types and the modulus operator %."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Conditions and comparison",
+    "md": "A **condition** is an expression that is either `True` or `False` (a **Boolean**).\n\n| Operator | Meaning | Example | Result |\n|---|---|---|---|\n| `==` | equal to | `5 == 5` | True |\n| `!=` | not equal to | `5 != 3` | True |\n| `<` `>` | less / greater than | `3 > 7` | False |\n| `<=` `>=` | at most / at least | `18 >= 18` | True |\n\n> `=` **assigns** a value; `==` **compares** two values. Mixing them up is one of the most common beginner bugs.\n\n```python\nage = int(input(\"Age: \"))\nif age >= 18:\n    print(\"You can vote.\")\nelse:\n    print(\"Not yet.\")\n```\nThe colon and the **indentation** (4 spaces) show which lines belong to each branch.",
+    "simpler": "The program asks a yes/no question. If the answer is yes it does one thing, otherwise it does another.",
+    "deeper": "Python treats some values as false in conditions: 0, an empty string \"\", an empty list [] and None. Everything else counts as true (truthiness)."
+   },
+   {
+    "type": "check",
+    "item": "cs.cond.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: and, or, not",
+    "md": "Combine conditions with **logical operators**:\n\n| A | B | A `and` B | A `or` B | `not` A |\n|---|---|---|---|---|\n| True | True | True | True | False |\n| True | False | False | True | False |\n| False | True | False | True | True |\n| False | False | False | False | True |\n\n- `and`: **both** must be True. `if age >= 13 and age <= 19:` (a teenager)\n- `or`: **at least one** must be True. `if day == \"Sat\" or day == \"Sun\":`\n- `not`: reverses. `if not logged_in:`\n\n**Leap years** combine all three ideas: a year is a leap year if it is divisible by 4 but not by 100, **or** it is divisible by 400:\n```python\nleap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0\n```\nSo 2024 and 2000 are leap years; 1900 is not."
+   },
+   {
+    "type": "check",
+    "item": "cs.cond.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: if, elif, else and the order of tests",
+    "md": "```python\nscore = int(input(\"Score: \"))\nif score >= 70:\n    grade = \"A\"\nelif score >= 60:\n    grade = \"B\"\nelif score >= 50:\n    grade = \"C\"\nelif score >= 45:\n    grade = \"D\"\nelif score >= 40:\n    grade = \"E\"\nelse:\n    grade = \"F\"\nprint(grade)\n```\nPython checks each condition **from the top** and runs **only the first** branch that is True; the rest are skipped.\n\n**Order matters.** If `score >= 40` were tested first, a score of 85 would get an E, because 85 >= 40 is True and the chain would stop there. Test the highest threshold first (or use ranges such as `60 <= score < 70`).\n\n**Nested selection** puts one decision inside another:\n```python\nif has_ticket:\n    if age < 12:\n        print(\"Child entry\")\n    else:\n        print(\"Adult entry\")\nelse:\n    print(\"Please buy a ticket\")\n```"
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Trace it: which grade does 58 get?",
+    "intro": "Follow the grading program above for score = 58, one test at a time.",
+    "params": {
+     "steps": [
+      {
+       "math": "58 \\ge 70\\ ?\\quad \\text{False}",
+       "why": "Skip the A branch and test the next elif."
+      },
+      {
+       "math": "58 \\ge 60\\ ?\\quad \\text{False}",
+       "why": "Skip B."
+      },
+      {
+       "math": "58 \\ge 50\\ ?\\quad \\text{True} \\Rightarrow \\texttt{grade = \"C\"}",
+       "why": "The first True condition: its branch runs."
+      },
+      {
+       "math": "\\text{remaining elif and else are skipped}",
+       "why": "Once a branch runs, Python jumps past the rest of the chain; 58 ≥ 45 is never even tested."
+      },
+      {
+       "math": "\\text{Output: C}",
+       "why": "Testing from the highest threshold down makes each band work without upper limits."
+      }
+     ]
+    },
+    "alt": "Trace of an if/elif chain for score 58. 58 ≥ 70 is False; 58 ≥ 60 is False; 58 ≥ 50 is True, so grade is set to C. The remaining branches are skipped. Output: C."
+   },
+   {
+    "type": "check",
+    "item": "cs.cond.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: evaluating a compound condition",
+    "problem": "With `x = 7`, evaluate `x > 5 and x % 2 == 0`.",
+    "steps": [
+     "`x > 5` → True.",
+     "`x % 2` = 1, so `x % 2 == 0` → False.",
+     "True and False → False."
+    ],
+    "answer": "False",
+    "pitfalls": [
+     "Treating 'and' as 'at least one'."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: leap years",
+    "problem": "Use `(y % 4 == 0 and y % 100 != 0) or y % 400 == 0` to test 1900 and 2000.",
+    "steps": [
+     "1900: divisible by 4 (True) but also by 100, so the bracket is False; 1900 % 400 = 300, so False. Not a leap year.",
+     "2000: the bracket is False (divisible by 100), but 2000 % 400 == 0 is True, so True. Leap year."
+    ],
+    "answer": "1900: not a leap year. 2000: leap year.",
+    "pitfalls": [
+     "Using only 'divisible by 4'."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: fixing the order",
+    "problem": "A shop gives 20% off for spending ₦50 000 or more and 10% off for ₦20 000 or more. This code gives a customer who spends ₦60 000 only 10%. Why?\n\n```python\nif spend >= 20000:\n    discount = 0.10\nelif spend >= 50000:\n    discount = 0.20\n```",
+    "steps": [
+     "For 60 000, `spend >= 20000` is True, so the first branch runs.",
+     "The elif is never reached."
+    ],
+    "answer": "Test the larger threshold first: `if spend >= 50000:` then `elif spend >= 20000:`.",
+    "pitfalls": [
+     "Adding a second separate if, which would overwrite the discount."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.cond.p1",
+     "cs.cond.p2",
+     "cs.cond.p3",
+     "cs.cond.p4",
+     "cs.cond.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.cond.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.comparison"
+   ],
+   "prompt": "Which operator tests whether two values are equal in Python?",
+   "options": [
+    "`==`",
+    "`=`",
+    "`!=`",
+    "`=>`"
+   ],
+   "answer": 0,
+   "explanation": "`==` compares; `=` assigns; `!=` means not equal.",
+   "hint": "One symbol assigns; which compares?"
+  },
+  {
+   "id": "cs.cond.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "What is `True and False`?",
+   "options": [
+    "False",
+    "True",
+    "Error",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "`and` is True only when both sides are True.",
+   "hint": "Both must be True."
+  },
+  {
+   "id": "cs.cond.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.ifelse",
+    "cs.cond.order"
+   ],
+   "prompt": "With `score = 65`, what does the grading program (70 A, 60 B, 50 C, 45 D, 40 E, else F) give?",
+   "options": [
+    "B",
+    "A",
+    "C",
+    "E"
+   ],
+   "answer": 0,
+   "explanation": "65 ≥ 70 is False; 65 ≥ 60 is True, so grade B.",
+   "hint": "Find the first True test from the top."
+  },
+  {
+   "id": "cs.cond.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "What is `not (3 > 5)`?",
+   "options": [
+    "True",
+    "False",
+    "3",
+    "Error"
+   ],
+   "answer": 0,
+   "explanation": "3 > 5 is False; not False is True.",
+   "hint": "Work out the bracket first."
+  },
+  {
+   "id": "cs.cond.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "With `x = 4`, which condition is True?",
+   "options": [
+    "`x > 2 and x < 10`",
+    "`x > 5 or x < 0`",
+    "`x == 4 and x != 4`",
+    "`not x == 4`"
+   ],
+   "answer": 0,
+   "explanation": "4 > 2 and 4 < 10 are both True.",
+   "hint": "Evaluate each part."
+  },
+  {
+   "id": "cs.cond.p3",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.ifelse"
+   ],
+   "prompt": "In an if/elif/else chain, more than one branch can run.",
+   "answer": false,
+   "explanation": "Only the first branch whose condition is True runs; the rest are skipped.",
+   "hint": "What happens after a branch runs?"
+  },
+  {
+   "id": "cs.cond.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "Is 2100 a leap year by the rule (divisible by 4 and not by 100) or divisible by 400?",
+   "options": [
+    "No",
+    "Yes"
+   ],
+   "answer": 0,
+   "explanation": "2100 is divisible by 100 (so the first part is False) and 2100 % 400 = 100 (False).",
+   "hint": "Check divisibility by 100 and 400."
+  },
+  {
+   "id": "cs.cond.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.comparison"
+   ],
+   "prompt": "What does `print(10 >= 10)` display?",
+   "options": [
+    "True",
+    "False",
+    "10",
+    "Error"
+   ],
+   "answer": 0,
+   "explanation": "≥ includes equality.",
+   "hint": "Greater than OR equal."
+  },
+  {
+   "id": "cs.cond.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.boolean"
+   ],
+   "prompt": "A Boolean value can be:",
+   "options": [
+    "True or False only",
+    "any number",
+    "any text",
+    "True, False or Maybe"
+   ],
+   "answer": 0,
+   "explanation": "Booleans have exactly two values."
+  },
+  {
+   "id": "cs.cond.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "What is `False or True`?",
+   "options": [
+    "True",
+    "False",
+    "Error",
+    "None"
+   ],
+   "answer": 0,
+   "explanation": "`or` is True when at least one side is True."
+  },
+  {
+   "id": "cs.cond.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.order"
+   ],
+   "prompt": "`if n > 0: print(\"A\")`, `elif n > 10: print(\"B\")`, `else: print(\"C\")`. What is printed for n = 20?",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "A and B"
+   ],
+   "answer": 0,
+   "explanation": "20 > 0 is True, so A prints and the chain ends; the n > 10 branch can never run."
+  },
+  {
+   "id": "cs.cond.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.cond.logical"
+   ],
+   "prompt": "Which condition is True exactly when `x` is between 1 and 10 inclusive?",
+   "options": [
+    "`x >= 1 and x <= 10`",
+    "`x >= 1 or x <= 10`",
+    "`x > 1 and x < 10`",
+    "`not (x >= 1)`"
+   ],
+   "answer": 0,
+   "explanation": "Both bounds must hold, and inclusive means >= and <=. (The 'or' version is True for every number.)"
+  },
+  {
+   "id": "cs.cond.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.cond.ifelse"
+   ],
+   "prompt": "In Python, indentation shows which statements belong to an if block.",
+   "answer": true,
+   "explanation": "The indented lines after the colon form the block."
+  },
+  {
+   "id": "cs.cond.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.nested"
+   ],
+   "prompt": "`if a: (if b: X else: Y) else: Z`. With a = True and b = False, what runs?",
+   "options": [
+    "Y",
+    "X",
+    "Z",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "a is True, so enter the outer block; b is False, so the inner else runs: Y."
+  },
+  {
+   "id": "cs.cond.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.cond.comparison"
+   ],
+   "prompt": "A beginner writes `if total = 100:`. What happens?",
+   "options": [
+    "A syntax error, because = assigns and == is needed to compare",
+    "It checks whether total is 100",
+    "It sets total to 100 and continues",
+    "A logic error with no message"
+   ],
+   "answer": 0,
+   "explanation": "Python does not allow assignment in an if condition written this way."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.cond.f1",
+   "concept": "cs.cond.comparison",
+   "front": "= vs ==",
+   "back": "= assigns a value; == compares two values."
+  },
+  {
+   "id": "cs.cond.f2",
+   "concept": "cs.cond.logical",
+   "front": "and / or / not",
+   "back": "and: both True. or: at least one True. not: reverses."
+  },
+  {
+   "id": "cs.cond.f3",
+   "concept": "cs.cond.ifelse",
+   "front": "How an if/elif/else chain runs",
+   "back": "Tests from the top; only the first True branch runs."
+  },
+  {
+   "id": "cs.cond.f4",
+   "concept": "cs.cond.order",
+   "front": "Ordering threshold tests",
+   "back": "Test the highest (most specific) threshold first."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.truth-table",
+   "category": "definition",
+   "name": "Truth table for and / or",
+   "explanation": "A and B is True only when both are True. A or B is False only when both are False. not A reverses A.",
+   "example": "True and False = False; True or False = True."
+  },
+  {
+   "id": "cs.vault.leap-year-rule",
+   "category": "principle",
+   "name": "Leap year rule",
+   "formula": "(y \\bmod 4 = 0 \\land y \\bmod 100 \\ne 0) \\lor y \\bmod 400 = 0",
+   "explanation": "Divisible by 4 but not by 100, or divisible by 400.",
+   "example": "2000 and 2024 are leap years; 1900 is not."
+  }
+ ]
+}

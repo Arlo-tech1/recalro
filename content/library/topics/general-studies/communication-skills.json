@@ -1,0 +1,566 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "general-studies.communication-skills",
+ "subject": "general-studies",
+ "module": "general-studies.communication",
+ "order": 1,
+ "title": "Communication skills for students",
+ "summary": "The communication process and its barriers, active listening, reading strategies (SQ3R), structuring paragraphs and essays, summarising, referencing and avoiding plagiarism, and presentations.",
+ "aliases": [
+  "communication skills",
+  "communication in english",
+  "use of english",
+  "study skills",
+  "communication process",
+  "barriers to communication",
+  "active listening",
+  "reading skills",
+  "sq3r",
+  "academic writing",
+  "paragraph writing",
+  "summary writing",
+  "referencing",
+  "plagiarism",
+  "presentation skills"
+ ],
+ "keywords": [
+  "sender",
+  "receiver",
+  "encoding",
+  "decoding",
+  "channel",
+  "feedback",
+  "noise",
+  "non-verbal",
+  "topic sentence",
+  "PEEL",
+  "paraphrase",
+  "citation",
+  "APA",
+  "skimming",
+  "scanning"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  {
+   "title": "No prior knowledge needed"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: confirm the referencing style the institution requires (APA, MLA, Harvard) and whether the course follows a particular communication model.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "73385de7661b5013",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "gst.comm.process",
+   "title": "The communication process",
+   "definition": "A sender encodes a message, sends it through a channel, and a receiver decodes it and gives feedback; noise can interfere at any stage."
+  },
+  {
+   "id": "gst.comm.barriers",
+   "title": "Barriers to communication",
+   "definition": "Physical (noise, distance), language (jargon, ambiguity), psychological (stress, assumptions), cultural and technological barriers."
+  },
+  {
+   "id": "gst.comm.listening",
+   "title": "Active listening",
+   "definition": "Giving full attention, showing you are listening, asking questions, paraphrasing and withholding judgement until the speaker has finished."
+  },
+  {
+   "id": "gst.comm.reading",
+   "title": "Reading strategies",
+   "definition": "Skimming for the general idea, scanning for specific information, and SQ3R (Survey, Question, Read, Recite, Review) for deep study."
+  },
+  {
+   "id": "gst.comm.writing",
+   "title": "Paragraphs and essays",
+   "definition": "A paragraph develops one main idea, usually stated in a topic sentence; the PEEL pattern is Point, Evidence, Explain, Link. Essays have an introduction, body and conclusion."
+  },
+  {
+   "id": "gst.comm.referencing",
+   "title": "Referencing and plagiarism",
+   "definition": "Plagiarism is presenting someone else's words or ideas as your own. Avoid it by quoting, paraphrasing or summarising with citations and a reference list."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Communication** is the process of sharing meaning between a sender and a receiver. At university it means listening in lectures, reading efficiently, writing clearly, citing sources honestly and presenting confidently.",
+    "why": "Good communication affects every grade and every job interview. Employers consistently rank it among the most valued graduate skills.",
+    "applications": [
+     "Taking useful lecture notes",
+     "Reading textbooks and papers efficiently",
+     "Writing essays, reports and emails",
+     "Seminar presentations and interviews"
+    ],
+    "outcomes": [
+     "Describe the communication process and its barriers",
+     "Practise active listening",
+     "Use SQ3R, skimming and scanning to read efficiently",
+     "Structure paragraphs, summarise, reference sources and avoid plagiarism"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "No background is needed."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: How communication works, and why it fails",
+    "md": "Communication is a **process**, not just talking. A widely used model (developed from Shannon and Weaver's 1949 model and Schramm's work):\n\n1. The **sender** has an idea and **encodes** it into words, images or gestures.\n2. The **message** travels through a **channel**: speech, a lecture, an email, a slide.\n3. The **receiver** **decodes** it, interpreting the meaning.\n4. The receiver gives **feedback**, showing whether the message was understood.\n5. **Noise** is anything that distorts the message at any stage.\n\n**Barriers**\n| Type | Examples |\n|---|---|\n| physical | a noisy hall, poor microphone, distance |\n| language (semantic) | jargon, ambiguous words, different meanings of the same word |\n| psychological | stress, prejudice, assuming you already know |\n| cultural | different norms of eye contact, formality, gestures |\n| technological | poor network, unfamiliar software |\n\n**Non-verbal communication** (tone, facial expression, gestures, posture) often carries as much meaning as the words.",
+    "simpler": "Someone sends a message, someone receives it, and feedback shows whether it got through. Anything that gets in the way is 'noise'.",
+    "deeper": "Shannon and Weaver's 1949 model came from telecommunications engineering and was originally linear; later models such as Schramm's made communication circular, stressing feedback and shared 'fields of experience'."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: the communication process",
+    "intro": "A lecturer explains a formula and a student asks a question afterwards. Put the stages of this exchange in order.",
+    "params": {
+     "prompt": "First stage at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "idea",
+       "label": "Sender has an idea",
+       "detail": "The lecturer wants students to understand how to use a formula."
+      },
+      {
+       "id": "encode",
+       "label": "Sender encodes the message",
+       "detail": "She chooses words, an example and a diagram."
+      },
+      {
+       "id": "channel",
+       "label": "Message travels through a channel",
+       "detail": "Spoken explanation and slides in the lecture hall (where noise, like a humming projector, may interfere)."
+      },
+      {
+       "id": "decode",
+       "label": "Receiver decodes the message",
+       "detail": "The student interprets the explanation using what they already know."
+      },
+      {
+       "id": "feedback",
+       "label": "Receiver gives feedback",
+       "detail": "The student asks a question, showing which part was unclear; the cycle can start again."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: the sender has an idea; the sender encodes it into words and visuals; the message travels through a channel such as speech and slides, where noise may interfere; the receiver decodes it; the receiver gives feedback, such as asking a question."
+   },
+   {
+    "type": "check",
+    "item": "gst.comm.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Listening and reading",
+    "md": "**Hearing is not listening.** **Active listening** means:\n- giving full attention (phone away, face the speaker);\n- noting key points and signposts (\"the three causes are...\", \"in conclusion...\");\n- asking questions and **paraphrasing** to check understanding;\n- withholding judgement until the speaker has finished.\n\n**Reading strategies**\n- **Skimming**: reading quickly for the general idea (headings, first sentences, conclusion).\n- **Scanning**: searching for one specific fact, such as a date or name.\n- **SQ3R** (Robinson, 1946) for deep study:\n  1. **Survey**: look over headings, summaries and diagrams.\n  2. **Question**: turn headings into questions.\n  3. **Read**: read actively to answer them.\n  4. **Recite**: say or write the answers from memory.\n  5. **Review**: go over the material again later."
+   },
+   {
+    "type": "check",
+    "item": "gst.comm.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Writing, summarising and referencing",
+    "md": "**Paragraphs.** Each paragraph develops **one main idea**, usually stated in a **topic sentence**. A useful pattern is **PEEL**:\n- **P**oint: state the idea.\n- **E**vidence: give a fact, example or source.\n- **E**xplain: show how the evidence supports the point.\n- **L**ink: connect to the question or the next paragraph.\n\n**Essays** have an **introduction** (context and thesis), **body paragraphs** (one idea each) and a **conclusion** (summary and significance; no new arguments).\n\n**Summarising**: identify the main points, leave out examples and repetition, and write in **your own words**, much shorter than the original.\n\n**Referencing and plagiarism.** **Plagiarism** is presenting another person's words or ideas as your own, including copying, close paraphrasing without credit, and submitting AI-generated text as your own where it is not allowed. It is a serious academic offence. Avoid it by:\n- **quoting** exact words in quotation marks, with a citation;\n- **paraphrasing** or **summarising** in your own words, still with a citation;\n- listing every source in a **reference list**.\n\nIn APA style, an in-text citation gives the author's surname and the year, in the form (Surname, 2021), and the reference list gives full details. Follow the style your department requires.\n\n**The \"7 Cs\"** often cited for good communication: clear, concise, concrete, correct, coherent, complete and courteous."
+   },
+   {
+    "type": "check",
+    "item": "gst.comm.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: spotting barriers",
+    "problem": "A lecturer speaks quickly using technical terms in a hall with a broken microphone, and several students are worried about fees. Identify the barriers.",
+    "steps": [
+     "Broken microphone and a large hall: physical barrier.",
+     "Technical terms the students don't yet know: language (semantic) barrier.",
+     "Worry about fees distracting students: psychological barrier."
+    ],
+    "answer": "Physical, language (semantic) and psychological barriers.",
+    "pitfalls": [
+     "Listing only the obvious physical noise."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: building a PEEL paragraph",
+    "problem": "Write a PEEL paragraph arguing that regular testing improves learning.",
+    "steps": [
+     "Point: Regular low-stakes testing helps students remember what they learn.",
+     "Evidence: Studies of retrieval practice, such as Roediger and Karpicke (2006), found students who practised recalling material remembered more a week later than those who re-read it.",
+     "Explain: Recalling information strengthens memory more than passive re-reading does.",
+     "Link: Universities could therefore add short weekly quizzes to their courses."
+    ],
+    "answer": "A paragraph with a clear point, cited evidence, an explanation and a link back to the argument.",
+    "pitfalls": [
+     "Giving evidence without explaining how it supports the point."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: quote, paraphrase or plagiarism?",
+    "problem": "An invented source for this exercise, Adeyemi (2020), says: \"Sleep plays a vital role in consolidating new memories.\" Which student version is plagiarism? (a) \"Sleep plays a vital role in consolidating new memories\" (Adeyemi, 2020). (b) Sleep helps the brain store what we have recently learned (Adeyemi, 2020). (c) Sleep plays a vital role in consolidating new memories.",
+    "steps": [
+     "(a) Exact words in quotation marks with a citation: a correct quotation.",
+     "(b) Own words with a citation: a correct paraphrase.",
+     "(c) The author's exact words with no quotation marks and no citation: plagiarism."
+    ],
+    "answer": "(c) is plagiarism; (a) and (b) are acceptable.",
+    "pitfalls": [
+     "Thinking a citation alone makes copied words acceptable without quotation marks."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "gst.comm.p1",
+     "gst.comm.p2",
+     "gst.comm.p3",
+     "gst.comm.p4",
+     "gst.comm.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "gst.comm.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.comm.process"
+   ],
+   "prompt": "In the communication process, the receiver's response that shows whether the message was understood is called:",
+   "options": [
+    "feedback",
+    "encoding",
+    "noise",
+    "the channel"
+   ],
+   "answer": 0,
+   "explanation": "Feedback completes the cycle and lets the sender check understanding.",
+   "hint": "It goes back to the sender."
+  },
+  {
+   "id": "gst.comm.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.comm.reading"
+   ],
+   "prompt": "You need to find one date in a long article. The best strategy is:",
+   "options": [
+    "scanning",
+    "skimming",
+    "SQ3R",
+    "reading every word slowly"
+   ],
+   "answer": 0,
+   "explanation": "Scanning searches quickly for a specific piece of information.",
+   "hint": "Looking for one thing."
+  },
+  {
+   "id": "gst.comm.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.referencing"
+   ],
+   "prompt": "Which of these is plagiarism?",
+   "options": [
+    "Copying a sentence without quotation marks or a citation",
+    "Quoting a sentence in quotation marks with a citation",
+    "Paraphrasing an idea in your own words with a citation",
+    "Listing sources in a reference list"
+   ],
+   "answer": 0,
+   "explanation": "Using someone else's words or ideas without credit is plagiarism.",
+   "hint": "Which one gives no credit?"
+  },
+  {
+   "id": "gst.comm.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.comm.barriers"
+   ],
+   "prompt": "Using unexplained technical jargon with a general audience is an example of a:",
+   "options": [
+    "language (semantic) barrier",
+    "physical barrier",
+    "technological barrier",
+    "cultural barrier"
+   ],
+   "answer": 0,
+   "explanation": "The words themselves block understanding.",
+   "hint": "The problem is the words."
+  },
+  {
+   "id": "gst.comm.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.reading"
+   ],
+   "prompt": "What does the R in 'Recite' (SQ3R) involve?",
+   "options": [
+    "Saying or writing the answers from memory",
+    "Reading the text again",
+    "Looking at the headings",
+    "Copying out the text"
+   ],
+   "answer": 0,
+   "explanation": "Recalling from memory strengthens learning.",
+   "hint": "Without looking."
+  },
+  {
+   "id": "gst.comm.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.writing"
+   ],
+   "prompt": "In a PEEL paragraph, what does the second E stand for?",
+   "options": [
+    "Explain",
+    "Evidence",
+    "Example",
+    "End"
+   ],
+   "answer": 0,
+   "explanation": "Point, Evidence, Explain, Link.",
+   "hint": "After the evidence, you..."
+  },
+  {
+   "id": "gst.comm.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.listening"
+   ],
+   "prompt": "Active listening includes paraphrasing what the speaker said to check understanding.",
+   "answer": true,
+   "explanation": "Paraphrasing shows attention and confirms meaning.",
+   "hint": "How do you check you understood?"
+  },
+  {
+   "id": "gst.comm.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.writing"
+   ],
+   "prompt": "A good conclusion to an essay should:",
+   "options": [
+    "summarise the main points and their significance without new arguments",
+    "introduce a new major argument",
+    "repeat the introduction word for word",
+    "list all the references"
+   ],
+   "answer": 0,
+   "explanation": "New arguments belong in the body.",
+   "hint": "Wrap up, don't start again."
+  },
+  {
+   "id": "gst.comm.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.comm.process"
+   ],
+   "prompt": "Turning an idea into words, images or gestures is called:",
+   "options": [
+    "encoding",
+    "decoding",
+    "feedback",
+    "noise"
+   ],
+   "answer": 0,
+   "explanation": "The sender encodes; the receiver decodes."
+  },
+  {
+   "id": "gst.comm.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.comm.reading"
+   ],
+   "prompt": "Reading quickly to get the general idea of a text is:",
+   "options": [
+    "skimming",
+    "scanning",
+    "summarising",
+    "reciting"
+   ],
+   "answer": 0,
+   "explanation": "Skim for the gist; scan for specifics."
+  },
+  {
+   "id": "gst.comm.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.barriers"
+   ],
+   "prompt": "A student cannot concentrate on a lecture because of anxiety about an exam. This is a:",
+   "options": [
+    "psychological barrier",
+    "physical barrier",
+    "semantic barrier",
+    "technological barrier"
+   ],
+   "answer": 0,
+   "explanation": "It comes from the receiver's state of mind."
+  },
+  {
+   "id": "gst.comm.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.writing"
+   ],
+   "prompt": "The sentence that states the main idea of a paragraph is the:",
+   "options": [
+    "topic sentence",
+    "thesis statement",
+    "citation",
+    "conclusion"
+   ],
+   "answer": 0,
+   "explanation": "The thesis statement is the main argument of the whole essay; the topic sentence leads a paragraph."
+  },
+  {
+   "id": "gst.comm.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.referencing"
+   ],
+   "prompt": "Paraphrasing a source in your own words does not need a citation.",
+   "answer": false,
+   "explanation": "The idea still belongs to the original author, so it must be cited."
+  },
+  {
+   "id": "gst.comm.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.listening"
+   ],
+   "prompt": "Which is NOT part of active listening?",
+   "options": [
+    "Planning your reply while the speaker is still talking",
+    "Asking clarifying questions",
+    "Maintaining attention",
+    "Summarising what you heard"
+   ],
+   "answer": 0,
+   "explanation": "Rehearsing your reply means you stop listening."
+  },
+  {
+   "id": "gst.comm.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.comm.process"
+   ],
+   "prompt": "In the communication process, noise means:",
+   "options": [
+    "anything that distorts or interrupts the message",
+    "only loud sounds",
+    "the feedback from the receiver",
+    "the channel used"
+   ],
+   "answer": 0,
+   "explanation": "Noise can be physical, psychological or semantic."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "gst.comm.f1",
+   "concept": "gst.comm.process",
+   "front": "Elements of the communication process",
+   "back": "Sender, encoding, message, channel, receiver, decoding, feedback, noise."
+  },
+  {
+   "id": "gst.comm.f2",
+   "concept": "gst.comm.reading",
+   "front": "SQ3R",
+   "back": "Survey, Question, Read, Recite, Review."
+  },
+  {
+   "id": "gst.comm.f3",
+   "concept": "gst.comm.writing",
+   "front": "PEEL",
+   "back": "Point, Evidence, Explain, Link."
+  },
+  {
+   "id": "gst.comm.f4",
+   "concept": "gst.comm.referencing",
+   "front": "Plagiarism",
+   "back": "Presenting someone else's words or ideas as your own without credit."
+  }
+ ],
+ "vault": [
+  {
+   "id": "gst.vault.sq3r",
+   "category": "principle",
+   "name": "SQ3R reading method",
+   "explanation": "Survey the text, turn headings into Questions, Read to answer them, Recite the answers from memory, Review later. (F. P. Robinson, 1946.)",
+   "example": "Turning 'Causes of inflation' into 'What causes inflation?'"
+  },
+  {
+   "id": "gst.vault.plagiarism",
+   "category": "definition",
+   "name": "Plagiarism",
+   "explanation": "Presenting another person's words or ideas as your own without acknowledgement. Avoid it by quoting with quotation marks, paraphrasing, summarising, and citing every source.",
+   "example": "Copying a sentence without quotation marks or citation."
+  }
+ ]
+}

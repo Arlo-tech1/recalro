@@ -1,0 +1,555 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.binary-data",
+ "subject": "computer-science",
+ "module": "computer-science.data",
+ "order": 1,
+ "title": "Binary and data representation",
+ "summary": "Why computers use binary; converting between binary, denary and hexadecimal; how many values n bits can hold; binary addition and overflow; characters (ASCII and Unicode); and image file sizes.",
+ "aliases": [
+  "binary",
+  "binary numbers",
+  "number systems",
+  "binary to decimal",
+  "decimal to binary",
+  "hexadecimal",
+  "hex",
+  "data representation",
+  "ascii",
+  "unicode",
+  "bits and bytes",
+  "binary addition"
+ ],
+ "keywords": [
+  "base 2",
+  "base 10",
+  "base 16",
+  "denary",
+  "place value",
+  "bit",
+  "byte",
+  "nibble",
+  "overflow",
+  "character set",
+  "colour depth",
+  "resolution",
+  "pixel"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "computer-science.intro-computing",
+  {
+   "title": "Powers of 2"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: signed numbers (two's complement) are not covered here; confirm whether the course needs them in this lesson.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "b95f7c7d91f1d509",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.bin.why",
+   "title": "Why binary",
+   "definition": "Electronic circuits are most reliable with two states (on/off), represented as 1 and 0."
+  },
+  {
+   "id": "cs.bin.convert",
+   "title": "Binary and denary",
+   "definition": "Binary is base 2: each place is worth a power of 2 (128, 64, 32, 16, 8, 4, 2, 1 for 8 bits). Denary is our everyday base 10."
+  },
+  {
+   "id": "cs.bin.hex",
+   "title": "Hexadecimal",
+   "definition": "Base 16, using digits 0–9 and A–F (A = 10 ... F = 15). Each hex digit stands for exactly 4 bits."
+  },
+  {
+   "id": "cs.bin.range",
+   "title": "How many values n bits hold",
+   "definition": "With $n$ bits there are $2^n$ different patterns; as unsigned whole numbers they represent 0 to $2^n - 1$."
+  },
+  {
+   "id": "cs.bin.addition",
+   "title": "Binary addition and overflow",
+   "definition": "Add column by column: 1 + 1 = 10 (write 0, carry 1). Overflow happens when the result needs more bits than are available."
+  },
+  {
+   "id": "cs.bin.text",
+   "title": "Characters and images",
+   "definition": "Character sets map characters to codes: ASCII uses 7 bits (128 characters); Unicode covers every writing system. An image's size in bits is width × height × colour depth."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "Computers store everything (numbers, text, images, sound) as **binary**: patterns of 0s and 1s. **Hexadecimal** is a shorthand that makes long binary patterns easier for people to read.",
+    "why": "Binary explains file sizes, colour codes on websites, why a byte holds values 0 to 255, and why some programs fail when numbers get too big (overflow).",
+    "applications": [
+     "Web colour codes such as #FF8800",
+     "Estimating image and download sizes",
+     "IP and MAC addresses",
+     "Understanding text encoding and emoji"
+    ],
+    "outcomes": [
+     "Convert between binary, denary and hexadecimal",
+     "Work out how many values n bits can represent",
+     "Add binary numbers and recognise overflow",
+     "Explain ASCII and Unicode and calculate image file sizes"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know that 2⁰ = 1, 2³ = 8 and so on, and what a bit and a byte are."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Binary place values",
+    "md": "Computers use **binary** (base 2) because their circuits have two reliable states: on (1) and off (0). Each binary digit is a **bit**; 8 bits make a **byte**.\n\nIn denary (base 10), places are worth 1, 10, 100... In binary they are worth **powers of 2**:\n\n| 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |\n|---|---|---|---|---|---|---|---|\n| 1 | 1 | 0 | 1 | 0 | 1 | 1 | 0 |\n\n**Binary → denary:** add the place values that have a 1: $128 + 64 + 16 + 4 + 2 = 214$.\n\n**Denary → binary:** take away the largest place value that fits, repeatedly. For 45: $45 - 32 = 13$, $13 - 8 = 5$, $5 - 4 = 1$, $1 - 1 = 0$. So 45 = 32 + 8 + 4 + 1 = **101101** (or 00101101 as a byte).",
+    "simpler": "In binary, each column is worth double the one to its right: 1, 2, 4, 8, 16... Add up the columns with a 1 in them.",
+    "deeper": "An alternative method for denary to binary is repeated division by 2, reading the remainders from bottom to top."
+   },
+   {
+    "type": "check",
+    "item": "cs.bin.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: How many values, and hexadecimal",
+    "md": "With $n$ bits there are $2^n$ possible patterns. As unsigned whole numbers they go from 0 to $2^n - 1$:\n- 1 bit: 2 values (0–1); 4 bits: 16 values (0–15); 8 bits: **256 values (0–255)**.\n\n**Hexadecimal** (base 16) uses 0–9 then **A = 10, B = 11, C = 12, D = 13, E = 14, F = 15**. Each hex digit is exactly **4 bits** (a nibble), so it is a compact way to write binary.\n\n- **Binary → hex:** split into groups of 4 from the right. $1101\\,0110 \\rightarrow$ 1101 = 13 = **D**, 0110 = 6 → **D6**.\n- **Hex → denary:** places are worth 16 and 1. $2\\text{F} = 2 \\times 16 + 15 = 47$.\n\nWeb colours use hex: **#FF8800** means red FF (255), green 88 (136), blue 00 (0): an orange."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: each extra bit doubles the values",
+    "intro": "Choose a number of bits $n$ and see how many different values they can store.",
+    "params": {
+     "fn": "2^x",
+     "label": "number of values against number of bits",
+     "domain": [
+      0,
+      16
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "n",
+       "label": "Number of bits n",
+       "min": 1,
+       "max": 16,
+       "step": 1,
+       "value": 4
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Different values 2ⁿ",
+       "expr": "2^n",
+       "dp": 0
+      },
+      {
+       "label": "Largest unsigned number 2ⁿ − 1",
+       "expr": "2^n - 1",
+       "dp": 0
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set n = 4 (a nibble, one hex digit).",
+      "when": {
+       "n": 4
+      },
+      "observe": "16 values, 0 to 15: exactly the digits 0–F in hexadecimal."
+     },
+     {
+      "prompt": "Set n = 8 (one byte).",
+      "when": {
+       "n": 8
+      },
+      "observe": "256 values, 0 to 255. That is why each colour channel in #RRGGBB runs from 00 to FF (0 to 255)."
+     },
+     {
+      "prompt": "Set n = 16.",
+      "when": {
+       "n": 16
+      },
+      "observe": "65 536 values (0 to 65 535). Adding 8 bits multiplied the range by 2⁸ = 256: growth is exponential."
+     }
+    ],
+    "alt": "Graph of 2ⁿ against n from 0 to 16, an exponential curve. 4 bits give 16 values (0–15); 8 bits give 256 values (0–255); 16 bits give 65 536 values (0–65 535). Each extra bit doubles the number of values."
+   },
+   {
+    "type": "check",
+    "item": "cs.bin.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Binary addition, text and images",
+    "md": "**Binary addition** rules: $0 + 0 = 0$, $0 + 1 = 1$, $1 + 1 = 10$ (write 0, carry 1), $1 + 1 + 1 = 11$ (write 1, carry 1).\n\n```text\n  0101 1010   (90)\n+ 0011 0111   (55)\n-----------\n  1001 0001   (145)\n```\n\n**Overflow**: if a result needs more bits than are available, the extra carry is lost. In 8 bits, 200 + 100 = 300 does not fit (the maximum is 255), so the stored answer is wrong.\n\n**Text.** A **character set** gives every character a code.\n- **ASCII** uses 7 bits: 128 characters. 'A' = 65, 'a' = 97, '0' = 48.\n- **Unicode** uses up to 32 bits per character and covers every writing system and emoji, from Yorùbá diacritics to Chinese characters. UTF-8 is the common encoding on the web.\n\n**Images.** A bitmap image is a grid of **pixels**. Each pixel's colour uses a number of bits (the **colour depth**):\n$$\\text{file size (bits)} = \\text{width} \\times \\text{height} \\times \\text{colour depth}$$\nDivide by 8 for bytes. More pixels or more colour depth means better quality and bigger files."
+   },
+   {
+    "type": "check",
+    "item": "cs.bin.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: denary to binary",
+    "problem": "Convert 45 to 8-bit binary.",
+    "steps": [
+     "Place values: 128 64 32 16 8 4 2 1.",
+     "128 and 64 are too big: 0, 0. 32 fits: 1, leaving 13.",
+     "16 too big: 0. 8 fits: 1, leaving 5. 4 fits: 1, leaving 1. 2: 0. 1: 1."
+    ],
+    "answer": "00101101",
+    "pitfalls": [
+     "Writing the bits in reverse order."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: binary to hex and denary",
+    "problem": "Convert 11010110 to hexadecimal and denary.",
+    "steps": [
+     "Split into nibbles: 1101 and 0110.",
+     "1101 = 8 + 4 + 1 = 13 = D; 0110 = 6. Hex: D6.",
+     "Denary: $13 \\times 16 + 6 = 214$ (check: 128 + 64 + 16 + 4 + 2 = 214)."
+    ],
+    "answer": "D6 in hex; 214 in denary",
+    "pitfalls": [
+     "Writing 13 instead of D for a hex digit."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: image file size",
+    "problem": "A 1000 × 800 pixel image uses 24-bit colour. What is its file size in megabytes? (1 MB = 1 000 000 bytes)",
+    "steps": [
+     "Bits: $1000 \\times 800 \\times 24 = 19\\,200\\,000$.",
+     "Bytes: $19\\,200\\,000 \\div 8 = 2\\,400\\,000$.",
+     "MB: 2 400 000 ÷ 1 000 000 = 2.4."
+    ],
+    "answer": "2.4 MB (before compression)",
+    "pitfalls": [
+     "Forgetting to divide by 8 to get bytes."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.bin.p1",
+     "cs.bin.p2",
+     "cs.bin.p3",
+     "cs.bin.p4",
+     "cs.bin.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.bin.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.convert"
+   ],
+   "prompt": "Convert the binary number 1011 to denary.",
+   "answer": 11,
+   "tolerance": 0,
+   "explanation": "8 + 0 + 2 + 1 = 11.",
+   "hint": "Place values 8, 4, 2, 1."
+  },
+  {
+   "id": "cs.bin.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.range"
+   ],
+   "prompt": "What is the largest unsigned whole number that 8 bits can store?",
+   "answer": 255,
+   "tolerance": 0,
+   "explanation": "$2^8 - 1 = 255$.",
+   "hint": "2ⁿ − 1."
+  },
+  {
+   "id": "cs.bin.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.text"
+   ],
+   "prompt": "An image is 100 × 50 pixels with a colour depth of 8 bits. What is its size in bytes?",
+   "answer": 5000,
+   "tolerance": 0,
+   "unit": "bytes",
+   "explanation": "$100 \\times 50 \\times 8 = 40\\,000$ bits $= 5000$ bytes.",
+   "hint": "Width × height × colour depth, then ÷ 8."
+  },
+  {
+   "id": "cs.bin.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.convert"
+   ],
+   "prompt": "What is 13 in binary?",
+   "options": [
+    "1101",
+    "1011",
+    "1110",
+    "1001"
+   ],
+   "answer": 0,
+   "explanation": "8 + 4 + 1 = 13 → 1101.",
+   "hint": "Start with 8."
+  },
+  {
+   "id": "cs.bin.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.hex"
+   ],
+   "prompt": "Convert the hexadecimal number 3C to denary.",
+   "answer": 60,
+   "tolerance": 0,
+   "explanation": "$3 \\times 16 + 12 = 60$ (C = 12).",
+   "hint": "C = 12; first place is worth 16."
+  },
+  {
+   "id": "cs.bin.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.hex"
+   ],
+   "prompt": "What is the binary number 1111 0001 in hexadecimal?",
+   "options": [
+    "F1",
+    "151",
+    "E1",
+    "1F"
+   ],
+   "answer": 0,
+   "explanation": "1111 = 15 = F; 0001 = 1.",
+   "hint": "Group into fours."
+  },
+  {
+   "id": "cs.bin.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.range"
+   ],
+   "prompt": "How many different values can be represented with 5 bits?",
+   "answer": 32,
+   "tolerance": 0,
+   "explanation": "$2^5 = 32$.",
+   "hint": "2ⁿ."
+  },
+  {
+   "id": "cs.bin.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.addition"
+   ],
+   "prompt": "What is 0110 + 0011 in binary?",
+   "options": [
+    "1001",
+    "1010",
+    "0111",
+    "1100"
+   ],
+   "answer": 0,
+   "explanation": "6 + 3 = 9 = 1001. Column by column: 0+1 = 1; 1+1 = 0 carry 1; 1+0+1 = 0 carry 1; 0+0+1 = 1.",
+   "hint": "Check by converting to denary."
+  },
+  {
+   "id": "cs.bin.a1",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.convert"
+   ],
+   "prompt": "Convert 11111111 to denary.",
+   "answer": 255,
+   "tolerance": 0,
+   "explanation": "128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255."
+  },
+  {
+   "id": "cs.bin.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.convert"
+   ],
+   "prompt": "What is 100 in 8-bit binary?",
+   "options": [
+    "01100100",
+    "01010100",
+    "01100010",
+    "00110100"
+   ],
+   "answer": 0,
+   "explanation": "64 + 32 + 4 = 100 → 01100100."
+  },
+  {
+   "id": "cs.bin.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.hex"
+   ],
+   "prompt": "Convert the hexadecimal number FF to denary.",
+   "answer": 255,
+   "tolerance": 0,
+   "explanation": "$15 \\times 16 + 15 = 255$."
+  },
+  {
+   "id": "cs.bin.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.bin.addition"
+   ],
+   "prompt": "Adding two 8-bit numbers gives a result greater than 255. This is called:",
+   "options": [
+    "overflow",
+    "underflow",
+    "compression",
+    "encoding"
+   ],
+   "answer": 0,
+   "explanation": "The result needs a ninth bit that is not available."
+  },
+  {
+   "id": "cs.bin.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.text"
+   ],
+   "prompt": "Why was Unicode developed when ASCII already existed?",
+   "options": [
+    "ASCII's 128 characters cannot represent most of the world's writing systems",
+    "ASCII cannot store numbers",
+    "Unicode uses fewer bits",
+    "ASCII only works on old computers"
+   ],
+   "answer": 0,
+   "explanation": "Unicode includes characters for virtually every language plus symbols and emoji."
+  },
+  {
+   "id": "cs.bin.a6",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.bin.text"
+   ],
+   "prompt": "A 2000 × 1000 pixel image uses 24-bit colour. What is its size in MB? (1 MB = 1 000 000 bytes)",
+   "answer": 6,
+   "tolerance": 0.01,
+   "unit": "MB",
+   "explanation": "$2000 \\times 1000 \\times 24 = 48\\,000\\,000$ bits $= 6\\,000\\,000$ bytes $= 6$ MB."
+  },
+  {
+   "id": "cs.bin.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.bin.hex"
+   ],
+   "prompt": "Each hexadecimal digit represents exactly 4 bits.",
+   "answer": true,
+   "explanation": "16 = 2⁴, so one hex digit matches one nibble."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.bin.f1",
+   "concept": "cs.bin.convert",
+   "front": "8-bit place values",
+   "back": "128, 64, 32, 16, 8, 4, 2, 1"
+  },
+  {
+   "id": "cs.bin.f2",
+   "concept": "cs.bin.range",
+   "front": "Values in n bits",
+   "back": "2ⁿ values; unsigned range 0 to 2ⁿ − 1."
+  },
+  {
+   "id": "cs.bin.f3",
+   "concept": "cs.bin.hex",
+   "front": "Hex digits A–F",
+   "back": "A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."
+  },
+  {
+   "id": "cs.bin.f4",
+   "concept": "cs.bin.text",
+   "front": "Image file size",
+   "back": "width × height × colour depth (bits); ÷ 8 for bytes."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.bits-values",
+   "category": "formula",
+   "name": "Values represented by n bits",
+   "formula": "2^n\\ \\text{values};\\ \\text{range } 0 \\text{ to } 2^n - 1",
+   "explanation": "Each extra bit doubles the number of possible patterns.",
+   "example": "8 bits: 256 values, 0–255."
+  },
+  {
+   "id": "cs.vault.image-size",
+   "category": "formula",
+   "name": "Bitmap image file size",
+   "formula": "\\text{bits} = \\text{width} \\times \\text{height} \\times \\text{colour depth}",
+   "explanation": "Divide by 8 for bytes; ignores compression and metadata.",
+   "example": "1000 × 800 × 24 bits = 2.4 MB."
+  }
+ ]
+}

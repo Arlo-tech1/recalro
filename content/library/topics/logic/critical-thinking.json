@@ -1,0 +1,557 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "logic.critical-thinking",
+ "subject": "logic",
+ "module": "logic.arguments",
+ "order": 1,
+ "title": "Logic and critical thinking: arguments, validity and fallacies",
+ "summary": "Premises and conclusions, deductive and inductive reasoning, validity and soundness, common valid and invalid argument forms, informal fallacies, and evaluating claims and evidence.",
+ "aliases": [
+  "logic",
+  "critical thinking",
+  "logic and critical thinking",
+  "arguments",
+  "premises and conclusion",
+  "validity",
+  "soundness",
+  "fallacies",
+  "logical fallacies",
+  "deductive reasoning",
+  "inductive reasoning",
+  "modus ponens",
+  "modus tollens"
+ ],
+ "keywords": [
+  "premise",
+  "conclusion",
+  "valid",
+  "sound",
+  "deduction",
+  "induction",
+  "counterexample",
+  "affirming the consequent",
+  "denying the antecedent",
+  "ad hominem",
+  "straw man",
+  "false dilemma",
+  "slippery slope",
+  "begging the question",
+  "post hoc"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  {
+   "title": "No prior knowledge needed"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: fallacy names and groupings vary between textbooks; confirm the list the course examines.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "d90c95f051250b18",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "gst.logic.argument",
+   "title": "Arguments, premises and conclusions",
+   "definition": "An argument is a set of statements in which some (the premises) are offered as reasons for another (the conclusion). Indicator words: 'because', 'since' (premises); 'therefore', 'so', 'hence' (conclusions)."
+  },
+  {
+   "id": "gst.logic.types",
+   "title": "Deductive and inductive reasoning",
+   "definition": "A deductive argument aims to make its conclusion certain if the premises are true; an inductive argument aims only to make it probable, often by generalising from cases."
+  },
+  {
+   "id": "gst.logic.validity",
+   "title": "Validity and soundness",
+   "definition": "A deductive argument is valid if the conclusion cannot be false when all the premises are true. It is sound if it is valid and all its premises are actually true."
+  },
+  {
+   "id": "gst.logic.forms",
+   "title": "Argument forms",
+   "definition": "Valid: modus ponens (If P then Q; P; so Q) and modus tollens (If P then Q; not Q; so not P). Invalid: affirming the consequent and denying the antecedent."
+  },
+  {
+   "id": "gst.logic.fallacies",
+   "title": "Informal fallacies",
+   "definition": "Common errors of reasoning such as ad hominem, straw man, false dilemma, slippery slope, hasty generalisation, appeal to inappropriate authority, begging the question and post hoc."
+  },
+  {
+   "id": "gst.logic.evaluate",
+   "title": "Evaluating claims",
+   "definition": "Ask: what exactly is claimed, what evidence supports it, how reliable is the source, are there alternative explanations, and does the conclusion follow?"
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "An **argument** gives reasons (**premises**) for accepting a **conclusion**. Logic studies when reasons really support a conclusion; **critical thinking** applies this to claims we meet every day.",
+    "why": "Being able to spot weak reasoning protects you from manipulation in adverts, politics and social media, and makes your own essays, research and decisions stronger.",
+    "applications": [
+     "Judging claims and news on social media",
+     "Writing persuasive, well-supported essays",
+     "Debates, law and interviews",
+     "Evaluating evidence in research"
+    ],
+    "outcomes": [
+     "Identify premises and conclusions",
+     "Distinguish deductive from inductive reasoning, and validity from soundness",
+     "Recognise valid and invalid argument forms",
+     "Identify common informal fallacies"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "No background is needed; this is an introduction for any student."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: What an argument is",
+    "md": "In logic, an **argument** is not a quarrel. It is a set of statements where some, the **premises**, are given as reasons for another, the **conclusion**.\n\n> *All mammals breathe air. Whales are mammals. **Therefore** whales breathe air.*\n\n**Indicator words**\n- Premise indicators: *because, since, given that, as shown by*.\n- Conclusion indicators: *therefore, so, hence, thus, consequently*.\n\n**Standard form** lists premises, then the conclusion:\n1. All mammals breathe air.\n2. Whales are mammals.\n3. ∴ Whales breathe air.\n\n**Deductive** arguments aim for certainty: if the premises are true, the conclusion must be. **Inductive** arguments aim for probability: *Every swan I have seen is white, so all swans are white*. (Black swans live in Australia: inductive conclusions can be overturned by new evidence.)",
+    "simpler": "An argument gives reasons for believing something. Find the main point (the conclusion) and the reasons given for it (the premises).",
+    "deeper": "Inductive strength comes in degrees; the 'problem of induction' raised by David Hume asks what justifies expecting the future to resemble the past at all."
+   },
+   {
+    "type": "check",
+    "item": "gst.logic.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Validity and soundness",
+    "md": "A deductive argument is **valid** if it is **impossible for the premises to be true and the conclusion false**. Validity is about the **form**, not whether the statements are actually true.\n\n> *All fish can fly. A shark is a fish. So a shark can fly.*\n\nThis is **valid** (if the premises were true, the conclusion would have to be) but **unsound**, because the first premise is false.\n\nAn argument is **sound** if it is **valid and all its premises are true**. A sound argument always has a true conclusion.\n\n**Common forms** (P and Q stand for statements):\n| Form | Pattern | Valid? |\n|---|---|---|\n| modus ponens | If P then Q. P. So Q. | ✓ valid |\n| modus tollens | If P then Q. Not Q. So not P. | ✓ valid |\n| affirming the consequent | If P then Q. Q. So P. | ✗ invalid |\n| denying the antecedent | If P then Q. Not P. So not Q. | ✗ invalid |\n\n**Testing validity with a counterexample:** find a situation where the premises are true but the conclusion is false. If you can, the form is invalid."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Step through it: is this argument valid?",
+    "intro": "*If it rained last night, the ground is wet. The ground is wet. Therefore it rained last night.* Test it step by step.",
+    "params": {
+     "steps": [
+      {
+       "math": "P = \\text{it rained},\\quad Q = \\text{the ground is wet}",
+       "why": "Replace the statements with letters to see the form."
+      },
+      {
+       "math": "\\text{If } P \\text{ then } Q;\\quad Q;\\quad \\therefore P",
+       "why": "This is the pattern of **affirming the consequent**."
+      },
+      {
+       "math": "\\text{Counterexample: a sprinkler ran, no rain}",
+       "why": "The ground is wet (Q true) and 'if it rains, the ground is wet' is still true, but it did not rain (P false)."
+      },
+      {
+       "math": "\\text{premises true, conclusion false} \\Rightarrow \\text{invalid}",
+       "why": "One counterexample is enough to show the form is invalid."
+      },
+      {
+       "math": "\\text{Valid version: If } P \\text{ then } Q;\\ P;\\ \\therefore Q",
+       "why": "*It rained, so the ground is wet* is **modus ponens**, which is valid."
+      }
+     ]
+    },
+    "alt": "Testing an argument. Let P be 'it rained' and Q 'the ground is wet'. The argument has the form: if P then Q; Q; therefore P (affirming the consequent). Counterexample: a sprinkler made the ground wet without rain, so the premises are true and the conclusion false. The form is invalid. The valid form is modus ponens: if P then Q; P; therefore Q."
+   },
+   {
+    "type": "check",
+    "item": "gst.logic.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Informal fallacies and critical thinking",
+    "md": "**Informal fallacies** are mistakes in reasoning that can make weak arguments sound convincing.\n\n| Fallacy | What happens | Example |\n|---|---|---|\n| **ad hominem** | attacks the person, not the argument | \"Ignore her view on the budget; she failed maths in school.\" |\n| **straw man** | misrepresents an argument to knock it down | \"You want fewer cars in town? So you want everyone to walk everywhere?\" |\n| **false dilemma** | presents only two options when more exist | \"Either we ban phones in school or students will fail.\" |\n| **slippery slope** | claims one step will inevitably lead to extremes, without evidence | \"If we allow one late submission, soon nobody will meet any deadline.\" |\n| **hasty generalisation** | concludes from too few or unrepresentative cases | \"Two people from that town were rude, so everyone there is rude.\" |\n| **appeal to inappropriate authority** | relies on someone who is not an expert on the matter | \"A famous actor says this medicine works.\" |\n| **begging the question** (circular reasoning) | the conclusion is assumed in a premise | \"This book is reliable because it says it is reliable.\" |\n| **post hoc** | assumes that because B followed A, A caused B | \"I wore my lucky shirt and we won, so the shirt caused the win.\" |\n\n**Critical thinking checklist**\n1. What exactly is being claimed?\n2. What evidence supports it, and is it reliable (source, sample size, bias)?\n3. Are there other explanations? (Correlation is not causation.)\n4. Does the conclusion actually follow from the reasons?"
+   },
+   {
+    "type": "check",
+    "item": "gst.logic.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: identifying the conclusion",
+    "problem": "\"Since the library closes at 6 pm and it is now 5:50 pm, we cannot finish the reading there today.\" Identify the premises and conclusion.",
+    "steps": [
+     "'Since' signals premises: the library closes at 6 pm; it is now 5:50 pm.",
+     "The claim supported by them is the conclusion."
+    ],
+    "answer": "Premises: the library closes at 6 pm; it is 5:50 pm. Conclusion: we cannot finish the reading there today. (There is also a hidden premise: the reading takes more than 10 minutes.)",
+    "pitfalls": [
+     "Assuming the first sentence is always the conclusion."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: valid but unsound",
+    "problem": "\"All students at this university are under 20. Amaka is a student at this university. So Amaka is under 20.\" Is it valid? Is it sound?",
+    "steps": [
+     "Form: all A are B; x is A; so x is B. If both premises were true, the conclusion would have to be true: valid.",
+     "But the first premise is false (many students are 20 or older).",
+     "A valid argument with a false premise is unsound."
+    ],
+    "answer": "Valid but unsound.",
+    "pitfalls": [
+     "Calling it invalid just because a premise is false; validity is about form."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: naming a fallacy",
+    "problem": "\"Scientists say we should cut sugar, but they just want to ruin our fun. So we shouldn't listen to them.\" Which fallacy?",
+    "steps": [
+     "It does not address the evidence about sugar.",
+     "It attacks the motives of the people making the claim."
+    ],
+    "answer": "Ad hominem (attacking the people, not their argument).",
+    "pitfalls": [
+     "Calling it a straw man; the argument is not misrepresented, it is ignored."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "gst.logic.p1",
+     "gst.logic.p2",
+     "gst.logic.p3",
+     "gst.logic.p4",
+     "gst.logic.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "gst.logic.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.logic.argument"
+   ],
+   "prompt": "\"The roads are flooded, so the bus will be late.\" What is the conclusion?",
+   "options": [
+    "The bus will be late",
+    "The roads are flooded",
+    "Both statements",
+    "There is no conclusion"
+   ],
+   "answer": 0,
+   "explanation": "'So' introduces the conclusion; the flooding is the premise given as a reason.",
+   "hint": "Look for 'so' or 'therefore'."
+  },
+  {
+   "id": "gst.logic.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.forms",
+    "gst.logic.validity"
+   ],
+   "prompt": "\"If P then Q. Not Q. Therefore not P.\" This form is:",
+   "options": [
+    "modus tollens, which is valid",
+    "affirming the consequent, which is invalid",
+    "denying the antecedent, which is invalid",
+    "modus ponens, which is valid"
+   ],
+   "answer": 0,
+   "explanation": "If P always brings Q, and Q is absent, P cannot have happened.",
+   "hint": "Not Q... therefore not P."
+  },
+  {
+   "id": "gst.logic.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.logic.fallacies"
+   ],
+   "prompt": "\"You can't trust his opinion on climate policy; he dropped out of school.\" Which fallacy is this?",
+   "options": [
+    "Ad hominem",
+    "False dilemma",
+    "Slippery slope",
+    "Post hoc"
+   ],
+   "answer": 0,
+   "explanation": "It attacks the person rather than the reasons for his opinion.",
+   "hint": "Is the argument addressed at all?"
+  },
+  {
+   "id": "gst.logic.p1",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.validity"
+   ],
+   "prompt": "A valid argument can have a false conclusion.",
+   "answer": true,
+   "explanation": "Yes, if at least one premise is false (as in 'All fish can fly...'). What validity rules out is true premises with a false conclusion.",
+   "hint": "Validity is about form, not truth."
+  },
+  {
+   "id": "gst.logic.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.validity"
+   ],
+   "prompt": "An argument is sound when:",
+   "options": [
+    "it is valid and all its premises are true",
+    "its conclusion is true",
+    "it is inductive",
+    "it convinces most people"
+   ],
+   "answer": 0,
+   "explanation": "Soundness = validity + true premises, which guarantees a true conclusion.",
+   "hint": "Two conditions."
+  },
+  {
+   "id": "gst.logic.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.forms"
+   ],
+   "prompt": "\"If a shape is a square, it has four sides. This shape has four sides. So it is a square.\" This argument:",
+   "options": [
+    "is invalid: affirming the consequent",
+    "is valid: modus ponens",
+    "is valid: modus tollens",
+    "is inductive and strong"
+   ],
+   "answer": 0,
+   "explanation": "A rectangle has four sides but is not a square: a counterexample.",
+   "hint": "Can you find a four-sided shape that isn't a square?"
+  },
+  {
+   "id": "gst.logic.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.types"
+   ],
+   "prompt": "\"Every time I have heated water to 100 °C at sea level it boiled, so it will boil next time.\" This reasoning is:",
+   "options": [
+    "inductive",
+    "deductive",
+    "circular",
+    "an ad hominem"
+   ],
+   "answer": 0,
+   "explanation": "It generalises from past cases to a probable conclusion.",
+   "hint": "Certain or probable?"
+  },
+  {
+   "id": "gst.logic.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.logic.fallacies"
+   ],
+   "prompt": "\"Either you support this plan completely or you want the university to fail.\" Which fallacy?",
+   "options": [
+    "False dilemma",
+    "Straw man",
+    "Hasty generalisation",
+    "Begging the question"
+   ],
+   "answer": 0,
+   "explanation": "It ignores other options, such as supporting part of the plan or proposing changes.",
+   "hint": "Are there really only two choices?"
+  },
+  {
+   "id": "gst.logic.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "gst.logic.argument"
+   ],
+   "prompt": "Which word usually signals a premise?",
+   "options": [
+    "because",
+    "therefore",
+    "hence",
+    "so"
+   ],
+   "answer": 0,
+   "explanation": "'Because' introduces a reason; the others introduce conclusions."
+  },
+  {
+   "id": "gst.logic.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.forms"
+   ],
+   "prompt": "\"If it is a weekday, the shop is open. It is not a weekday. So the shop is not open.\" This is:",
+   "options": [
+    "denying the antecedent: invalid",
+    "modus tollens: valid",
+    "modus ponens: valid",
+    "affirming the consequent: invalid"
+   ],
+   "answer": 0,
+   "explanation": "The shop might also open on weekends; the premises do not rule it out."
+  },
+  {
+   "id": "gst.logic.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.fallacies"
+   ],
+   "prompt": "\"After the new principal arrived, exam results improved, so the principal caused the improvement.\" Without more evidence, this commits:",
+   "options": [
+    "post hoc (false cause)",
+    "ad hominem",
+    "straw man",
+    "slippery slope"
+   ],
+   "answer": 0,
+   "explanation": "Following in time does not prove causation; other factors may explain the change."
+  },
+  {
+   "id": "gst.logic.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.fallacies"
+   ],
+   "prompt": "\"This newspaper is trustworthy because it never prints false stories, and we know it never prints false stories because it is trustworthy.\" This is:",
+   "options": [
+    "begging the question (circular reasoning)",
+    "false dilemma",
+    "hasty generalisation",
+    "appeal to popularity"
+   ],
+   "answer": 0,
+   "explanation": "The conclusion is used to support itself."
+  },
+  {
+   "id": "gst.logic.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.validity"
+   ],
+   "prompt": "If an argument is sound, its conclusion must be true.",
+   "answer": true,
+   "explanation": "A valid form with true premises cannot lead to a false conclusion."
+  },
+  {
+   "id": "gst.logic.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "gst.logic.fallacies"
+   ],
+   "prompt": "Misrepresenting an opponent's argument as a weaker version and then attacking that version is:",
+   "options": [
+    "a straw man",
+    "an ad hominem",
+    "a false dilemma",
+    "post hoc"
+   ],
+   "answer": 0,
+   "explanation": "The opponent's real position is never addressed."
+  },
+  {
+   "id": "gst.logic.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "gst.logic.evaluate"
+   ],
+   "prompt": "A study finds that people who carry lighters are more likely to get lung cancer. The best critical response is:",
+   "options": [
+    "A third factor (smoking) may explain both; correlation does not show causation",
+    "Lighters cause cancer",
+    "The study must be fake",
+    "Lung cancer causes people to carry lighters"
+   ],
+   "answer": 0,
+   "explanation": "Smokers carry lighters and smoking causes cancer: a confounding variable."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "gst.logic.f1",
+   "concept": "gst.logic.validity",
+   "front": "Valid vs sound",
+   "back": "Valid: premises true ⇒ conclusion must be true. Sound: valid and premises actually true."
+  },
+  {
+   "id": "gst.logic.f2",
+   "concept": "gst.logic.forms",
+   "front": "Two valid forms",
+   "back": "Modus ponens (P→Q, P ∴ Q); modus tollens (P→Q, ¬Q ∴ ¬P)."
+  },
+  {
+   "id": "gst.logic.f3",
+   "concept": "gst.logic.forms",
+   "front": "Two invalid forms",
+   "back": "Affirming the consequent (P→Q, Q ∴ P); denying the antecedent (P→Q, ¬P ∴ ¬Q)."
+  },
+  {
+   "id": "gst.logic.f4",
+   "concept": "gst.logic.fallacies",
+   "front": "Ad hominem vs straw man",
+   "back": "Ad hominem attacks the person; straw man distorts the argument."
+  }
+ ],
+ "vault": [
+  {
+   "id": "logic.vault.validity-soundness",
+   "category": "definition",
+   "name": "Validity and soundness",
+   "explanation": "Valid: it is impossible for all the premises to be true and the conclusion false. Sound: valid and all premises true.",
+   "example": "'All fish can fly; a shark is a fish; so a shark can fly' is valid but unsound."
+  },
+  {
+   "id": "logic.vault.argument-forms",
+   "category": "principle",
+   "name": "Valid and invalid conditional forms",
+   "formula": "P \\to Q,\\ P \\therefore Q\\ \\ (\\text{valid});\\quad P \\to Q,\\ \\neg Q \\therefore \\neg P\\ \\ (\\text{valid})",
+   "explanation": "Modus ponens and modus tollens are valid. Affirming the consequent (P → Q, Q ∴ P) and denying the antecedent (P → Q, ¬P ∴ ¬Q) are invalid.",
+   "example": "Wet ground does not prove it rained."
+  }
+ ]
+}

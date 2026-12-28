@@ -1,0 +1,520 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.variables-data-types",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 2,
+ "title": "Variables, data types and operators",
+ "summary": "Variables and assignment, the core data types (integer, float, string, Boolean), type conversion, arithmetic operators including integer division and modulus, operator precedence and naming rules.",
+ "aliases": [
+  "variables",
+  "data types",
+  "variables and data types",
+  "assignment",
+  "operators",
+  "arithmetic operators",
+  "integer division",
+  "modulus",
+  "type conversion",
+  "casting",
+  "string",
+  "boolean",
+  "float",
+  "integer"
+ ],
+ "keywords": [
+  "int",
+  "float",
+  "str",
+  "bool",
+  "=",
+  "//",
+  "%",
+  "**",
+  "precedence",
+  "concatenation",
+  "identifier",
+  "trace table"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "computer-science.programming-basics"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. Behaviour of // and % with negative numbers is not covered.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "eae75a421aa2532a",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.var.variables",
+   "title": "Variables and assignment",
+   "definition": "A variable is a named storage location. The assignment operator = stores the value on the right in the variable on the left, replacing any old value."
+  },
+  {
+   "id": "cs.var.types",
+   "title": "Data types",
+   "definition": "int (whole numbers), float (decimals), str (text in quotes) and bool (True or False)."
+  },
+  {
+   "id": "cs.var.conversion",
+   "title": "Type conversion",
+   "definition": "int(), float() and str() convert values between types; input() always returns a string."
+  },
+  {
+   "id": "cs.var.operators",
+   "title": "Arithmetic operators",
+   "definition": "+, −, *, / (always gives a float), // (integer division), % (modulus: the remainder) and ** (power)."
+  },
+  {
+   "id": "cs.var.precedence",
+   "title": "Operator precedence",
+   "definition": "Brackets first, then **, then *, /, //, %, then + and −; operators of equal precedence go left to right."
+  },
+  {
+   "id": "cs.var.naming",
+   "title": "Naming variables",
+   "definition": "Names may contain letters, digits and underscores, cannot start with a digit, cannot be keywords, and are case-sensitive. Choose meaningful names."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "A **variable** is a named place in memory that holds a value. Each value has a **data type** (whole number, decimal, text or true/false) that decides what you can do with it.",
+    "why": "Every program stores and changes data in variables. Getting data types right avoids common bugs, such as \"5\" + \"3\" giving \"53\" instead of 8.",
+    "applications": [
+     "Storing a user's score in a game",
+     "Calculating totals and averages",
+     "Splitting minutes into hours and minutes",
+     "Checking whether a number is even"
+    ],
+    "outcomes": [
+     "Create and update variables with assignment",
+     "Choose suitable data types and convert between them",
+     "Use arithmetic operators, including // and %",
+     "Apply operator precedence and trace code with a trace table"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to know how to use print() and input() in Python."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Variables and assignment",
+    "md": "```python\nscore = 0\nscore = score + 10\nprint(score)   # 10\n```\n\n`=` means **assign**, not \"equals\": evaluate the right-hand side, then store it in the variable on the left. So `score = score + 10` takes the old value, adds 10 and stores the result.\n\n**Naming rules (Python)**\n- letters, digits and underscores only; **cannot start with a digit**;\n- cannot be a keyword such as `if` or `for`;\n- **case-sensitive**: `Total` and `total` are different variables;\n- choose meaningful names: `student_count` beats `x`.",
+    "simpler": "A variable is a labelled box. = puts a new value into the box, replacing what was there.",
+    "deeper": "In Python, variables are names bound to objects. a = [1]; b = a makes both names refer to the same list, so changing it through b also changes what a shows."
+   },
+   {
+    "type": "check",
+    "item": "cs.var.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Data types and conversion",
+    "md": "| Type | Holds | Examples |\n|---|---|---|\n| `int` | whole numbers | `42`, `-7`, `0` |\n| `float` | numbers with a decimal point | `3.14`, `-0.5`, `2.0` |\n| `str` | text, in quotes | `\"Ada\"`, `\"42\"` |\n| `bool` | truth values | `True`, `False` |\n\nThe type matters:\n```python\nprint(\"5\" + \"3\")      # 53  (joins strings: concatenation)\nprint(5 + 3)          # 8\n```\n`input()` always gives a **string**, so convert it before doing arithmetic:\n```python\nage = int(input(\"Age: \"))\nnext_year = age + 1\nprint(\"Next year you will be \" + str(next_year))\n```\n`int(\"12\")` gives 12; `float(\"2.5\")` gives 2.5; `str(7)` gives \"7\". `int(\"hello\")` causes a runtime error."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Trace it: what values do x and y end with?",
+    "intro": "Follow four assignments one line at a time, the way a trace table does.",
+    "params": {
+     "steps": [
+      {
+       "math": "\\texttt{x = 5} \\qquad x = 5,\\ y = \\text{(not yet set)}",
+       "why": "Store 5 in x."
+      },
+      {
+       "math": "\\texttt{y = x * 2} \\qquad x = 5,\\ y = 10",
+       "why": "Evaluate the right side with x = 5, then store 10 in y."
+      },
+      {
+       "math": "\\texttt{x = y - 3} \\qquad x = 7,\\ y = 10",
+       "why": "The old x is replaced: 10 − 3 = 7."
+      },
+      {
+       "math": "\\texttt{y = x + y} \\qquad x = 7,\\ y = 17",
+       "why": "Use the current values, 7 + 10, then overwrite y."
+      },
+      {
+       "math": "\\text{Final: } x = 7,\\ y = 17",
+       "why": "Each assignment uses the values at that moment; earlier values are lost once overwritten."
+      }
+     ]
+    },
+    "alt": "Trace of four Python assignments. x = 5. y = x * 2 makes y 10. x = y − 3 makes x 7. y = x + y makes y 17. Final values: x = 7, y = 17."
+   },
+   {
+    "type": "check",
+    "item": "cs.var.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Operators and precedence",
+    "md": "| Operator | Meaning | Example | Result |\n|---|---|---|---|\n| `+` `-` `*` | add, subtract, multiply | `7 * 3` | 21 |\n| `/` | division (always a float) | `7 / 2` | 3.5 |\n| `//` | integer division (whole part) | `17 // 5` | 3 |\n| `%` | modulus (remainder) | `17 % 5` | 2 |\n| `**` | power | `2 ** 3` | 8 |\n\n**Uses of // and %:** 135 minutes is `135 // 60` = 2 hours and `135 % 60` = 15 minutes. A number `n` is even when `n % 2 == 0`.\n\n**Precedence** (highest first): brackets → `**` → `* / // %` → `+ -`. Equal precedence goes left to right.\n$$2 + 3 \\times 4^2 = 2 + 3 \\times 16 = 2 + 48 = 50$$\nUse brackets to make your meaning clear: `(2 + 3) * 4` is 20."
+   },
+   {
+    "type": "check",
+    "item": "cs.var.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: integer division and modulus",
+    "problem": "A school has 250 students to put into minibuses holding 16 each. How many full buses, and how many students are left over?",
+    "steps": [
+     "Full buses: `250 // 16` = 15 (15 × 16 = 240).",
+     "Left over: `250 % 16` = 10."
+    ],
+    "answer": "15 full buses with 10 students left over (so 16 buses are needed)",
+    "pitfalls": [
+     "Using `/`, which gives 15.625."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: precedence",
+    "problem": "Evaluate `10 - 4 / 2 ** 2` in Python.",
+    "steps": [
+     "Power first: `2 ** 2` = 4.",
+     "Division next: `4 / 4` = 1.0.",
+     "Subtraction: `10 - 1.0` = 9.0."
+    ],
+    "answer": "9.0 (a float, because / always gives a float)",
+    "pitfalls": [
+     "Working left to right: (10 − 4) / 4 = 1.5."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: a type bug",
+    "problem": "`a = input(\"First: \")` and `b = input(\"Second: \")`, then `print(a + b)`. The user types 5 and 3. What is printed, and how do you fix it?",
+    "steps": [
+     "`input()` returns strings, so `a + b` joins \"5\" and \"3\".",
+     "It prints 53.",
+     "Convert first: `a = int(input(\"First: \"))` (and the same for b). Now it prints 8."
+    ],
+    "answer": "Prints 53; convert the inputs with int() to get 8.",
+    "pitfalls": [
+     "Converting the result instead: int(a + b) gives 53 as a number."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.var.p1",
+     "cs.var.p2",
+     "cs.var.p3",
+     "cs.var.p4",
+     "cs.var.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.var.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.variables"
+   ],
+   "prompt": "After `n = 4` then `n = n * 3`, what is the value of `n`?",
+   "options": [
+    "12",
+    "4",
+    "7",
+    "43"
+   ],
+   "answer": 0,
+   "explanation": "The right side uses the old value 4: 4 × 3 = 12, which replaces it.",
+   "hint": "Evaluate the right side first."
+  },
+  {
+   "id": "cs.var.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.types"
+   ],
+   "prompt": "What is the data type of `\"42\"` in Python?",
+   "options": [
+    "str (string)",
+    "int",
+    "float",
+    "bool"
+   ],
+   "answer": 0,
+   "explanation": "The quotes make it text, even though it looks like a number.",
+   "hint": "Look at the quotes."
+  },
+  {
+   "id": "cs.var.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.operators"
+   ],
+   "prompt": "What is the value of `17 % 5`?",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "17 = 3 × 5 + 2, so the remainder is 2.",
+   "hint": "Modulus gives the remainder."
+  },
+  {
+   "id": "cs.var.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.operators"
+   ],
+   "prompt": "What is the value of `23 // 4`?",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "4 goes into 23 five whole times (20), remainder 3.",
+   "hint": "Integer division keeps the whole part."
+  },
+  {
+   "id": "cs.var.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.naming"
+   ],
+   "prompt": "Which is a valid Python variable name?",
+   "options": [
+    "total_marks",
+    "2nd_place",
+    "first name",
+    "for"
+   ],
+   "answer": 0,
+   "explanation": "Names cannot start with a digit, contain spaces, or be keywords like `for`.",
+   "hint": "Letters, digits and underscores; no leading digit."
+  },
+  {
+   "id": "cs.var.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.precedence"
+   ],
+   "prompt": "What is the value of `2 + 3 * 4`?",
+   "answer": 14,
+   "tolerance": 0,
+   "explanation": "Multiplication first: 3 × 4 = 12, then 2 + 12 = 14.",
+   "hint": "Which operator goes first?"
+  },
+  {
+   "id": "cs.var.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.conversion"
+   ],
+   "prompt": "What does `print(\"3\" * 3)` display?",
+   "options": [
+    "333",
+    "9",
+    "Error",
+    "3 3 3"
+   ],
+   "answer": 0,
+   "explanation": "Multiplying a string by an integer repeats it.",
+   "hint": "It is a string, not a number."
+  },
+  {
+   "id": "cs.var.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.operators"
+   ],
+   "prompt": "In Python 3, `8 / 2` gives the integer 4.",
+   "answer": false,
+   "explanation": "`/` always gives a float: 4.0. Use `//` for an integer result.",
+   "hint": "What type does / always return?"
+  },
+  {
+   "id": "cs.var.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.types"
+   ],
+   "prompt": "Which data type is `True`?",
+   "options": [
+    "bool",
+    "str",
+    "int",
+    "float"
+   ],
+   "answer": 0,
+   "explanation": "True and False are Boolean values."
+  },
+  {
+   "id": "cs.var.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.precedence"
+   ],
+   "prompt": "What is the value of `(2 + 3) * 4 ** 2`?",
+   "answer": 80,
+   "tolerance": 0,
+   "explanation": "Brackets: 5. Power: 16. Then 5 × 16 = 80."
+  },
+  {
+   "id": "cs.var.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.conversion"
+   ],
+   "prompt": "A user types 7 at `x = input()`. What does `print(x + x)` show?",
+   "options": [
+    "77",
+    "14",
+    "Error",
+    "7 7"
+   ],
+   "answer": 0,
+   "explanation": "x is the string \"7\", so + joins the strings."
+  },
+  {
+   "id": "cs.var.a4",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.operators"
+   ],
+   "prompt": "How many whole hours are in 200 minutes? (Use integer division.)",
+   "answer": 3,
+   "tolerance": 0,
+   "explanation": "`200 // 60` = 3 (with `200 % 60` = 20 minutes left)."
+  },
+  {
+   "id": "cs.var.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.variables"
+   ],
+   "prompt": "After `a = 3`, `b = a`, `a = 8`, what is `b`?",
+   "options": [
+    "3",
+    "8",
+    "11",
+    "Error"
+   ],
+   "answer": 0,
+   "explanation": "b was given a's value (3) at that moment; changing a later does not change b."
+  },
+  {
+   "id": "cs.var.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.var.operators"
+   ],
+   "prompt": "Which expression tests whether `n` is even?",
+   "options": [
+    "`n % 2 == 0`",
+    "`n / 2 == 0`",
+    "`n // 2 == 1`",
+    "`n * 2 == 0`"
+   ],
+   "answer": 0,
+   "explanation": "An even number leaves remainder 0 when divided by 2."
+  },
+  {
+   "id": "cs.var.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.var.naming"
+   ],
+   "prompt": "`Score` and `score` are the same variable in Python.",
+   "answer": false,
+   "explanation": "Python is case-sensitive."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.var.f1",
+   "concept": "cs.var.types",
+   "front": "Four basic Python data types",
+   "back": "int, float, str, bool"
+  },
+  {
+   "id": "cs.var.f2",
+   "concept": "cs.var.operators",
+   "front": "// and %",
+   "back": "// integer division (whole part); % remainder."
+  },
+  {
+   "id": "cs.var.f3",
+   "concept": "cs.var.precedence",
+   "front": "Operator precedence",
+   "back": "Brackets, **, then * / // %, then + −; left to right for equal precedence."
+  },
+  {
+   "id": "cs.var.f4",
+   "concept": "cs.var.conversion",
+   "front": "Why convert input()?",
+   "back": "input() returns a string; use int() or float() before arithmetic."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.python-operators",
+   "category": "definition",
+   "name": "Python arithmetic operators",
+   "explanation": "+ − * ; / division (float); // integer division; % modulus (remainder); ** power. Precedence: brackets, **, then * / // %, then + −.",
+   "example": "17 // 5 = 3, 17 % 5 = 2, 2 ** 3 = 8."
+  }
+ ]
+}

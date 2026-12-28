@@ -1,0 +1,582 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.cell-structure",
+ "subject": "biology",
+ "module": "biology.cells",
+ "order": 1,
+ "title": "Cell structure and transport",
+ "summary": "Cell theory and microscopy; organelles of animal, plant and bacterial cells; diffusion, osmosis and active transport; and why cells are small.",
+ "aliases": [
+  "cell structure",
+  "the cell",
+  "cell biology",
+  "organelles",
+  "cell organelles",
+  "prokaryotic and eukaryotic cells",
+  "plant and animal cells",
+  "osmosis",
+  "diffusion",
+  "active transport",
+  "cell theory",
+  "magnification"
+ ],
+ "keywords": [
+  "nucleus",
+  "mitochondria",
+  "ribosome",
+  "chloroplast",
+  "cell wall",
+  "vacuole",
+  "cell membrane",
+  "endoplasmic reticulum",
+  "golgi",
+  "surface area to volume",
+  "prokaryote",
+  "eukaryote"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  {
+   "title": "Basic idea that living things are made of cells"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: confirm whether the course expects 70S/80S ribosome detail and the water-potential treatment of osmosis.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "08cfa2aeaa448648",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.cell.theory",
+   "title": "Cell theory and microscopy",
+   "definition": "All living things are made of cells; the cell is the basic unit of life; all cells come from existing cells. Magnification = image size ÷ actual size."
+  },
+  {
+   "id": "bio.cell.organelles",
+   "title": "Organelles",
+   "definition": "Structures inside cells with specific functions, such as the nucleus (genetic material), mitochondria (aerobic respiration) and ribosomes (protein synthesis)."
+  },
+  {
+   "id": "bio.cell.prok",
+   "title": "Prokaryotic and eukaryotic cells",
+   "definition": "Prokaryotic cells (bacteria) have no nucleus or membrane-bound organelles; their DNA is a loop in the cytoplasm. Eukaryotic cells (animals, plants, fungi) have a nucleus."
+  },
+  {
+   "id": "bio.cell.plantanimal",
+   "title": "Plant and animal cells",
+   "definition": "Plant cells also have a cellulose cell wall, chloroplasts and a large permanent vacuole."
+  },
+  {
+   "id": "bio.cell.transport",
+   "title": "Transport across membranes",
+   "definition": "Diffusion: net movement from high to low concentration. Osmosis: net movement of water across a partially permeable membrane from a dilute to a more concentrated solution. Active transport: movement against a concentration gradient using energy from respiration."
+  },
+  {
+   "id": "bio.cell.sav",
+   "title": "Surface area to volume ratio",
+   "definition": "As a cell gets bigger its volume grows faster than its surface area, so the ratio falls and exchange across the surface cannot keep up. This limits cell size."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "The **cell** is the basic unit of life. Every cell has a membrane, cytoplasm and genetic material; eukaryotic cells also have a nucleus and membrane-bound organelles, each with a job.",
+    "why": "Understanding cells explains how the body works and goes wrong: how antibiotics kill bacteria but not us, why salt preserves food, and how drugs and nutrients get into cells.",
+    "applications": [
+     "Antibiotics that target bacterial cell walls and ribosomes",
+     "Oral rehydration therapy (osmosis and transport)",
+     "Microscopy in hospital laboratories",
+     "Food preservation with salt and sugar"
+    ],
+    "outcomes": [
+     "State cell theory and calculate magnification",
+     "Describe the functions of the main organelles",
+     "Compare animal, plant and bacterial cells",
+     "Explain diffusion, osmosis and active transport, and why cells are small"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "No biology background is assumed; you should be comfortable with simple unit conversions (mm and μm)."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Cell theory and seeing cells",
+    "md": "**Cell theory** (Schleiden and Schwann, 1838–39; Virchow, 1855):\n1. All living things are made of one or more cells.\n2. The cell is the basic unit of structure and function.\n3. All cells come from pre-existing cells.\n\nCells are tiny, so we use **microscopes**. A light microscope magnifies up to about ×1500; an **electron microscope** magnifies far more and has much higher **resolution** (it can separate two points that are very close), which is how organelles such as ribosomes were seen.\n$$\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}$$\nUse the **same units** top and bottom: $1\\ \\text{mm} = 1000\\ \\mu\\text{m}$.",
+    "simpler": "Every living thing is built from cells, and new cells only come from old ones. To find how much a picture is enlarged, divide the picture's size by the real size.",
+    "deeper": "Resolution of a light microscope is limited by the wavelength of light to about 0.2 μm. Electron beams have far shorter wavelengths, giving resolutions below 1 nm in transmission electron microscopes."
+   },
+   {
+    "type": "check",
+    "item": "bio.cell.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Organelles and types of cell",
+    "md": "| Structure | Function | Animal | Plant | Bacterium |\n|---|---|---|---|---|\n| cell membrane | controls what enters and leaves | ✓ | ✓ | ✓ |\n| cytoplasm | where most reactions happen | ✓ | ✓ | ✓ |\n| nucleus | contains DNA; controls the cell | ✓ | ✓ | ✗ (DNA loop instead) |\n| mitochondria | aerobic respiration releases energy | ✓ | ✓ | ✗ |\n| ribosomes | make proteins | ✓ | ✓ | ✓ (smaller) |\n| rough ER and Golgi | make, package and transport proteins | ✓ | ✓ | ✗ |\n| cell wall | support; stops bursting | ✗ | ✓ cellulose | ✓ (not cellulose) |\n| chloroplasts | photosynthesis | ✗ | ✓ | ✗ |\n| large permanent vacuole | cell sap; keeps cell firm | ✗ | ✓ | ✗ |\n| plasmids | small extra DNA rings | ✗ | ✗ | ✓ |\n\n**Prokaryotic** cells (bacteria) are much smaller (about 1–10 μm) and have no nucleus or membrane-bound organelles. **Eukaryotic** cells (about 10–100 μm) do."
+   },
+   {
+    "type": "check",
+    "item": "bio.cell.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Getting substances in and out",
+    "md": "- **Diffusion**: the net movement of particles from a region of **higher to lower concentration**. Passive (no energy needed). Oxygen enters cells and carbon dioxide leaves by diffusion.\n- **Osmosis**: the net movement of **water** across a **partially permeable membrane** from a **dilute** solution (more water) to a **more concentrated** one.\n  - In pure water a plant cell swells but its wall stops it bursting: it becomes **turgid**. An animal cell may **burst** (red blood cells undergo lysis).\n  - In a concentrated solution a plant cell loses water and the membrane pulls away from the wall: **plasmolysis**. Red blood cells shrink.\n- **Active transport**: movement **against** a concentration gradient (low to high), using **energy from respiration** and carrier proteins. Root hair cells take in mineral ions this way.\n\n**Why cells are small.** A cube of side $L$ has surface area $6L^2$ and volume $L^3$, so\n$$\\frac{\\text{surface area}}{\\text{volume}} = \\frac{6}{L}$$\nDoubling the size halves the ratio: a big cell has too little surface for its volume to exchange materials fast enough."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: surface area to volume ratio",
+    "intro": "Model a cell as a cube of side $L$. Change $L$ and watch the surface area to volume ratio fall.",
+    "params": {
+     "fn": "6/x",
+     "label": "surface area ÷ volume against side length",
+     "domain": [
+      0.5,
+      10
+     ],
+     "range": [
+      0,
+      12
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "L",
+       "label": "Side length L (μm)",
+       "min": 0.5,
+       "max": 10,
+       "step": 0.5,
+       "value": 1
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Surface area 6L² (μm²)",
+       "expr": "6*L^2",
+       "dp": 1
+      },
+      {
+       "label": "Volume L³ (μm³)",
+       "expr": "L^3",
+       "dp": 1
+      },
+      {
+       "label": "Ratio SA : V",
+       "expr": "6/L",
+       "dp": 2
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set L = 1 μm.",
+      "when": {
+       "L": 1
+      },
+      "observe": "Surface area 6 μm², volume 1 μm³: ratio 6 : 1."
+     },
+     {
+      "prompt": "Double the side to L = 2 μm.",
+      "when": {
+       "L": 2
+      },
+      "observe": "Surface area ×4 (24), volume ×8 (8): the ratio halves to 3 : 1."
+     },
+     {
+      "prompt": "Make a big cell, L = 10 μm.",
+      "when": {
+       "L": 10
+      },
+      "observe": "Ratio 0.6 : 1. Each unit of volume has only a tenth of the surface it had at 1 μm, so diffusion cannot supply it fast enough. Large organisms solve this with many small cells and exchange surfaces such as alveoli and villi."
+     }
+    ],
+    "alt": "Graph of surface area to volume ratio, 6/L, against cube side L from 0.5 to 10 μm: a curve falling steeply then levelling. At L = 1 the ratio is 6; at L = 2 it is 3; at L = 10 it is 0.6. Surface area grows with L² but volume with L³.",
+    "assumptions": [
+     "The cell is modelled as a perfect cube.",
+     "Real cells are irregular, and many have folds or microvilli that increase surface area."
+    ]
+   },
+   {
+    "type": "check",
+    "item": "bio.cell.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: magnification",
+    "problem": "In a diagram, a cell is 50 mm long. The real cell is 0.1 mm long. What is the magnification?",
+    "steps": [
+     "Same units already (mm): $\\text{magnification} = \\frac{50}{0.1}$.",
+     "$= 500$."
+    ],
+    "answer": "×500",
+    "pitfalls": [
+     "Dividing actual size by image size.",
+     "Mixing mm and μm."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: actual size",
+    "problem": "A mitochondrion appears 20 mm long in an electron micrograph at ×10 000. What is its actual length in μm?",
+    "steps": [
+     "$\\text{actual size} = \\frac{\\text{image size}}{\\text{magnification}} = \\frac{20\\ \\text{mm}}{10\\,000} = 0.002$ mm.",
+     "$0.002\\ \\text{mm} \\times 1000 = 2\\ \\mu\\text{m}$."
+    ],
+    "answer": "2 μm",
+    "pitfalls": [
+     "Forgetting to convert mm to μm at the end."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: osmosis in potato",
+    "problem": "Potato cylinders are placed in pure water and in concentrated salt solution for an hour. Predict and explain the change in mass of each.",
+    "steps": [
+     "Pure water is more dilute than the cell sap, so water enters the cells by osmosis: the cylinder gains mass and becomes firm (turgid).",
+     "The salt solution is more concentrated than the cell sap, so water leaves by osmosis: the cylinder loses mass and becomes floppy (cells plasmolysed)."
+    ],
+    "answer": "Gains mass in water; loses mass in strong salt solution.",
+    "pitfalls": [
+     "Saying 'salt moves into the potato': osmosis is the movement of water."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.cell.p1",
+     "bio.cell.p2",
+     "bio.cell.p3",
+     "bio.cell.p4",
+     "bio.cell.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.cell.c1",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.theory"
+   ],
+   "prompt": "A drawing of a cell is 40 mm long. The real cell is 0.08 mm long. What is the magnification?",
+   "answer": 500,
+   "tolerance": 0,
+   "explanation": "$\\frac{40}{0.08} = 500$, so ×500.",
+   "hint": "Image ÷ actual."
+  },
+  {
+   "id": "bio.cell.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.organelles"
+   ],
+   "prompt": "Which organelle is the site of aerobic respiration?",
+   "options": [
+    "Mitochondrion",
+    "Ribosome",
+    "Nucleus",
+    "Chloroplast"
+   ],
+   "answer": 0,
+   "explanation": "Mitochondria release energy from glucose using oxygen. Ribosomes make proteins; chloroplasts photosynthesise.",
+   "hint": "The cell's 'powerhouse'."
+  },
+  {
+   "id": "bio.cell.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.transport"
+   ],
+   "prompt": "Osmosis is the movement of:",
+   "options": [
+    "water across a partially permeable membrane from a dilute to a more concentrated solution",
+    "any particle from high to low concentration",
+    "solutes against a concentration gradient using energy",
+    "water from a concentrated to a dilute solution"
+   ],
+   "answer": 0,
+   "explanation": "Osmosis is specifically about water moving across a partially permeable membrane, towards the more concentrated solution.",
+   "hint": "It is a special case of diffusion, for water."
+  },
+  {
+   "id": "bio.cell.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.plantanimal"
+   ],
+   "prompt": "Which structure is found in plant cells but not in animal cells?",
+   "options": [
+    "Cell wall",
+    "Cell membrane",
+    "Mitochondria",
+    "Ribosomes"
+   ],
+   "answer": 0,
+   "explanation": "Plant cells have a cellulose cell wall (and chloroplasts and a large vacuole). Animal cells have the other three too.",
+   "hint": "What makes plant cells rigid?"
+  },
+  {
+   "id": "bio.cell.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.prok"
+   ],
+   "prompt": "Which statement about bacterial (prokaryotic) cells is true?",
+   "options": [
+    "Their DNA is a loop in the cytoplasm, not in a nucleus",
+    "They have mitochondria",
+    "They are larger than most eukaryotic cells",
+    "They have chloroplasts"
+   ],
+   "answer": 0,
+   "explanation": "Prokaryotes have no nucleus or membrane-bound organelles, and they are much smaller than eukaryotic cells.",
+   "hint": "Pro = before, karyon = nucleus."
+  },
+  {
+   "id": "bio.cell.p3",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.sav"
+   ],
+   "prompt": "What is the surface area to volume ratio of a cube of side 3 cm? Give the answer as the number x in x : 1.",
+   "answer": 2,
+   "tolerance": 0.01,
+   "explanation": "Surface area $= 6 \\times 9 = 54$ cm²; volume $= 27$ cm³; ratio $= 54/27 = 2$.",
+   "hint": "6L² ÷ L³."
+  },
+  {
+   "id": "bio.cell.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.transport"
+   ],
+   "prompt": "Active transport moves substances from a low concentration to a high concentration using energy.",
+   "answer": true,
+   "explanation": "It works against the gradient, using energy from respiration (ATP) and carrier proteins.",
+   "hint": "Against the gradient needs..."
+  },
+  {
+   "id": "bio.cell.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.transport"
+   ],
+   "prompt": "A red blood cell is placed in pure water. What happens?",
+   "options": [
+    "It swells and may burst",
+    "It shrinks",
+    "It becomes plasmolysed",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explanation": "Water enters by osmosis; with no cell wall to resist, the cell can burst (lysis).",
+   "hint": "Animal cells have no cell wall."
+  },
+  {
+   "id": "bio.cell.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.organelles"
+   ],
+   "prompt": "Where are proteins made?",
+   "options": [
+    "Ribosomes",
+    "Mitochondria",
+    "Vacuole",
+    "Cell wall"
+   ],
+   "answer": 0,
+   "explanation": "Ribosomes join amino acids into proteins, following instructions from mRNA."
+  },
+  {
+   "id": "bio.cell.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.theory"
+   ],
+   "prompt": "Which is part of cell theory?",
+   "options": [
+    "All cells come from pre-existing cells",
+    "All cells have a nucleus",
+    "All cells have a cell wall",
+    "Cells can arise from non-living matter"
+   ],
+   "answer": 0,
+   "explanation": "Virchow's 'omnis cellula e cellula'. Many cells lack a nucleus (bacteria) or a cell wall (animal cells)."
+  },
+  {
+   "id": "bio.cell.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.theory"
+   ],
+   "prompt": "An organelle is 5 μm long. In a micrograph it measures 25 mm. What is the magnification?",
+   "answer": 5000,
+   "tolerance": 0,
+   "explanation": "25 mm = 25 000 μm; $\\frac{25\\,000}{5} = 5000$."
+  },
+  {
+   "id": "bio.cell.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.transport"
+   ],
+   "prompt": "Root hair cells absorb mineral ions from soil where the ion concentration is lower than inside the cell. This is:",
+   "options": [
+    "active transport",
+    "diffusion",
+    "osmosis",
+    "plasmolysis"
+   ],
+   "answer": 0,
+   "explanation": "Movement from low to high concentration requires energy: active transport. Root hair cells have many mitochondria to supply it."
+  },
+  {
+   "id": "bio.cell.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.cell.plantanimal"
+   ],
+   "prompt": "Animal cells contain chloroplasts.",
+   "answer": false,
+   "explanation": "Chloroplasts are found in plant cells (and algae), where photosynthesis happens."
+  },
+  {
+   "id": "bio.cell.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.cell.sav"
+   ],
+   "prompt": "As a cube-shaped cell doubles its side length, its surface area to volume ratio:",
+   "options": [
+    "halves",
+    "doubles",
+    "stays the same",
+    "quarters"
+   ],
+   "answer": 0,
+   "explanation": "The ratio is 6/L, so doubling L halves it: surface area ×4, volume ×8."
+  },
+  {
+   "id": "bio.cell.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.cell.transport"
+   ],
+   "prompt": "A plant cell placed in a concentrated sugar solution:",
+   "options": [
+    "loses water and its membrane pulls away from the wall",
+    "gains water and bursts",
+    "gains water and becomes turgid",
+    "takes in sugar by osmosis"
+   ],
+   "answer": 0,
+   "explanation": "Water leaves by osmosis into the more concentrated solution, causing plasmolysis. The wall stops it bursting in dilute solutions, not here."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.cell.f1",
+   "concept": "bio.cell.theory",
+   "front": "Magnification formula",
+   "back": "magnification = image size ÷ actual size"
+  },
+  {
+   "id": "bio.cell.f2",
+   "concept": "bio.cell.organelles",
+   "front": "Function of mitochondria and ribosomes",
+   "back": "Mitochondria: aerobic respiration. Ribosomes: protein synthesis."
+  },
+  {
+   "id": "bio.cell.f3",
+   "concept": "bio.cell.plantanimal",
+   "front": "Three structures only plant cells have",
+   "back": "Cellulose cell wall, chloroplasts, large permanent vacuole."
+  },
+  {
+   "id": "bio.cell.f4",
+   "concept": "bio.cell.transport",
+   "front": "Osmosis",
+   "back": "Net movement of water across a partially permeable membrane from dilute to concentrated solution."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.magnification",
+   "category": "formula",
+   "name": "Magnification",
+   "formula": "\\text{magnification} = \\frac{\\text{image size}}{\\text{actual size}}",
+   "explanation": "Use the same units for both sizes; 1 mm = 1000 μm.",
+   "example": "Image 50 mm, actual 0.1 mm: ×500."
+  },
+  {
+   "id": "biology.vault.osmosis",
+   "category": "definition",
+   "name": "Osmosis",
+   "explanation": "The net movement of water molecules across a partially permeable membrane from a dilute solution to a more concentrated solution.",
+   "example": "Potato in pure water gains mass."
+  }
+ ]
+}

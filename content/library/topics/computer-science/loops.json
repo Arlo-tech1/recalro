@@ -1,0 +1,538 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.loops",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 4,
+ "title": "Iteration: for and while loops",
+ "summary": "Count-controlled for loops with range(), condition-controlled while loops, counters and accumulators, avoiding infinite loops, break, nested loops and trace tables.",
+ "aliases": [
+  "loops",
+  "iteration",
+  "for loop",
+  "while loop",
+  "range",
+  "repetition",
+  "nested loops",
+  "infinite loop",
+  "accumulator",
+  "counter",
+  "trace table",
+  "break"
+ ],
+ "keywords": [
+  "for",
+  "while",
+  "range()",
+  "count-controlled",
+  "condition-controlled",
+  "total",
+  "running total",
+  "loop variable",
+  "iteration"
+ ],
+ "level": "intro",
+ "estMinutes": 28,
+ "prerequisites": [
+  "computer-science.conditionals"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. do-while/repeat-until loops (absent in Python) are mentioned only briefly.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "f109ace9ef2e8fc0",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.loop.for",
+   "title": "for loops and range()",
+   "definition": "A count-controlled loop. range(start, stop, step) produces numbers from start up to but not including stop."
+  },
+  {
+   "id": "cs.loop.while",
+   "title": "while loops",
+   "definition": "A condition-controlled loop that repeats while its condition is True; something inside must eventually make the condition False."
+  },
+  {
+   "id": "cs.loop.accumulate",
+   "title": "Counters and accumulators",
+   "definition": "A counter adds 1 each time (count = count + 1); an accumulator builds up a running total (total = total + value). Both must be set before the loop."
+  },
+  {
+   "id": "cs.loop.infinite",
+   "title": "Infinite loops and break",
+   "definition": "A loop whose condition never becomes False runs forever; break exits a loop immediately."
+  },
+  {
+   "id": "cs.loop.nested",
+   "title": "Nested loops",
+   "definition": "A loop inside a loop: the inner loop runs completely for each pass of the outer loop."
+  },
+  {
+   "id": "cs.loop.trace",
+   "title": "Trace tables",
+   "definition": "A table recording the value of each variable after every step, used to check what code does."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Iteration** (looping) repeats a block of code. A **for** loop repeats a set number of times or once for each item; a **while** loop repeats as long as a condition stays True.",
+    "why": "Loops let a few lines of code process thousands of records, retry input until it is valid, or run a game until the player quits.",
+    "applications": [
+     "Adding up a list of payments",
+     "Asking for a password until it is correct",
+     "Printing a times table",
+     "Processing every pixel of an image"
+    ],
+    "outcomes": [
+     "Write for loops with range()",
+     "Write while loops that are guaranteed to end",
+     "Use counters and accumulators",
+     "Trace loops and nested loops with a trace table"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need variables, operators and conditions."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: for loops",
+    "md": "```python\nfor i in range(1, 6):\n    print(i)\n```\nprints 1, 2, 3, 4, 5. `range(start, stop, step)` goes **up to but not including** `stop`:\n\n| Call | Values |\n|---|---|\n| `range(5)` | 0, 1, 2, 3, 4 |\n| `range(2, 6)` | 2, 3, 4, 5 |\n| `range(0, 10, 2)` | 0, 2, 4, 6, 8 |\n| `range(5, 0, -1)` | 5, 4, 3, 2, 1 |\n\nA for loop can also visit each item of a list or string:\n```python\nfor name in [\"Ada\", \"Chinedu\", \"Grace\"]:\n    print(\"Hello\", name)\n```",
+    "simpler": "A for loop says 'do this for each number (or item)'. range(1, 6) means 1 up to 5; the last number is left out.",
+    "deeper": "range() does not build a list in memory; it generates numbers on demand, so range(1_000_000_000) costs almost no memory."
+   },
+   {
+    "type": "check",
+    "item": "cs.loop.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Accumulating and the while loop",
+    "md": "**Accumulator**: start a total at 0 **before** the loop, then add to it inside.\n```python\ntotal = 0\nfor i in range(1, 11):\n    total = total + i\nprint(total)   # 55\n```\n\n**while loops** repeat as long as a condition is True. Use them when you don't know in advance how many times to repeat:\n```python\npassword = input(\"Password: \")\nwhile password != \"open sesame\":\n    print(\"Try again.\")\n    password = input(\"Password: \")\nprint(\"Welcome!\")\n```\n\n> Something inside a while loop **must** eventually make the condition False. Otherwise you get an **infinite loop**. `count = 1`, `while count <= 5: print(count)` never ends because `count` never changes; add `count = count + 1`.\n\n`break` leaves a loop at once, for example when a search finds what it was looking for."
+   },
+   {
+    "type": "visual",
+    "widget": "graph",
+    "title": "See it: the accumulator 1 + 2 + ... + n",
+    "intro": "The loop `for i in range(1, n + 1): total = total + i` adds every whole number up to $n$. Change $n$ and compare the loop's result with Gauss's shortcut $\\frac{n(n+1)}{2}$.",
+    "params": {
+     "fn": "x*(x + 1)/2",
+     "label": "total after the loop against n",
+     "domain": [
+      0,
+      100
+     ],
+     "mode": "plot",
+     "sliders": [
+      {
+       "key": "n",
+       "label": "n (last number added)",
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "value": 10
+      }
+     ],
+     "readouts": [
+      {
+       "label": "Times the loop body runs",
+       "expr": "n",
+       "dp": 0
+      },
+      {
+       "label": "Final total = n(n + 1)/2",
+       "expr": "n*(n + 1)/2",
+       "dp": 0
+      }
+     ]
+    },
+    "tasks": [
+     {
+      "prompt": "Set n = 10.",
+      "when": {
+       "n": 10
+      },
+      "observe": "The loop body runs 10 times and the total is 55."
+     },
+     {
+      "prompt": "Set n = 100.",
+      "when": {
+       "n": 100
+      },
+      "observe": "Total 5050, the sum the young Carl Friedrich Gauss is said to have found by pairing 1 + 100, 2 + 99... A loop does 100 additions; the formula does one calculation."
+     }
+    ],
+    "alt": "Graph of the total 1 + 2 + ... + n against n, a curve growing like n²/2. For n = 10 the loop runs 10 times and the total is 55; for n = 100 it runs 100 times and the total is 5050, matching n(n + 1)/2."
+   },
+   {
+    "type": "check",
+    "item": "cs.loop.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Nested loops and trace tables",
+    "md": "A loop inside a loop: the **inner loop runs completely for every pass of the outer loop**.\n```python\nfor row in range(1, 4):\n    for col in range(1, 4):\n        print(row * col, end=\" \")\n    print()\n```\nprints a 3 × 3 times table: the inner `print` runs $3 \\times 3 = 9$ times.\n\n**Trace tables** record each variable as the code runs. For\n```python\ntotal = 0\nfor i in range(1, 5):\n    total = total + i * 2\n```\n\n| i | total |\n|---|---|\n| – | 0 |\n| 1 | 2 |\n| 2 | 6 |\n| 3 | 12 |\n| 4 | 20 |\n\n**Which loop?** Use **for** when the number of repetitions is known (or you are visiting every item). Use **while** when repetition depends on a condition (user input, until something is found)."
+   },
+   {
+    "type": "check",
+    "item": "cs.loop.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: counting",
+    "problem": "How many times does `print(\"Hi\")` run in `for i in range(3, 15, 3):`?",
+    "steps": [
+     "range(3, 15, 3) gives 3, 6, 9, 12 (15 is excluded).",
+     "Four values, so four iterations."
+    ],
+    "answer": "4 times",
+    "pitfalls": [
+     "Including the stop value 15."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a while loop countdown",
+    "problem": "What is printed?\n\n```python\nn = 10\nwhile n > 0:\n    print(n)\n    n = n - 3\n```",
+    "steps": [
+     "n = 10 > 0: print 10, n = 7.",
+     "7 > 0: print 7, n = 4.",
+     "4 > 0: print 4, n = 1.",
+     "1 > 0: print 1, n = −2.",
+     "−2 > 0 is False: stop."
+    ],
+    "answer": "10, 7, 4, 1",
+    "pitfalls": [
+     "Stopping at 4 because 'n would become negative': the check happens only at the top of the loop."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: counter and accumulator together",
+    "problem": "Write a loop that reads 5 marks and prints how many are 50 or above and their average.",
+    "steps": [
+     "Set `count = 0`, `passes = 0` and `total = 0` before the loop.",
+     "Loop 5 times: read a mark, add it to `total`; if it is `>= 50`, add 1 to `passes`.",
+     "After the loop: average = `total / 5`."
+    ],
+    "answer": "```python\ntotal = 0\npasses = 0\nfor i in range(5):\n    mark = int(input(\"Mark: \"))\n    total = total + mark\n    if mark >= 50:\n        passes = passes + 1\nprint(passes, \"passed; average\", total / 5)\n```",
+    "pitfalls": [
+     "Setting total = 0 inside the loop, which resets it every time."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.loop.p1",
+     "cs.loop.p2",
+     "cs.loop.p3",
+     "cs.loop.p4",
+     "cs.loop.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.loop.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.loop.for"
+   ],
+   "prompt": "What values does `range(1, 5)` produce?",
+   "options": [
+    "1, 2, 3, 4",
+    "1, 2, 3, 4, 5",
+    "0, 1, 2, 3, 4",
+    "2, 3, 4, 5"
+   ],
+   "answer": 0,
+   "explanation": "It stops before 5.",
+   "hint": "Up to but not including stop."
+  },
+  {
+   "id": "cs.loop.c2",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.loop.accumulate"
+   ],
+   "prompt": "What is `total` after `total = 0` then `for i in range(1, 5): total = total + i`?",
+   "answer": 10,
+   "tolerance": 0,
+   "explanation": "1 + 2 + 3 + 4 = 10.",
+   "hint": "range(1, 5) stops at 4."
+  },
+  {
+   "id": "cs.loop.c3",
+   "use": "check",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.nested"
+   ],
+   "prompt": "How many times does the inner statement run in `for a in range(4):` `for b in range(5):` `print(a, b)`?",
+   "answer": 20,
+   "tolerance": 0,
+   "explanation": "The inner loop runs 5 times for each of the 4 outer passes: 4 × 5 = 20.",
+   "hint": "Multiply the counts."
+  },
+  {
+   "id": "cs.loop.p1",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.loop.for"
+   ],
+   "prompt": "How many numbers does `range(0, 10, 2)` produce?",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "0, 2, 4, 6, 8.",
+   "hint": "List them."
+  },
+  {
+   "id": "cs.loop.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.infinite"
+   ],
+   "prompt": "Why does `i = 0`, `while i < 5: print(i)` never end?",
+   "options": [
+    "`i` never changes, so `i < 5` stays True",
+    "`print` cannot be used in a loop",
+    "`i` starts at 0",
+    "while loops always run forever"
+   ],
+   "answer": 0,
+   "explanation": "Add `i = i + 1` inside the loop.",
+   "hint": "What makes the condition False?"
+  },
+  {
+   "id": "cs.loop.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.while"
+   ],
+   "prompt": "Which situation suits a while loop better than a for loop?",
+   "options": [
+    "Asking for input until the user enters a valid number",
+    "Printing the numbers 1 to 100",
+    "Visiting every item in a list",
+    "Repeating exactly 10 times"
+   ],
+   "answer": 0,
+   "explanation": "The number of repetitions is not known in advance.",
+   "hint": "Is the count known?"
+  },
+  {
+   "id": "cs.loop.p4",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.trace"
+   ],
+   "prompt": "What is `x` after `x = 1` then `for i in range(4): x = x * 2`?",
+   "answer": 16,
+   "tolerance": 0,
+   "explanation": "1 → 2 → 4 → 8 → 16 (four doublings).",
+   "hint": "range(4) runs 4 times."
+  },
+  {
+   "id": "cs.loop.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.loop.infinite"
+   ],
+   "prompt": "`break` exits the loop immediately.",
+   "answer": true,
+   "explanation": "Execution continues with the first statement after the loop.",
+   "hint": "It 'breaks out'."
+  },
+  {
+   "id": "cs.loop.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.loop.for"
+   ],
+   "prompt": "What does `range(5)` produce?",
+   "options": [
+    "0, 1, 2, 3, 4",
+    "1, 2, 3, 4, 5",
+    "0, 1, 2, 3, 4, 5",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "With one argument, range starts at 0 and stops before it."
+  },
+  {
+   "id": "cs.loop.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.for"
+   ],
+   "prompt": "How many times does a loop `for k in range(10, 0, -2):` run?",
+   "answer": 5,
+   "tolerance": 0,
+   "explanation": "10, 8, 6, 4, 2."
+  },
+  {
+   "id": "cs.loop.a3",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.while"
+   ],
+   "prompt": "What is the last value printed? `n = 1`, `while n < 20: print(n); n = n * 3`",
+   "answer": 9,
+   "tolerance": 0,
+   "explanation": "Prints 1, 3, 9; then n = 27 and 27 < 20 is False."
+  },
+  {
+   "id": "cs.loop.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.accumulate"
+   ],
+   "prompt": "A running total should be set to 0:",
+   "options": [
+    "before the loop",
+    "inside the loop",
+    "after the loop",
+    "it does not need setting"
+   ],
+   "answer": 0,
+   "explanation": "Inside the loop it would reset every time; it must exist before you add to it."
+  },
+  {
+   "id": "cs.loop.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.loop.trace"
+   ],
+   "prompt": "What is `s` after `s = 0`, `for i in range(1, 6): if i % 2 == 1: s = s + i`?",
+   "answer": 9,
+   "tolerance": 0,
+   "explanation": "Odd values 1, 3, 5: 1 + 3 + 5 = 9."
+  },
+  {
+   "id": "cs.loop.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.nested"
+   ],
+   "prompt": "In nested loops, the inner loop:",
+   "options": [
+    "runs completely for each pass of the outer loop",
+    "runs once in total",
+    "runs only after the outer loop finishes",
+    "replaces the outer loop"
+   ],
+   "answer": 0,
+   "explanation": "That is why the total count is outer × inner."
+  },
+  {
+   "id": "cs.loop.a7",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.loop.while"
+   ],
+   "prompt": "A while loop's body always runs at least once.",
+   "answer": false,
+   "explanation": "The condition is checked first; if it is False at the start, the body never runs."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.loop.f1",
+   "concept": "cs.loop.for",
+   "front": "range(start, stop, step)",
+   "back": "From start up to but not including stop."
+  },
+  {
+   "id": "cs.loop.f2",
+   "concept": "cs.loop.while",
+   "front": "When to use while",
+   "back": "When the number of repetitions depends on a condition."
+  },
+  {
+   "id": "cs.loop.f3",
+   "concept": "cs.loop.accumulate",
+   "front": "Accumulator pattern",
+   "back": "total = 0 before the loop; total = total + value inside."
+  },
+  {
+   "id": "cs.loop.f4",
+   "concept": "cs.loop.infinite",
+   "front": "Avoiding infinite loops",
+   "back": "Change a variable inside the loop so the condition becomes False."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.python-range",
+   "category": "definition",
+   "name": "range() in Python",
+   "explanation": "range(stop), range(start, stop) or range(start, stop, step): produces integers from start (default 0) up to but not including stop, in steps of step (default 1).",
+   "example": "range(0, 10, 2) → 0, 2, 4, 6, 8."
+  },
+  {
+   "id": "cs.vault.sum-first-n",
+   "category": "formula",
+   "name": "Sum of the first n whole numbers",
+   "formula": "1 + 2 + \\dots + n = \\frac{n(n+1)}{2}",
+   "explanation": "The result of a summing loop, found in one step.",
+   "example": "n = 100: 5050."
+  }
+ ]
+}

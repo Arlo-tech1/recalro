@@ -1,0 +1,547 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.mendelian-genetics",
+ "subject": "biology",
+ "module": "biology.genetics",
+ "order": 1,
+ "title": "Mendelian genetics and inheritance",
+ "summary": "Genes, alleles, genotype and phenotype; monohybrid crosses and Punnett squares; test crosses; Mendel's laws; codominance and blood groups; sex determination and sex linkage.",
+ "aliases": [
+  "genetics",
+  "mendelian genetics",
+  "inheritance",
+  "heredity",
+  "monohybrid cross",
+  "punnett square",
+  "dominant and recessive",
+  "genotype and phenotype",
+  "codominance",
+  "blood groups",
+  "sex linkage",
+  "mendel's laws"
+ ],
+ "keywords": [
+  "gene",
+  "allele",
+  "homozygous",
+  "heterozygous",
+  "test cross",
+  "3:1 ratio",
+  "ABO",
+  "haemophilia",
+  "colour blindness",
+  "carrier",
+  "segregation"
+ ],
+ "level": "intro",
+ "estMinutes": 30,
+ "prerequisites": [
+  "biology.mitosis-meiosis",
+  {
+   "title": "Basic probability (fractions and ratios)"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: confirm notation conventions (e.g. Iᴬ Iᴮ i for blood groups, Xᴴ Xʰ for sex linkage).",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "89c530191f8eb5d2",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.gen.terms",
+   "title": "Genes, alleles, genotype and phenotype",
+   "definition": "A gene is a section of DNA coding for a characteristic; alleles are different versions of a gene. Genotype is the alleles present (e.g. Tt); phenotype is the observable characteristic (e.g. tall)."
+  },
+  {
+   "id": "bio.gen.dominance",
+   "title": "Dominant and recessive",
+   "definition": "A dominant allele is expressed whenever present (capital letter); a recessive allele is expressed only when two copies are present. Homozygous: two identical alleles; heterozygous: two different alleles."
+  },
+  {
+   "id": "bio.gen.cross",
+   "title": "Monohybrid crosses and Punnett squares",
+   "definition": "A Punnett square combines each possible gamete from one parent with each from the other. Tt × Tt gives 1 TT : 2 Tt : 1 tt, a 3 : 1 phenotype ratio."
+  },
+  {
+   "id": "bio.gen.testcross",
+   "title": "Test cross",
+   "definition": "Crossing an organism showing the dominant phenotype with a homozygous recessive one to find whether it is homozygous or heterozygous."
+  },
+  {
+   "id": "bio.gen.codominance",
+   "title": "Codominance and multiple alleles",
+   "definition": "Both alleles are expressed in the heterozygote. ABO blood groups have three alleles: Iᴬ and Iᴮ are codominant and both are dominant to i."
+  },
+  {
+   "id": "bio.gen.sexlinked",
+   "title": "Sex determination and sex linkage",
+   "definition": "Females are XX and males XY. Genes on the X chromosome (such as for haemophilia) show sex linkage: males have only one copy, so a recessive allele is always expressed."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Genetics** explains how characteristics pass from parents to offspring. Genes come in versions called **alleles**; you inherit one from each parent, and their combination decides the trait.",
+    "why": "Genetics lets doctors predict inherited conditions such as sickle-cell disease, supports blood transfusions and paternity tests, and underpins plant and animal breeding.",
+    "applications": [
+     "Genetic counselling for sickle-cell or haemophilia",
+     "Blood transfusion matching (ABO groups)",
+     "Breeding disease-resistant crops",
+     "Understanding why boys are more often colour-blind"
+    ],
+    "outcomes": [
+     "Use genetic terms correctly",
+     "Draw Punnett squares and predict ratios for monohybrid crosses",
+     "Explain test crosses and Mendel's laws",
+     "Solve problems involving codominance, blood groups and sex linkage"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to know that gametes are haploid and made by meiosis, and be comfortable with simple probabilities such as 1/4."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: The language of genetics",
+    "md": "Gregor Mendel worked out the basic rules of inheritance from experiments on **pea plants**, published in 1866, long before DNA was known.\n\n| Term | Meaning | Example |\n|---|---|---|\n| gene | a section of DNA that codes for a characteristic | gene for plant height |\n| allele | a version of a gene | T (tall), t (short) |\n| dominant | expressed if present: capital letter | T |\n| recessive | expressed only if two copies: lower case | t |\n| homozygous | two identical alleles | TT or tt |\n| heterozygous | two different alleles | Tt |\n| genotype | the alleles an organism has | Tt |\n| phenotype | the characteristic that shows | tall |\n\nBody cells carry **two** alleles of each gene (one on each chromosome of a pair). Gametes carry only **one**, because meiosis separates the pair.",
+    "simpler": "You get one version of each gene from your mum and one from your dad. A dominant version wins if it is there; a recessive one shows only if you have two.",
+    "deeper": "Most characteristics, such as height in humans, are polygenic (controlled by many genes) and influenced by the environment, giving continuous variation rather than Mendel's neat categories."
+   },
+   {
+    "type": "check",
+    "item": "bio.gen.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: Monohybrid crosses",
+    "md": "**Method**\n1. Write the parents' genotypes.\n2. Write the possible **gametes** of each (one allele each).\n3. Combine them in a **Punnett square**.\n4. State the genotype and phenotype ratios (or probabilities).\n\n**Tt × Tt**\n\n| | T | t |\n|---|---|---|\n| **T** | TT | Tt |\n| **t** | Tt | tt |\n\nGenotypes 1 TT : 2 Tt : 1 tt. Phenotypes **3 tall : 1 short**. Each child has a $\\frac14$ (25%) chance of being short. These are probabilities: a family of four will not always show exactly 3 : 1.\n\n**Test cross.** A tall plant could be TT or Tt. Cross it with tt:\n- If all offspring are tall, it is **TT**.\n- If about half are short, it is **Tt**.\n\n**Mendel's laws**\n- **Law of segregation**: the two alleles of a gene separate into different gametes.\n- **Law of independent assortment**: alleles of different genes (on different chromosomes) are inherited independently, which gives the 9 : 3 : 3 : 1 ratio in dihybrid crosses."
+   },
+   {
+    "type": "visual",
+    "widget": "derivation",
+    "title": "Step through it: crossing two heterozygous plants",
+    "intro": "Two tall pea plants, both Tt, are crossed. Follow each step.",
+    "params": {
+     "steps": [
+      {
+       "math": "\\text{Tt} \\times \\text{Tt}",
+       "why": "Both parents are heterozygous: each carries one tall (T) and one short (t) allele."
+      },
+      {
+       "math": "\\text{gametes: } \\tfrac12\\text{T},\\ \\tfrac12\\text{t} \\quad\\text{from each parent}",
+       "why": "Meiosis puts just one allele into each gamete, T or t, equally likely (law of segregation)."
+      },
+      {
+       "math": "\\tfrac14\\text{TT} + \\tfrac14\\text{Tt} + \\tfrac14\\text{tT} + \\tfrac14\\text{tt}",
+       "why": "Any gamete can fuse with any other: four equally likely combinations (the four boxes of the Punnett square)."
+      },
+      {
+       "math": "\\text{genotypes } 1\\,\\text{TT} : 2\\,\\text{Tt} : 1\\,\\text{tt}",
+       "why": "Tt and tT are the same genotype."
+      },
+      {
+       "math": "\\text{phenotypes } 3\\ \\text{tall} : 1\\ \\text{short}",
+       "why": "TT and Tt are both tall because T is dominant; only tt is short. Each offspring has a 1/4 chance of being short."
+      }
+     ]
+    },
+    "alt": "A Tt × Tt cross step by step. Each parent makes T and t gametes with probability 1/2. The four combinations TT, Tt, tT and tt are equally likely, giving genotypes 1 TT : 2 Tt : 1 tt and phenotypes 3 tall : 1 short. Each offspring has a 1/4 chance of being short."
+   },
+   {
+    "type": "check",
+    "item": "bio.gen.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Codominance, blood groups and sex linkage",
+    "md": "**Codominance**: both alleles show in the heterozygote. In the **ABO blood group** system there are three alleles: $\\text{I}^\\text{A}$ and $\\text{I}^\\text{B}$ are **codominant**, and both are dominant to $\\text{i}$.\n\n| Genotype | Blood group |\n|---|---|\n| $\\text{I}^\\text{A}\\text{I}^\\text{A}$ or $\\text{I}^\\text{A}\\text{i}$ | A |\n| $\\text{I}^\\text{B}\\text{I}^\\text{B}$ or $\\text{I}^\\text{B}\\text{i}$ | B |\n| $\\text{I}^\\text{A}\\text{I}^\\text{B}$ | AB |\n| $\\text{ii}$ | O |\n\n**Sex determination.** Females are **XX**, males **XY**. Every egg carries X; half the sperm carry X and half Y, so each child has a 50% chance of being male.\n\n**Sex linkage.** Some genes are on the X chromosome but not the Y. **Haemophilia** and red–green **colour blindness** are caused by recessive alleles on the X:\n- A female needs two copies to be affected ($\\text{X}^\\text{h}\\text{X}^\\text{h}$); with one she is a **carrier** ($\\text{X}^\\text{H}\\text{X}^\\text{h}$).\n- A male has only one X, so a single recessive allele is expressed ($\\text{X}^\\text{h}\\text{Y}$). That is why these conditions are much more common in males."
+   },
+   {
+    "type": "check",
+    "item": "bio.gen.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: a test cross",
+    "problem": "A tall plant (T_) is crossed with a short plant (tt). Half the offspring are tall and half are short. What is the tall parent's genotype?",
+    "steps": [
+     "The short parent can only give t gametes.",
+     "Short offspring (tt) must have received t from the tall parent too.",
+     "So the tall parent carries t: it is Tt. Check: Tt × tt gives 1 Tt : 1 tt, half tall and half short. ✓"
+    ],
+    "answer": "Tt (heterozygous)",
+    "pitfalls": [
+     "Concluding TT; TT × tt would give only tall (Tt) offspring."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: blood groups",
+    "problem": "A father with genotype $\\text{I}^\\text{A}\\text{i}$ and a mother with genotype $\\text{I}^\\text{B}\\text{i}$ have a child. What blood groups are possible, and with what probability?",
+    "steps": [
+     "Father's gametes: $\\text{I}^\\text{A}$ or $\\text{i}$. Mother's: $\\text{I}^\\text{B}$ or $\\text{i}$.",
+     "Combinations: $\\text{I}^\\text{A}\\text{I}^\\text{B}$ (AB), $\\text{I}^\\text{A}\\text{i}$ (A), $\\text{I}^\\text{B}\\text{i}$ (B), $\\text{ii}$ (O)."
+    ],
+    "answer": "A, B, AB or O, each with probability 1/4",
+    "pitfalls": [
+     "Assuming a group A and a group B parent cannot have a group O child."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: sex linkage",
+    "problem": "A carrier mother ($\\text{X}^\\text{H}\\text{X}^\\text{h}$) and an unaffected father ($\\text{X}^\\text{H}\\text{Y}$) have children. What are the chances of a son having haemophilia, and of a daughter having it?",
+    "steps": [
+     "Mother's gametes: $\\text{X}^\\text{H}$, $\\text{X}^\\text{h}$. Father's: $\\text{X}^\\text{H}$, $\\text{Y}$.",
+     "Daughters: $\\text{X}^\\text{H}\\text{X}^\\text{H}$ or $\\text{X}^\\text{H}\\text{X}^\\text{h}$: none affected, half are carriers.",
+     "Sons: $\\text{X}^\\text{H}\\text{Y}$ or $\\text{X}^\\text{h}\\text{Y}$: half are affected."
+    ],
+    "answer": "Each son has a 1/2 chance of haemophilia; daughters 0 (but 1/2 are carriers).",
+    "pitfalls": [
+     "Giving 1/4 for 'a son with haemophilia' when the question asks about sons only (1/4 is the chance for any child)."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.gen.p1",
+     "bio.gen.p2",
+     "bio.gen.p3",
+     "bio.gen.p4",
+     "bio.gen.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.gen.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.gen.terms",
+    "bio.gen.dominance"
+   ],
+   "prompt": "An organism has the genotype Tt. It is:",
+   "options": [
+    "heterozygous",
+    "homozygous dominant",
+    "homozygous recessive",
+    "haploid"
+   ],
+   "answer": 0,
+   "explanation": "Two different alleles: heterozygous.",
+   "hint": "Hetero = different."
+  },
+  {
+   "id": "bio.gen.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.gen.cross"
+   ],
+   "prompt": "What phenotype ratio is expected from Tt × Tt, where T (tall) is dominant?",
+   "options": [
+    "3 tall : 1 short",
+    "1 tall : 1 short",
+    "All tall",
+    "1 : 2 : 1"
+   ],
+   "answer": 0,
+   "explanation": "1 TT : 2 Tt : 1 tt; TT and Tt are tall. (1 : 2 : 1 is the genotype ratio.)",
+   "hint": "Count phenotypes, not genotypes."
+  },
+  {
+   "id": "bio.gen.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.sexlinked"
+   ],
+   "prompt": "Why are sex-linked recessive conditions like haemophilia more common in males?",
+   "options": [
+    "Males have only one X chromosome, so one recessive allele is expressed",
+    "The allele is on the Y chromosome",
+    "Males have two X chromosomes",
+    "Females cannot inherit the allele"
+   ],
+   "answer": 0,
+   "explanation": "Males (XY) have no second X to carry a dominant allele that would mask the recessive one.",
+   "hint": "How many X chromosomes does a male have?"
+  },
+  {
+   "id": "bio.gen.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.gen.terms"
+   ],
+   "prompt": "The phenotype of an organism is:",
+   "options": [
+    "its observable characteristics",
+    "the alleles it carries",
+    "its DNA sequence",
+    "its number of chromosomes"
+   ],
+   "answer": 0,
+   "explanation": "Phenotype is what shows (e.g. tall); genotype is the alleles (e.g. Tt).",
+   "hint": "Pheno = show."
+  },
+  {
+   "id": "bio.gen.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.cross"
+   ],
+   "prompt": "In Tt × tt, what percentage of the offspring are expected to be short (tt)?",
+   "answer": 50,
+   "tolerance": 0,
+   "unit": "%",
+   "explanation": "Gametes: T or t × t only. Offspring: Tt and tt in equal numbers: 50% short.",
+   "hint": "One parent only gives t."
+  },
+  {
+   "id": "bio.gen.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.testcross"
+   ],
+   "prompt": "A test cross involves crossing the organism with one that is:",
+   "options": [
+    "homozygous recessive",
+    "homozygous dominant",
+    "heterozygous",
+    "the same genotype"
+   ],
+   "answer": 0,
+   "explanation": "A homozygous recessive partner reveals which alleles the unknown parent passes on.",
+   "hint": "Which partner hides nothing?"
+  },
+  {
+   "id": "bio.gen.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.codominance"
+   ],
+   "prompt": "What blood group does a person with genotype $\\text{I}^\\text{A}\\text{I}^\\text{B}$ have?",
+   "options": [
+    "AB",
+    "A",
+    "B",
+    "O"
+   ],
+   "answer": 0,
+   "explanation": "Iᴬ and Iᴮ are codominant, so both are expressed.",
+   "hint": "Both alleles show."
+  },
+  {
+   "id": "bio.gen.p5",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.sexlinked"
+   ],
+   "prompt": "Each child has a 50% chance of being male.",
+   "answer": true,
+   "explanation": "Every egg carries X; half of sperm carry X and half Y, so XX and XY are equally likely.",
+   "hint": "What does the father contribute?"
+  },
+  {
+   "id": "bio.gen.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.gen.terms"
+   ],
+   "prompt": "Different versions of the same gene are called:",
+   "options": [
+    "alleles",
+    "chromosomes",
+    "genotypes",
+    "gametes"
+   ],
+   "answer": 0,
+   "explanation": "For example T and t are alleles of the height gene."
+  },
+  {
+   "id": "bio.gen.a2",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.cross"
+   ],
+   "prompt": "Two heterozygous parents (Aa × Aa) have a child. What is the probability, as a percentage, that the child is homozygous recessive (aa)?",
+   "answer": 25,
+   "tolerance": 0,
+   "unit": "%",
+   "explanation": "1/2 × 1/2 = 1/4 = 25%."
+  },
+  {
+   "id": "bio.gen.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.cross"
+   ],
+   "prompt": "Two parents both have the genotype Aa. What fraction of their children are expected to be heterozygous?",
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4",
+    "All"
+   ],
+   "answer": 0,
+   "explanation": "1 AA : 2 Aa : 1 aa, so 2 out of 4 are Aa."
+  },
+  {
+   "id": "bio.gen.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.gen.codominance"
+   ],
+   "prompt": "Parents with genotypes $\\text{I}^\\text{A}\\text{i}$ and $\\text{ii}$ have a child. Which blood groups are possible?",
+   "options": [
+    "A or O",
+    "A, B, AB or O",
+    "A only",
+    "AB or O"
+   ],
+   "answer": 0,
+   "explanation": "Gametes Iᴬ or i, and i only: children are Iᴬi (A) or ii (O)."
+  },
+  {
+   "id": "bio.gen.a5",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.gen.sexlinked"
+   ],
+   "prompt": "A colour-blind man ($\\text{X}^\\text{b}\\text{Y}$) and a woman who is not a carrier ($\\text{X}^\\text{B}\\text{X}^\\text{B}$) have children. Which is true?",
+   "options": [
+    "All daughters are carriers; no sons are colour-blind",
+    "All sons are colour-blind",
+    "Half of the daughters are colour-blind",
+    "All children are unaffected and none are carriers"
+   ],
+   "answer": 0,
+   "explanation": "Daughters get Xᵇ from father and Xᴮ from mother: carriers. Sons get Y from father and Xᴮ from mother: unaffected."
+  },
+  {
+   "id": "bio.gen.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.gen.dominance"
+   ],
+   "prompt": "A recessive allele is expressed only when an organism has two copies of it.",
+   "answer": true,
+   "explanation": "One dominant allele masks it; it shows only in the homozygous recessive genotype."
+  },
+  {
+   "id": "bio.gen.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.gen.testcross"
+   ],
+   "prompt": "A black guinea pig (B_) is crossed with a white one (bb). All 12 offspring are black. The black parent is most likely:",
+   "options": [
+    "BB",
+    "Bb",
+    "bb",
+    "impossible to tell at all"
+   ],
+   "answer": 0,
+   "explanation": "If it were Bb, about half the offspring would be white. Twelve black offspring strongly suggests BB (though not with absolute certainty)."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.gen.f1",
+   "concept": "bio.gen.terms",
+   "front": "Genotype vs phenotype",
+   "back": "Genotype: alleles present (e.g. Tt). Phenotype: observable characteristic (e.g. tall)."
+  },
+  {
+   "id": "bio.gen.f2",
+   "concept": "bio.gen.cross",
+   "front": "Tt × Tt ratios",
+   "back": "Genotypes 1 TT : 2 Tt : 1 tt; phenotypes 3 : 1."
+  },
+  {
+   "id": "bio.gen.f3",
+   "concept": "bio.gen.testcross",
+   "front": "Purpose of a test cross",
+   "back": "Cross with homozygous recessive to reveal an unknown genotype."
+  },
+  {
+   "id": "bio.gen.f4",
+   "concept": "bio.gen.codominance",
+   "front": "ABO alleles",
+   "back": "Iᴬ and Iᴮ codominant; both dominant to i."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.monohybrid-ratio",
+   "category": "principle",
+   "name": "Monohybrid cross ratios",
+   "explanation": "Heterozygous × heterozygous gives a 3 : 1 phenotype ratio (1 : 2 : 1 genotypes). Heterozygous × homozygous recessive gives 1 : 1.",
+   "example": "Tt × Tt: 3 tall : 1 short."
+  },
+  {
+   "id": "biology.vault.mendels-laws",
+   "category": "law",
+   "name": "Mendel's laws",
+   "explanation": "Segregation: the two alleles of a gene separate into different gametes. Independent assortment: alleles of genes on different chromosomes are inherited independently.",
+   "example": "Dihybrid cross ratio 9 : 3 : 3 : 1."
+  }
+ ]
+}

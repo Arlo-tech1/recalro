@@ -1,0 +1,542 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "biology.respiration",
+ "subject": "biology",
+ "module": "biology.energy",
+ "order": 2,
+ "title": "Cellular respiration",
+ "summary": "Aerobic and anaerobic respiration, their equations and ATP yields, the four stages of aerobic respiration, fermentation, oxygen debt, and the link with photosynthesis.",
+ "aliases": [
+  "respiration",
+  "cellular respiration",
+  "aerobic respiration",
+  "anaerobic respiration",
+  "fermentation",
+  "glycolysis",
+  "krebs cycle",
+  "electron transport chain",
+  "oxygen debt",
+  "atp"
+ ],
+ "keywords": [
+  "glucose",
+  "mitochondria",
+  "lactic acid",
+  "ethanol",
+  "yeast",
+  "pyruvate",
+  "link reaction",
+  "oxidative phosphorylation",
+  "exothermic",
+  "EPOC"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "biology.cell-structure",
+  "biology.photosynthesis"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: ATP yield given as about 30–32 per glucose (older texts quote 36–38); confirm the figure the course expects.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "04ed08ed58623d7b",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [
+  "openstax.biology-2e"
+ ],
+ "concepts": [
+  {
+   "id": "bio.resp.purpose",
+   "title": "Why cells respire",
+   "definition": "Respiration releases energy from food molecules and stores it in ATP, used for movement, active transport, building molecules, nerve impulses and keeping warm."
+  },
+  {
+   "id": "bio.resp.aerobic",
+   "title": "Aerobic respiration",
+   "definition": "$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$, releasing energy (about 30–32 ATP per glucose). Mostly in mitochondria."
+  },
+  {
+   "id": "bio.resp.anaerobic",
+   "title": "Anaerobic respiration",
+   "definition": "Without oxygen: in animals glucose → lactic acid; in yeast and plants glucose → ethanol + carbon dioxide (fermentation). Only 2 ATP per glucose."
+  },
+  {
+   "id": "bio.resp.stages",
+   "title": "Stages of aerobic respiration",
+   "definition": "Glycolysis (cytoplasm), the link reaction and Krebs cycle (mitochondrial matrix), and oxidative phosphorylation (inner mitochondrial membrane)."
+  },
+  {
+   "id": "bio.resp.debt",
+   "title": "Oxygen debt",
+   "definition": "The extra oxygen needed after exercise to break down lactic acid that built up during anaerobic respiration."
+  },
+  {
+   "id": "bio.resp.compare",
+   "title": "Respiration and photosynthesis",
+   "definition": "Respiration happens in all living cells all the time and releases energy; photosynthesis happens only in green cells in light and stores energy. Their equations are reverses."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Respiration** is the chemical process in every living cell that releases energy from glucose, storing it as **ATP**. With oxygen it is **aerobic**; without oxygen it is **anaerobic** and releases far less energy.",
+    "why": "Every action, from a heartbeat to thinking, is powered by ATP from respiration. Anaerobic respiration explains muscle fatigue in sprinters and is used to make bread, beer and yoghurt.",
+    "applications": [
+     "Sports training and oxygen debt",
+     "Bread rising and brewing with yeast",
+     "Yoghurt and cheese production",
+     "Understanding cyanide poisoning (blocks the electron transport chain)"
+    ],
+    "outcomes": [
+     "Write equations for aerobic and anaerobic respiration",
+     "Describe the four stages of aerobic respiration and where they happen",
+     "Compare aerobic and anaerobic respiration",
+     "Explain oxygen debt and fermentation"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You need to know what mitochondria are; the photosynthesis lesson helps you compare the two processes."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Aerobic respiration",
+    "md": "$$\\text{glucose} + \\text{oxygen} \\rightarrow \\text{carbon dioxide} + \\text{water} \\quad (+\\ \\text{energy})$$\n$$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O}$$\n\n- It is **exothermic**: energy is released.\n- The energy is captured in **ATP** (adenosine triphosphate), the cell's energy currency, used for muscle contraction, active transport, making proteins, nerve impulses and keeping warm.\n- Most of it happens in **mitochondria**, which is why active cells (muscle, sperm, root hair cells) have many.\n\n> **Respiration is not breathing.** Breathing (ventilation) moves air in and out of the lungs. Respiration is a chemical reaction in every cell, including in plants, day and night.",
+    "simpler": "Cells 'burn' glucose with oxygen to get energy, making carbon dioxide and water as waste.",
+    "deeper": "ATP releases energy when its third phosphate is removed (ATP → ADP + Pi). A person turns over roughly their own body mass of ATP each day, constantly regenerating it from ADP."
+   },
+   {
+    "type": "check",
+    "item": "bio.resp.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: The four stages",
+    "md": "| Stage | Where | What happens | ATP |\n|---|---|---|---|\n| **Glycolysis** | cytoplasm | glucose (6C) is split into 2 pyruvate (3C); no oxygen needed | 2 (net) |\n| **Link reaction** | mitochondrial matrix | pyruvate → acetyl CoA, releasing CO₂ | 0 |\n| **Krebs cycle** | mitochondrial matrix | acetyl groups broken down; CO₂ released; NADH and FADH₂ made | 2 |\n| **Oxidative phosphorylation** | inner mitochondrial membrane | electrons pass along the **electron transport chain**; **oxygen is the final electron acceptor**, forming water | most (about 26–28) |\n\nTotal: about **30–32 ATP per glucose** (older textbooks give 36–38). The CO₂ you breathe out comes from the link reaction and Krebs cycle; the water forms at the end of the electron transport chain."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: follow a glucose molecule",
+    "intro": "Put the stages of aerobic respiration in the order a glucose molecule goes through them.",
+    "params": {
+     "prompt": "First stage at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "gly",
+       "label": "Glycolysis",
+       "detail": "In the cytoplasm: glucose is split into two pyruvate molecules, making a net 2 ATP. No oxygen is needed."
+      },
+      {
+       "id": "link",
+       "label": "Link reaction",
+       "detail": "Pyruvate enters the mitochondrion and is converted to acetyl CoA, releasing CO₂."
+      },
+      {
+       "id": "krebs",
+       "label": "Krebs cycle",
+       "detail": "In the matrix: more CO₂ is released and the carriers NADH and FADH₂ are loaded with electrons."
+      },
+      {
+       "id": "ox",
+       "label": "Oxidative phosphorylation",
+       "detail": "On the inner membrane: the electron transport chain makes most of the ATP; oxygen accepts the electrons and forms water."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: glycolysis (cytoplasm, glucose to 2 pyruvate, net 2 ATP), link reaction (pyruvate to acetyl CoA, CO₂ released), Krebs cycle (mitochondrial matrix, CO₂ released, NADH and FADH₂ made), oxidative phosphorylation (inner membrane, most ATP made, oxygen forms water)."
+   },
+   {
+    "type": "check",
+    "item": "bio.resp.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Anaerobic respiration",
+    "md": "When oxygen runs short, cells can still carry out **glycolysis**, but only **2 ATP** per glucose are made.\n\n**In animals (e.g. muscles during a sprint):**\n$$\\text{glucose} \\rightarrow \\text{lactic acid}$$\nLactic acid builds up, causing fatigue. Afterwards you keep breathing hard to repay the **oxygen debt**: extra oxygen is used to break down lactic acid (mostly in the liver).\n\n**In yeast and plant cells (fermentation):**\n$$\\text{glucose} \\rightarrow \\text{ethanol} + \\text{carbon dioxide}$$\n$$\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2$$\nUsed in **brewing** (ethanol) and **bread-making** (CO₂ makes dough rise; the ethanol evaporates during baking).\n\n| | Aerobic | Anaerobic |\n|---|---|---|\n| oxygen | needed | not needed |\n| products | CO₂ + water | lactic acid (animals) or ethanol + CO₂ (yeast) |\n| ATP per glucose | about 30–32 | 2 |\n| where | cytoplasm and mitochondria | cytoplasm only |"
+   },
+   {
+    "type": "check",
+    "item": "bio.resp.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: yeast experiments",
+    "problem": "Yeast is mixed with sugar solution in a sealed flask with no air. A balloon on top inflates. What gas fills it, and what else is produced?",
+    "steps": [
+     "With no oxygen, yeast respires anaerobically (fermentation).",
+     "Glucose → ethanol + carbon dioxide."
+    ],
+    "answer": "Carbon dioxide inflates the balloon; ethanol is also produced.",
+    "pitfalls": [
+     "Saying oxygen: yeast does not produce oxygen."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: comparing yields",
+    "problem": "About how many times more ATP does aerobic respiration release per glucose than anaerobic respiration?",
+    "steps": [
+     "Aerobic: about 30–32 ATP. Anaerobic: 2 ATP.",
+     "$\\frac{30}{2} = 15$ to $\\frac{32}{2} = 16$."
+    ],
+    "answer": "About 15–16 times more",
+    "pitfalls": [
+     "Forgetting that anaerobic respiration still makes 2 ATP (not zero)."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: after a sprint",
+    "problem": "Explain why a sprinter keeps breathing deeply for several minutes after finishing a race.",
+    "steps": [
+     "During the sprint, muscles could not get enough oxygen and respired anaerobically, making lactic acid.",
+     "After the race, extra oxygen is needed to break down the lactic acid and restore the body's oxygen stores: the oxygen debt.",
+     "Deep, fast breathing and a raised heart rate supply this oxygen."
+    ],
+    "answer": "To repay the oxygen debt by breaking down the lactic acid made during anaerobic respiration.",
+    "pitfalls": [
+     "Saying 'to get rid of carbon dioxide' only."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "bio.resp.p1",
+     "bio.resp.p2",
+     "bio.resp.p3",
+     "bio.resp.p4",
+     "bio.resp.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bio.resp.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.aerobic"
+   ],
+   "prompt": "What are the products of aerobic respiration?",
+   "options": [
+    "Carbon dioxide and water",
+    "Glucose and oxygen",
+    "Lactic acid",
+    "Ethanol and carbon dioxide"
+   ],
+   "answer": 0,
+   "explanation": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, releasing energy.",
+   "hint": "It is the reverse of photosynthesis."
+  },
+  {
+   "id": "bio.resp.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.stages"
+   ],
+   "prompt": "Where does glycolysis take place?",
+   "options": [
+    "Cytoplasm",
+    "Mitochondrial matrix",
+    "Inner mitochondrial membrane",
+    "Chloroplast"
+   ],
+   "answer": 0,
+   "explanation": "Glycolysis happens in the cytoplasm and does not need oxygen; the later stages are in mitochondria.",
+   "hint": "It happens even without oxygen, outside the mitochondria."
+  },
+  {
+   "id": "bio.resp.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.anaerobic"
+   ],
+   "prompt": "What does anaerobic respiration in human muscles produce?",
+   "options": [
+    "Lactic acid",
+    "Ethanol and carbon dioxide",
+    "Carbon dioxide and water",
+    "Oxygen"
+   ],
+   "answer": 0,
+   "explanation": "Animal cells make lactic acid; yeast makes ethanol and CO₂.",
+   "hint": "Think about muscle fatigue."
+  },
+  {
+   "id": "bio.resp.p1",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.purpose"
+   ],
+   "prompt": "Plants respire only at night.",
+   "answer": false,
+   "explanation": "All living cells respire all the time. In daylight photosynthesis usually happens faster than respiration, which hides it.",
+   "hint": "Do plant cells need energy in the day?"
+  },
+  {
+   "id": "bio.resp.p2",
+   "use": "practice",
+   "type": "numeric",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.anaerobic"
+   ],
+   "prompt": "How many ATP (net) are made per glucose by anaerobic respiration?",
+   "answer": 2,
+   "tolerance": 0,
+   "explanation": "Only glycolysis runs, producing a net 2 ATP.",
+   "hint": "Only the first stage runs."
+  },
+  {
+   "id": "bio.resp.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.stages"
+   ],
+   "prompt": "What is the role of oxygen in aerobic respiration?",
+   "options": [
+    "Final electron acceptor in the electron transport chain",
+    "It splits glucose in glycolysis",
+    "It is released as a product",
+    "It is used to make pyruvate"
+   ],
+   "answer": 0,
+   "explanation": "Oxygen accepts electrons (and H⁺) at the end of the chain, forming water. Without it, the chain stops.",
+   "hint": "Where is water made?"
+  },
+  {
+   "id": "bio.resp.p4",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.anaerobic"
+   ],
+   "prompt": "Why does bread dough rise?",
+   "options": [
+    "Yeast produces carbon dioxide by fermentation",
+    "Yeast produces oxygen",
+    "Ethanol expands",
+    "Lactic acid bubbles form"
+   ],
+   "answer": 0,
+   "explanation": "Carbon dioxide gas from yeast fermentation is trapped in the dough.",
+   "hint": "Which gas does yeast make?"
+  },
+  {
+   "id": "bio.resp.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.debt"
+   ],
+   "prompt": "Oxygen debt is:",
+   "options": [
+    "the extra oxygen needed after exercise to break down lactic acid",
+    "the oxygen used by plants at night",
+    "a shortage of red blood cells",
+    "the oxygen released in photosynthesis"
+   ],
+   "answer": 0,
+   "explanation": "After anaerobic exercise, extra oxygen is used to deal with lactic acid and restore oxygen stores.",
+   "hint": "It is repaid after exercise."
+  },
+  {
+   "id": "bio.resp.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.purpose"
+   ],
+   "prompt": "Respiration releases energy from glucose in the form of:",
+   "options": [
+    "ATP",
+    "starch",
+    "oxygen",
+    "chlorophyll"
+   ],
+   "answer": 0,
+   "explanation": "ATP is the energy currency used by cells."
+  },
+  {
+   "id": "bio.resp.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.aerobic"
+   ],
+   "prompt": "Which organelle is the main site of aerobic respiration?",
+   "options": [
+    "Mitochondrion",
+    "Nucleus",
+    "Ribosome",
+    "Chloroplast"
+   ],
+   "answer": 0,
+   "explanation": "The link reaction, Krebs cycle and oxidative phosphorylation happen in mitochondria."
+  },
+  {
+   "id": "bio.resp.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.anaerobic"
+   ],
+   "prompt": "The products of fermentation by yeast are:",
+   "options": [
+    "ethanol and carbon dioxide",
+    "lactic acid",
+    "carbon dioxide and water",
+    "glucose and oxygen"
+   ],
+   "answer": 0,
+   "explanation": "C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂."
+  },
+  {
+   "id": "bio.resp.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.stages"
+   ],
+   "prompt": "Most ATP in aerobic respiration is made during:",
+   "options": [
+    "oxidative phosphorylation",
+    "glycolysis",
+    "the link reaction",
+    "fermentation"
+   ],
+   "answer": 0,
+   "explanation": "The electron transport chain on the inner mitochondrial membrane makes most of the ATP."
+  },
+  {
+   "id": "bio.resp.a5",
+   "use": "assess",
+   "type": "numeric",
+   "difficulty": "hard",
+   "concepts": [
+    "bio.resp.aerobic"
+   ],
+   "prompt": "How many moles of oxygen are needed to respire 3 mol of glucose aerobically?",
+   "answer": 18,
+   "tolerance": 0,
+   "unit": "mol",
+   "explanation": "Ratio glucose : O₂ = 1 : 6, so 3 × 6 = 18 mol."
+  },
+  {
+   "id": "bio.resp.a6",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "bio.resp.purpose"
+   ],
+   "prompt": "Respiration and breathing are the same process.",
+   "answer": false,
+   "explanation": "Breathing moves air in and out of the lungs; respiration is a chemical reaction in cells."
+  },
+  {
+   "id": "bio.resp.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "bio.resp.compare"
+   ],
+   "prompt": "Which statement is true?",
+   "options": [
+    "Respiration happens in all living cells; photosynthesis only in cells with chloroplasts",
+    "Photosynthesis happens in all living cells",
+    "Respiration stores energy and photosynthesis releases it",
+    "Only animals respire"
+   ],
+   "answer": 0,
+   "explanation": "Every living cell respires. Photosynthesis needs chloroplasts and light, and it stores energy."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "bio.resp.f1",
+   "concept": "bio.resp.aerobic",
+   "front": "Aerobic respiration equation",
+   "back": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ energy)"
+  },
+  {
+   "id": "bio.resp.f2",
+   "concept": "bio.resp.anaerobic",
+   "front": "Anaerobic respiration in muscles vs yeast",
+   "back": "Muscles: glucose → lactic acid. Yeast: glucose → ethanol + CO₂."
+  },
+  {
+   "id": "bio.resp.f3",
+   "concept": "bio.resp.stages",
+   "front": "Four stages of aerobic respiration",
+   "back": "Glycolysis, link reaction, Krebs cycle, oxidative phosphorylation."
+  },
+  {
+   "id": "bio.resp.f4",
+   "concept": "bio.resp.debt",
+   "front": "Oxygen debt",
+   "back": "Extra oxygen needed after exercise to break down lactic acid."
+  }
+ ],
+ "vault": [
+  {
+   "id": "biology.vault.aerobic-respiration",
+   "category": "formula",
+   "name": "Aerobic respiration",
+   "formula": "\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O}",
+   "explanation": "Releases energy stored as about 30–32 ATP per glucose; exothermic; mostly in mitochondria.",
+   "example": "3 mol glucose needs 18 mol O₂."
+  },
+  {
+   "id": "biology.vault.fermentation",
+   "category": "formula",
+   "name": "Fermentation (yeast)",
+   "formula": "\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2",
+   "explanation": "Anaerobic respiration in yeast; 2 ATP per glucose.",
+   "example": "Bread-making (CO₂) and brewing (ethanol)."
+  }
+ ]
+}

@@ -1,0 +1,546 @@
+{
+ "schema": "recalro.topic/1",
+ "id": "computer-science.programming-basics",
+ "subject": "computer-science",
+ "module": "computer-science.programming",
+ "order": 1,
+ "title": "Introduction to programming",
+ "summary": "Programming languages from machine code to high-level languages, compilers and interpreters, the program development cycle, your first Python program, and syntax, runtime and logic errors.",
+ "aliases": [
+  "introduction to programming",
+  "programming",
+  "programming languages",
+  "compiler",
+  "interpreter",
+  "high level language",
+  "low level language",
+  "machine code",
+  "syntax error",
+  "logic error",
+  "first program",
+  "python basics"
+ ],
+ "keywords": [
+  "source code",
+  "assembly",
+  "translator",
+  "debugging",
+  "testing",
+  "print",
+  "input",
+  "comment",
+  "runtime error",
+  "program development life cycle"
+ ],
+ "level": "intro",
+ "estMinutes": 26,
+ "prerequisites": [
+  "computer-science.algorithms"
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-27",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Reviewer: Code examples use Python 3. Confirm whether the course uses Python, C or another first language.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-27",
+    "version": 1,
+    "contentHash": "76522d800a6dfa1b",
+    "note": "Initial AI-assisted draft. Not reviewed."
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ },
+ "sources": [],
+ "furtherReading": [],
+ "concepts": [
+  {
+   "id": "cs.prog.languages",
+   "title": "Levels of language",
+   "definition": "Machine code is binary instructions the CPU runs directly; assembly language uses short mnemonics (such as ADD); high-level languages (Python, Java, C) use English-like statements and are portable."
+  },
+  {
+   "id": "cs.prog.translators",
+   "title": "Compilers, interpreters and assemblers",
+   "definition": "A compiler translates a whole program into machine code before it runs; an interpreter translates and runs it line by line; an assembler translates assembly language."
+  },
+  {
+   "id": "cs.prog.cycle",
+   "title": "Program development cycle",
+   "definition": "Analyse the problem, design an algorithm, write the code, test and debug, then document and maintain."
+  },
+  {
+   "id": "cs.prog.io",
+   "title": "Output and input",
+   "definition": "In Python, print() displays output and input() reads text typed by the user."
+  },
+  {
+   "id": "cs.prog.errors",
+   "title": "Types of error",
+   "definition": "Syntax errors break the language's rules and stop the program from running; runtime errors happen while it runs (such as dividing by zero); logic errors give wrong results without crashing."
+  },
+  {
+   "id": "cs.prog.style",
+   "title": "Readable code",
+   "definition": "Comments (starting with # in Python), meaningful names and consistent indentation make programs easier to understand and maintain."
+  }
+ ],
+ "lesson": {
+  "blocks": [
+   {
+    "type": "intro",
+    "what": "**Programming** is writing instructions (code) that a computer can carry out. Programmers write in **high-level languages** such as Python, which a **translator** turns into the machine code the processor understands.",
+    "why": "Programming turns algorithms into working tools: apps, websites, data analysis, simulations and automation for almost every career.",
+    "applications": [
+     "Automating repetitive tasks",
+     "Analysing data for research",
+     "Building websites and mobile apps",
+     "Controlling devices and robots"
+    ],
+    "outcomes": [
+     "Distinguish machine code, assembly language and high-level languages",
+     "Compare compilers and interpreters",
+     "Describe the program development cycle",
+     "Write simple output and input statements and identify syntax, runtime and logic errors"
+    ]
+   },
+   {
+    "type": "prereq",
+    "note": "You should know what an algorithm is. You do not need to have programmed before."
+   },
+   {
+    "type": "explain",
+    "title": "Step 1: Languages and translators",
+    "md": "The CPU only understands **machine code**: binary instructions such as `10110000 01100001`.\n\n| Level | Example | Notes |\n|---|---|---|\n| machine code | `10110000 01100001` | runs directly; very hard for people |\n| assembly language | `MOV AL, 61h` | mnemonics; one line per machine instruction; tied to one CPU type |\n| high-level language | `total = price * quantity` | English-like, portable across machines; must be translated |\n\n**Translators**\n- **Compiler**: translates the **whole** program into machine code **before** running it. The result runs fast and can be distributed without the source code. Errors are reported together after compiling. (C, C++, Go)\n- **Interpreter**: translates and runs the program **line by line**. Easy to test and debug, but usually slower, and it stops at the first error. (Python is normally run this way.)\n- **Assembler**: translates assembly language into machine code.",
+    "simpler": "Computers only understand 0s and 1s. We write in friendlier languages, and a translator program converts our code into 0s and 1s.",
+    "deeper": "Many modern languages mix approaches: Java and Python compile to an intermediate bytecode run by a virtual machine, and just-in-time (JIT) compilers translate hot code to machine code while the program runs."
+   },
+   {
+    "type": "check",
+    "item": "cs.prog.c1"
+   },
+   {
+    "type": "explain",
+    "title": "Step 2: From problem to program",
+    "md": "Programs are built in a cycle:\n1. **Analyse** the problem: what are the inputs, outputs and rules?\n2. **Design** an algorithm (pseudocode or flowchart).\n3. **Code** it in a programming language.\n4. **Test and debug**: try normal, boundary and invalid inputs; fix errors.\n5. **Document and maintain**: explain the code; update it as needs change.\n\n**Your first Python programs**\n```python\n# This is a comment: Python ignores it\nprint(\"Hello, world!\")\n```\n\n```python\nname = input(\"What is your name? \")\nprint(\"Welcome,\", name)\n```\n`print()` displays output. `input()` shows a prompt, waits for the user to type, and gives back what they typed **as text**. Statements run **in sequence**, top to bottom."
+   },
+   {
+    "type": "visual",
+    "widget": "sequence",
+    "title": "Try it: the program development cycle",
+    "intro": "A student is asked to write a program that works out exam averages. Put the stages in the order they should happen.",
+    "params": {
+     "prompt": "First stage at the top. Use the arrows, then check.",
+     "items": [
+      {
+       "id": "analyse",
+       "label": "Analyse the problem",
+       "detail": "Inputs: the scores. Output: the average. Rule: total ÷ number of scores. What if there are no scores?"
+      },
+      {
+       "id": "design",
+       "label": "Design the algorithm",
+       "detail": "Write pseudocode or draw a flowchart before coding."
+      },
+      {
+       "id": "code",
+       "label": "Write the code",
+       "detail": "Translate the design into Python (or another language)."
+      },
+      {
+       "id": "test",
+       "label": "Test and debug",
+       "detail": "Try normal scores, boundary values (0 and 100) and invalid input such as letters; fix any errors."
+      },
+      {
+       "id": "maintain",
+       "label": "Document and maintain",
+       "detail": "Add comments and instructions, then update the program when requirements change."
+      }
+     ]
+    },
+    "alt": "Ordering task. Correct order: analyse the problem (inputs, outputs, rules); design the algorithm (pseudocode or flowchart); write the code; test and debug with normal, boundary and invalid data; document and maintain."
+   },
+   {
+    "type": "check",
+    "item": "cs.prog.c2"
+   },
+   {
+    "type": "explain",
+    "title": "Step 3: Errors and debugging",
+    "md": "| Type | When it shows | Example |\n|---|---|---|\n| **syntax error** | before the program runs: it breaks the language's grammar | `print(\"Hello)` (missing closing quote) |\n| **runtime error** | while running: the program crashes | `10 / 0` (ZeroDivisionError) |\n| **logic error** | never crashes, but gives the wrong answer | `average = a + b / 2` |\n\nThe logic error above happens because division is done before addition: it calculates $a + \\frac{b}{2}$. The fix is `average = (a + b) / 2`.\n\n**Debugging tips**\n- Read the error message: it usually gives the line number.\n- Use `print()` to show values at key points.\n- Test with inputs whose correct answer you already know.\n- Write **comments** and use **meaningful names** (`total_price`, not `tp`) so mistakes are easier to spot."
+   },
+   {
+    "type": "check",
+    "item": "cs.prog.c3"
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 1: spot the syntax error",
+    "problem": "What is wrong with `print(\"Total is: \" , total`?",
+    "steps": [
+     "Count the brackets: there is an opening ( but no closing ).",
+     "Python reports a syntax error before running anything."
+    ],
+    "answer": "A missing closing bracket: `print(\"Total is: \", total)`",
+    "pitfalls": [
+     "Looking for a logic problem when the program will not even start."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 2: a logic error",
+    "problem": "A program should convert Celsius to Fahrenheit. It uses `f = c + 32 * 9 / 5` and prints 157.6 for 100 °C instead of 212. Find and fix the error.",
+    "steps": [
+     "Python works out `32 * 9 / 5` first (57.6), then adds c: 100 + 57.6 = 157.6.",
+     "The correct formula is $F = \\frac{9}{5}C + 32$.",
+     "Write `f = c * 9 / 5 + 32`: for 100 this gives 212.0."
+    ],
+    "answer": "`f = c * 9 / 5 + 32`",
+    "pitfalls": [
+     "Assuming a program is correct because it runs without errors."
+    ]
+   },
+   {
+    "type": "worked",
+    "title": "Worked example 3: compiler or interpreter?",
+    "problem": "A games company wants to sell a fast program without giving away its source code. A student wants to try out code line by line. Which translator suits each?",
+    "steps": [
+     "Compiled programs run fast and are distributed as machine code, hiding the source.",
+     "An interpreter runs code immediately, line by line, which is ideal for experimenting and finding errors."
+    ],
+    "answer": "Company: compiler. Student: interpreter.",
+    "pitfalls": [
+     "Saying interpreters produce an executable file."
+    ]
+   },
+   {
+    "type": "practice",
+    "items": [
+     "cs.prog.p1",
+     "cs.prog.p2",
+     "cs.prog.p3",
+     "cs.prog.p4",
+     "cs.prog.p5"
+    ]
+   },
+   {
+    "type": "assess",
+    "count": 5
+   },
+   {
+    "type": "revise"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "cs.prog.c1",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.translators"
+   ],
+   "prompt": "Which translator converts a whole program into machine code before it runs?",
+   "options": [
+    "Compiler",
+    "Interpreter",
+    "Assembler",
+    "Editor"
+   ],
+   "answer": 0,
+   "explanation": "A compiler translates everything first; an interpreter translates line by line as it runs.",
+   "hint": "All at once vs line by line."
+  },
+  {
+   "id": "cs.prog.c2",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.io"
+   ],
+   "prompt": "What does `input()` return in Python?",
+   "options": [
+    "The text the user typed (a string)",
+    "A number",
+    "Nothing",
+    "True or False"
+   ],
+   "answer": 0,
+   "explanation": "`input()` always returns a string; convert with `int()` or `float()` for numbers.",
+   "hint": "Even if the user types 5..."
+  },
+  {
+   "id": "cs.prog.c3",
+   "use": "check",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.errors"
+   ],
+   "prompt": "`average = a + b / 2` runs without crashing but gives wrong answers. What kind of error is this?",
+   "options": [
+    "Logic error",
+    "Syntax error",
+    "Runtime error",
+    "Translation error"
+   ],
+   "answer": 0,
+   "explanation": "It is valid Python, but the division happens first. Use `(a + b) / 2`.",
+   "hint": "Does it crash?"
+  },
+  {
+   "id": "cs.prog.p1",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.languages"
+   ],
+   "prompt": "Which is a high-level language?",
+   "options": [
+    "Python",
+    "Machine code",
+    "Assembly language",
+    "Binary"
+   ],
+   "answer": 0,
+   "explanation": "Python uses English-like statements and must be translated.",
+   "hint": "English-like."
+  },
+  {
+   "id": "cs.prog.p2",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.errors"
+   ],
+   "prompt": "What kind of error does `print(10 / 0)` cause?",
+   "options": [
+    "Runtime error",
+    "Syntax error",
+    "Logic error",
+    "No error"
+   ],
+   "answer": 0,
+   "explanation": "The code is valid, but dividing by zero fails while running (ZeroDivisionError).",
+   "hint": "It is grammatically fine."
+  },
+  {
+   "id": "cs.prog.p3",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.translators"
+   ],
+   "prompt": "One advantage of an interpreter over a compiler is:",
+   "options": [
+    "It is easier to test and debug, running code line by line",
+    "The program always runs faster",
+    "It produces a standalone executable",
+    "It hides the source code"
+   ],
+   "answer": 0,
+   "explanation": "Interpreters run immediately and stop at the exact line with a problem.",
+   "hint": "Think about experimenting."
+  },
+  {
+   "id": "cs.prog.p4",
+   "use": "practice",
+   "type": "truefalse",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.style"
+   ],
+   "prompt": "In Python, a line starting with # is ignored by the interpreter.",
+   "answer": true,
+   "explanation": "It is a comment, for human readers.",
+   "hint": "Comments are for people."
+  },
+  {
+   "id": "cs.prog.p5",
+   "use": "practice",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.io"
+   ],
+   "prompt": "What does `print(\"2 + 3\")` display?",
+   "options": [
+    "2 + 3",
+    "5",
+    "Error",
+    "\"5\""
+   ],
+   "answer": 0,
+   "explanation": "The quotes make it a string, printed exactly as written. print(2 + 3) would show 5.",
+   "hint": "Look at the quotes."
+  },
+  {
+   "id": "cs.prog.a1",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "easy",
+   "concepts": [
+    "cs.prog.languages"
+   ],
+   "prompt": "The only language a CPU can execute directly is:",
+   "options": [
+    "machine code",
+    "Python",
+    "assembly language",
+    "pseudocode"
+   ],
+   "answer": 0,
+   "explanation": "Every other language must be translated into machine code."
+  },
+  {
+   "id": "cs.prog.a2",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.errors"
+   ],
+   "prompt": "`print(\"Hello)` causes:",
+   "options": [
+    "a syntax error",
+    "a logic error",
+    "a runtime error",
+    "no error"
+   ],
+   "answer": 0,
+   "explanation": "The string is never closed, which breaks Python's grammar."
+  },
+  {
+   "id": "cs.prog.a3",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.cycle"
+   ],
+   "prompt": "In the program development cycle, which stage comes straight after designing the algorithm?",
+   "options": [
+    "Writing the code",
+    "Testing",
+    "Analysing the problem",
+    "Maintenance"
+   ],
+   "answer": 0,
+   "explanation": "Analyse → design → code → test → document and maintain."
+  },
+  {
+   "id": "cs.prog.a4",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.translators"
+   ],
+   "prompt": "An assembler translates:",
+   "options": [
+    "assembly language into machine code",
+    "Python into machine code",
+    "machine code into Python",
+    "pseudocode into flowcharts"
+   ],
+   "answer": 0,
+   "explanation": "Each assembly mnemonic becomes a machine-code instruction."
+  },
+  {
+   "id": "cs.prog.a5",
+   "use": "assess",
+   "type": "truefalse",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.errors"
+   ],
+   "prompt": "A program with no syntax errors always produces correct results.",
+   "answer": false,
+   "explanation": "Logic errors produce wrong results without any error message."
+  },
+  {
+   "id": "cs.prog.a6",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "medium",
+   "concepts": [
+    "cs.prog.cycle"
+   ],
+   "prompt": "Testing a program that accepts marks from 0 to 100 with the values 0 and 100 is called testing with:",
+   "options": [
+    "boundary data",
+    "invalid data",
+    "random data",
+    "syntax data"
+   ],
+   "answer": 0,
+   "explanation": "Boundary (extreme) data sits at the edges of the valid range."
+  },
+  {
+   "id": "cs.prog.a7",
+   "use": "assess",
+   "type": "mcq",
+   "difficulty": "hard",
+   "concepts": [
+    "cs.prog.languages"
+   ],
+   "prompt": "Why is assembly language described as low-level?",
+   "options": [
+    "Each instruction corresponds closely to one machine instruction for a specific CPU",
+    "It is easier than Python",
+    "It runs only on old computers",
+    "It has no instructions for arithmetic"
+   ],
+   "answer": 0,
+   "explanation": "Assembly is close to the hardware and not portable between CPU types."
+  }
+ ],
+ "flashcards": [
+  {
+   "id": "cs.prog.f1",
+   "concept": "cs.prog.translators",
+   "front": "Compiler vs interpreter",
+   "back": "Compiler: whole program first, fast executable. Interpreter: line by line, easier debugging."
+  },
+  {
+   "id": "cs.prog.f2",
+   "concept": "cs.prog.errors",
+   "front": "Three types of error",
+   "back": "Syntax (breaks rules, won't run), runtime (crashes while running), logic (wrong answer)."
+  },
+  {
+   "id": "cs.prog.f3",
+   "concept": "cs.prog.cycle",
+   "front": "Program development cycle",
+   "back": "Analyse, design, code, test and debug, document and maintain."
+  },
+  {
+   "id": "cs.prog.f4",
+   "concept": "cs.prog.io",
+   "front": "Python output and input",
+   "back": "print() shows output; input() reads text from the user."
+  }
+ ],
+ "vault": [
+  {
+   "id": "cs.vault.error-types",
+   "category": "definition",
+   "name": "Types of programming error",
+   "explanation": "Syntax error: breaks the language's rules; the program will not run. Runtime error: occurs during execution, e.g. division by zero. Logic error: the program runs but produces incorrect results.",
+   "example": "average = a + b / 2 is a logic error."
+  }
+ ]
+}
