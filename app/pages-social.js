@@ -1,7 +1,7 @@
 /* ==========================================================================
    Community, Rewards and Account: Study Groups, Challenges, Leaderboards,
    Daily Quests, Achievements, Avatar & Reward Store, Profile, Settings.
-   Shared community data is not connected yet; personal goals stay private.
+   Community members and league peers are sample data (no backend yet).
    ========================================================================== */
 (function () {
   "use strict";
@@ -21,10 +21,11 @@
     { id: "curator-banner", achievement: "vault-5", kind: "banner", value: "curator", name: "Curator Banner", icon: "archive", tone: "teal", rarity: "Rare" },
     { id: "mentor-accent", achievement: "explainer", kind: "accent", value: "mentor", name: "Mentor Accent", icon: "quote", tone: "teal", rarity: "Starter" },
     { id: "mastery-banner", achievement: "module-master", kind: "banner", value: "mastery", name: "Mastery Banner", icon: "map", tone: "orange", rarity: "Rare" },
-    { id: "together-accent", achievement: "social", kind: "accent", value: "together", name: "Focus Accent", icon: "target", tone: "teal", rarity: "Starter" },
+    { id: "together-accent", achievement: "social", kind: "accent", value: "together", name: "Together Accent", icon: "users", tone: "teal", rarity: "Starter" },
   ];
   const rewardFor = (achievementId) => PROFILE_REWARDS.find((reward) => reward.achievement === achievementId);
-  const rewardMark = (reward, locked = false) => `<span class="profile-reward-mark tone-${reward.tone} kind-${reward.kind} ${locked ? "is-locked" : ""}" aria-hidden="true">${icon(locked ? "lock" : reward.icon)}</span>`;
+  const distinctionTone=reward=>reward?.rarity==="Legendary"?"gold":reward?.rarity==="Rare"?"silver":"bronze";
+  const rewardMark=(reward,locked=false)=>`<span class="profile-reward-mark tone-${reward.tone} kind-${reward.kind} ${locked?"is-locked":""}" aria-hidden="true">${R.distinctionMark(reward.icon,!locked,distinctionTone(reward))}</span>`;
 
   async function prepareProfilePhoto(file) {
     if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG or WebP image.");
@@ -49,33 +50,34 @@
     return { total: Math.min(g.goal, g.baseProgress + mine), mine };
   };
   R.page("groups", {
-    title: "Study Groups",
+    title: "Private study goals",
     crumb: (ctx) => (ctx.sub[0] ? R.groups().find((g) => g.id === ctx.sub[0])?.name || "Group" : null),
     render(view, ctx) {
       if (ctx.sub[0]) return groupDetail(view, ctx.sub[0]);
-      const groups = R.groups();
-      view.innerHTML = `${ui.header({ eyebrow: "Personal tools", title: "Study groups", desc: "Create personal weekly goals and track your own review activity. These groups are saved to your account; invitations and shared members are not available yet.", meta: ui.pill("Private to you", "neutral", "shield"), actions: ui.btn("Create goal", { icon: "plus", attrs: "data-newgroup" }) })}
-        ${groups.length ? `<h2 class="section-h">Your personal goals</h2><div class="group-grid">${groups.map(groupCard).join("")}</div>` : ui.empty({ icon: "target", title: "No personal goals yet", body: "Create a weekly review target and track your own progress toward it.", action: ui.btn("Create a goal", { icon: "plus", attrs: "data-newgroup" }) })}`;
+      const groups = R.groups(), joined = groups.filter((g) => R.state.joinedGroups.includes(g.id));
+      view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Private study goals", desc: "Track your own weekly review targets. For shared goals, create or join a study circle.", actions: ui.btn("Create goal", { icon: "plus", attrs: "data-newgroup" }) })}
+        ${groups.length ? `<h2 class="section-h">Your study groups</h2><div class="group-grid">${groups.map(groupCard).join("")}</div>` : ui.empty({ icon: "users", title: "No personal goals yet", body: "Set a weekly review target and track your own progress.", action: ui.btn("Create a goal", { icon: "plus", attrs: "data-newgroup" }) })}`;
       view.addEventListener("click", (e) => {
         const j = e.target.closest("[data-join]"); if (j) { e.preventDefault(); toggleJoin(j.dataset.join, j); }
-        if (e.target.closest("[data-newgroup]")) R.formDialog({ title: "Create a personal study goal", description: "This goal is private to your account. Other learners cannot join or see its activity yet.", submitLabel: "Create goal", fields: [{ name: "name", label: "Goal name", required: true, maxLength: 60 }, { name: "topic", label: "Focus", maxLength: 60, placeholder: "e.g. Finals revision" }, { name: "goal", label: "Weekly review target", type: "number", value: 50, min: 10, max: 1000, step: 10, required: true }],
-          onSubmit: (v) => { const g = { id: "cg-" + R.uid(), name: v.name.trim(), topic: v.topic.trim() || "Personal goal", goal: Number(v.goal) }; R.update((st) => { st.customGroups.push(g); st.joinedGroups.push(g.id); }); checkRewards(); R.toast(`${g.name} created.`, { icon: "target" }); R.go(`groups/${g.id}`); } });
+        if (e.target.closest("[data-newgroup]")) R.formDialog({ title: "Create a study group", description: "This creates a private goal, not a shared study circle.", submitLabel: "Create group", fields: [{ name: "name", label: "Group name", required: true, maxLength: 60 }, { name: "topic", label: "Focus", maxLength: 60, placeholder: "e.g. Finals revision" }, { name: "goal", label: "Weekly review goal", type: "number", value: 50, min: 10, max: 1000, step: 10, required: true }],
+          onSubmit: (v) => { const g = { id: "cg-" + R.uid(), name: v.name.trim(), topic: v.topic.trim() || "Personal group", goal: Number(v.goal) }; R.update((st) => { st.customGroups.push(g); st.joinedGroups.push(g.id); }); checkRewards(); R.toast(`${g.name} created.`, { icon: "users" }); R.go(`groups/${g.id}`); } });
       });
     },
   });
   function groupCard(g) {
     const joined = R.state.joinedGroups.includes(g.id), p = groupProgress(g);
     return `<article class="group-card"><a class="group-card-link" href="#/app/groups/${g.id}">
-      <div class="gc-top"><span class="gc-icon">${icon("target")}</span>${ui.pill("Personal", "neutral", "shield")}</div>
-      <h3>${esc(g.name)}</h3><p>${esc(g.topic)} · private to you</p>
-      <div class="gc-goal"><small>Weekly target · ${R.fmt(p.total)}/${R.fmt(g.goal)} reviews</small>${ui.progress((p.total / g.goal) * 100, { size: "thin", label: "Personal weekly target" })}</div>
-      </a><button type="button" class="btn ${joined ? "btn-ghost" : "btn-soft"} btn-sm" data-join="${g.id}">${joined ? "Pause tracking" : "Track goal"}</button></article>`;
+      <div class="gc-top"><span class="gc-icon">${icon(g.icon || "users")}</span>${joined ? ui.pill("Joined", "teal", "check") : ""}</div>
+      <h3>${esc(g.name)}</h3><p>${esc(g.topic)} · ${R.plural(g.memberCount + (joined && !g.custom ? 1 : 0), "member")}</p>
+      <div class="av-stack">${(g.members || []).slice(0, 4).map(peerAv).join("")}${joined ? ui.avatar(28) : ""}</div>
+      <div class="gc-goal"><small>Weekly mission · ${R.fmt(p.total)}/${R.fmt(g.goal)} reviews</small>${ui.progress((p.total / g.goal) * 100, { size: "thin", label: "Group mission" })}</div>
+      </a><button type="button" class="btn ${joined ? "btn-ghost" : "btn-soft"} btn-sm" data-join="${g.id}">${joined ? "Leave" : "Join group"}</button></article>`;
   }
   function toggleJoin(id, anchor) {
     const g = R.groups().find((x) => x.id === id), joined = R.state.joinedGroups.includes(id);
     R.update((st) => (st.joinedGroups = joined ? st.joinedGroups.filter((x) => x !== id) : [...st.joinedGroups, id]));
     if (!joined) { R.burst(anchor, { count: 14, spread: 60 }); checkRewards(); }
-    R.toast(joined ? `Paused tracking ${g.name}.` : `Now tracking ${g.name}.`, { icon: "target" });
+    R.toast(joined ? `You left ${g.name}.` : `You joined ${g.name}!`, { icon: "users" });
     R.refresh();
   }
   function groupDetail(view, id) {
@@ -83,13 +85,15 @@
     if (!g) { view.innerHTML = ui.empty({ icon: "users", title: "Group not found", action: ui.link("All groups", "groups") }); return; }
     const joined = R.state.joinedGroups.includes(g.id), p = groupProgress(g);
     const me = R.displayName();
-    const feed = joined ? R.state.activity.filter((a) => a.t === "review" || a.t === "exam").slice(-5).reverse().map((a) => [a.t === "review" ? "reviewed a flashcard" : `finished a practice exam (${a.score}/${a.total})`, Math.max(0, Math.round((Date.now() - new Date(a.at)) / 3600000))]) : [];
-    view.innerHTML = `<div class="subject-hero group-hero"><div><a class="back-link" href="#/app/groups">${icon("arrow-left")}All personal goals</a><div class="eyebrow">Personal study goal - ${esc(g.topic)}</div><h1>${esc(g.name)}</h1><div class="hero-stats"><span><b>${joined ? "Tracking" : "Paused"}</b> on this account</span><span><b>${R.fmt(p.total)}</b> reviews this week</span></div></div>
-        <div class="hero-side">${ui.btn(joined ? "Pause tracking" : "Track goal", { tone: joined ? "ghost" : "primary", icon: joined ? "pause" : "play", attrs: `data-join="${g.id}"` })}</div></div>
+    const members = [...(joined ? [{ name: me, me: true, xp: R.sum(R.activitySince(R.startOfWeek()), (a) => a.xp) }] : []), ...(g.members || []).map((n) => ({ name: n, xp: (R.hash(n + g.id) % 300) + 40 }))].sort((a, b) => b.xp - a.xp);
+    const feed = [...(joined ? R.state.activity.filter((a) => a.t === "review" || a.t === "exam").slice(-3).reverse().map((a) => [me, a.t === "review" ? "reviewed a flashcard" : `finished a practice exam (${a.score}/${a.total})`, Math.max(0, Math.round((Date.now() - new Date(a.at)) / 3600000)), true]) : []), ...(g.custom ? [] : R.content.groupFeed)];
+    view.innerHTML = `<div class="subject-hero group-hero"><div><a class="back-link" href="#/app/groups">${icon("arrow-left")}All groups</a><div class="eyebrow">${esc(g.topic)}</div><h1>${esc(g.name)}</h1><div class="hero-stats"><span><b>${R.fmt(g.memberCount)}</b> members</span><span><b>${R.fmt(p.total)}</b> reviews this week</span></div></div>
+        <div class="hero-side">${ui.btn(joined ? "Leave group" : "Join group", { tone: joined ? "ghost" : "primary", icon: joined ? "logout" : "plus", attrs: `data-join="${g.id}"` })}</div></div>
       <div class="grid-12">
-        ${ui.card(`<div class="mission">${ui.ring((p.total / g.goal) * 100, { size: 120, stroke: 11, label: R.pct((p.total / g.goal) * 100), sub: "complete" })}<div><h3>Review ${R.fmt(g.goal)} cards this week</h3><p>${R.fmt(p.total)} of ${R.fmt(g.goal)} reviews. ${joined ? `Your progress: <b>${R.plural(p.mine, "review")}</b>.` : "Track this goal to count your reviews."}</p>${joined ? ui.link("Review flashcards", "flashcards", { size: "sm", icon: "cards" }) : ""}</div></div>`, { title: "Your weekly target", icon: "flag", cls: "span-6" })}
-        ${ui.card(`<p class="muted small">This is a personal goal. It is not shared with other learners.</p>`, { title: "Private goal", icon: "shield", cls: "span-6" })}
-        ${ui.card(feed.length ? `<ul class="feed">${feed.map(([what, h]) => `<li>${ui.avatar(30)}<p><b>${esc(me)}</b> ${esc(what)}<small>${h <= 0 ? "just now" : `${h} h ago`}</small></p></li>`).join("")}</ul>` : `<p class="muted small">Your review and practice activity will appear here as you study.</p>`, { title: "Your recent activity", icon: "clock", cls: "span-6" })}
+        ${ui.card(`<div class="mission">${ui.ring((p.total / g.goal) * 100, { size: 120, stroke: 11, label: R.pct((p.total / g.goal) * 100), sub: "complete" })}<div><h3>Complete ${R.fmt(g.goal)} reviews</h3><p>${R.fmt(p.total)} of ${R.fmt(g.goal)} done. ${joined ? `Your contribution: <b>${R.plural(p.mine, "review")}</b>.` : "Join to contribute your reviews."}</p>${joined ? ui.link("Contribute now", g.subject ? `flashcards?subject=${g.subject}` : "flashcards", { size: "sm", icon: "cards" }) : ""}</div></div>`, { title: "Weekly personal target", icon: "flag", cls: "span-8" })}
+        ${ui.card(`<ul class="members">${members.map((m, i) => `<li class="${m.me ? "is-me" : ""}"><span class="rank">${i + 1}</span>${m.me ? ui.avatar(30) : peerAv(m.name)}<span>${esc(m.me ? `${m.name} (you)` : m.name)}</span><b>${R.fmt(m.xp)} XP</b></li>`).join("")}</ul>`, { title: "Members this week", icon: "users", cls: "span-4" })}
+        ${ui.card(feed.length ? `<ul class="feed">${feed.map(([n, what, h, mine]) => `<li>${mine ? ui.avatar(30) : peerAv(n)}<p><b>${esc(mine ? "You" : n)}</b> ${esc(what)}<small>${h <= 0 ? "just now" : `${h} h ago`}</small></p></li>`).join("")}</ul>` : `<p class="muted small">No activity yet.</p>`, { title: "Recent activity", icon: "clock", cls: "span-6" })}
+        ${ui.card(`<p class="muted small">Your personal study achievements are available on the Achievements page.</p>`, { title: "Personal achievements", icon: "award", cls: "span-6" })}
       </div>`;
     view.addEventListener("click", (e) => { const j = e.target.closest("[data-join]"); if (j) toggleJoin(j.dataset.join, j); });
   }
@@ -105,7 +109,7 @@
           <div class="ch-reward"><span class="reward-chip">${icon("bolt")}+${c.xp} XP</span><span class="reward-chip gem">${icon("gem")}+${c.gems}</span></div>
           ${c.claimed ? ui.pill("Claimed", "teal", "check") : c.done ? ui.btn("Claim reward", { attrs: `data-claim="${c.id}"` }) : `<span class="muted small">${R.fmt(c.target - c.progress)} to go</span>`}
         </article>`).join("")}</div>
-      ${ui.card(`<div class="priority"><span class="rec-icon">${icon("target")}</span><div><h3>Set a personal weekly target</h3><p>Choose a review goal and track your own progress. Shared group goals are not available yet.</p></div>${ui.link("Personal goals", "groups", { tone: "soft", size: "sm" })}</div>`)}`;
+      ${ui.card(`<div class="priority"><span class="rec-icon">${icon("users")}</span><div><h3>Group missions</h3><p>Create or join an invitation-only study circle and share progress towards a weekly goal.</p></div>${ui.link("Study circles", "circles", { tone: "soft", size: "sm" })}</div>`)}`;
     view.addEventListener("click", (e) => {
       const c = e.target.closest("[data-claim]");
       if (c) { const res = R.claimChallenge(c.dataset.claim); if (res) { const ch = R.content.challenges.find((x) => x.id === c.dataset.claim); R.burst(c, { count: 24, spread: 110 }); R.celebrate({ eyebrow: "Challenge complete", title: ch.title, subtitle: "A week of real effort, rewarded.", icon: ch.icon, tone: "orange", rewards: `<span class="reward-chip">${icon("bolt")}+${ch.xp} XP</span><span class="reward-chip gem">${icon("gem")}+${ch.gems} gems</span>`, onCta: () => R.refresh() }); } }
@@ -113,34 +117,22 @@
   } });
 
   /* ======================= LEADERBOARDS ======================= */
-  R.page("leaderboards", { title: "Leaderboards", render(view, ctx) {
-    const tab = ctx.query.tab || "league";
-    const { lg, weekly, board } = R.league(), hasPeers = R.content.peers.length > 0;
-    const leagues = R.content.leagues, li = leagues.findIndex((l) => l.id === lg.id), next = leagues[li + 1], total = R.totalXP();
-    const name = (b) => (b.me ? (R.state.settings.leaderboardPrivate ? "You" : `${R.displayName()} (you)`) : b.name);
-    let body;
-    if (tab === "league") body = `<div class="grid-12">
-      ${ui.card(hasPeers ? `<ol class="board">${board.map((b, i) => `<li class="${b.me ? "is-me" : ""} ${i < 3 ? "promo" : ""}"><span class="rank r${i + 1}">${i < 3 ? icon("trophy") : i + 1}</span>${b.me ? ui.avatar(32) : peerAv(b.name)}<span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)} XP</b></li>`).join("")}</ol>` : ui.empty({ icon: "trophy", title: "Shared rankings aren't available yet", body: "Your study XP is tracked here. Weekly rankings will appear when community results can be shared." }), { title: `Week of ${R.fmtDate(R.startOfWeek())}`, icon: "trophy", cls: "span-8", sub: hasPeers ? "Top 3 are in the promotion zone" : "Your weekly study activity" })}
-      <div class="span-4 stack">
-        ${ui.card(`<div class="league-badge league-${lg.id}">${icon("shield")}<b>${lg.name}</b></div><p class="center">${next ? `${R.fmt(next.min - total)} XP to <b>${next.name}</b>` : "Top league reached!"}</p>${next ? ui.progress(((total - lg.min) / (next.min - lg.min)) * 100, { tone: "orange", label: "League progress" }) : ""}
-          <ol class="tiers">${leagues.map((l, i) => `<li class="${i < li ? "past" : i === li ? "now" : ""}"><span>${icon(i <= li ? "shield" : "lock")}</span>${l.name}<small>${R.fmt(l.min)}+ XP</small></li>`).join("")}</ol>`, { title: "Your league", icon: "shield" })}
-        ${ui.card(`<p class="muted small">Your tier and XP use activity recorded in your account. Shared rankings, league promotion and payouts are not active yet.</p>`, { title: "League status", icon: "info" })}
-      </div></div>`;
-    else body = hasPeers ? `<div class="grid-12">${R.subjects().map((s) => {
-      const mine = R.sum(R.activitySince(R.startOfWeek()).filter((a) => a.subject === s.id), (a) => a.xp);
-      const rows = [...R.content.peers.slice(0, 5).map(([n]) => ({ name: n, xp: R.hash(n + s.id) % 220 })), { name: R.displayName(), xp: mine, me: true }].sort((a, b) => b.xp - a.xp);
-      return ui.card(`<ol class="board compact">${rows.map((b, i) => `<li class="${b.me ? "is-me" : ""}"><span class="rank">${i + 1}</span><span class="b-name">${esc(name(b))}</span><b>${R.fmt(b.xp)}</b></li>`).join("")}</ol>`, { title: s.name, icon: "book", cls: "span-4", sub: "XP this week" });
-    }).join("")}</div>` : ui.empty({ icon: "book", title: "Subject rankings aren't available yet", body: "Your subject progress is available in analytics. Shared rankings will appear here when community results can be shared." });
-    view.innerHTML = `${ui.header({ eyebrow: "Community", title: "Leaderboards", desc: "Track your study activity and progress through learning tiers.", meta: `${ui.pill(`${lg.name} tier`, "orange", "shield")} ${ui.pill(`${R.fmt(weekly)} XP this week`, "neutral", "bolt")}` })}
-      ${ui.tabs([{ id: "league", label: "Weekly league", route: "leaderboards", icon: "trophy" }, { id: "subjects", label: "By subject", route: "leaderboards?tab=subjects", icon: "book" }], tab, "Leaderboard views")}${body}`;
-  } });
+  R.page("leaderboards", {title:"Learning tiers",render(view){
+    const lv=R.levelInfo(), total=R.totalXP(), weekly=R.activitySince(R.startOfWeek()), xp=R.sum(weekly,a=>a.xp), tiers=R.content.leagues, tier=[...tiers].reverse().find(t=>total>=t.min)||tiers[0], next=tiers[tiers.indexOf(tier)+1];
+    const subjects=R.subjects().map(subject=>({subject,xp:R.sum(weekly.filter(a=>a.subject===subject.id),a=>a.xp)})).sort((a,b)=>b.xp-a.xp);
+    view.innerHTML=ui.header({eyebrow:"Rewards",title:"Learning tiers",desc:"Your own learning milestones, based on recorded study activity. Shared competitive rankings are not enabled."})+
+      '<section class="card tier-hero"><div><span class="eyebrow">CURRENT TIER</span><h2>'+esc(tier.name)+'</h2><p class="muted">'+R.fmt(total)+' lifetime XP</p></div><div><b>'+R.fmt(xp)+' XP this week</b><p class="muted small">Level '+lv.level+'</p>'+(next?ui.progress(Math.min(100,(total-tier.min)/(next.min-tier.min)*100),{label:"Progress to next tier"}):"")+'<p class="muted small">'+(next?R.fmt(Math.max(0,next.min-total))+' XP to '+esc(next.name):"Highest current tier reached")+'</p></div></section><div class="grid-12">'+
+      ui.card('<ol class="tiers">'+tiers.map(t=>'<li class="'+(t===tier?"now":total>=t.min?"past":"")+'"><span>'+icon(total>=t.min?"shield":"lock")+'</span>'+esc(t.name)+'<small>'+R.fmt(t.min)+' XP</small></li>').join("")+'</ol>',{title:"Milestones",cls:"span-6",icon:"award"})+
+      ui.card(subjects.length?'<div class="circle-members">'+subjects.map(x=>'<div class="circle-member"><b>'+esc(x.subject.name)+'</b><strong>'+R.fmt(x.xp)+' XP</strong></div>').join("")+'</div>':ui.empty({icon:"book",title:"No subjects yet",body:"Add a subject and study to build your personal progress.",action:ui.link("My subjects","subjects",{tone:"soft"})}),{title:"Subject activity this week",cls:"span-6",icon:"book"})+'</div>'+
+      '<section class="card"><h2>Keep building momentum</h2><p class="muted small">Experience points and gems are personal virtual rewards. Shared study circles track voluntary weekly review counts separately.</p><div class="circle-actions">'+ui.link("Achievements","achievements",{tone:"soft"})+ui.link("Weekly challenges","challenges",{tone:"soft"})+ui.link("Study circles","circles",{tone:"soft"})+'</div></section>';
+  }});
 
   /* ======================= DAILY QUESTS ======================= */
   R.page("quests", { title: "Daily Quests", render(view) {
     const quests = R.todaysQuests(), st = R.streak(), done = quests.filter((q) => q.done).length;
     const midnight = R.addDays(R.startOfDay(), 1);
     const left = () => { const s = Math.max(0, Math.floor((midnight - Date.now()) / 1000)); return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`; };
-    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Daily quests", desc: "Three small objectives a day. They track your activity automatically and pay out the moment you finish.", meta: ui.pill(`Resets in <span id="qReset">${left()}</span>`, "neutral", "clock") })}
+    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Daily quests", desc: "Three daily objectives track your recorded study activity and award virtual rewards when completed.", meta: ui.pill(`Resets in <span id="qReset">${left()}</span>`, "neutral", "clock") })}
       <div class="grid-12">
         <div class="span-8 stack">
           <div class="quest-list">${quests.map((q) => `<article class="quest ${q.done ? "is-done" : ""}">
@@ -170,13 +162,13 @@
     const next = list.filter((a) => !a.unlockedAt).sort((a, b) => (b.value / b.target) - (a.value / a.target))[0];
     const nextReward = next && rewardFor(next.id);
     const earnedDecorations = PROFILE_REWARDS.filter((r) => list.find((a) => a.id === r.achievement)?.unlockedAt).length;
-    view.innerHTML = `${ui.header({ eyebrow: "Your study journey", title: "Achievements", desc: "Every milestone comes from real study. Earn gems and profile decorations as you build your learning streak." })}
+    view.innerHTML = `${ui.header({ eyebrow: "Your study journey", title: "Academic distinctions", desc: "Recognize your recorded learning milestones and unlock optional profile decorations. These are in-app distinctions, not formal university qualifications." })}
       <section class="ach-journey">
         <div class="ach-journey-main">
           <div class="ach-journey-copy"><span class="eyebrow">${next ? "Next study reward" : "Journey complete"}</span><h2>${next ? esc(next.name) : "You have earned every achievement"}</h2><p>${next ? esc(next.desc) : "Your full decoration collection is ready to equip on your profile."}</p>
             ${next ? `<div class="ach-next-progress">${ui.progress((next.value / next.target) * 100, { tone: "orange", label: `${next.name} progress` })}<small>${R.fmt(next.value)} of ${R.fmt(next.target)} · ${R.fmt(next.gems)} gems${nextReward ? ` + ${esc(nextReward.name)}` : ""}</small></div>` : ""}
           </div>
-          ${nextReward ? `<div class="ach-next-prize">${rewardMark(nextReward)}<span><small>Profile reward</small><b>${esc(nextReward.name)}</b><em>${esc(nextReward.rarity)} · ${esc(nextReward.kind)}</em></span></div>` : `<a class="btn btn-soft" href="#/app/profile?tab=decorations">${icon("user")}View profile decorations</a>`}
+          ${nextReward ? `<div class="ach-next-prize">${rewardMark(nextReward)}<span><small>Profile reward</small><b>${esc(nextReward.name)}</b><em>${distinctionTone(nextReward)} finish · ${esc(nextReward.kind)}</em></span></div>` : `<a class="btn btn-soft" href="#/app/profile?tab=decorations">${icon("user")}View profile decorations</a>`}
         </div>
         <div class="ach-journey-stats"><div><b>${unlocked.length}<small>/${list.length}</small></b><span>milestones earned</span></div><div><b>${earnedDecorations}<small>/${PROFILE_REWARDS.length}</small></b><span>decorations earned</span></div><div><b>${R.fmt(R.sum(unlocked, (a) => a.gems))}</b><span>gems from study</span></div></div>
       </section>
@@ -188,7 +180,7 @@
       grid.innerHTML = shown.length ? shown.map((a) => {
         const reward = rewardFor(a.id), isUnlocked = !!a.unlockedAt;
         return `<button type="button" class="badge ${isUnlocked ? "is-unlocked" : ""} ${reward ? `rarity-${reward.rarity.toLowerCase()}` : ""}" data-ach="${a.id}" aria-label="${esc(a.name)}. ${isUnlocked ? "Earned" : `${a.value} of ${a.target}`}">
-          <span class="badge-art">${icon(isUnlocked ? a.icon : "lock")}</span><span class="badge-rarity">${isUnlocked ? "Earned" : reward?.rarity || "Milestone"}</span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>
+          <span class="badge-art">${R.distinctionMark(a.icon,isUnlocked,distinctionTone(reward))}</span><span class="badge-rarity">${isUnlocked?"Earned":"In progress"}</span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>
           <span class="badge-progress">${isUnlocked ? `<span class="badge-date">${R.fmtDate(a.unlockedAt)}</span>` : `${ui.progress((a.value / a.target) * 100, { tone: "orange", size: "thin", label: `${a.name} progress` })}<span class="badge-date">${R.fmt(a.value)} / ${R.fmt(a.target)}</span>`}</span>
           ${reward ? `<span class="badge-prize">${rewardMark(reward, !isUnlocked)}<span><small>${isUnlocked ? "Profile reward earned" : "Unlocks"}</small><b>${esc(reward.name)}</b></span></span>` : ""}
         </button>`;
@@ -207,7 +199,7 @@
       const button = e.target.closest("[data-ach]"); if (!button) return;
       const a = list.find((x) => x.id === button.dataset.ach); if (!a) return;
       const reward = rewardFor(a.id);
-      R.dialog({ size: "sm", cls: "celebrate ach-detail", labelled: false, body: `<div class="celebrate-badge ${a.unlockedAt ? "celebrate-orange" : "is-locked"}">${icon(a.unlockedAt ? a.icon : "lock")}</div><span class="badge-rarity">${a.unlockedAt ? "Milestone earned" : "Study milestone"}</span><h2 class="celebrate-title">${esc(a.name)}</h2><p class="celebrate-sub">${esc(a.desc)}</p>${a.unlockedAt ? `<p class="muted small center">Earned ${R.fmtDate(a.unlockedAt, { month: "long", day: "numeric", year: "numeric" })}</p>` : `${ui.progress((a.value / a.target) * 100, { tone: "orange", label: "Milestone progress" })}<p class="muted small center">${R.fmt(a.value)} of ${R.fmt(a.target)} completed</p>`}${reward ? `<div class="ach-detail-reward">${rewardMark(reward, !a.unlockedAt)}<span><small>${a.unlockedAt ? "Decoration added to your collection" : "Decoration earned when complete"}</small><b>${esc(reward.name)}</b><em>${esc(reward.rarity)} profile ${esc(reward.kind)}</em></span></div>` : ""}<div class="celebrate-rewards"><span class="reward-chip gem">${icon("gem")}+${a.gems} gems</span></div>`, actions: a.unlockedAt && reward ? [{ label: "Customize profile", tone: "primary", onClick: () => R.go("profile?tab=decorations") }] : [{ label: "Close", tone: "primary" }] });
+      R.dialog({ size: "sm", cls: "celebrate ach-detail", labelled: false, body: `<div class="distinction-detail">${R.distinctionMark(a.icon,!!a.unlockedAt,distinctionTone(rewardFor(a.id)))}</div><span class="badge-rarity">${a.unlockedAt ? "Milestone earned" : "Study milestone"}</span><h2 class="celebrate-title">${esc(a.name)}</h2><p class="celebrate-sub">${esc(a.desc)}</p>${a.unlockedAt ? `<p class="muted small center">Earned ${R.fmtDate(a.unlockedAt, { month: "long", day: "numeric", year: "numeric" })}</p>` : `${ui.progress((a.value / a.target) * 100, { tone: "orange", label: "Milestone progress" })}<p class="muted small center">${R.fmt(a.value)} of ${R.fmt(a.target)} completed</p>`}${reward ? `<div class="ach-detail-reward">${rewardMark(reward, !a.unlockedAt)}<span><small>${a.unlockedAt ? "Decoration added to your collection" : "Decoration earned when complete"}</small><b>${esc(reward.name)}</b><em>${esc(reward.rarity)} profile ${esc(reward.kind)}</em></span></div>` : ""}<div class="celebrate-rewards"><span class="reward-chip gem">${icon("gem")}+${a.gems} gems</span></div>`, actions: a.unlockedAt && reward ? [{ label: "Customize profile", tone: "primary", onClick: () => R.go("profile?tab=decorations") }] : [{ label: "Close", tone: "primary" }] });
     });
   } });
 
@@ -216,13 +208,13 @@
     const kind = ctx.query.kind || "all";
     const items = R.content.store.filter((i) => kind === "all" || i.kind === kind);
     const preview = (i) => i.kind === "frame" ? `<span class="avatar frame-${i.value}" style="--av:64px">${R.state.equipped.avatar ? `<span class="avatar-emoji">${R.state.equipped.avatar}</span>` : esc(R.initials())}</span>` : i.kind === "avatar" ? `<span class="avatar ${R.state.equipped.frame ? "frame-" + R.state.equipped.frame : ""}" style="--av:64px"><span class="avatar-emoji">${i.value}</span></span>` : `<span class="banner-prev banner-${i.value}"></span>`;
-    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Avatar & reward store", desc: "Personalise your space with cosmetic rewards earned through learning." })}
+    view.innerHTML = `${ui.header({ eyebrow: "Rewards", title: "Profile rewards", desc: "Personalise your learning profile with optional frames, avatars and banners. Gems are in-app rewards, not real-money purchases." })}
       <section class="store-hero"><div class="sh-balance">${icon("gem")}<div><b id="gemBal">${R.fmt(R.state.gems)}</b><span>gems</span></div></div><div class="sh-earn"><span>${icon("check-circle")}+5 per daily quest</span><span>${icon("award")}Achievements</span><span>${icon("arrow-up-right")}+15 per level up</span><span>${icon("swords")}Weekly challenges</span></div></section>
       ${ui.tabs([["all", "All"], ["frame", "Frames"], ["avatar", "Avatars"], ["banner", "Banners"]].map(([id, label]) => ({ id, label, route: `store${id === "all" ? "" : `?kind=${id}`}` })), kind, "Item type")}
       <div class="store-grid">${items.map((i) => {
         const owned = R.state.purchases.includes(i.id), equipped = R.state.equipped[i.kind] === i.value, afford = R.state.gems >= i.cost;
         return `<article class="store-item ${equipped ? "is-equipped" : ""}"><div class="si-prev">${preview(i)}</div><h3>${esc(i.name)}</h3><p>${esc(i.desc)}</p>
-          ${owned ? ui.btn(equipped ? "Equipped" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "", attrs: `data-equip="${i.id}"` }) : `<button type="button" class="btn ${afford ? "btn-gem" : "btn-ghost"} btn-sm" data-buy="${i.id}" ${afford ? "" : `aria-disabled="true" data-tip="You need ${R.fmt(i.cost - R.state.gems)} more gems"`}>${icon("gem")}<span>${R.fmt(i.cost)}</span></button>`}
+          ${owned ? ui.btn(equipped ? "Unequip" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "", attrs: `data-equip="${i.id}"` }) : `<button type="button" class="btn ${afford ? "btn-gem" : "btn-ghost"} btn-sm" data-buy="${i.id}" ${afford ? "" : `aria-disabled="true" data-tip="You need ${R.fmt(i.cost - R.state.gems)} more gems"`}>${icon("gem")}<span>${R.fmt(i.cost)}</span></button>`}
         </article>`; }).join("")}</div>
       <p class="muted small">${icon("info")} Gems are in-app study rewards and have no cash value.</p>`;
     view.addEventListener("click", async (e) => {
@@ -230,8 +222,9 @@
       if (b) {
         const i = R.content.store.find((x) => x.id === b.dataset.buy);
         if (R.state.gems < i.cost) { R.toast(`You need ${R.fmt(i.cost - R.state.gems)} more gems for ${i.name}.`, { icon: "gem" }); return; }
-        const ok = await R.confirm({ title: `Get ${esc(i.name)}?`, body: `This costs <b>${R.fmt(i.cost)} gems</b>. You'll have ${R.fmt(R.state.gems - i.cost)} left.`, confirmLabel: "Buy & equip" });
+        const ok = await R.confirm({ title: `Get ${esc(i.name)}?`, body: `This costs <b>${R.fmt(i.cost)} gems</b>. You'll have ${R.fmt(R.state.gems - i.cost)} left.`, confirmLabel: "Unlock & equip" });
         if (!ok) return;
+        if(R.state.purchases.includes(i.id)||R.state.gems<i.cost){R.toast("Your reward balance changed. Try again.",{icon:"info"});R.refresh();return;}
         R.update((st) => { st.gems -= i.cost; st.purchases.push(i.id); st.equipped[i.kind] = i.value; });
         R.celebrate({ eyebrow: "New reward", title: i.name, subtitle: "Unlocked and equipped. Check out your new look.", emoji: i.kind === "avatar" ? i.value : null, icon: "bag", tone: "orange", onCta: () => R.refresh() });
       }
@@ -270,13 +263,13 @@
         <nav class="profile-decoration-filters" aria-label="Filter profile decorations">${[["all", "All"], ["frame", "Frames"], ["banner", "Banners"], ["accent", "Accents"]].map(([id, label]) => `<button type="button" data-profile-filter="${id}" class="${id === activeFilter ? "is-active" : ""}" aria-pressed="${id === activeFilter}">${label}</button>`).join("")}</nav>
         <div class="profile-decoration-grid">${rewards.map((reward) => {
           const achievement = list.find((a) => a.id === reward.achievement), earned = !!achievement?.unlockedAt, equipped = R.state.equipped[reward.kind] === reward.value;
-          return `<article class="profile-decoration-card ${earned ? "is-earned" : "is-locked"} ${equipped ? "is-equipped" : ""} tone-${reward.tone}"><div class="profile-decoration-preview">${rewardMark(reward, !earned)}${reward.kind === "banner" ? `<span class="profile-banner-sample banner-${reward.value}" aria-hidden="true"></span>` : ""}</div><div class="profile-decoration-meta"><span class="profile-decoration-kind">${esc(reward.rarity)} · ${esc(reward.kind)}</span><h3>${esc(reward.name)}</h3><p>${earned ? `Earned with ${esc(achievement.name)}.` : `Earn with ${esc(achievement.name)}: ${esc(achievement.desc)}`}</p>${earned ? ui.btn(equipped ? "Equipped" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "sparkles", attrs: `data-profile-equip="${reward.id}" aria-pressed="${equipped}"` }) : `<div class="profile-decoration-progress">${ui.progress((achievement.value / achievement.target) * 100, { tone: "orange", size: "thin", label: `${achievement.name} progress` })}<small>${R.fmt(achievement.value)} / ${R.fmt(achievement.target)}</small></div>`}</div></article>`;
+          return `<article class="profile-decoration-card ${earned ? "is-earned" : "is-locked"} ${equipped ? "is-equipped" : ""} tone-${reward.tone}"><div class="profile-decoration-preview">${rewardMark(reward, !earned)}${reward.kind === "banner" ? `<span class="profile-banner-sample banner-${reward.value}" aria-hidden="true"></span>` : ""}</div><div class="profile-decoration-meta"><span class="profile-decoration-kind">${distinctionTone(reward)} finish · ${esc(reward.kind)}</span><h3>${esc(reward.name)}</h3><p>${earned ? `Earned with ${esc(achievement.name)}.` : `Earn with ${esc(achievement.name)}: ${esc(achievement.desc)}`}</p>${earned ? ui.btn(equipped ? "Equipped" : "Equip", { tone: equipped ? "soft" : "primary", size: "sm", icon: equipped ? "check" : "sparkles", attrs: `data-profile-equip="${reward.id}" aria-pressed="${equipped}"` }) : `<div class="profile-decoration-progress">${ui.progress((achievement.value / achievement.target) * 100, { tone: "orange", size: "thin", label: `${achievement.name} progress` })}<small>${R.fmt(achievement.value)} / ${R.fmt(achievement.target)}</small></div>`}</div></article>`;
         }).join("")}</div></section>`;
     };
     view.innerHTML = `<div class="profile-page profile-accent-${R.state.equipped.accent || "none"}">
-      <section class="profile-hero banner-${R.state.equipped.banner || "default"}"><div class="profile-cover-art" aria-hidden="true">${R.state.profile.photo ? `<img class="profile-cover-photo" src="${esc(R.state.profile.photo)}" alt="">` : ""}<span>${icon(R.state.equipped.banner ? "award" : "sparkles")}</span></div>
+      <section class="profile-hero banner-${R.state.equipped.banner || "default"}"><div class="profile-cover-art" aria-hidden="true"><span>${icon("award")}</span></div>
         <div class="profile-hero-main"><div class="profile-photo-control"><div class="profile-avatar-frame">${R.ui.avatar(92)}</div><label class="profile-photo-button" for="profilePhotoInput" aria-label="Change profile picture">${icon("image")}</label><input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload profile photo" hidden></div>
-          <div class="profile-identity"><span class="profile-username">${esc(username)}</span><h1>${esc(R.displayName())}</h1><p>${esc(studyContext || "Your personal learning space")}</p><div class="profile-pills">${ui.pill(`Level ${lv.level}`, "orange", "award")}${ui.pill(`${R.league().lg.name} tier`, "neutral", "shield")}${ui.pill(`${R.plural(streak.current, "day")} streak`, "neutral", "flame")}</div><div class="profile-level-progress"><div><span>Progress to level ${lv.level + 1}</span><b>${R.fmt(lv.into)} / ${R.fmt(lv.needed)} XP</b></div>${ui.progress(lv.pct, { tone: "orange", size: "thin", label: "Progress to next level" })}</div></div>
+          <div class="profile-identity"><span class="profile-username">${esc(username)}</span><h1>${esc(R.displayName())}</h1><p>${esc(studyContext || "Your personal learning space")}</p><div class="profile-pills">${ui.pill(`Level ${lv.level}`, "neutral", "award")}${ui.pill(`${R.league().lg.name} tier`, "neutral", "shield")}${ui.pill(`${R.plural(streak.current, "day")} streak`, "neutral", "flame")}</div><div class="profile-level-progress"><div><span>Progress to level ${lv.level + 1}</span><b>${R.fmt(lv.into)} / ${R.fmt(lv.needed)} XP</b></div>${ui.progress(lv.pct, { tone: "orange", size: "thin", label: "Progress to next level" })}</div></div>
           <div class="profile-hero-actions"><button type="button" class="btn btn-soft" data-editprofile>${icon("edit")}Edit profile</button><button type="button" class="btn btn-primary" data-profile-tab="decorations">${icon("award")}Customize</button>${R.state.profile.photo ? `<button type="button" class="profile-remove-photo" data-removephoto>Remove photo</button>` : ""}</div>
         </div>
       </section>
@@ -347,9 +340,9 @@
         ${ui.card(`<div class="set-theme"><div><b>Theme</b><small>Light, dark, or follow your device. Your choice applies everywhere in Recalro.</small></div>${ui.themeSelector(theme)}</div>` + row("Reduce motion", "Turn off celebrations, confetti and transitions.", toggle("reduceMotion", s.reduceMotion, "Reduce motion")), { title: "Appearance", icon: "sun" })}
         ${ui.card(row("Daily study goal", `${s.dailyGoal} minutes per day (estimated from activity)`, ui.btn("Edit", { tone: "soft", size: "sm", attrs: "data-goal" })), { title: "Learning", icon: "target" })}
         ${ui.card(row("In-app notifications", "Show updates and reminders in the notification bell.", toggle("notificationsEnabled", s.notificationsEnabled !== false, "In-app notifications")) + row("Review reminders", "Remind me when flashcards are due for review.", toggle("reviewReminders", s.reviewReminders !== false, "Review reminders")) + row("Weekly report", "Remind me on Sunday to check my weekly report.", toggle("weeklyReport", s.weeklyReport, "Weekly report reminder")) + '<p class="muted small">Reminders appear when you open Recalro. Email and device push notifications are not connected yet.</p>', { title: "Notifications", icon: "bell" })}
-        ${ui.card(row("Name on shared leaderboards", "If shared rankings launch, show “You” instead of your display name.", toggle("leaderboardPrivate", s.leaderboardPrivate, "Private on leaderboards")), { title: "Privacy", icon: "shield" })}
+        ${ui.card(row("Private on leaderboards", "Show “You” instead of your name in league rankings.", toggle("leaderboardPrivate", s.leaderboardPrivate, "Private on leaderboards")), { title: "Privacy", icon: "shield" })}
         ${ui.card(row("Export your data", "Download everything this workspace has recorded as JSON.", ui.btn("Export", { tone: "soft", size: "sm", icon: "download", attrs: "data-export" })) + row("Reset learning data", "Clear progress, XP, gems and saved items from this workspace.", ui.btn("Reset", { tone: "danger", size: "sm", attrs: "data-reset" })), { title: "Data", icon: "archive" })}
-        ${ui.card(`${row("Signed in as", esc(user.email), ui.btn("Sign out", { tone: "ghost", size: "sm", icon: "logout", attrs: "data-signout" }))}<p class="muted small">${icon("info")} Your account uses Supabase authentication. Learner state is synced to your account when cloud sync is configured.</p>${row("Delete account", "Permanently delete your sign-in and synced learning data.", ui.btn("Delete account", { tone: "danger", size: "sm", attrs: "data-delete-account" }))}<p class="muted small">Deletion also clears this device's Recalro cache. Other devices may retain a local offline copy until you clear their browser data.</p>`, { title: "Account", icon: "user" })}
+        ${ui.card(`${row("Signed in as", esc(user.email), ui.btn("Sign out", { tone: "ghost", size: "sm", icon: "logout", attrs: "data-signout" }))}<p class="muted small">${icon("info")} Your account uses Supabase authentication. Learner state is synced to your account when cloud sync is configured.</p>`, { title: "Account", icon: "user" })}
         ${ui.card(`<ul class="shortcuts"><li>${ui.kbd(/Mac|iP/.test(navigator.platform) ? "⌘" : "Ctrl")}${ui.kbd("K")}<span>Search & commands</span></li><li>${ui.kbd("/")}<span>Search</span></li><li>${ui.kbd("Space")}<span>Flip flashcard</span></li><li>${ui.kbd("1")}–${ui.kbd("4")}<span>Rate card / pick answer</span></li><li>${ui.kbd("F")}<span>Flag exam question</span></li><li>${ui.kbd("←")}${ui.kbd("→")}<span>Previous / next exam question</span></li></ul>`, { title: "Keyboard shortcuts", icon: "keyboard" })}
       </div>`;
     view.addEventListener("change", (e) => { if (e.target.matches("[data-theme-choice]")) { R.setTheme(e.target.value); R.toast(`Theme: ${e.target.value === "system" ? "System (follows your device)" : e.target.value[0].toUpperCase() + e.target.value.slice(1)}`, { icon: e.target.value === "dark" ? "moon" : "sun" }); } });
@@ -359,7 +352,6 @@
       if (e.target.closest("[data-export]")) R.exportData();
       if (e.target.closest("[data-reset]") && (await R.confirm({ title: "Reset all learning data?", body: "This permanently clears your progress, XP, gems, saved items and history on this device. Export first if you want a copy.", confirmLabel: "Reset everything", tone: "danger" }))) { R.resetDemo(); R.toast("Learning data reset."); R.refresh(); }
       if (e.target.closest("[data-signout]")) R.signOut();
-      if (e.target.closest("[data-delete-account]") && (await R.confirm({ title: "Delete your Recalro account?", body: "This permanently deletes your sign-in, profile and synced learning data. You cannot undo this. Enter your password next to confirm.", confirmLabel: "Continue", tone: "danger" }))) R.formDialog({ title: "Confirm account deletion", description: "Enter your current password to verify your account. This password is sent to Supabase for sign-in confirmation.", fields: [{ name: "password", label: "Current password", type: "password", required: true }], submitLabel: "Permanently delete", onSubmit: async (values) => { try { await window.RecalroAuth.deleteAccount(values.password); } catch (error) { R.toast(error.message || "Your account could not be deleted.", { icon: "info" }); } } });
     });
     view.addEventListener("change", (e) => { const t = e.target.closest("[data-toggle]"); if (t) { R.update((st) => (st.settings[t.dataset.toggle] = t.checked)); if (t.dataset.toggle === "notificationsEnabled" && t.checked) R.checkReminders(); R.toast("Preference saved."); } });
   } });

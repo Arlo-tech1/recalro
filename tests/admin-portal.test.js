@@ -1,0 +1,6 @@
+'use strict';
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('standalone administrator entry loads only dedicated app assets',()=>{const html=read('admin.html');assert.match(html,/\/admin\/portal\.js/);assert.match(html,/\/admin\/portal\.css/);assert.doesNotMatch(html,/app\/shell\.js|app\/core\.js|app\.js/);assert.match(html,/id="portal" hidden/);assert.match(html,/noindex,nofollow/);});
+test('admin session isolated and database role checked before display',()=>{const js=read('admin/portal.js');assert.match(js,/storageKey:"recalro-admin-session-v1",storage:sessionStorage/);assert.match(js,/detectSessionInUrl:false/);assert.match(js,/auth\.getUser\(\)/);assert.match(js,/await rpc\("recalro_admin_overview"\)/);assert.match(js,/showPortal\(await verify\(\)\)/);assert.match(js,/signOut\(\{scope:"local"\}\)/);});
+test('student routes redirect without rendering admin interface',()=>{const js=read('app/admin.js'),pq=read('app/pastq.js');assert.match(js,/location\.replace\("\/admin\.html"\)/);assert.match(pq,/location\.replace\("\/admin\.html#library"\)/);assert.doesNotMatch(pq,/Administration dashboard/);assert.match(pq,/R\.reportLibraryResource\(s\)/);});

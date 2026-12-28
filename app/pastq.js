@@ -182,7 +182,7 @@
       if (sub === "setup") { const c = coll(arg); R.go(c ? `pastq/course/${c.course}?session=${encodeURIComponent(c.session)}` : "pastq"); return; }
       if (sub === "course") return ensure(view, () => course(arg)?.collections || [], () => CourseSetup(view, arg, ctx.query));
       if (sub === "result") { const a = store().attempts.find((x) => x.id === arg); return ensure(view, () => a?.collections || [], () => ExaminationResults(view, arg)); }
-      if (sub === "papers") return ensure(view, null, () => Hub(view, "papers", ctx.query));
+      if (sub === "papers") { R.go("library" + (Object.keys(ctx.query || {}).length ? "?" + new URLSearchParams(ctx.query).toString() : "")); return; }
       if (sub === "written") return WrittenPaper(view, arg);
       if (sub === "mistakes") return ensure(view, () => [...new Set(mistakes().map((m) => m.collection))], () => Hub(view, "mistakes", ctx.query));
       if (sub === "continue") return ensure(view, () => store().active?.collections || [], () => Hub(view, "continue", ctx.query));
@@ -194,13 +194,13 @@
   /* ======================= Hub ======================= */
   function Hub(view, tab, query) {
     if (bank.state !== "ready") {
-      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "practice", { icon: "target" })}${ui.link("Open the Library", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
+      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "practice", { icon: "target" })}${ui.link("Go to Learn", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
       return;
     }
     const due = dueMistakes().length, p = performance();
     const tabs = [
       { id: "courses", label: "Courses", icon: "book", route: "pastq" },
-      { id: "papers", label: "PDF Papers", icon: "file", route: "pastq/papers" },
+      
       { id: "continue", label: "Continue", icon: "play", route: "pastq/continue", count: store().active ? 1 : null },
       { id: "mistakes", label: "My Mistakes", icon: "target", route: "pastq/mistakes", count: due || null },
       { id: "performance", label: "Performance", icon: "chart", route: "pastq/performance" },
@@ -211,6 +211,7 @@
         <div class="pq-hub-ring">${ui.ring(p.readiness ?? 0, { size: 84, stroke: 8, tone: "orange", label: p.readiness == null ? "—" : `${p.readiness}%`, sub: "ready", aria: p.readiness == null ? "Readiness appears after 20 answers" : `Readiness ${p.readiness}%` })}<small>${p.readiness == null ? `Readiness after ${Math.max(0, 20 - p.attempted)} more answers` : "70% recent accuracy · 30% coverage"}</small></div>
       </header>
       ${pilotNotice()}
+      <p>${ui.link("Browse past-paper PDFs in Library", "library", { tone:"soft", icon:"archive" })}</p>
       ${ui.tabs(tabs, tab, "Past Questions sections").replace('class="tabs"', 'class="tabs pq-tabs"')}
       <div class="pq-panel"></div>`;
     const panel = R.$(".pq-panel", view);
@@ -222,32 +223,198 @@
   // On localhost the private pilot (withheld papers) is tried first; the public catalogue lists cleared papers only.
   const loadPaperLibrary = () => (PILOT_HOST ? getJSON("/__pilot/pastq/paper-library.json").catch(() => getJSON("/data/pastq/paper-library.json")) : getJSON("/data/pastq/paper-library.json"))
     .catch((err) => { paperLibraryPromise = null; throw err; });
+  async function archiveWithCorrections(data){const rows=await R.archiveCorrections?.()||[];const map=new Map(rows.map(r=>[r.id,r]));return {...data,papers:(data.papers||[]).map(p=>({...p,...(map.get(p.id)||{})}))};}
+  const paperTranscriptions = new Map();
+  const paperDrafts = new Map();
+  function openPaperTranscription(paper) {
+    const userId = window.RecalroAuth?.currentUser?.()?.id;
+    if (!userId) { R.toast("Sign in to use AI transcription.", { icon:"info" }); return; }
+    const draftKey = `recalro-paper-draft:${userId}:${paper.id}`;
+    if (paperTranscriptions.has(draftKey)) { R.toast("This paper is already being processed.", { icon:"info" }); return; }
+    let draft = "";
+    try { draft = paperDrafts.get(draftKey) ?? localStorage.getItem(draftKey) ?? ""; } catch { draft = paperDrafts.get(draftKey) || ""; }
+    const saveDraft = (text) => { paperDrafts.set(draftKey, text); try { localStorage.setItem(draftKey, text); return true; } catch { return false; } };
+    let saving = true;
+    R.dialog({
+      title:"Review AI transcription",
+      size:"lg",
+      body:`<div class="pq-paper-review"><p>Generate one paper, then compare and edit the text before saving. Diagrams and unclear text need checking against the original.</p><a href="${esc(paper.file)}" target="_blank" rel="noopener">Open original PDF</a><p><button type="button" class="btn btn-soft" data-paper-generate>${draft ? "Generate again" : "Generate transcription"}</button></p><p data-paper-status role="status"></p><label for="paper-draft-${esc(paper.id)}">Transcription</label><textarea id="paper-draft-${esc(paper.id)}" data-paper-draft rows="16" placeholder="Your transcription will appear here."></textarea></div>`,
+      actions:[{ label:"Close" }, { label:"Download PDF", tone:"primary", onClick:async (dialog) => {
+        const text = dialog.querySelector('[data-paper-draft]').value.trim();
+        if (!text) { R.toast("Generate or enter a transcription first.", { icon:"info" }); return true; }
+        const button = dialog.querySelector('.r-dialog-actions .btn-primary');
+        if (button?.disabled) return true;
+        if (button) { button.disabled = true; button.textContent = 'Preparing…'; }
+        try { await R.downloadExamPdf({ title:[paper.code,paper.title,paper.session,paper.semester===1?"First semester":paper.semester===2?"Second semester":""].filter(Boolean).join(" — "), text }); R.toast('Your PDF has been downloaded.'); }
+        catch (error) { R.toast(error.message || 'The PDF could not be prepared. Please try again.', { icon:'info' }); }
+        finally { if (button) { button.disabled = false; button.textContent = 'Download PDF'; } }
+        return true;
+      } }],
+      onOpen:(dialog) => {
+        const textarea = dialog.querySelector('[data-paper-draft]');
+        const button = dialog.querySelector('[data-paper-generate]');
+        const status = dialog.querySelector('[data-paper-status]');
+        textarea.value = draft;
+        status.textContent = draft ? "Draft saved in this browser. Review it against the original." : "One request processes this paper. Review the result before saving.";
+        textarea.addEventListener('input', () => { saving = saveDraft(textarea.value); status.textContent = saving ? "Draft saved in this browser." : "Could not save the draft in this browser. Keep this window open while you review."; });
+        button.addEventListener('click', async () => {
+          if (paperTranscriptions.has(draftKey)) { status.textContent = "This paper is already being processed."; return; }
+          if (textarea.value.trim() && !await R.confirm({ title:"Generate again?", body:"This uses another AI request and replaces the current draft if it succeeds.", confirmLabel:"Generate again" })) return;
+          const previousText = textarea.value;
+          button.disabled = true; textarea.readOnly = true; status.textContent = "Reading the paper…";
+          const request = (async () => {
+            await window.RecalroAuth?.ready;
+            const token = window.RecalroAuth?.accessToken?.();
+            if (!token) throw new Error("Sign in to use AI transcription.");
+            const response = await fetch('/api/gemini-paper', { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:`Bearer ${token}` }, body:JSON.stringify({ paperId:paper.id }) });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.error || 'The paper could not be transcribed.');
+            return data.text;
+          })();
+          paperTranscriptions.set(draftKey, request);
+          try {
+            const text = await request;
+            if ((paperDrafts.get(draftKey) ?? previousText) !== previousText || textarea.value !== previousText) {
+              status.textContent = "Your edits were kept. Generate again if you want to replace them.";
+            } else {
+              textarea.value = text; saving = saveDraft(text);
+              status.textContent = saving ? "Draft saved in this browser. Compare it with the original and edit it before saving." : "Transcription ready. Browser storage is unavailable, so keep this window open while you review.";
+            }
+            button.textContent = "Generate again";
+          } catch (error) { status.textContent = error.message || "The paper could not be transcribed."; }
+          finally { paperTranscriptions.delete(draftKey); button.disabled = false; textarea.readOnly = false; }
+        });
+      }
+    });
+  }
+  R.page("library", { title:"Library", render(view, ctx) {
+    view.classList.add("view-pastq");
+    view.innerHTML = `${ui.header({ eyebrow:"Resources", title:"Library", desc:"Find past examination papers and your own study materials by course, year and semester.", actions:ui.link("My subjects", "subjects", { icon:"book", tone:"soft" }) })}<div class="pq-panel"></div>`;
+    const panel = R.$(".pq-panel", view);
+    const tabs = [{id:"papers",label:"Past questions",route:"library",icon:"file"},{id:"mine",label:"My uploads",route:"library/mine",icon:"archive"},{id:"shared",label:"Shared Library",route:"library/shared",icon:"book"}];
+    if(ctx.sub[0]==="review"){location.replace("/admin.html#library");return;}
+    const tab=["mine","shared"].includes(ctx.sub[0])?ctx.sub[0]:"papers";
+    panel.insertAdjacentHTML("beforebegin",ui.tabs(tabs,tab,"Library sections"));
+    if(tab==="mine")PersonalLibrary(panel,ctx.query);else if(tab==="shared")SharedLibrary(panel,false);else PdfPaperLibrary(panel,view,ctx.query);
+  } });
+
+  function PersonalLibrary(panel,query={}) {
+    panel.innerHTML = '<section class="pq-docs"><div class="pq-docs-head"><h2>My uploads</h2><p>Private PDFs available across devices. Share only material you have permission to distribute.</p><p data-personal-stats></p><a class="btn btn-primary btn-sm" href="#/app/subjects">Upload study material</a></div><label class="pq-doc-search"><span class="sr-only">Search uploads</span><input type="search" placeholder="Search course, title, filename, year or text"></label><ul class="pq-doc-list"></ul></section>';
+    const input=panel.querySelector("input"), list=panel.querySelector("ul"), stats=panel.querySelector("[data-personal-stats]");
+    let shares=[];
+    input.value=query.q||"";
+    const draw=()=>{
+      const q=input.value.trim().toLowerCase(), documents=R.state.materials.filter(f=>f.branded);
+      const cloud=documents.filter(f=>f.storage==="cloud"), source=cloud.reduce((sum,f)=>sum+(f.size||0),0), stored=cloud.reduce((sum,f)=>sum+(f.pdfSize||0),0);
+      stats.textContent=cloud.length+" cloud PDFs · "+(stored/1048576).toFixed(2)+" MiB stored · "+(source>stored?((source-stored)/1048576).toFixed(2)+" MiB smaller than sources":"original layout retained");
+      const rows=documents.filter(f=>[f.name,f.courseCode,f.courseTitle,R.subject(f.subject)?.name,f.session,f.text].filter(Boolean).join(" ").toLowerCase().includes(q));
+      list.innerHTML=rows.map(f=>{
+        const share=shares.find(s=>s.document_id===f.id);
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(f.courseCode||"Personal material")}</span><h3>${esc(f.name)}</h3><p>${esc([f.courseTitle,f.level&&f.level+" Level",f.semester===1?"First semester":f.semester===2?"Second semester":"",f.session,f.storage==="cloud"?"Private cloud":"Legacy device storage",share&&"Sharing: "+share.status].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-personal-download="${esc(f.id)}">Download PDF</button>${f.storage==="cloud"?`<button type="button" class="btn btn-soft btn-sm" data-personal-share="${esc(f.id)}">${share?"Withdraw submission":"Submit for sharing"}</button>`:""}</div></li>`;
+      }).join("")||'<li class="pq-doc-empty">No matching uploads. Add materials from My Subjects.</li>';
+    };
+    input.addEventListener("input",draw);
+    list.addEventListener("click",async e=>{
+      const b=e.target.closest("[data-personal-download],[data-personal-share]");if(!b||b.disabled)return;
+      const f=R.state.materials.find(x=>x.id===(b.dataset.personalDownload||b.dataset.personalShare));if(!f)return;b.disabled=true;
+      try{
+        if(b.dataset.personalDownload)await R.downloadMaterialPdf(f);
+        else{const share=shares.find(s=>s.document_id===f.id);const changed=share?await R.withdrawLibraryShare(f.id):await R.submitLibraryShare(f);if(changed){shares=await R.libraryShares({mine:true});draw();}}
+      }catch(error){R.toast(error.message||"Library action failed",{icon:"info"});}finally{b.disabled=false;}
+    });
+    draw();
+    Promise.all([R.refreshCloudMaterials(),R.libraryShares({mine:true})]).then(([,data])=>{shares=data;if(panel.isConnected)draw();}).catch(error=>{if(panel.isConnected)R.toast(error.message||"Could not sync Library",{icon:"info"});});
+  }
+  async function SharedLibrary(panel,review=false){
+    panel.innerHTML='<section class="pq-docs"><div class="pq-docs-head"><h2></h2><p data-shared-stats></p></div><label class="pq-doc-search"><span class="sr-only">Search shared materials</span><input type="search" placeholder="Search course, title, session or semester"></label><label data-saved-only><input type="checkbox"> Saved documents only</label><ul class="pq-doc-list"><li>Loading…</li></ul></section>';
+    const title=panel.querySelector("h2"),stats=panel.querySelector("[data-shared-stats]"),input=panel.querySelector("input[type=search]"),saved=panel.querySelector("[data-saved-only] input"),list=panel.querySelector("ul");
+    title.textContent=review?"Library moderation":"Shared Library";
+    if(review)saved.parentElement.hidden=true;
+    let rows=[],bookmarks=new Set();
+    function draw(){
+      const term=input.value.trim().toLowerCase();
+      list.innerHTML=rows.filter(s=>(!saved.checked||bookmarks.has(s.document_id))&&[s.title,s.course_code,s.course_title,s.academic_session,s.semester===1?"first semester":s.semester===2?"second semester":""].filter(Boolean).join(" ").toLowerCase().includes(term)).map(s=>`<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(s.course_code||"Study material")}</span><h3>${esc(s.title)}</h3><p>${esc([s.course_title,s.level&&s.level+" Level",s.academic_session,s.semester===1?"First semester":s.semester===2?"Second semester":"Semester not recorded"].filter(Boolean).join(" · "))}</p></div><div class="pq-doc-actions"><button type="button" class="btn btn-primary btn-sm" data-shared-action="download" data-shared-id="${esc(s.document_id)}">Download PDF</button>${review?`<button class="btn btn-soft btn-sm" data-shared-action="approved" data-shared-id="${esc(s.document_id)}">Approve</button><button class="btn btn-ghost btn-sm" data-shared-action="rejected" data-shared-id="${esc(s.document_id)}">Reject</button>`:`<button class="btn btn-soft btn-sm" data-shared-action="bookmark" data-shared-id="${esc(s.document_id)}">${bookmarks.has(s.document_id)?"Remove saved":"Save reference"}</button><button class="btn btn-ghost btn-sm" data-shared-action="report" data-shared-id="${esc(s.document_id)}">Report</button>`}</div></li>`).join("")||'<li class="pq-doc-empty">No matching resources.</li>';
+    }
+    input.addEventListener("input",draw);saved.addEventListener("change",draw);
+    list.addEventListener("click",async e=>{
+      const b=e.target.closest("[data-shared-action]");if(!b||b.disabled)return;const s=rows.find(x=>x.document_id===b.dataset.sharedId);if(!s)return;b.disabled=true;
+      try{
+        if(b.dataset.sharedAction==="download")await R.downloadSharedPdf(s);
+        else if(b.dataset.sharedAction==="report"){R.reportLibraryResource(s);}
+        else if(b.dataset.sharedAction==="bookmark"){const yes=await R.toggleLibraryBookmark(s.document_id,bookmarks.has(s.document_id));if(yes)bookmarks.add(s.document_id);else bookmarks.delete(s.document_id);draw();}
+        else if(await R.reviewLibraryShare(s.document_id,b.dataset.sharedAction)){rows=await R.libraryShares({review:true});draw();}
+      }catch(error){R.toast(error.message||"Action failed",{icon:"info"});}finally{b.disabled=false;}
+    });
+    try{
+      const session=await R.librarySession();
+      if(review&&!session.moderator)throw new Error("Library moderator access is required.");
+      rows=await R.libraryShares({review});
+      if(review){
+        const m=await R.libraryStorageStats(), mb=n=>(Number(n||0)/1048576).toFixed(2)+" MiB";
+        stats.textContent="Stored: "+mb(m.actual_object_bytes)+" · "+m.documents+" ready · "+m.pending+" pending · "+m.approved+" approved · "+m.orphan_objects+" orphan objects · "+m.unique_hashes+" unique hashes · sources "+mb(m.source_bytes)+" / branded "+mb(m.pdf_bytes);
+      }else{bookmarks=new Set(await R.libraryBookmarks());stats.textContent="Approved community resources. Saving a reference does not create a new PDF copy.";}
+      if(panel.isConnected)draw();
+    }catch(error){if(panel.isConnected)list.textContent=error.message||"Could not load Library.";}
+  }
   function PdfPaperLibrary(panel, view, query = {}) {
-    panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or session" autocomplete="off"></label><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
+    panel.innerHTML = `<section class="pq-docs"><div class="pq-docs-head"><span class="pq-eyebrow">COURSE ARCHIVE</span><h2>Past-paper PDFs</h2><p>Browse scanned papers by course, title or session. Preview online or download a copy.</p></div><label class="pq-doc-search"><span class="sr-only">Search past papers</span><input type="search" value="${esc(query.q || "")}" placeholder="Search course, title or year" autocomplete="off"></label><div class="toolbar pq-paper-filters"><label>Academic session / year <select data-paper-session data-native><option value="">All years</option></select></label><label>Semester <select data-paper-semester data-native><option value="">All semesters</option><option value="1">First semester</option><option value="2">Second semester</option><option value="unknown">Not recorded</option></select></label><label>Level <select data-paper-level data-native><option value="">All levels</option></select></label></div><p class="pq-doc-count" role="status"></p><ul class="pq-doc-list"></ul></section>`;
     const list = R.$(".pq-doc-list", panel), count = R.$(".pq-doc-count", panel), input = R.$(".pq-doc-search input", panel);
+    const session = panel.querySelector("[data-paper-session]"), semester = panel.querySelector("[data-paper-semester]"), level = panel.querySelector("[data-paper-level]");
     const draw = (papers) => {
       const term = input.value.trim().toLowerCase();
-      const rows = papers.filter((p) => `${p.code} ${p.title} ${p.session || ""} ${p.level || ""}`.toLowerCase().includes(term));
+      const rows = papers.filter(p => `${p.code} ${p.title} ${p.session || ""} ${p.level || ""} ${p.semester === 1 ? "first semester" : p.semester === 2 ? "second semester" : ""}`.toLowerCase().includes(term) && (!session.value || (p.session || "unknown") === session.value) && (!semester.value || String(p.semester || "unknown") === semester.value) && (!level.value || String(p.level || "unknown") === level.value));
       count.textContent = `${rows.length} ${rows.length === 1 ? "paper" : "papers"} · ${papers.length} PDFs across ${new Set(papers.map((p) => p.code)).size} course codes`;
       list.innerHTML = rows.length ? rows.map((p) => {
         const facts = [p.level ? `${p.level} Level` : "Level not listed", p.semester ? `${p.semester === 1 ? "First" : "Second"} semester` : "Semester not listed", p.session || "Session not listed", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · ");
-        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><a class="btn btn-soft btn-sm" href="${esc(p.file)}" target="_blank" rel="noopener">Preview PDF</a><a class="btn btn-ghost btn-sm" href="${esc(p.file)}" download>Download</a></div></li>`;
+        return `<li class="pq-doc-row"><div class="pq-doc-main"><span class="pq-code">${esc(p.code)}</span><h3>${esc(p.title)}</h3><p>${esc(facts)}</p>${p.copies > 1 ? `<small>${p.copies} identical source copies grouped</small>` : ""}</div><div class="pq-doc-actions"><a class="btn btn-primary btn-sm" href="#/app/pastq/written/${p.id}">Practise</a><button type="button" class="btn btn-soft btn-sm" data-paper-preview="${esc(p.id)}">Preview PDF</button><button type="button" class="btn btn-ghost btn-sm" data-paper-download="${esc(p.id)}">Download</button><button type="button" class="btn btn-soft btn-sm" data-paper-perfect="${esc(p.id)}">Transcribe with AI</button></div></li>`;
       }).join("") : `<li class="pq-doc-empty">No papers match “${esc(term)}”. Try a course code such as CHM 409.</li>`;
     };
     input.addEventListener("input", () => {
       const papers = panel._pqPapers;
       if (papers) draw(papers);
     });
+    [session, semester, level].forEach(select => select.addEventListener("change", () => { if (panel._pqPapers) draw(panel._pqPapers); }));
+    list.addEventListener("click", async (event) => {
+      const preview = event.target.closest("[data-paper-preview]");
+      if (preview) {
+        const paper = panel._pqPapers?.find(item => item.id === preview.dataset.paperPreview);
+        if (!paper || preview.disabled) return;
+        preview.disabled = true;
+        try { await R.previewBrandedPaper(paper); } catch (error) { R.toast(error.message || "Could not preview PDF.", { icon:"info" }); } finally { preview.disabled = false; }
+        return;
+      }
+      const download = event.target.closest('[data-paper-download]');
+      if (download) {
+        const paper = panel._pqPapers?.find(item => item.id === download.dataset.paperDownload);
+        if (!paper || download.disabled) return;
+        download.disabled = true; download.textContent = 'Preparing…';
+        try { await R.downloadBrandedPaper(paper); R.toast('Your branded paper is ready.'); }
+        catch (error) { R.toast(error.message || 'Could not prepare this PDF. Try again or use the branded preview.', { icon:'info' }); }
+        finally { download.disabled = false; download.textContent = 'Download'; }
+        return;
+      }
+      const button = event.target.closest('[data-paper-perfect]');
+      const paper = panel._pqPapers?.find(item => item.id === button?.dataset.paperPerfect);
+      if (paper) openPaperTranscription(paper);
+    });
     if (!paperLibraryPromise) paperLibraryPromise = loadPaperLibrary();
-    paperLibraryPromise.then((data) => {
+    paperLibraryPromise.then(archiveWithCorrections).then((data) => {
       if (!panel.isConnected) return;
       panel._pqPapers = data.papers || [];
       if (!panel._pqPapers.length) {
-        input.closest("label").hidden = true; count.textContent = "";
+        // Nothing to search or filter yet (CSS display rules override the hidden attribute here).
+        for (const el of [input.closest("label"), R.$(".pq-paper-filters", panel)]) if (el) el.style.display = "none";
+        count.textContent = "";
         list.innerHTML = `<li class="pq-doc-empty">No past-paper PDFs are published yet. Papers appear here only after the university gives written permission to share them. Meanwhile, practise with the built-in lessons.</li>`;
-        list.insertAdjacentHTML("afterend", `<p>${ui.link("Open the Library", "learn", { icon: "search" })}</p>`);
+        list.insertAdjacentHTML("afterend", `<p>${ui.link("Go to Learn", "learn", { icon: "search" })}</p>`);
         return;
       }
+      const populate = (select, values) => values.forEach(value => { const option = document.createElement("option"); option.value = value; option.textContent = value === "unknown" ? "Not recorded" : value; select.append(option); });
+      populate(session, [...new Set(panel._pqPapers.map(p => p.session || "unknown"))].sort((a,b) => a === "unknown" ? 1 : b === "unknown" ? -1 : b.localeCompare(a)));
+      populate(level, [...new Set(panel._pqPapers.map(p => String(p.level || "unknown")))].sort());
+      if ([...session.options].some(o => o.value === query.session)) session.value = query.session;
+      if ([...semester.options].some(o => o.value === query.semester)) semester.value = query.semester;
+      if ([...level.options].some(o => o.value === query.level)) level.value = query.level;
       draw(panel._pqPapers);
     }).catch(() => {
       if (panel.isConnected) { count.textContent = ""; list.innerHTML = `<li class="pq-doc-empty">The PDF library could not load. Check your connection and try again.</li>`; }
@@ -258,18 +425,22 @@
   function WrittenPaper(view, id) {
     const render = (papers) => {
       const p = papers.find((x) => x.id === id);
-      if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "pastq/papers") }); return; }
-      const key = `recalro_written_paper_${p.id}`;
+      if (!p) { view.innerHTML = ui.empty({ icon: "file", title: "Paper not found", body: "This paper is not in the PDF library.", action: ui.link("Browse PDF papers", "library") }); return; }
+      const owner=window.RecalroAuth?.currentUser()?.id;if(!owner){view.textContent="Sign in to save written practice.";return;}
+      const key = `recalro_written_paper_${owner}_${p.id}`;
       let saved = {};
       try { saved = JSON.parse(localStorage.getItem(key) || "{}"); } catch { saved = {}; }
       const answers = Array.isArray(saved.answers) && saved.answers.length ? saved.answers : [{ question: 1, response: "" }];
       const answerRows = () => answers.map((a, i) => `<section class="pq-written-answer-row"><label>Question <input type="number" min="1" max="999" value="${esc(a.question || i + 1)}" data-answer-number aria-label="Question number"></label><textarea rows="5" data-answer-text aria-label="Answer for question ${esc(a.question || i + 1)}" placeholder="Write your answer here">${esc(a.response || "")}</textarea><button type="button" class="link-btn" data-remove-answer ${answers.length < 2 ? "hidden" : ""}>Remove answer</button></section>`).join("");
       view.innerHTML = `
-        <a class="pq-back" href="#/app/pastq/papers">${icon("arrow-left")}Back to PDF Papers</a>
-        <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><a class="btn btn-soft" href="${esc(p.file)}" target="_blank" rel="noopener">Open PDF separately</a></header>
+        <a class="pq-back" href="#/app/library">${icon("arrow-left")}Back to PDF Papers</a>
+        <header class="pq-written-head"><div><span class="pq-code">${esc(p.code)}</span><h1>${esc(p.title)}</h1><p>${esc([p.session, p.level ? `${p.level} Level` : "", p.pages ? `${p.pages} pages` : ""].filter(Boolean).join(" · "))}</p></div><button type="button" class="btn btn-soft" data-written-preview>Open branded PDF separately</button></header>
         <div class="pq-written-note">${icon("info")}<p>This is a written paper. Read each question in the PDF, enter your response on the answer sheet, then review your work against your course materials. Recalro does not auto-mark these answers.</p></div>
-        <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><iframe src="${esc(p.file)}#view=FitH" title="${esc(p.code)} past paper PDF"></iframe></section>
+        <div class="pq-written-layout"><section class="pq-written-source" aria-label="Past paper PDF"><p data-written-pdf-status role="status">Preparing branded PDF…</p><iframe src="about:blank" title="${esc(p.code)} past paper PDF" hidden></iframe></section>
           <form class="pq-written-answer" data-written-form><h2>Your answer sheet</h2><p>Add a response for each question you attempt. You can save and return to your answers on this device.</p><div class="pq-written-answers">${answerRows()}</div><button type="button" class="btn btn-soft" data-add-answer>${icon("plus")}Add question response</button><div class="pq-written-actions"><span class="pq-written-state" role="status">${saved.completedAt ? `Completed ${esc(new Date(saved.completedAt).toLocaleDateString())}` : saved.updatedAt ? "Draft saved on this device" : "Draft saves on this device"}</span><button type="submit" class="btn btn-primary">${saved.completedAt ? "Update answer sheet" : "Mark practice complete"}</button></div><small>Your responses stay in this browser and are not included in the automatic score.</small></form></div>`;
+      const frame=view.querySelector(".pq-written-source iframe"), pdfStatus=view.querySelector("[data-written-pdf-status]");
+      view.querySelector("[data-written-preview]").onclick=()=>R.previewBrandedPaper(p).catch(e=>R.toast(e.message,{icon:"info"}));
+      R.brandedPaperBlob(p).then(blob=>{if(!frame.isConnected)return;const url=URL.createObjectURL(blob);frame.src=url;frame.hidden=false;pdfStatus.hidden=true;const observer=new MutationObserver(()=>{if(!frame.isConnected){URL.revokeObjectURL(url);observer.disconnect();}});observer.observe(document.body,{childList:true,subtree:true});}).catch(()=>{if(pdfStatus.isConnected)pdfStatus.textContent="Preview unavailable. Try opening the branded PDF separately.";});
       const form = R.$("[data-written-form]", view), rows = R.$(".pq-written-answers", form), state = R.$(".pq-written-state", form);
       let saveTimer;
       const saveDraft = () => {
@@ -310,8 +481,8 @@
       });
     };
     if (!paperLibraryPromise) paperLibraryPromise = loadPaperLibrary();
-    paperLibraryPromise.then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
-      if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "pastq/papers") });
+    paperLibraryPromise.then(archiveWithCorrections).then((data) => { if (view.isConnected) render(data.papers || []); }).catch(() => {
+      if (view.isConnected) view.innerHTML = ui.empty({ icon: "refresh", title: "Couldn't load this paper", body: "Check your connection and try again.", action: ui.link("Browse PDF papers", "library") });
     });
   }
 

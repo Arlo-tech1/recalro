@@ -13,11 +13,12 @@ const PAPER = 'f346025b34fd5e473ed43e20fa43cb46c5addcbb6074370393ef2fc0d3b0a734'
 const cleared = (id) => ({ id, permission: { from: 'Rights holder', reference: 'Letter REF/1', date: '2027-01-10' }, approvedBy: 'Owner', approvedOn: '2027-01-11' });
 
 test('allow-list: app files public; sources, drafts, private folders and credentials never', () => {
-  for (const p of ['index.html', 'app/learn.js', 'vendor/katex/katex.min.js', 'data/library/index.json', 'data/pastq/index.json', 'data/pastq/paper-library.json']) assert.ok(pub.isPublicPath(p), p);
+  for (const p of ['index.html', 'app/learn.js', 'vendor/katex/katex.min.js', 'data/library/index.json', 'data/pastq/index.json', 'data/pastq/paper-library.json',
+    'admin.html', 'admin/portal.js', 'blog/index.html', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'lib/branded-pdf.js', 'lib/exam-pdf.js', 'data/eksu/courses.json']) assert.ok(pub.isPublicPath(p), p);
   for (const p of ['server.js', 'lib/publication.js', 'api/teach.js', 'content/library/topics/physics/newtons-second-law.json', 'content/publication/clearance.json',
     'docs/learning/DEVELOPMENT_PROGRESS.md', 'private-content/eksu/approvals.json', 'the-pdf/x.pdf', '.env', 'app/.env', 'data/../server.js',
     'data/library-preview/index.json', 'data/library-preview/topics/physics/newtons-second-law.json', 'tools/build-public.mjs', 'assets/recalro-phases-1-3-updated.zip',
-    'Recalro_Complete_Starter.zip', 'README.md', 'data/other/thing.json', 'dist/index.html']) assert.ok(!pub.isPublicPath(p), p);
+    'Recalro_Complete_Starter.zip', 'README.md', 'data/other/thing.json', 'dist/index.html', 'lib/office-text.js', 'lib/teach.js', 'public/index.html', 'data/eksu/notes.md']) assert.ok(!pub.isPublicPath(p), p);
 });
 
 test('draft library preview is public only when explicitly enabled', () => {
@@ -72,8 +73,10 @@ test('production build: dist/ contains only published, cleared, allow-listed fil
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const a = path.join(d, e.name); e.isDirectory() ? walk(a) : out.push(path.relative(path.join(ROOT, 'dist'), a).split(path.sep).join('/')); } })(path.join(ROOT, 'dist'));
   assert.ok(out.includes('index.html') && out.includes('app/learn.js') && out.includes('data/library/index.json'));
   for (const f of out) {
-    assert.ok(!/^(content|docs|tests|tools|lib|api|private-content|the-pdf|data\/library-preview|supabase)\//.test(f), f);
-    assert.ok(!/\.(md|zip|env|sql|mjs)$/.test(f), f);
+    // lib/ is server-only apart from the two browser PDF modules (lib/publication.js PUBLIC_LIB).
+    assert.ok(!/^(content|docs|tests|tools|lib|api|private-content|the-pdf|data\/library-preview|supabase|past-papers)\//.test(f) || pub.PUBLIC_LIB.has(f), f);
+    // Markdown only as third-party licence notices next to the bundled browser libraries.
+    assert.ok(!/\.(md|zip|env|sql|mjs)$/.test(f) || /^assets\/vendor\/[^/]+\.md$/.test(f), f);
   }
   const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/data/library/index.json'), 'utf8'));
   for (const [id, t] of Object.entries(ix.topics || {})) assert.equal(t.review.state, 'published', id);

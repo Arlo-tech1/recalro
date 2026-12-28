@@ -224,7 +224,7 @@
     const libId = topic.ai ? "ai-lessons" : topic.subject;
     const libS = topic.ai ? null : R.library.subject(topic.subject);
     let s = R.state.subjects.find((x) => x.librarySubject === libId);
-    if (!s) { s = { id: `s-lib-${libId}`, name: topic.ai ? "AI lessons" : libS?.title || topic.subject, field: "Recalro Library", librarySubject: libId, modules: [] }; R.state.subjects.push(s); }
+    if (!s) { s = { id: `s-lib-${libId}`, name: topic.ai ? "AI lessons" : libS?.title || topic.subject, field: "Recalro lessons", librarySubject: libId, modules: [] }; R.state.subjects.push(s); }
     const modKey = topic.ai ? topic.id : topic.module;
     let m = s.modules.find((x) => x.libraryModule === modKey);
     if (!m) { const libM = libS?.modules.find((x) => x.id === topic.module); m = { id: `m-lib-${modKey.replace(/[^a-z0-9]+/gi, "-")}`, name: topic.ai ? topic.title.slice(0, 60) : libM?.title || topic.title, libraryModule: modKey }; s.modules.push(m); }
@@ -390,7 +390,7 @@
     const preview = R.library.mode() === "preview";
     view.innerHTML = `
       <section class="lx-hero">
-        <p class="eyebrow">Recalro Library</p>
+        <p class="eyebrow">Learn</p>
         <h1>What do you want to learn today?</h1>
         <p>Search a topic, concept, formula or course code. Learn it step by step, check your understanding, then keep it with spaced repetition.</p>
         ${searchBox("", { big: true })}
@@ -552,7 +552,7 @@
   function renderTopic(view, id) {
     R.library.topic(id).then((t) => {
       if (!view.isConnected) return;
-      if (!t) { view.innerHTML = ui.empty({ icon: "book", title: "This lesson isn't available", body: "It may not have been published yet.", action: ui.link("Search the library", "learn") }); return; }
+      if (!t) { view.innerHTML = ui.empty({ icon: "book", title: "This lesson isn't available", body: "It may not have been published yet.", action: ui.link("Search Learn", "learn") }); return; }
       const p = topicProgress(t.id, t), steps = buildSteps(t), sess = p.sess;
       const subj = R.library.subject(t.subject), mod = subj?.modules.find((m) => m.id === t.module);
       const intro = t.lesson.blocks.find((b) => b.type === "intro") || {};
@@ -1050,7 +1050,7 @@
       if (t.closest("[data-bookmark]")) {
         const list = bookmarks(), i = list.findIndex((b) => b.topic === topic.id && b.step === sess.step);
         if (i >= 0) list.splice(i, 1); else list.unshift({ id: R.uid(), topic: topic.id, step: sess.step, label: steps[sess.step].label, title: topic.title, course: cur?.kind === "course" ? cur.id : null, at: now() });
-        list.splice(50); R.save(); R.toast(i >= 0 ? "Bookmark removed." : "Bookmarked. Find it on the Library home.", { icon: "bookmark" }); return draw(false);
+        list.splice(50); R.save(); R.toast(i >= 0 ? "Bookmark removed." : "Bookmarked. Find it on the Learn page.", { icon: "bookmark" }); return draw(false);
       }
       const fu = t.closest("[data-followup]"); if (fu) return inMastery() ? null : openFollowUp(fu.dataset.ask || "");
       if (t.closest("[data-notes]")) { notesOpen = !notesOpen; draw(false); if (notesOpen) R.$("#lxNoteText", view)?.focus(); return; }
@@ -1126,7 +1126,7 @@
   /* ======================= Dashboard + cross-feature hooks ======================= */
   function dashboardHTML() {
     return `<section class="card dash-section lx-dash" id="lxDash" aria-labelledby="lxDashTitle">
-      <div class="card-head"><div class="card-title"><h2 id="lxDashTitle">Learn something new</h2><p>Search any topic, or pick up where you left off.</p></div>${ui.link("Library", "learn", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
+      <div class="card-head"><div class="card-title"><h2 id="lxDashTitle">Learn something new</h2><p>Search any topic, or pick up where you left off.</p></div>${ui.link("Open Learn", "learn", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
       ${searchBox("", { id: "dashLearnQ" })}
       <div id="lxDashBody">${libraryLoading()}</div></section>`;
   }

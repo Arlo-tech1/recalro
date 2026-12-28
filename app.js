@@ -222,19 +222,9 @@ const RecalroAuth = {
     const { data, error } = await client.auth.signInWithPassword({ email:user.email, password });
     if (error || !data?.session?.access_token) throw new Error("We couldn't confirm your password. Your account was not deleted.");
     supabaseSession = data.session;
-    const response = await fetch("/api/account/delete", {
-      method:"DELETE",
-      headers:{ Authorization:`Bearer ${data.session.access_token}` },
-      cache:"no-store",
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || "Your account could not be deleted. Please try again.");
-    await window.RecalroCloudSync?.forget();
-    window.R?.resetForCloudUser();
-    await client.auth.signOut({ scope:"local" }).catch(() => {});
-    supabaseSession = null;
-    goLanding();
-    toast("Your account and synced learning data were deleted.", { icon:"check" });
+    const {error:requestError}=await client.rpc("recalro_ops_student",{p_action:"ticket",p_data:{category:"privacy",title:"Account deletion request",body:"I request deletion of my account and synced learning data. Please contact me to verify and complete the request."}});
+    if(requestError)throw requestError;
+    toast("Deletion requested. Track the request under Support & notices. Your account remains active until staff complete it.", { icon:"info" });
   },
   ensureProfile,
   saveProfile,
@@ -335,7 +325,7 @@ authForm.addEventListener("submit", async (event) => {
         if (profile) window.R.update((st) => { st.profile.displayName = profile.display_name; st.profile.onboarding = profile.onboarding || {}; });
       } catch (error) {
         console.error("Recalro: could not load the Supabase profile or learning state.", error);
-        toast("You are signed in, but cloud data isn't ready. Apply the Supabase migration and try again.", { icon:"info" });
+        toast("Your account is signed in, but study data could not sync. Check your connection and try again.", { icon:"info" });
       }
     }
     authForm.reset();
@@ -570,7 +560,7 @@ async function bootstrapAuth() {
       if (profile) window.R.update((st) => { st.profile.displayName = profile.display_name; st.profile.onboarding = profile.onboarding || {}; });
     } catch (error) {
       console.error("Recalro: could not restore Supabase data.", error);
-      toast("You are signed in, but cloud data isn't ready. Apply the Supabase migration.", { icon:"info" });
+      toast("Your account is signed in, but study data could not sync. Check your connection and try again.", { icon:"info" });
     }
   }
   const authReturn = new URLSearchParams(location.search).get("auth");

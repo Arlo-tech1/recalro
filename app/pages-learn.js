@@ -7,6 +7,43 @@
   const R = window.R, ui = R.ui, { esc, icon } = { esc: R.esc, icon: R.icon };
   const sc = (id) => `var(--s${R.subjectIndex(id) % 4})`;
 
+  function browseEksuCourses() {
+    R.dialog({ title:"EKSU course directory", size:"lg", cls:"eksu-dialog", body:`<div class="eksu-catalogue"><p>Browse the documented EKSU course entries and add the ones you study. This list is partial and is not a confirmed current registration timetable.</p><div class="eksu-filters"><label>Programme<select data-eksu-programme data-native><option value="">All programmes</option></select></label><label>Level<select data-eksu-level data-native><option value="">All levels</option></select></label><label>Semester<select data-eksu-semester data-native><option value="">Both semesters</option><option>First</option><option>Second</option></select></label></div><label class="eksu-search">Search course <input type="search" data-eksu-search placeholder="Course code or title"></label><p data-eksu-count role="status">Loading course directory…</p><ul class="eksu-course-list" data-eksu-list></ul></div>`, actions:[{ label:"Close" }], onOpen:async dialog => {
+      const list = dialog.querySelector("[data-eksu-list]"), status = dialog.querySelector("[data-eksu-count]");
+      try {
+        const response = await fetch("/data/eksu/courses.json");
+        if (!response.ok) throw new Error("Course directory unavailable.");
+        const data = await response.json(), entries = [...(data.courses["Named courses"] || []), ...(await R.publishedCourses?.() || [])];
+        const programme = dialog.querySelector("[data-eksu-programme]"), level = dialog.querySelector("[data-eksu-level]"), semester = dialog.querySelector("[data-eksu-semester]"), search = dialog.querySelector("[data-eksu-search]");
+        const options = (select, values) => values.filter(Boolean).sort().forEach(value => { const option = document.createElement("option"); option.value = value; option.textContent = value; select.append(option); });
+        options(programme, [...new Set([...(window.RecalroEksu?.programmes || []).map(row => row["Undergraduate programme"]), ...entries.map(row => row.Programme)])]);
+        options(level, [...new Set(entries.map(row => row.Level))]);
+        const details = R.state.profile.onboarding?.details || {};
+        if ([...programme.options].some(option => option.value === details.Programme)) programme.value = details.Programme;
+        const savedLevel = String(details.Level || "").match(/\d+/)?.[0];
+        if ([...level.options].some(option => option.value === savedLevel)) level.value = savedLevel;
+        let visible = [];
+        const render = () => {
+          const query = search.value.trim().toLowerCase();
+          visible = entries.filter(row => (!programme.value || row.Programme === programme.value || row.Programme === "All undergraduate programmes") && (!level.value || row.Level === level.value) && (!semester.value || row.Semester === semester.value) && (!query || `${row["Course code"] || ""} ${row["Course title"] || ""}`.toLowerCase().includes(query)));
+          status.textContent = `${visible.length} documented ${visible.length === 1 ? "entry" : "entries"}${visible.length > 80 ? "; showing the first 80. Narrow your search" : ""}. Check your department's current timetable.`;
+          list.scrollTop = 0;
+          list.innerHTML = visible.slice(0,80).map((row, i) => `<li><div><strong>${esc(row["Course code"] || "Course")}</strong><span>${esc(row["Course title"] || "Title not recorded")}</span><small>${esc([row.Programme, row.Level && `${row.Level} level`, row.Semester && `${row.Semester} semester`, row["Source session or date"]].filter(Boolean).join(" · "))}</small></div><button type="button" class="btn btn-soft btn-sm" data-eksu-add="${i}">Add</button></li>`).join("") || `<li>No matching documented courses. Try another search or add a subject manually.</li>`;
+        };
+        [programme, level, semester, search].forEach(field => field.addEventListener(field === search ? "input" : "change", render));
+        list.addEventListener("click", event => {
+          const button = event.target.closest("[data-eksu-add]"); if (!button) return;
+          const row = visible[Number(button.dataset.eksuAdd)]; if (!row) return;
+          const code = row["Course code"] || "", title = row["Course title"] || code;
+          if (R.state.subjects.some(subject => subject.courseCode === code && code)) { R.toast("This course is already in your subjects.", { icon:"info" }); return; }
+          R.update(state => state.subjects.push({ id:"s-" + R.uid(), name:title, field:row.Programme || "EKSU", courseCode:code, level:row.Level || null, semester:row.Semester === "First" ? 1 : row.Semester === "Second" ? 2 : null, modules:[{ id:"m-" + R.uid(), name:"General" }] }));
+          button.textContent = "Added"; button.disabled = true; R.toast(`${code || title} added to your subjects.`);
+        });
+        render();
+      } catch (error) { status.textContent = "The course directory could not be loaded. Please try again."; }
+    } });
+  }
+
   function addSubjectDialog() {
     R.formDialog({ title: "Add a subject", description: "Create a subject for your own course. It's saved in this browser.", submitLabel: "Create subject",
       fields: [{ name: "name", label: "Subject name", required: true, maxLength: 60, placeholder: "e.g. Heat Transfer" }, { name: "field", label: "Course or field", maxLength: 60, placeholder: "e.g. Mechanical Engineering" }, { name: "modules", label: "Modules (one per line, optional)", type: "textarea", placeholder: "Conduction\nConvection\nRadiation" }],
@@ -32,6 +69,37 @@
   }
   R.addCardDialog = addCardDialog;
 
+  function generateStudyDialog(subject, kind) {
+    R.formDialog({ title: kind === "cards" ? "Generate flashcards" : "Create a study guide PDF", submitLabel: "Generate",
+      fields: [{ name: "topic", label: "Topic or study notes", type: "textarea", required: true, maxLength: 4000, placeholder: "What would you like to study?" }, ...(kind === "cards" ? [{ name: "module", label: "Module", type: "select", options: (subject.modules || []).map((m) => [m.id, m.name]) }] : [])],
+      onSubmit: async (values) => {
+        const printWindow = null;
+        R.toast("Generating study material…");
+        try {
+          await window.RecalroAuth?.ready;
+          const token = window.RecalroAuth?.accessToken?.();
+          if (!token) throw new Error("Sign in to generate study material.");
+          const response = await fetch("/api/gemini-study", { method:"POST", headers:{ "Content-Type":"application/json", Authorization:`Bearer ${token}` }, body:JSON.stringify({ kind, topic:values.topic, subject:subject.name }) });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Could not generate study material.");
+          if (kind === "cards") {
+            if (!R.subject(subject.id)?.modules?.some(module => module.id === values.module)) throw new Error("The selected module is no longer available.");
+            R.update(state => result.cards.forEach(card => state.customCards.push({ id:"uc-" + R.uid(), subject:subject.id, module:values.module, front:card.front, back:card.back })));
+            R.toast(`${result.cards.length} flashcards added.`); R.refresh();
+          } else {
+            const reviewed=await R.reviewAcademicText(result.text);
+            if(!reviewed?.trim())return;
+            const file=new File([reviewed],`${subject.courseCode||subject.name} study guide.txt`,{type:"text/plain"});
+            const rec=await R.prepareMaterialPdf(file,subject);
+            R.update(st=>{st.materials=st.materials.filter(x=>x.id!==rec.id);st.materials.push(rec);});
+            await R.downloadMaterialPdf(rec);
+            R.toast("Study guide saved in Library.");
+          }
+        } catch (error) { if (printWindow) printWindow.close(); R.toast(error.message || "Could not generate study material.", { icon:"info" }); }
+      }
+    });
+  }
+
   /* ======================= SUBJECTS ======================= */
   R.page("subjects", {
     title: "My Subjects",
@@ -44,7 +112,7 @@
       if (filter === "new") list = list.filter((s) => !R.lastStudied(s.id));
       if (filter === "mine") list = list.filter((s) => !s.sample);
       if (q) list = list.filter((s) => `${s.name} ${s.field} ${(s.modules || []).map((m) => m.name).join(" ")}`.toLowerCase().includes(q));
-      view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "My subjects", desc: "Your courses, modules and study materials in one place.", actions: ui.btn("Add subject", { icon: "plus", attrs: "data-add" }) })}
+      view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "My subjects", desc: "Your courses, modules and study materials in one place. Find downloadable past papers in Library.", actions: ui.link("Library", "library", { tone:"soft", icon:"archive" }) + ui.btn("Browse EKSU courses", { tone:"soft", icon:"book", attrs:"data-eksu-courses" }) + ui.btn("Add subject", { icon: "plus", attrs: "data-add" }) })}
         <div class="toolbar"><label class="search">${icon("search")}<input type="search" id="subjSearch" placeholder="Search subjects and modules" value="${esc(ctx.query.q || "")}" aria-label="Search subjects"></label>${ui.segmented("sfilter", [["all", "All"], ["progress", "In progress"], ["new", "Not started"], ["mine", "My subjects"]], filter)}</div>
         ${list.length ? `<div class="subject-grid">${list.map((s) => {
           const m = R.subjectMastery(s.id), due = R.dueCards(s.id).length, n = R.cards(s.id).length, last = R.lastStudied(s.id), mats = R.state.materials.filter((x) => x.subject === s.id).length;
@@ -61,6 +129,7 @@
       let t;
       search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", `#/app/subjects?filter=${filter}&q=${encodeURIComponent(search.value)}`); R.renderRouteQuiet(); }, 250); });
       view.addEventListener("click", (e) => {
+        if (e.target.closest("[data-eksu-courses]")) browseEksuCourses();
         if (e.target.closest("[data-add]")) addSubjectDialog();
         if (e.target.closest("[data-clear]")) R.go("subjects");
         const seg = e.target.closest("[data-seg='sfilter']"); if (seg) R.go(`subjects?filter=${seg.dataset.value}${q ? `&q=${encodeURIComponent(q)}` : ""}`);
@@ -92,36 +161,43 @@
             <a href="#/app/tutor?subject=${s.id}" class="action-tile">${icon("sparkles")}<b>Ask the tutor</b><small>Subject context</small></a>
             <a href="#/app/readiness?subject=${s.id}" class="action-tile">${icon("gauge")}<b>Readiness</b><small>${R.pct(R.readiness(s.id).score)} estimated</small></a>
             <a href="#/app/roadmap?subject=${s.id}" class="action-tile">${icon("map")}<b>Roadmap</b><small>See your path</small></a></div>`, { title: "Study this subject", icon: "zap", cls: "span-4" })}</div>`;
-    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.doc,.docx,.txt,.md,.ppt,.pptx,image/*" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, Word, PowerPoint, images, or plain-text notes</small></label>
-        <p class="note-info">${icon("info")}<span>Plain-text and Markdown files are read here in your browser so you can summarise them right away. PDFs, Word documents and images need the document-processing service, which isn't connected in this prototype.</span></p>
+    if (tab === "materials") body = `${ui.card(`<label class="dropzone" id="drop"><input type="file" id="fileIn" multiple accept=".pdf,.docx,.pptx,.txt,.md,.png,.jpg,.jpeg,.webp" class="sr-only">${icon("upload")}<b>Drop files here or <u>browse</u></b><small>PDF, images, TXT, Markdown, DOCX and PPTX</small></label>
+        <p class="note-info">${icon("info")}<span>Uploads are converted into branded PDFs and saved to your private cloud Library. Keep the original file; Recalro stores only the branded copy. Standard files: 25 MB; Office extraction and AI transcription: 3 MB. Office extraction is text-only; export to PDF to retain diagrams and layout.</span></p><label><input type="checkbox" data-material-ocr> AI transcription for PDF or image uploads (uses AI quota; review text before saving)</label>
         ${mats.length ? `<ul class="materials">${mats.map((f) => `<li><span class="file-ic">${icon(f.text ? "note" : "file")}</span><div><b>${esc(f.name)}</b><small>${(f.size / 1024).toFixed(0)} KB · added ${R.relTime(f.addedAt)}</small></div>
-          ${f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Awaiting processing service", "neutral", "clock")}
-          <div class="row-actions">${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
-    if (tab === "cards") body = ui.card(`<ul class="card-table">${cards.map((c) => { const st = R.state.cards[c.id]; return `<li><div><b>${R.texText(c.front)}</b><small>${R.texText(c.back)}</small></div><span class="ct-meta">${R.module(c.module)?.name ? `<small>${esc(R.module(c.module).name)}</small>` : ""}${st ? ui.pill(R.isDue(c.id) ? "Due" : `Next ${R.inDays(st.due)}`, R.isDue(c.id) ? "teal" : "neutral") : ui.pill("New", "orange")}</span></li>`; }).join("")}</ul>`, { title: `${R.plural(cards.length, "card")}`, icon: "cards", action: ui.btn("Add card", { size: "sm", icon: "plus", attrs: "data-addcard" }) });
+          ${f.branded ? ui.pill("Branded PDF", "teal", "check") : f.text ? ui.pill("Text extracted", "teal", "check") : ui.pill("Re-upload to process", "neutral", "clock")}
+          <div class="row-actions">${f.branded ? ui.btn("Download PDF", {tone:"soft",size:"sm",attrs:`data-material-download="${esc(f.id)}"`}) : ""}${f.text ? ui.btn("Summarise", { tone: "soft", size: "sm", attrs: `data-summarize="${f.id}"` }) : ""}${ui.btn("", { tone: "ghost", size: "sm", icon: "trash", attrs: `data-delfile="${f.id}" aria-label="Remove ${esc(f.name)}"` })}</div></li>`).join("")}</ul>` : ""}`, { title: "Study materials", icon: "file" })}`;
+    if (tab === "cards") body = ui.card(`<div class="hero-actions">${ui.btn("Generate flashcards", { tone:"soft", size:"sm", attrs:"data-generate-cards" })}${ui.btn("Create study guide PDF", { tone:"soft", size:"sm", attrs:"data-generate-pdf" })}</div><ul class="card-table">${cards.map((c) => { const st = R.state.cards[c.id]; return `<li><div><b>${R.texText(c.front)}</b><small>${R.texText(c.back)}</small></div><span class="ct-meta">${R.module(c.module)?.name ? `<small>${esc(R.module(c.module).name)}</small>` : ""}${st ? ui.pill(R.isDue(c.id) ? "Due" : `Next ${R.inDays(st.due)}`, R.isDue(c.id) ? "teal" : "neutral") : ui.pill("New", "orange")}</span></li>`; }).join("")}</ul>`, { title: `${R.plural(cards.length, "card")}`, icon: "cards", action: ui.btn("Add card", { size: "sm", icon: "plus", attrs: "data-addcard" }) });
 
     view.innerHTML = `<div class="subject-hero" style="--sc:${sc(s.id)}"><div><a class="back-link" href="#/app/subjects">${icon("arrow-left")}All subjects</a><div class="eyebrow">${esc(s.field || "Subject")} ${s.sample ? ui.sample("Sample course") : ""}</div><h1>${esc(s.name)}</h1>
         <div class="hero-stats"><span><b>${R.pct(m)}</b> mastery</span><span><b>${cards.length}</b> cards</span><span><b>${due}</b> due</span><span><b>${(s.modules || []).length}</b> modules</span></div></div>
         ${ui.ring(m, { size: 104, stroke: 10, tone: "subject", label: R.pct(m), sub: "mastery" })}</div>
       ${ui.tabs(tabs, tab, "Subject sections")}${body}`;
 
-    view.addEventListener("click", (e) => {
+    view.addEventListener("click", async (e) => {
+      const dl = e.target.closest("[data-material-download]");
+      if (dl) { const f=R.state.materials.find(x=>x.id===dl.dataset.materialDownload); if(f&&!dl.disabled){dl.disabled=true;try{await R.downloadMaterialPdf(f);}catch(error){R.toast(error.message,{icon:"info"});}finally{dl.disabled=false;}} return; }
       if (e.target.closest("[data-addcard]")) addCardDialog(s.id);
+      if (e.target.closest("[data-generate-cards]")) generateStudyDialog(s, "cards");
+      if (e.target.closest("[data-generate-pdf]")) generateStudyDialog(s, "pdf");
       if (e.target.closest("[data-addmod]")) R.formDialog({ title: "Add a module", fields: [{ name: "name", label: "Module name", required: true, maxLength: 60 }], submitLabel: "Add module", onSubmit: (v) => { R.update(() => s.modules.push({ id: "m-" + R.uid(), name: v.name.trim() })); R.refresh(); } });
-      const del = e.target.closest("[data-delfile]"); if (del) { R.update((st) => (st.materials = st.materials.filter((f) => f.id !== del.dataset.delfile))); R.refresh(); }
+      const del = e.target.closest("[data-delfile]"); if (del) { const f=R.state.materials.find(x=>x.id===del.dataset.delfile); if(!await R.confirm({title:"Delete material?",body:"This removes the PDF from your Library and withdraws any shared listing. Keep your original.",confirmLabel:"Delete",tone:"danger"}))return; try{if(f?.branded) await R.deleteMaterialPdf(f);R.update(st=>st.materials=st.materials.filter(x=>x.id!==del.dataset.delfile));R.refresh();}catch(error){R.toast(error.message,{icon:"info"});} }
       const sum = e.target.closest("[data-summarize]"); if (sum) { const f = R.state.materials.find((x) => x.id === sum.dataset.summarize); sessionStorage.setItem("recalro-summary-source", JSON.stringify({ title: f.name.replace(/\.[^.]+$/, ""), text: f.text, subject: s.id })); R.go("summaries?from=material"); }
     });
     const fileIn = R.$("#fileIn", view), drop = R.$("#drop", view);
     if (fileIn) {
       const handle = async (files) => {
-        for (const file of files) {
-          const rec = { id: R.uid(), subject: s.id, name: file.name, size: file.size, type: file.type, addedAt: new Date().toISOString(), text: null };
-          if (/\.(txt|md)$/i.test(file.name) || file.type.startsWith("text/")) {
-            if (file.size > 300 * 1024) R.toast(`${file.name} is over 300 KB; only the first part was kept.`, { icon: "info" });
-            rec.text = (await file.text()).slice(0, 300 * 1024);
+        if (fileIn.disabled) return;
+        fileIn.disabled=true; drop.setAttribute("aria-busy","true");
+        try{
+          for(const file of files){
+            try{
+              R.toast("Preparing "+file.name+"…",{icon:"upload"});
+              const rec=await R.prepareMaterialPdf(file,s,{ocr:!!view.querySelector("[data-material-ocr]")?.checked});
+              R.update(st=>{st.materials=st.materials.filter(x=>x.id!==rec.id);st.materials.push(rec);});
+              R.toast(file.name+" is ready in your private Library.");
+            }catch(error){R.toast(file.name+": "+error.message,{icon:"info"});}
           }
-          R.state.materials.push(rec);
-        }
-        R.save(); R.emit("change"); R.toast(`${R.plural(files.length, "file")} added to ${s.name}.`, { icon: "upload" }); R.refresh();
+        }finally{fileIn.disabled=false;drop.removeAttribute("aria-busy");if(view.isConnected)R.refresh();}
       };
       fileIn.addEventListener("change", () => handle([...fileIn.files]));
       ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));

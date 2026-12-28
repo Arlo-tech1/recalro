@@ -536,7 +536,7 @@
     if (!R.state.examHistory.length && R.state.activity.length) recs.push({ icon: "clipboard", tone: "teal", title: "Calibrate with a practice exam", body: "You haven't tried a practice exam yet. Five questions show where you stand.", action: { label: "Start practice", route: "practice" }, reason: "No exam attempts recorded" });
     const active = R.subjects().map((s) => ({ s, mod: R.moduleStatus(s).find((m) => m.status === "active") })).find((x) => x.mod && R.lastStudied(x.s.id));
     if (active) recs.push({ icon: "map", tone: "teal", title: `Continue ${active.mod.name}`, body: `You're ${Math.round(active.mod.mastery)}% through this module in ${active.s.name}.`, action: { label: "Continue", route: `flashcards?module=${active.mod.id}` }, reason: "From your roadmap progress" });
-    if (!R.state.activity.length) recs.push({ icon: "book", tone: "teal", title: "Start with a lesson", body: "Search any topic in the Recalro Library and learn it step by step. Your dashboard builds from your own study activity.", action: { label: "Open the library", route: "learn" }, reason: "Your activity will appear here as you study" });
+    if (!R.state.activity.length) recs.push({ icon: "book", tone: "teal", title: "Start with a lesson", body: "Search any topic in Learn and study it step by step. Your dashboard builds from your own study activity.", action: { label: "Open Learn", route: "learn" }, reason: "Your activity will appear here as you study" });
     return recs;
   };
 })();

@@ -16,20 +16,25 @@
 
   const FEATURES = [
     { title: "AI Learning", items: [
-      { label: "AI Tutor", desc: "Step-by-step help grounded in your notes.", icon: "sparkles", demo: "tutor" },
+      { label: "AI Tutor", desc: "Ask questions with optional study attachments.", icon: "sparkles", demo: "tutor" },
       { label: "AI Summaries", desc: "Long chapters condensed to what matters.", icon: "file", href: "#story-2" },
-      { label: "Smart Study Materials", desc: "Upload notes and PDFs, get organised topics.", icon: "upload", href: "#story-1" },
+      { label: "Smart Study Materials", desc: "Upload notes and PDFs for each subject.", icon: "upload", href: "#story-1" },
     ] },
     { title: "Memory & Revision", items: [
       { label: "Flashcards", desc: "Recall-first cards that flip, rate and adapt.", icon: "cards", demo: "flashcards" },
-      { label: "Spaced Repetition", desc: "Reviews timed just before you'd forget.", icon: "refresh", demo: "curve" },
+      { label: "Spaced Repetition", desc: "Review timing based on your ratings.", icon: "refresh", demo: "curve" },
       { label: "Knowledge Vault", desc: "Formulas, laws and definitions, sorted.", icon: "archive", demo: "vault" },
       { label: "Forgetting Curve", desc: "See memory fade and how reviews lift it.", icon: "brain", demo: "curve" },
     ] },
+    { title: "Library & Community", items: [
+      { label: "Past-question Library", desc: "Search, preview and download branded PDFs.", icon: "archive", href: "#learning-tools" },
+      { label: "Study groups", desc: "Discussions, shared flashcards and scheduled revision.", icon: "users", href: "#community" },
+      { label: "Study materials & voice", desc: "Supported uploads, read aloud and AI voice tools.", icon: "sparkles", href: "#learning-tools" },
+    ]},
     { title: "Performance", items: [
       { label: "Learning Analytics", desc: "Streaks, accuracy and study time at a glance.", icon: "chart", href: "#platform" },
-      { label: "Weakness Detector", desc: "Pinpoints the topics costing you marks.", icon: "target", href: "#story-5" },
-      { label: "Exam Readiness", desc: "Timed practice and a readiness score.", icon: "gauge", demo: "exam" },
+      { label: "Weakness Detector", desc: "Review weaker topics using practice results.", icon: "target", href: "#story-5" },
+      { label: "Exam Readiness", desc: "Timed practice and estimated readiness.", icon: "gauge", demo: "exam" },
       { label: "Personal Roadmap", desc: "Topics and milestones in a clear path.", icon: "map", demo: "roadmap" },
       { label: "Progress & Rewards", desc: "Streaks, quests and earned achievements.", icon: "trophy", demo: "rewards" },
     ] },
@@ -38,10 +43,11 @@
     { id: "platform", label: "Platform", href: "#platform" },
     { id: "how", label: "How it works", href: "#how" },
     { id: "features", label: "Features", href: "#features", mega: true },
+    { id: "blog", label: "Blog", href: "/blog/" },
   ];
   const itemHref = (it) => it.href || `#demo-${it.demo}`;
   const itemAttrs = (it) => `href="${itemHref(it)}" data-nav-target${it.demo ? ` data-demo="${it.demo}"` : ""}`;
-  const brand = `<a class="mk-brand" href="#top" data-nav-target aria-label="Recalro home"><img src="assets/recalro-logo-256.png" width="256" height="256" alt=""><span>recal<span class="mk-orange">ro</span></span></a>`;
+  const brand = `<a class="mk-brand" href="#top" data-nav-target aria-label="Recalro home"><img src="assets/recalro-mark-2026-256.png" width="256" height="256" alt=""><span>recal<span class="mk-orange">ro</span></span></a>`;
 
   /* ---------- Markup ---------- */
   const megaMenu = () => `
@@ -56,9 +62,9 @@
       <div class="mk-mega-foot">
         <a class="mk-mega-feature" href="#top" data-nav-target data-focus-demo>
           <span class="mk-mega-feature-ic">${icon("play")}</span>
-          <span><b>Try a live review</b><small>Flip a card, rate it, earn XP. No account needed.</small></span>
+          <span><b>Try a live review</b><small>Try a sample card and simulated XP. No account needed.</small></span>
         </a>
-        <a class="mk-mega-all" href="#features" data-nav-target>See every feature in action ${icon("arrow-right")}</a>
+        <a class="mk-mega-all" href="#features" data-nav-target>Explore interactive examples ${icon("arrow-right")}</a>
       </div>
     </div>`;
 
@@ -112,6 +118,7 @@
     function go(link) {
       const href = link.getAttribute("href") || "";
       if (link.hasAttribute("data-focus-demo")) { scrollToEl(document.body, 0); onDemo?.(); return; }
+      if (href.startsWith("/blog/")) { location.assign(href); return; }
       if (href === "#top") { scrollToEl(document.body, 0); return; }
       const target = $(href);
       if (!target) return;
@@ -166,7 +173,7 @@
     document.fonts?.ready.then(restIndicator);
 
     // Scroll-spy: the section nearest the top third of the viewport is "current".
-    const sections = LINKS.map((l) => $(l.href)).filter(Boolean);
+    const sections = LINKS.filter(l=>l.href.startsWith("#")).map((l) => $(l.href)).filter(Boolean);
     function spy() {
       const line = window.innerHeight * 0.35;
       let current = null;

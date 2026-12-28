@@ -1,6 +1,6 @@
 # Migration 0003 (AI daily quotas): preparation and runbook
 
-Status: **prepared, not executed.** Nobody has connected to or changed any Supabase project for this. Every step marked 🔒 needs the owner's approval at the time it is done.
+Status: **applied in production.** Verified on 28 December 2026 without changing anything: `consume_ai_daily_quota` exists in the live project and refuses anonymous callers, as the migration intends. The live server calls it before every AI request (`consumeGeminiQuota` in `server.js`), after the AI admission check. The steps below remain the procedure for any new environment.
 
 ## What the migration does
 

@@ -13,50 +13,60 @@
      side panel; expanded, only the group you're in is open (accordion).
      Profile and Settings live in the account area, not the feature list. */
   R.NAV = [
-    { id: "overview", label: "Overview", icon: "home", items: [{ route: "dashboard", label: "Dashboard", icon: "home", keywords: "home overview command centre" }] },
-    { id: "learning", label: "Learning", icon: "book", items: [
-      { route: "learn", label: "Library", icon: "search", keywords: "learn lessons textbook search topics library teach me study gst mathematics physics chemistry biology" },
-      { route: "subjects", label: "Subjects", icon: "book", keywords: "courses materials upload documents" },
-      { route: "roadmap", label: "Learning Roadmap", icon: "map", keywords: "path modules milestones journey" },
-      { route: "planner", label: "Study Planner", icon: "calendar", keywords: "schedule calendar deadlines tasks" },
-      { route: "vault", label: "Knowledge Vault", icon: "archive", keywords: "formulas definitions laws dates notes library" } ] },
-    { id: "study", label: "Study Tools", icon: "cards", items: [
-      { route: "flashcards", label: "Flashcards", icon: "cards", badge: "due", keywords: "cards decks recall" },
-      { route: "review", label: "Review Center", icon: "refresh", keywords: "due queue spaced repetition" },
-      { route: "practice", label: "Quick Practice", icon: "zap", keywords: "quiz questions" },
-      { route: "exam", label: "Exam Simulator", icon: "clipboard", keywords: "test timed mock" },
-      { route: "pastq", label: "Past Questions", icon: "cap", keywords: "eksu cbt past questions exam practice gst mth phy chm" },
-      { route: "tutor", label: "AI Tutor", icon: "sparkles", keywords: "chat ask explain it to me" },
-      { route: "summaries", label: "Summaries", icon: "file", keywords: "notes read aloud listen audio" } ] },
-    { id: "insights", label: "Insights", icon: "chart", items: [
-      { route: "analytics", label: "Analytics", icon: "chart", keywords: "stats charts trends" },
-      { route: "weakness", label: "Weakness Detector", icon: "target", keywords: "mistakes weak topics" },
-      { route: "memory", label: "Memory Center", icon: "brain", keywords: "forgetting curve retention" },
-      { route: "readiness", label: "Exam Readiness", icon: "gauge", keywords: "prepared score" },
-      { route: "reports", label: "Weekly Reports", icon: "report", keywords: "summary week export" } ] },
-    { id: "community", label: "Community", icon: "users", items: [
-      { route: "groups", label: "Study Groups", icon: "users", keywords: "team collaborate" },
-      { route: "challenges", label: "Challenges", icon: "swords", keywords: "weekly goals" },
-      { route: "leaderboards", label: "Leaderboards", icon: "trophy", keywords: "league ranking" } ] },
-    { id: "rewards", label: "Rewards", icon: "award", items: [
-      { route: "achievements", label: "Achievements", icon: "award", keywords: "badges" },
-      { route: "quests", label: "Daily Quests", icon: "check-circle", keywords: "goals today" },
-      { route: "store", label: "Reward Store", icon: "bag", keywords: "shop gems avatar frame" } ] },
+    { id: "overview", label: "Workspace", icon: "home", items: [
+      {route:"dashboard",label:"Overview",icon:"home",keywords:"dashboard home"},
+      {route:"learn",label:"Learn",icon:"search",keywords:"learn lessons textbook read search topics teach me study gst mathematics physics chemistry biology"},
+      {route:"subjects",label:"My subjects",icon:"book",keywords:"courses materials upload documents"},
+      {route:"library",label:"Library",icon:"archive",keywords:"PDF notes documents past papers downloads semester session year"},
+      {route:"tutor",label:"AI Tutor",icon:"sparkles",keywords:"chat ask explain voice"}
+    ]},
+    { id:"study",label:"Revision & exams",icon:"cards",items:[
+      {route:"review",label:"Review center",icon:"refresh",badge:"due",keywords:"spaced repetition due"},
+      {route:"flashcards",label:"Flashcards",icon:"cards",keywords:"decks recall"},
+      {route:"pastq",label:"Past questions & CBT",icon:"cap",keywords:"EKSU CBT exams"},
+      {route:"practice",label:"Quick practice",icon:"zap",keywords:"quiz"},
+      {route:"exam",label:"Exam simulator",icon:"clipboard",keywords:"timed mock"}
+    ]},
+    { id:"learning",label:"Organisation",icon:"calendar",items:[
+      {route:"planner",label:"Study planner",icon:"calendar",keywords:"schedule tasks deadlines"},
+      {route:"roadmap",label:"Learning roadmap",icon:"map",keywords:"milestones"},
+      {route:"vault",label:"Knowledge vault",icon:"archive",keywords:"notes formulas definitions"},
+      {route:"summaries",label:"Summaries",icon:"file",keywords:"study guides audio read aloud"}
+    ]},
+    { id:"insights",label:"My progress",icon:"chart",items:[
+      {route:"analytics",label:"Learning analytics",icon:"chart",keywords:"stats charts"},
+      {route:"weakness",label:"Weak areas",icon:"target",keywords:"mistakes topics"},
+      {route:"memory",label:"Memory center",icon:"brain",keywords:"retention"},
+      {route:"readiness",label:"Exam readiness",icon:"gauge",keywords:"readiness estimate"},
+      {route:"reports",label:"Weekly reports",icon:"report",keywords:"summary export"}
+    ]},
+    { id:"community",label:"Community",icon:"users",items:[
+      {route:"circles",label:"Study circles",icon:"users",keywords:"invite group friends members"},
+      {route:"groups",label:"Private study goals",icon:"target",keywords:"personal groups"},
+      {route:"leaderboards",label:"Learning tiers",icon:"trophy",keywords:"rank personal progress"}
+    ]},
+    { id:"rewards",label:"Rewards",icon:"award",items:[
+      {route:"quests",label:"Daily goals",icon:"check-circle",keywords:"quests"},
+      {route:"achievements",label:"Achievements",icon:"award",keywords:"badges"},
+      {route:"challenges",label:"Personal challenges",icon:"swords",keywords:"weekly goals"},
+      {route:"store",label:"Profile rewards",icon:"bag",keywords:"gems avatar"}
+    ]}
   ];
   R.ACCOUNT = [
     { route: "profile", label: "Profile", icon: "user", keywords: "me avatar" },
     { route: "settings", label: "Settings", icon: "settings", keywords: "preferences theme goal" },
+    { route: "support", label: "Support & notices", icon: "info", keywords: "support tickets announcements feedback reports" },
   ];
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.
   const TABS = [
-    { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard"] },
-    { id: "learn", label: "Learn", icon: "book", route: "learn", covers: ["learn", "subjects", "roadmap", "planner", "vault"] },
-    { id: "practice", label: "Practice", icon: "cards", route: "review", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
+    { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard", "subjects"] },
+    { id: "learn", label: "Learn", icon: "book", route: "learn", covers: ["learn", "library"] },
+    { id: "practice", label: "Practice", icon: "cards", route: "pastq", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
     { id: "tutor", label: "AI Tutor", icon: "sparkles", route: "tutor", covers: ["tutor", "summaries"] },
   ];
   const navItem = (route) => { for (const g of R.NAV) for (const it of g.items) if (it.route === route) return { ...it, group: g }; const a = R.ACCOUNT.find((x) => x.route === route); return a ? { ...a, group: { id: "account", label: "Account" } } : null; };
   // Names used by the marketing page and older code.
-  const LEGACY = { Dashboard: "dashboard", "AI Tutor": "tutor", Flashcards: "flashcards", "Exam Simulator": "exam", Roadmap: "roadmap", "Knowledge Vault": "vault", "Memory Center": "memory", "Study Planner": "planner", "Study Groups": "groups", Subjects: "subjects", "Exam Readiness": "readiness", "Weekly Reports": "reports", Settings: "settings" };
+  const LEGACY = { Dashboard: "dashboard", "AI Tutor": "tutor", Flashcards: "flashcards", "Exam Simulator": "exam", Roadmap: "roadmap", "Knowledge Vault": "vault", "Memory Center": "memory", "Study Planner": "planner", "Study Groups": "circles", Subjects: "subjects", "Exam Readiness": "readiness", "Weekly Reports": "reports", Settings: "settings" };
 
   /* ---------- Page registry & router ---------- */
   R.pages = {};
@@ -89,7 +99,7 @@
     try { cleanup = def.render(view, ctx) || null; }
     catch (error) { console.error(`Recalro: the ${ctx.page} page failed to render`, error); view.innerHTML = R.ui.empty({ icon: "info", title: "This page couldn't load", body: "Something went wrong while building this page. Try again, or head back to your dashboard.", action: R.ui.link("Back to dashboard", "dashboard") }); }
     updateChrome(ctx, def);
-    R.animate(view, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260 });
+    if(ctx.page!=="tutor")R.animate(view, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260 });
     window.scrollTo(0, 0);
     view.focus({ preventScroll: true });
   };
@@ -147,7 +157,7 @@
   const navLink = (it) => `<a class="nav-link" href="#/app/${it.route}" data-route="${it.route}" data-label="${esc(it.label)}">${icon(it.icon)}<span class="nav-label">${it.label}</span>${it.badge ? `<span class="nav-badge" data-badge="${it.badge}" hidden></span>` : ""}</a>`;
   function navMarkup() {
     return R.NAV.map((g) => {
-      if (g.id === "overview") return `<div class="nav-group nav-group-flat">${g.items.map(navLink).join("")}</div>`;
+      if (g.id === "overview") return `<div class="nav-group nav-group-flat"><span class="nav-section-label">Workspace</span>${g.items.map(navLink).join("")}</div>`;
       return `<div class="nav-group" data-group="${g.id}">
         <button type="button" class="nav-group-head" aria-expanded="false" aria-controls="ng-${g.id}" data-label="${esc(g.label)}">${icon(g.icon, "ng-ic")}<span class="ng-label">${g.label}</span>${icon("chevron-down", "ng-chev")}</button>
         <div class="nav-group-items" id="ng-${g.id}"><div>${g.items.map(navLink).join("")}</div></div></div>`;
@@ -160,7 +170,7 @@
       <a class="skip-link" href="#view">Skip to content</a>
       <aside class="sidebar" id="sidebar" aria-label="Main navigation">
         <div class="sb-top">
-          <a class="sb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-logo-256.png" width="256" height="256" alt=""><span class="sb-word">recal<b>ro</b></span></a>
+          <a class="sb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-mark-2026-256.png" width="256" height="256" alt=""><span class="sb-word">recal<b>ro</b></span></a>
           <button type="button" class="icon-btn sb-collapse" id="sbCollapse" aria-pressed="false">${icon("sidebar")}</button>
         </div>
         <button type="button" class="sb-search" data-cmd data-label="Search">${icon("search")}<span>Search</span><kbd class="sb-kbd">${/Mac|iP/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd></button>
@@ -170,7 +180,7 @@
       </aside>
       <div class="main">
         <header class="topbar">
-          <a class="tb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-logo-256.png" width="256" height="256" alt=""><span class="tb-brand-word">Recalro</span></a>
+          <a class="tb-brand" href="#/app/dashboard" aria-label="Recalro dashboard"><img src="assets/recalro-mark-2026-256.png" width="256" height="256" alt=""><span class="tb-brand-word">Recalro</span></a>
           <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
           <p class="tb-title" id="tbTitle" aria-hidden="true"></p>
           <div class="tb-right">
@@ -201,6 +211,8 @@
     R.$$(".nav-group").forEach((g) => g.classList.toggle("has-active", !!item && g.dataset.group === item.group.id));
     if (item && item.group.id !== "overview" && item.group.id !== "account") openGroup(item.group.id);
     R.$("#shell").dataset.route = ctx.page;
+    document.documentElement.classList.toggle("tutor-viewport",ctx.page==="tutor");
+    document.body.classList.toggle("tutor-viewport",ctx.page==="tutor");
     R.showMobileNav?.();
     const tab = activeTab(ctx.page);
     R.$$(".tabbar [data-tab]").forEach((t) => { const on = t.dataset.tab === tab; t.classList.toggle("is-active", on); if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
@@ -307,7 +319,7 @@
   function openHub() {
     const lv = R.levelInfo(), st = R.streak(), cur = R.currentRoute()?.page;
     const tile = (it) => `<a class="hub-tile ${it.route === cur ? "is-active" : ""}" href="#/app/${it.route}" data-close ${it.route === cur ? 'aria-current="page"' : ""}><span class="hub-ic">${icon(it.icon)}</span><span>${it.label}</span>${it.badge ? `<i class="hub-badge" data-badge="${it.badge}" hidden></i>` : ""}</a>`;
-    const groups = R.NAV.filter((g) => g.id !== "overview");
+    const groups = R.NAV;
     const body = `
       <div class="hub-search">${icon("search")}<input type="search" placeholder="Find a feature" aria-label="Find a feature" autocomplete="off"></div>
       <a class="hub-me" href="#/app/profile" data-close>${R.ui.avatar(46)}<span><b>${esc(R.displayName())}</b><small>Level ${lv.level} · ${R.fmt(lv.xp)} XP · ${st.current}-day streak</small>${R.ui.progress(lv.pct, { size: "thin", label: "Progress to next level" })}</span>${icon("chevron-right")}</a>
@@ -316,7 +328,7 @@
         <div class="hub-row"><span>Theme</span>${R.ui.segmented("theme", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]], R.getTheme())}</div>
         <button type="button" class="hub-signout" data-signout>${icon("logout")}Sign out</button></section>
       <p class="hub-empty" hidden>No features match.</p>`;
-    R.sheet({ title: "Everything in Recalro", body, variant: "full", cls: "hub-sheet", onOpen(d, close) {
+    R.sheet({ title: "Your workspace", body, variant: "full", cls: "hub-sheet", onOpen(d, close) {
       R.$("#tabMore").setAttribute("aria-expanded", "true");
       R.updateChips();
       R.$$("[data-badge='due']", d).forEach((b) => { const n = R.dueCards().length; b.hidden = !n; b.textContent = n > 99 ? "99+" : n; });
@@ -438,26 +450,34 @@
     });
     SmartMobileNavigation();
     // Keep inputs and their scrollable lists in the actual visual viewport while the keyboard is up.
-    const vv = window.visualViewport;
-    if (vv) {
-      const onVV = () => {
-        const active = document.activeElement;
-        const typing = !!active?.matches?.('input:not([type="button"]):not([type="submit"]):not([type="checkbox"]), textarea, select, [contenteditable="true"]');
-        const layoutHeight = window.innerHeight || document.documentElement.clientHeight;
-        const screenHeight = window.screen?.height || layoutHeight;
-        const keyboardVisible = layoutHeight - vv.height > 100 || vv.height < screenHeight * .78;
-        const open = typing && keyboardVisible;
-        document.body.classList.toggle("kb-open", open);
-        document.documentElement.style.setProperty("--vvh", `${vv.height}px`);
-        document.documentElement.style.setProperty("--vv-top", `${Math.max(0, vv.offsetTop || 0)}px`);
+    const vv=window.visualViewport;
+    if(vv){
+      let baseline=vv.height,lastWidth=window.innerWidth,keyboardOpen=false,frame=0;
+      const onVV=()=>{
+        frame=0;
+        const active=document.activeElement,typing=!!active?.matches?.('textarea, input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="file"]):not([type="radio"]), [contenteditable="true"]');
+        const mobile=window.matchMedia("(max-width: 767px)").matches,tutor=mobile&&document.body.classList.contains("tutor-viewport");
+        const width=window.innerWidth,height=vv.height,layout=window.innerHeight||document.documentElement.clientHeight;
+        if(Math.abs(width-lastWidth)>70){baseline=height;lastWidth=width;keyboardOpen=false;}
+        if(!typing&&!keyboardOpen)baseline=Math.max(height,layout);
+        const obscured=Math.max(layout,baseline)-height>100;
+        keyboardOpen=mobile&&obscured&&(typing||keyboardOpen);
+        if(!obscured&&!typing)baseline=Math.max(height,layout);
+        document.body.classList.toggle("kb-open",keyboardOpen);
+        document.documentElement.style.setProperty("--vvh",Math.round(height)+"px");
+        document.documentElement.style.setProperty("--vv-top",Math.round(Math.max(0,vv.offsetTop||0))+"px");
+        // The document stays still. Only the tutor's internal message pane scrolls.
+        if(tutor&&vv.scale<=1.01&&window.scrollY>0)window.scrollTo(0,0);
       };
-      const settle = () => { onVV(); setTimeout(onVV, 120); setTimeout(onVV, 320); };
-      vv.addEventListener("resize", onVV, { passive: true });
-      vv.addEventListener("scroll", onVV, { passive: true });
-      window.addEventListener("resize", onVV, { passive: true });
+      const schedule=()=>{if(!frame)frame=requestAnimationFrame(onVV);};
+      const settle=()=>{schedule();setTimeout(schedule,100);setTimeout(schedule,280);setTimeout(schedule,500);};
+      vv.addEventListener("resize",schedule,{passive:true});
+      vv.addEventListener("scroll",schedule,{passive:true});
+      window.addEventListener("resize",schedule,{passive:true});
+      window.addEventListener("scroll",schedule,{passive:true});
+      document.addEventListener("focusin",settle);
+      document.addEventListener("focusout",settle);
       onVV();
-      document.addEventListener("focusin", () => requestAnimationFrame(settle));
-      document.addEventListener("focusout", () => { setTimeout(onVV, 80); setTimeout(onVV, 360); });
     }
   }
 
@@ -487,7 +507,7 @@
     const all = R.commands();
     let results = [], active = 0;
     R.dialog({ cls: "cmd-dialog", labelled: false,
-      body: `<div class="cmd-input">${icon("search")}<input type="text" placeholder="Search pages, actions, subjects and vault…" aria-label="Search Recalro" role="combobox" aria-expanded="true" aria-controls="cmdList" autocomplete="off"><kbd>Esc</kbd></div><ul class="cmd-list" id="cmdList" role="listbox"></ul>`,
+      body: `<div class="cmd-input">${icon("search")}<input type="text" placeholder="Search pages, actions, subjects and library…" aria-label="Search Recalro" role="combobox" aria-expanded="true" aria-controls="cmdList" autocomplete="off"><kbd>Esc</kbd></div><ul class="cmd-list" id="cmdList" role="listbox"></ul>`,
       onOpen: (d, close) => {
         const input = d.querySelector("input"), list = d.querySelector("#cmdList");
         const draw = () => {
@@ -529,6 +549,7 @@
     R.renderRoute();
   };
   R.closeApp = () => {
+    document.documentElement.classList.remove("tutor-viewport");document.body.classList.remove("tutor-viewport","kb-open");
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     current = null; lastHash = null;
     if ("speechSynthesis" in window) speechSynthesis.cancel();

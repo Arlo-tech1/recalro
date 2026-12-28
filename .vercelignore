@@ -23,8 +23,10 @@ tests/
 supabase/
 tools/*
 !tools/build-public.mjs
-dist/
-*.zip
 *.md
+dist/
+public/
+*.zip
+assets/*.zip
 file_list.txt
 recalro.code-workspace

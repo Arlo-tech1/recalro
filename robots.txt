@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /api/
+Sitemap: https://recalro.vercel.app/sitemap.xml

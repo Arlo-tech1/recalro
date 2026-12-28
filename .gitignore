@@ -17,3 +17,4 @@ data/library-preview/
 
 # Generated reviewer sheets (npm run review -- sheet <id>)
 content/library/review-sheets/
+/public/

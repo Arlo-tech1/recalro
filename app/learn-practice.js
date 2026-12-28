@@ -102,7 +102,7 @@
     view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Quick practice", desc: "Practise Recalro's built-in topics. No uploads needed: every answer updates your lesson progress and weak spots." })}
       ${ownQuestions ? `<p class="lx-source-switch">${icon("info")}<span>Practising Recalro topics. <a href="#/app/practice?source=mine">Use your own question set instead</a>.</span></p>` : ""}
       ${active ? `<a class="pq-resume" href="#/app/practice?resume=1">${icon("play")}<span><b>Resume your practice</b><small>${esc(active.label)} · question ${Math.min(active.index + 1, active.queue.length)} of ${active.queue.length}</small></span>${icon("chevron-right")}</a>` : ""}
-      ${!subs.length && !aiTopicIds().length ? ui.empty({ icon: "book", title: "No built-in topics to practise yet", body: "Reviewed lessons appear here once they're published. Meanwhile, search a topic for an AI lesson (clearly labelled) and practise it here.", action: ui.link("Open the Library", "learn", { icon: "search" }) }) : `
+      ${!subs.length && !aiTopicIds().length ? ui.empty({ icon: "book", title: "No built-in topics to practise yet", body: "Reviewed lessons appear here once they're published. Meanwhile, search a topic for an AI lesson (clearly labelled) and practise it here.", action: ui.link("Go to Learn", "learn", { icon: "search" }) }) : `
       <form class="lx-setup card" id="qpForm">
         <fieldset class="lx-modes"><legend class="label">What do you want to practise?</legend>
           ${MODES.map(([id, label, ic, sub]) => { const n = counts[id]; const off = n === 0; return `<label class="lx-mode ${off ? "is-off" : ""}"><input type="radio" name="mode" value="${id}" ${cfg.mode === id ? "checked" : ""} ${off ? "disabled" : ""}><span>${icon(ic)}<b>${label}</b><small>${off ? "Nothing yet" : n != null ? `${sub} · ${n}` : sub}</small></span></label>`; }).join("")}
@@ -241,7 +241,7 @@
     const cfg = { subject: ctx.query.subject && R.library.subject(ctx.query.subject) ? ctx.query.subject : "", topics: null, difficulty: "mixed", count: 10, timed: true, includeAI: false };
     view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Exam simulator", desc: "Build a mock exam from Recalro's built-in topics. Timed or untimed, with a full review at the end." })}
       ${ownQuestions ? `<p class="lx-source-switch">${icon("info")}<span>Using Recalro topics. <a href="#/app/exam?source=mine">Use your own question set instead</a>.</span></p>` : ""}
-      ${!subs.length && !hasAI ? ui.empty({ icon: "clipboard", title: "No built-in topics for an exam yet", body: "Reviewed lessons appear here once they're published. You can also build an exam from AI lessons you've generated.", action: ui.link("Open the Library", "learn", { icon: "search" }) }) : `
+      ${!subs.length && !hasAI ? ui.empty({ icon: "clipboard", title: "No built-in topics for an exam yet", body: "Reviewed lessons appear here once they're published. You can also build an exam from AI lessons you've generated.", action: ui.link("Go to Learn", "learn", { icon: "search" }) }) : `
       <div class="grid-12">
         ${ui.card(`<form class="form exam-setup lx-setup" id="lxExamForm">
             <div class="field"><label for="lxExSubject">Subject</label><select id="lxExSubject"><option value="">All subjects (mixed)</option>${subs.map((s) => `<option value="${s.id}" ${s.id === cfg.subject ? "selected" : ""}>${esc(s.title)}</option>`).join("")}</select></div>
@@ -442,7 +442,7 @@
   function scopeFor(key) {
     if (key.startsWith("course:")) {
       const c = R.library.course(key.slice(7)); if (!c) return null;
-      return { key, kind: "course", title: `${c.code} · ${c.title}`, course: c, units: c.units.map((u) => ({ title: u.title, topics: u.topics.filter((id) => R.library.topicSummary(id)) })), pastqCourse: c.pastqCourse || null };
+      return { key, kind: "course", title: c.code ? `${c.code} · ${c.title}` : c.title, course: c, units: c.units.map((u) => ({ title: u.title, topics: u.topics.filter((id) => R.library.topicSummary(id)) })), pastqCourse: c.pastqCourse || null };
     }
     const sid = key.slice(4), s = R.library.subject(sid); if (!s) return null;
     return { key, kind: "subject", title: s.title, subject: sid, units: s.modules.filter((m) => m.topics.length).map((m) => ({ title: m.title, topics: m.topics })) };
@@ -504,7 +504,7 @@
     R.library.load().then(() => {
       if (!view.isConnected) return;
       const scope = scopeFor(key);
-      if (!scope) { view.innerHTML = ui.empty({ icon: "gauge", title: "Nothing to measure here yet", body: "This subject or course has no published lessons.", action: ui.link("Open the Library", "learn") }); return; }
+      if (!scope) { view.innerHTML = ui.empty({ icon: "gauge", title: "Nothing to measure here yet", body: "This subject or course has no published lessons.", action: ui.link("Go to Learn", "learn") }); return; }
       const r = computeReadiness(scope), parts = partsOf(r), ch = changeSince(scope, r), recs = recommendationsFor(scope, r);
       const label = r.score >= 80 ? "Well prepared" : r.score >= 60 ? "Building confidence" : r.score >= 35 ? "Getting started" : "Early days";
       const bars = [
@@ -534,9 +534,9 @@
   function readinessOptions(selected) {
     if (!R.library.ready()) return "";
     const subs = subjectsWithLessons().map((s) => [`lib:${s.id}`, s.title]);
-    const courses = (R.library.index().courses || []).filter((c) => c.units.some((u) => u.topics.some((id) => R.library.topicSummary(id)))).map((c) => [`course:${c.id}`, `${c.code} (course)`]);
+    const courses = (R.library.index().courses || []).filter((c) => c.units.some((u) => u.topics.some((id) => R.library.topicSummary(id)))).map((c) => [`course:${c.id}`, `${c.code || c.title} (course)`]);
     if (!subs.length && !courses.length) return "";
-    return `<optgroup label="Recalro Library">${[...courses, ...subs].map(([v, l]) => `<option value="${v}" ${v === selected ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`;
+    return `<optgroup label="Recalro lessons">${[...courses, ...subs].map(([v, l]) => `<option value="${v}" ${v === selected ? "selected" : ""}>${esc(l)}</option>`).join("")}</optgroup>`;
   }
   /* Which library scope to show by default: the one with the most recent lesson activity. */
   function defaultReadinessKey() {

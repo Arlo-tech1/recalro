@@ -106,7 +106,7 @@
       if (i >= CARDS.length) {
         card.hidden = true; body.querySelector(".dm-bar i").style.width = "100%";
         body.querySelector(".dm-fc-count").textContent = "Deck complete";
-        actions.innerHTML = `<div class="dm-done"><b>${CARDS.length} cards reviewed · ${mastered} mastered</b><span>Recalro scheduled each one for the day you're about to forget it.</span><button type="button" class="dm-btn" data-fc="restart">Review again</button></div>`;
+        actions.innerHTML = `<div class="dm-done"><b>${CARDS.length} cards reviewed · ${mastered} mastered</b><span>This preview shows example review intervals based on your ratings.</span><button type="button" class="dm-btn" data-fc="restart">Review again</button></div>`;
         return;
       }
       show();
@@ -428,13 +428,13 @@
 
   /* ------------------------------------------------------------ The theatre */
   const DEMOS = [
-    { id: "tutor", label: "AI learning workspace", icon: "sparkles", blurb: "Ask better questions and get unstuck.", title: "Build understanding with subject-aware help", desc: "Ask about your notes and see explanations arrive step by step, with the source close by.", make: TutorDemo },
+    { id: "tutor", label: "AI learning workspace", icon: "sparkles", blurb: "Ask better questions and get unstuck.", title: "Build understanding with subject-aware help", desc: "Example of a tutor response. Review AI explanations alongside your source material.", make: TutorDemo },
     { id: "flashcards", label: "Spaced repetition", icon: "cards", blurb: "Recall at the right time.", title: "Recall first, then check", desc: "Flip, answer and rate what you knew. Recalro brings each card back at a useful interval.", make: FlashcardDemo },
     { id: "vault", label: "Knowledge Vault", icon: "archive", blurb: "Keep the important ideas in order.", title: "Everything worth keeping, in order", desc: "Sort dates, people and events here; keep formulas and definitions for other subjects too.", make: VaultDemo },
-    { id: "curve", label: "Forgetting Curve", icon: "brain", blurb: "Memory fades. Reviews lift it.", title: "Review just before you'd forget", desc: "Each review resets the curve and makes the next drop slower.", make: CurveDemo },
+    { id: "curve", label: "Forgetting Curve", icon: "brain", blurb: "Memory fades. Reviews lift it.", title: "Estimate when to review next", desc: "This illustrative curve estimates recall over time; review ratings inform scheduling.", make: CurveDemo },
     { id: "exam", label: "Exam readiness", icon: "clipboard", blurb: "Practise under pressure.", title: "See what still needs attention", desc: "Check your coverage with timed questions, feedback and a result you can act on.", make: ExamDemo },
     { id: "roadmap", label: "Personal roadmap", icon: "map", blurb: "A clear path through your topics.", title: "Make the next step obvious", desc: "Turn broad goals into topics, milestones and a study path you can follow.", make: RoadmapDemo },
-    { id: "groups", label: "Study Groups", icon: "users", blurb: "Shared goals keep you going.", title: "Progress together", desc: "Members push a shared challenge forward, one session at a time.", make: GroupsDemo },
+    { id: "groups", label: "Study Groups", icon: "users", blurb: "Shared goals keep you going.", title: "Progress together", desc: "This sample group illustrates voluntarily reported review progress. Real groups also have discussion and shared revision tools.", make: GroupsDemo },
     { id: "rewards", label: "Progress that motivates", icon: "trophy", blurb: "Celebrate meaningful effort.", title: "Effort you can feel", desc: "Build streaks, complete quests and earn achievements through real study sessions.", make: RewardsDemo },
   ];
 

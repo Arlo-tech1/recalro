@@ -1,0 +1,3 @@
+# Browser and load smoke checks
+
+The Playwright job uses a local server and a deliberately mocked Supabase SDK, with fictional admin and student accounts. It verifies desktop login, non-admin denial, mobile drawer and metrics, and independent signout. It does not exercise actual authentication tokens, real upload files or providers. The lightweight local load check sends 500 requests in batches of 20 to health and short institution-search routes. It tests HTTP routing, not real 500-student capacity, Supabase performance or Gemini quotas. Production account deletion and actual authenticated real-device testing remain launch gates.

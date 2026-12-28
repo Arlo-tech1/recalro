@@ -15,6 +15,32 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, R.reducedMotion() ? 0 : ms));
   const blobToBase64 = (blob) => new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.onerror = reject; reader.readAsDataURL(blob); });
   async function apiAuthHeaders() { await window.RecalroAuth?.ready; const token = window.RecalroAuth?.accessToken?.(); if (!token) throw new Error("Sign in to use Recalro AI."); return { Authorization:`Bearer ${token}` }; }
+  const tutorFormat=R.tutorResponseFormat;
+  function cleanAssistantMessage(m){
+    if(m?.role!=="assistant"||typeof m.md!=="string")return false;
+    const parsed=tutorFormat.inspect(m.md);
+    if(!parsed.removed)return false;
+    m.md=parsed.answer.trim()||(parsed.interaction?"Choose how you would like to continue.":"The answer was incomplete. Please continue or retry.");
+    if(parsed.interaction&&!m.interaction)m.interaction=parsed.interaction;
+    if(parsed.incomplete&&!m.interrupted&&m.stopped==null)m.interrupted="connection";
+    return true;
+  }
+  // New clients opt into NDJSON; older servers and non-streaming responses still use JSON.
+  async function readTutorResponse(response,onDelta){
+    if(!response.ok||!response.headers.get("content-type")?.includes("application/x-ndjson"))return response.json();
+    let buffer="",final=null;
+    const processLine=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==="delta"&&typeof event.text==="string")onDelta(event.text);else if(event.type==="done")final=event;else if(event.type==="error")throw new Error(event.error||"The AI response was interrupted.");};
+    const ingest=text=>{buffer+=text;let index;while((index=buffer.indexOf("\n"))>=0){const line=buffer.slice(0,index);buffer=buffer.slice(index+1);processLine(line);}if(buffer.length>1000000)throw new Error("The AI response was too large.");};
+    if(response.body?.getReader){
+      const reader=response.body.getReader(),decoder=new TextDecoder();
+      try{while(true){const {done,value}=await reader.read();if(done)break;ingest(decoder.decode(value,{stream:true}));}ingest(decoder.decode());}
+      catch(error){try{await reader.cancel();}catch{}throw error;}
+      finally{reader.releaseLock();}
+    }else ingest(await response.text());
+    if(buffer.trim())processLine(buffer);
+    if(!final||typeof final.answer!=="string")throw new Error("The AI response was interrupted. Please try again.");
+    return final;
+  }
   const emptyVoiceUsage = () => ({ responses:0, total_tokens:0, input_tokens:0, output_tokens:0, input_text_tokens:0, input_audio_tokens:0, input_image_tokens:0, cached_input_tokens:0, output_text_tokens:0, output_audio_tokens:0 });
   function readVoiceUsage(usage) {
     if (!usage || typeof usage !== "object") return null;
@@ -156,6 +182,7 @@
         out.push(`<div class="md-table" tabindex="0" role="region" aria-label="Table, scrollable"><table><thead><tr>${headRow.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
         continue;
       }
+      if (isTable(line)) { out.push(`<p>${inline(line)}</p>`); i++; continue; }
       if (line.startsWith(">!")) { // reveal-on-tap answer (used by quizzes)
         out.push(`<details class="md-reveal"><summary>Show answer</summary><div>${inline(line.slice(2).trim())}</div></details>`); i++; continue;
       }
@@ -241,8 +268,9 @@
     let chat = mode === "chat" && !ctx.query.new ? st.chats.find((c) => c.id === ctx.query.chat) || null : null;
     let subject = ctx.query.subject || chat?.subject || R.subjects()[0]?.id || "";
     if (!R.subject(subject)) subject = R.subjects()[0]?.id || "";
-    let streaming = null, attachment = null, learningMode = "ask", voiceSession = false, voiceConnecting = false, voiceScreen = null;
+    let streaming = null, request = null, disposed = false, attachment = null, learningMode = "ask", voiceSession = false, voiceConnecting = false, voiceScreen = null;
     let voicePeer = null, voiceChannel = null, voiceStream = null, voiceAudio = null, voiceAudioBlocked = false;
+    let geminiSocket = null, geminiAudio = null, geminiProcessor = null, geminiPlaybackTime = 0, geminiSources = new Set(), geminiUserText = "", geminiAssistantText = "", geminiGeneration = 0;
     let voiceLevelContext = null, voiceLevelAnalyser = null, voiceLevelFrame = 0, voiceMicMuted = false;
     let pendingVoiceUser = null, pendingVoiceAssistantText = "", voiceUsageTotals = emptyVoiceUsage(), voiceUsageSending = false;
     const shell = R.$("#shell");
@@ -264,7 +292,7 @@
         </section>
       </div>`;
     const root = R.$(".tw", view), body = R.$(".tw-body", view);
-    const drawSubject = () => { const s = R.subject(subject), button = R.$("[data-subject]", view); button.innerHTML = s ? `${ui.subjectDot(subject)}<span>${esc(s.name)}</span>${icon("chevron-down")}` : `<span>General learning</span>${icon("chevron-down")}`; button.setAttribute("aria-label", s ? `Subject: ${s.name}. Change subject` : "Choose a subject"); };
+    const drawSubject = () => { const s = R.subject(subject), button = R.$("[data-subject]", view); button.innerHTML = s ? `${ui.subjectDot(subject)}<span class="tw-subject-label"><b>Recalro AI</b><small>${esc(s.name)}</small></span>${icon("chevron-down")}` : `<span class="tw-subject-label"><b>Recalro AI</b><small>General learning</small></span>${icon("chevron-down")}`; button.setAttribute("aria-label", s ? `Subject: ${s.name}. Change subject` : "Choose a subject"); };
     drawSubject();
 
     /* ---------- SubjectSelector ---------- */
@@ -277,32 +305,33 @@
 
     /* ---------- ConversationHistory ---------- */
     const bucket = (iso) => { const d = (R.startOfDay() - R.startOfDay(new Date(iso))) / 86400000; return d <= 0 ? "Today" : d <= 7 ? "Previous 7 days" : "Older"; };
-    function historyMarkup(q = "") {
-      const list = [...st.chats].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).filter((c) => !q || `${c.title} ${c.messages.map((m) => m.text || "").join(" ")}`.toLowerCase().includes(q.toLowerCase()));
-      let last = "";
-      return list.length ? list.map((c) => { const b = bucket(c.updatedAt), h = b !== last ? `<p class="tw-hgroup">${b}</p>` : ""; last = b;
-        return `${h}<div class="tw-hrow ${chat && c.id === chat.id ? "is-active" : ""}"><a href="#/app/tutor?chat=${c.id}" ${chat && c.id === chat.id ? 'aria-current="page"' : ""}>${ui.subjectDot(c.subject)}<span>${esc(c.title)}</span></a><button type="button" class="icon-btn sm" data-delchat="${c.id}" aria-label="Delete “${esc(c.title)}”">${icon("trash")}</button></div>`; }).join("")
-        : `<p class="tw-hempty">${q ? "No conversations match." : "Your conversations will appear here."}</p>`;
+    let showArchived=false;
+    const chatTitle=c=>String(c.title||"").trim().replace(/^[\s.!?]+$/,"")||"Untitled conversation";
+    function historyMarkup(q=""){
+      const query=q.trim().toLowerCase();
+      const list=[...st.chats].filter(c=>!!c.archived===showArchived).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||String(b.updatedAt||"").localeCompare(String(a.updatedAt||""))).filter(c=>!query||[chatTitle(c),R.subject(c.subject)?.name,...(c.messages||[]).map(m=>m.text||m.md||"")].join(" ").toLowerCase().includes(query));
+      let last="";
+      return list.length?list.map(c=>{const group=c.pinned&&!showArchived?"Pinned":bucket(c.updatedAt),heading=group!==last?'<p class="tw-hgroup">'+esc(group)+'</p>':"";last=group;const active=chat?.id===c.id;
+      return heading+'<div class="tw-hrow '+(active?"is-active":"")+'"><a href="#/app/tutor?chat='+encodeURIComponent(c.id)+'" '+(active?'aria-current="page"':'')+'>'+icon(c.pinned?"bookmark":"message")+'<span class="tw-htitle"><b>'+esc(chatTitle(c))+'</b>'+(R.subject(c.subject)?'<small>'+esc(R.subject(c.subject).name)+'</small>':"")+'</span></a><button type="button" class="icon-btn sm" data-chat-menu="'+esc(c.id)+'" aria-label="Manage '+esc(chatTitle(c))+'">'+icon("more")+'</button></div>';}).join(""):'<p class="tw-hempty">'+(query?"No matching conversations.":showArchived?"No archived conversations.":"Your conversations will appear here.")+'</p>';
     }
-    const historyPanel = () => `<div class="tw-hhead"><button type="button" class="btn btn-soft btn-block" data-newchat>${icon("plus")}<span>New chat</span></button><div class="tw-hsearch">${icon("search")}<input type="search" placeholder="Search chats" aria-label="Search conversations" data-hsearch></div></div><nav class="tw-hlist" aria-label="Conversations">${historyMarkup()}</nav>`;
-    const drawHistory = () => { const h = R.$(".tw-history", view); const q = h.querySelector("[data-hsearch]")?.value || ""; if (!h.firstChild) h.innerHTML = historyPanel(); h.querySelector(".tw-hlist").innerHTML = historyMarkup(q); };
-    async function deleteChat(id, anchor) {
-      const c = st.chats.find((x) => x.id === id); if (!c) return;
-      const ok = await R.confirm({ title: "Delete this conversation?", body: `“${esc(c.title)}” will be removed from this browser.`, confirmLabel: "Delete", tone: "danger" });
-      if (!ok) { anchor?.focus(); return; }
-      st.chats = st.chats.filter((x) => x.id !== id); R.save();
-      if (chat?.id === id) { chat = null; R.replaceRoute("tutor?new=1"); if (mode === "chat") drawThread(); }
-      drawHistory(); R.toast("Conversation deleted.", { icon: "trash" });
+    const historyPanel=()=>'<div class="tw-hhead"><div class="tw-hbrand"><img src="/assets/recalro-mark-2026.png" alt=""><b>Recalro AI</b></div><button type="button" class="btn btn-primary btn-block" data-newchat>'+icon("edit")+'<span>New conversation</span></button><div class="tw-hsearch">'+icon("search")+'<input type="search" placeholder="Search conversations" aria-label="Search conversations" data-hsearch></div><div class="tw-hfilters"><button type="button" data-harchive="false" aria-pressed="'+!showArchived+'">Recent</button><button type="button" data-harchive="true" aria-pressed="'+showArchived+'">Archived</button></div></div><nav class="tw-hlist" aria-label="Conversations">'+historyMarkup()+'</nav><div class="tw-hfooter"><a href="#/app/profile">'+ui.avatar(32)+'<span><b>'+esc(R.displayName())+'</b><small>My learning profile</small></span>'+icon("chevron-right")+'</a></div>';
+    const updateHistory=(h)=>{if(!h)return;const q=h.querySelector("[data-hsearch]")?.value||"";const list=h.querySelector(".tw-hlist");if(list)list.innerHTML=historyMarkup(q);h.querySelectorAll("[data-harchive]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.harchive==="true")===showArchived)));};
+    const drawHistory=()=>{const h=R.$(".tw-history",view);if(!h.firstChild)h.innerHTML=historyPanel();updateHistory(h);document.querySelectorAll(".tw-history-sheet[open]").forEach(updateHistory);};
+    async function deleteChat(id,anchor){const c=st.chats.find(x=>x.id===id);if(!c)return;
+      const ok=await R.confirm({title:"Delete this conversation?",body:'“'+esc(chatTitle(c))+'” will be removed from your chat history when saved.',confirmLabel:"Delete",tone:"danger"});
+      if(!ok){anchor?.focus();return;}if(chat?.id===id){stopStream();chat=null;R.replaceRoute("tutor?new=1");if(mode==="chat")drawThread();}
+      st.chats=st.chats.filter(x=>x.id!==id);R.save();drawHistory();R.toast("Conversation deleted.",{icon:"trash"});
     }
-    const openHistorySheet = () => R.sheet({ title: "Chats", variant: "full", body: historyPanel(), cls: "tw-history-sheet", onOpen(d, close) {
-      d.addEventListener("input", (e) => { if (e.target.matches("[data-hsearch]")) d.querySelector(".tw-hlist").innerHTML = historyMarkup(e.target.value); });
-      d.addEventListener("click", (e) => {
-        if (e.target.closest("a")) close();
-        if (e.target.closest("[data-newchat]")) { close(); newChat(); }
-        const del = e.target.closest("[data-delchat]"); if (del) deleteChat(del.dataset.delchat).then(() => (d.querySelector(".tw-hlist").innerHTML = historyMarkup()));
-      });
-    } });
-
+    function manageChat(id,anchor){const c=st.chats.find(x=>x.id===id);if(!c)return;
+      R.sheet({title:"Conversation options",body:'<div class="tw-more-menu"><button class="menu-item" data-chat-action="rename">'+icon("edit")+' Rename</button><button class="menu-item" data-chat-action="pin">'+icon("bookmark")+' '+(c.pinned?"Unpin":"Pin conversation")+'</button><button class="menu-item" data-chat-action="archive">'+icon("archive")+' '+(c.archived?"Restore to recent":"Archive")+'</button><button class="menu-item" data-chat-action="delete">'+icon("trash")+' Delete</button></div>',onOpen(d,close){d.addEventListener("click",e=>{const b=e.target.closest("[data-chat-action]");if(!b)return;close();const action=b.dataset.chatAction;
+      if(action==="rename"){R.formDialog({title:"Rename conversation",fields:[{name:"title",label:"Conversation title",required:true,maxLength:100,value:chatTitle(c)}],submitLabel:"Save",onSubmit:v=>{if(!v.title.trim())return;c.title=v.title.trim().slice(0,100);R.save();drawHistory();}});return;}
+      if(action==="delete"){deleteChat(id,anchor);return;}
+      if(action==="pin")c.pinned=!c.pinned;if(action==="archive"){c.archived=!c.archived;if(c.archived)c.pinned=false;}R.save();drawHistory();});}});
+    }
+    const openHistorySheet=()=>R.sheet({title:"Conversations",variant:"full",body:historyPanel(),cls:"tw-history-sheet",onOpen(d,close){
+      d.addEventListener("input",e=>{if(e.target.matches("[data-hsearch]"))updateHistory(d);});
+      d.addEventListener("click",e=>{if(e.target.closest("a"))close();if(e.target.closest("[data-newchat]")){close();newChat();}const a=e.target.closest("[data-harchive]");if(a){showArchived=a.dataset.harchive==="true";drawHistory();}const b=e.target.closest("[data-chat-menu]");if(b)manageChat(b.dataset.chatMenu,b);});
+    }});
     const openMoreMenu = () => R.sheet({ title: "Tutor options", body: `<nav class="tw-more-menu" aria-label="Tutor options">
       <a class="menu-item" href="#/app/tutor">${icon("sparkles")}<span>Chat</span></a>
       <a class="menu-item" href="#/app/tutor/explain">${icon("quote")}<span>Explain it to me</span></a>
@@ -324,7 +353,7 @@
     /* ---------- Shared head actions ---------- */
     function newChat() {
       if (mode !== "chat") { R.go(`tutor?new=1&subject=${subject}`); return; }
-      stopStream(); chat = null; R.replaceRoute("tutor?new=1"); drawHistory(); drawThread(); composer.focus();
+      stopStream(); attachment=null; composer.clear(); chat = null; R.replaceRoute("tutor?new=1"); drawHistory(); drawThread(); if(!phone())composer.focus();
     }
     view.addEventListener("click", (e) => {
       if (e.target.closest("[data-subject]")) chooseSubject();
@@ -334,7 +363,8 @@
         if (phone()) openHistorySheet();
         else { const closed = root.classList.toggle("is-history-closed"); setHistoryOpen(!closed); }
       }
-      const del = e.target.closest(".tw-history [data-delchat]"); if (del) deleteChat(del.dataset.delchat, del);
+      const manage=e.target.closest(".tw-history [data-chat-menu]");if(manage)manageChat(manage.dataset.chatMenu,manage);
+      const archive=e.target.closest(".tw-history [data-harchive]");if(archive){showArchived=archive.dataset.harchive==="true";drawHistory();}
     });
     view.addEventListener("input", (e) => { if (e.target.matches(".tw-history [data-hsearch]")) drawHistory(); });
     drawHistory();
@@ -366,20 +396,20 @@
       ];
       return `<div class="tw-empty">
         <div class="tw-orb" aria-hidden="true">${icon("sparkles")}</div>
-        <h1>Hi ${esc(R.firstName())}! What are we learning today?</h1>
-        <p>${hasSubject ? `Studying <b>${esc(s.name)}</b>${mod ? ` · currently on <b>${esc(mod.name)}</b>` : ""}` : "Ask about any topic, or add a subject to organise your learning."}</p>
-        <div class="tw-starters">${starters.map((x, i) => `<button type="button" class="tw-starter" data-send="${esc(x.p)}" style="--i:${i}"><span class="tw-st-ic">${icon(x.ic)}</span><span><b>${x.t}</b><small>${esc(x.sub)}</small></span></button>`).join("")}</div>
-        <p class="tw-local">${icon("sparkles")}Ask a question, attach your notes, or choose a learning mode to get started.</p>
+        <h1>What are we studying today?</h1>
+        <p>Understand more. Learn at your own pace.</p>
+        <div class="tw-starters">${starters.map((x, i) => `<button type="button" class="tw-starter" data-send="${esc(x.p)}" style="--i:${i}"><span class="tw-st-ic">${icon(x.ic)}</span><span><b>${x.t.replace("a difficult concept","a concept").replace("Give me a worked example","Worked example").replace("Quiz me on this subject","Test my knowledge").replace("Summarize a topic","Summarize notes")}</b></span></button>`).join("")}</div>
+
       </div>`;
     }
 
     /* ChatMessage + MessageActions */
-    function messageHTML(m, idx, isLast) {
+    function messageHTML(m, idx, isLast, revealInteraction=true) {
       if (m.role === "user") return `<div class="tw-msg tw-user" data-idx="${idx}"><div class="tw-bubble">${m.image ? `<img src="${m.image}" alt="Attached image" class="tw-img">` : m.imageName ? `<span class="pill pill-neutral">${icon("image")}${esc(m.imageName)}</span>` : ""}${m.text ? `<p>${esc(m.text).replace(/\n/g, "<br>")}</p>` : ""}</div></div>`;
-      if (m.error) return `<div class="tw-msg tw-ai is-error" data-idx="${idx}"><span class="tw-av">${icon("info")}</span><div class="tw-ai-body"><p>${esc(m.errorMessage || "That answer didn't come through. Please try again.")}</p><button type="button" class="btn btn-soft btn-sm" data-retry>${icon("refresh")}<span>Retry</span></button></div></div>`;
+      if (m.error) return `<div class="tw-msg tw-ai is-error" data-idx="${idx}"><div class="tw-ai-body"><p>${esc(m.errorMessage || "That answer didn't come through. Please try again.")}</p><button type="button" class="btn btn-soft btn-sm" data-retry>${icon("refresh")}<span>Retry</span></button></div></div>`;
       const content = m.md != null ? (m.stopped != null ? stoppedHTML(m) : R.md(m.md)) : m.html || esc(m.text || "");
-      return `<div class="tw-msg tw-ai" data-idx="${idx}"><span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><div class="tw-md">${content}</div>
-        ${m.stopped ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : ""}
+      return `<div class="tw-msg tw-ai" data-idx="${idx}"><div class="tw-ai-body"><div class="tw-md">${content}</div>${revealInteraction&&m.stopped==null&&m.interaction?R.tutorInteractionMarkup(m,idx):""}
+        ${m.stopped != null ? `<p class="tw-stopped">${icon("stop")}Response stopped. <button type="button" class="link-btn" data-continue>Continue</button></p>` : m.interrupted ? `<p class="tw-stopped">${icon("stop")}${m.interrupted==="stopped"?"Response stopped.":"Response interrupted."} <button type="button" class="link-btn" data-send="Continue from where you stopped.">Continue</button></p>` : ""}
         <div class="tw-actions" role="group" aria-label="Response actions">
           <button type="button" class="tw-act" data-copy aria-label="Copy response" data-tip="Copy">${icon("copy")}</button>
           <button type="button" class="tw-act" data-speak aria-label="Read response aloud" data-tip="Read aloud">${icon("volume")}</button>
@@ -400,7 +430,7 @@
     async function saveAsLesson(idx, btn) {
       const eng = R.learn.engine, key = `${chat.id}:${idx}`, done = eng.savedFrom(chat.id, idx);
       if (done) return R.go(`learn/ai/${done.id}`);
-      if (savingLesson.has(key) || streaming) return;
+      if (savingLesson.has(key) || streaming || request) return;
       const msgs = chat.messages.slice(0, idx + 1).filter((x) => !x.error && (x.role === "user" || x.role === "assistant"));
       const asked = [...msgs].reverse().find((x) => x.role === "user")?.text || chat.title || "";
       const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), title = chat.title && chat.title !== "New chat" ? chat.title : "";
@@ -423,6 +453,7 @@
     const thumb = (up) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="${up ? "" : "transform:rotate(180deg)"}"><path d="M7 10v11H4V10h3zm0 0 4-7c1.7 0 2.6 1.3 2.2 3L12.5 10H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 21H7"/></svg>`;
     function drawThread() {
       const msgs = chat?.messages || [];
+      let cleaned=false;for(const m of msgs)if(cleanAssistantMessage(m))cleaned=true;if(cleaned)R.save();
       const lastAi = msgs.map((m) => m.role).lastIndexOf("assistant");
       thread.innerHTML = msgs.length ? msgs.map((m, i) => messageHTML(m, i, i === lastAi)).join("") : emptyState();
       root.classList.toggle("is-empty", !msgs.length);
@@ -433,63 +464,57 @@
       follow.innerHTML = last?.role === "assistant" && last.follow?.length && !streaming ? last.follow.slice(0, 3).map((f) => `<button type="button" class="tw-chip" data-send="${esc(f)}">${icon("arrow-up-right")}${esc(f)}</button>`).join("") : "";
     }
 
-    /* Streaming: reveal the rendered answer block by block (provider output would stream the same way). */
-    async function revealAnswer(el, m) {
-      const md = el.querySelector(".tw-md"), blocks = [...md.children];
-      md.innerHTML = "";
-      const token = (streaming = { stop: false, msg: m });
-      composer.setStreaming(true);
-      for (let i = 0; i < blocks.length; i++) {
-        if (token.stop) { m.stopped = i; break; }
-        md.append(blocks[i]);
-        R.animate(blocks[i], [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 240 });
-        toBottom();
-        await wait(blocks[i].textContent.length > 120 ? 420 : 260);
-      }
-      if (m.stopped != null) R.save();
-      streaming = null; composer.setStreaming(false);
-      el.outerHTML = messageHTML(m, chat.messages.indexOf(m), true);
-      drawFollow(); toBottom();
-    }
     // A stopped answer keeps only the blocks that had arrived; "Continue" shows the rest.
     const stoppedHTML = (m) => { const tmp = document.createElement("div"); tmp.innerHTML = R.md(m.md); return [...tmp.children].slice(0, m.stopped).map((n) => n.outerHTML).join(""); };
-    function stopStream() { if (streaming) streaming.stop = true; }
+    function stopStream() { if(request)request.abort(); if(streaming)streaming.stop=true; }
 
     async function respond(prompt, replaceIdx) {
+      if(request||streaming||disposed||!chat)return;
+      const target=chat,controller=new AbortController();request=controller;
       const typing = document.createElement("div");
       typing.className = "tw-msg tw-ai is-typing";
-      typing.innerHTML = `<span class="tw-av" aria-hidden="true">${icon("sparkles")}</span><div class="tw-ai-body"><span class="tw-thinking"><i></i><i></i><i></i><span>Thinking through your question…</span></span></div>`;
+      typing.innerHTML = `<div class="tw-ai-body">${R.reasoningMarkup()}</div>`;
       if (replaceIdx != null) thread.querySelector(`[data-idx="${replaceIdx}"]`)?.replaceWith(typing); else thread.append(typing);
       toBottom(true);
       composer.setStreaming(true);
-      await wait(250);
-      let m;
+      let stopReasoning=R.startReasoning(typing);
+      let m,partial="",rawPartial="",preview=null;
+      const showDelta=delta=>{if(controller.signal.aborted||disposed||chat!==target)return;rawPartial+=delta;partial=tutorFormat.visibleTutorPrefix(rawPartial);if(!partial.trim())return;if(!preview){stopReasoning();typing.classList.remove("is-typing");preview=document.createElement("div");preview.className="tw-md tw-live-draft";typing.querySelector(".tw-ai-body").replaceChildren(preview);}preview.textContent=partial;toBottom();};
       try {
-        const history = (chat?.messages || []).slice(0, -1).filter((x) => x.role === "user" || x.role === "assistant").slice(-12).map((x) => ({ role: x.role, content: x.role === "assistant" ? (x.md || x.text || "") : (x.text || "") }));
+        const messages=chat?.messages||[];const prior=replaceIdx==null?messages.slice(0,-1):messages.slice(0,Math.max(0,replaceIdx-1));
+        const history=prior.filter(x=>x.role==="user"||x.role==="assistant").slice(-12).map(x=>{cleanAssistantMessage(x);return {role:x.role,content:x.role==="assistant"?(x.md||x.text||""):(x.text||"")};});
         const subjectName = R.subject(subject)?.name || "General learning";
-        const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null };
-        const response = await fetch("/api/tutor", { method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify(payload) });
-        const data = await response.json();
+        const payload = { message: prompt, subject: subjectName, mode: learningMode, history, attachment: attachment?.payload || null,stream:true };
+        const headers={"Content-Type":"application/json",...(await apiAuthHeaders())};
+        let response,data;
+        for(let attempt=0;attempt<2;attempt++){
+          response=await fetch("/api/tutor",{signal:controller.signal,method:"POST",headers,body:JSON.stringify(payload)});
+          data=await readTutorResponse(response,showDelta);
+          // Retry only an explicit admission refusal, which has not consumed provider quota.
+          if(attempt===0&&response.status===429&&["AI_REQUEST_IN_PROGRESS","AI_QUEUE_BUSY"].includes(data.code)){
+            const delay=Math.min(5000,Math.max(1000,(Number(response.headers.get("Retry-After"))||2)*1000));
+            stopReasoning();R.setReasoningText(typing,"Waiting for an available AI connection…");
+            await new Promise(resolve=>setTimeout(resolve,delay));if(controller.signal.aborted)throw new DOMException("Aborted","AbortError");R.setReasoningText(typing,"Preparing your request…");stopReasoning=R.startReasoning(typing);continue;
+          }
+          break;
+        }
         if (!response.ok) throw new Error(data.error || "The tutor could not respond. Please try again.");
-        m = { role: "assistant", md: data.answer, follow: data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };
-      } catch (err) { console.error("Recalro tutor request failed", err); m = { role: "assistant", error: true, prompt, errorMessage: err.message }; }
-      if (replaceIdx != null) chat.messages[replaceIdx] = m; else chat.messages.push(m);
+        m = { role: "assistant", md: data.answer, interaction:data.interaction||null, ...(data.interrupted?{interrupted:"connection"}:{}), follow: data.interrupted?[]:data.follow || [`Give me an example`, `Quiz me on ${subjectName}`, `Explain that more simply`], at: new Date().toISOString() };cleanAssistantMessage(m);
+      } catch (err) { if(partial.trim())m={role:"assistant",md:partial.trimEnd(),interrupted:controller.signal.aborted?"stopped":"connection",follow:[],at:new Date().toISOString()};else if(!controller.signal.aborted)m={role:"assistant",error:true,prompt,errorMessage:err.message}; } finally {stopReasoning();if(request===controller)request=null;}
+      if(disposed||chat!==target||!m){typing.remove();if(!request&&!streaming)composer.setStreaming(false);return;}
+      if (replaceIdx != null) target.messages[replaceIdx] = m; else target.messages.push(m);
       chat.updatedAt = new Date().toISOString(); R.save();
       const idx = chat.messages.indexOf(m);
       // Earlier answers lose their Regenerate button.
       thread.querySelectorAll(".tw-ai [data-regen]").forEach((b) => b.remove());
-      const holder = document.createElement("div"); holder.innerHTML = messageHTML(m, idx, true);
-      const el = holder.firstElementChild; typing.replaceWith(el);
-      if (m.error) { composer.setStreaming(false); return m; }
-      // Answer content is rendered (unsanitised HTML never enters: R.md escapes everything).
-      el.querySelector(".tw-actions").hidden = true;
-      await revealAnswer(el, m);
-      drawHistory();
+      // The stream has finished: render validated Markdown and interactive controls once.
+      const holder=document.createElement("div");holder.innerHTML=messageHTML(m,idx,true);
+      typing.replaceWith(holder.firstElementChild);composer.setStreaming(false);drawFollow();toBottom();drawHistory();
       return m;
     }
     async function send(text) {
       text = (text || "").trim();
-      if ((!text && !attachment) || streaming) return;
+      if ((!text && !attachment) || streaming || request || disposed) return;
       if (!chat) { chat = { id: R.uid(), title: (text || "Image question").slice(0, 60), subject, messages: [], updatedAt: new Date().toISOString() }; st.chats.push(chat); R.replaceRoute(`tutor?chat=${chat.id}`); }
       if (!chat.messages.length) thread.innerHTML = "";
       root.classList.remove("is-empty");
@@ -508,7 +533,7 @@
 
     /* MessageComposer + AttachmentPreview */
     const composer = MessageComposer(R.$("#twComposer", view), {
-      placeholder: () => R.subject(subject) ? `Ask about ${R.subject(subject).name}…` : "Ask your tutor anything…",
+      placeholder: () => "Ask anything about your subject…",
       onSend: (t) => send(t), onStop: stopStream,
       onAttach: (a) => { attachment = a; }, onUnattach: () => { attachment = null; },
       onModeChange: (m) => { learningMode = m; },
@@ -522,12 +547,11 @@
     voiceScreen = document.createElement("section");
     voiceScreen.className = "tw-voice-screen"; voiceScreen.hidden = true; voiceScreen.setAttribute("aria-label", "Voice conversation");
     voiceScreen.innerHTML = `<header class="tw-voice-head"><button type="button" class="icon-btn" data-voice-exit aria-label="Close voice chat">${icon("chevron-left")}</button><span>Voice chat</span><button type="button" class="icon-btn" data-voice-options aria-label="Tutor options">${icon("more")}</button></header>
-      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb><span><img src="assets/recalro-logo.png" alt="Recalro"></span></div><h1 data-voice-status>Listening…</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
-      <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Finish speaking">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
+      <div class="tw-voice-stage"><div class="tw-voice-orb" data-voice-orb>${R.voiceVisualizerMarkup()}</div><h1 data-voice-status>Voice chat ready</h1><p data-voice-caption aria-live="polite">Speak naturally. I’ll answer out loud.</p></div>
+      <footer class="tw-voice-controls"><button type="button" class="tw-voice-mic" data-voice-toggle aria-label="Mute microphone">${icon("mic")}</button><button type="button" class="tw-voice-end" data-voice-end aria-label="End voice chat">${icon("x")}</button></footer>`;
     root.append(voiceScreen);
 
     async function transcribeAudio(blob) {
-      if (!blob?.size || blob.size > 3 * 1024 * 1024) throw new Error("Voice recordings must be under 3 MB. Try a shorter recording.");
       const b64 = await blobToBase64(blob);
       const response = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json", ...(await apiAuthHeaders()) }, body: JSON.stringify({ audio: b64, mimeType: blob.type || "audio/webm" }) });
       const data = await response.json(); if (!response.ok) throw new Error(data.error || "Voice transcription failed.");
@@ -538,13 +562,14 @@
       const changed = voiceScreen.dataset.state !== state;
       voiceScreen.dataset.state = state;
       const status = voiceScreen.querySelector("[data-voice-status]"), mic = voiceScreen.querySelector("[data-voice-toggle]"), orb = voiceScreen.querySelector("[data-voice-orb]");
-      const labels = { connecting: "Starting voice chat…", listening: "Listening…", thinking: "Thinking it through…", speaking: "Recalro is speaking", muted: "Microphone muted", error: "Voice chat couldn't connect" };
+      const labels = { idle:"Voice chat ready", connecting: "Starting voice chat…", listening: "Listening…", thinking: "Thinking it through…", speaking: "Recalro is speaking", muted: "Microphone muted", error: "Voice chat couldn't connect" };
       if (changed) status.textContent = labels[state] || "Voice chat";
       if (caption !== undefined) { const cap = voiceScreen.querySelector("[data-voice-caption]"); if (cap.textContent !== caption) cap.textContent = caption; }
-      orb.style.setProperty("--voice-scale", (1 + Math.min(1, Math.max(0, level)) * .14).toFixed(3));
-      if (changed) {
+      R.updateVoiceVisualizer(orb,state,level);
+      if (changed || mic.dataset.muted !== String(voiceMicMuted)) {
+        mic.dataset.muted = String(voiceMicMuted);
         mic.disabled = state === "connecting";
-        mic.setAttribute("aria-label", state === "speaking" ? "Interrupt Recalro" : state === "error" ? "Retry voice chat" : voiceMicMuted ? "Unmute microphone" : "Mute microphone");
+        mic.setAttribute("aria-label", state === "error" ? "Retry voice chat" : state === "speaking" && !geminiSocket ? "Interrupt Recalro" : voiceMicMuted ? "Unmute microphone" : "Mute microphone");
         mic.classList.toggle("is-live", state === "listening" && !voiceMicMuted);
         mic.classList.toggle("is-muted", voiceMicMuted);
       }
@@ -652,13 +677,22 @@
           if (!voiceLevelAnalyser || !voiceSession) return;
           voiceLevelAnalyser.getByteTimeDomainData(samples);
           const rms = Math.sqrt(samples.reduce((sum, value) => sum + ((value - 128) / 128) ** 2, 0) / samples.length);
-          if (!voiceMicMuted && voiceScreen.dataset.state === "listening") voiceScreen.querySelector("[data-voice-orb]")?.style.setProperty("--voice-scale", (1 + Math.min(1, rms * 5) * .14).toFixed(3));
+          if (!voiceMicMuted && voiceScreen.dataset.state === "listening") R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));
           voiceLevelFrame = requestAnimationFrame(sample);
         };
         void voiceLevelContext.resume().then(() => { voiceLevelFrame = requestAnimationFrame(sample); }).catch(() => {});
       } catch { voiceLevelAnalyser = null; }
     }
     function stopVoiceTransport() {
+      geminiGeneration++;
+      if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText);
+      if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText);
+      geminiUserText = ""; geminiAssistantText = "";
+      if (geminiSocket) { geminiSocket.onclose = null; geminiSocket.close(); geminiSocket = null; }
+      if (geminiProcessor) { geminiProcessor.disconnect(); geminiProcessor = null; }
+      geminiSources.forEach((source) => { try { source.stop(); } catch {} }); geminiSources.clear();
+      if (geminiAudio && geminiAudio.state !== "closed") geminiAudio.close().catch(() => {});
+      geminiAudio = null; geminiPlaybackTime = 0;
       cancelAnimationFrame(voiceLevelFrame); voiceLevelFrame = 0;
       if (voiceLevelContext && voiceLevelContext.state !== "closed") voiceLevelContext.close().catch(() => {});
       voiceLevelContext = null; voiceLevelAnalyser = null;
@@ -669,6 +703,86 @@
       voiceAudioBlocked = false; voiceConnecting = false;
     }
     async function startVoiceMode() {
+      return startGeminiVoiceMode();
+    }
+    async function startGeminiVoiceMode() {
+      if (voiceConnecting) return;
+      stopVoiceTransport();
+      const generation = geminiGeneration;
+      voiceConnecting = true; voiceSession = true; voiceMicMuted = false;
+      voiceScreen.hidden = false; root.classList.add("is-voice"); R.setFocusMode(true);
+      voiceState("connecting", 0, "Connecting securely to your tutor…");
+      try {
+        if (!navigator.mediaDevices?.getUserMedia || !window.WebSocket) throw new Error("Live voice requires a supported browser on HTTPS or localhost.");
+        const stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } });
+        if (!voiceSession || generation !== geminiGeneration) { stream.getTracks().forEach(track => track.stop()); return; }
+        voiceStream = stream;
+        const history = (chat?.messages || []).filter(message => ["user", "assistant"].includes(message.role)).slice(-20).map(message => ({ role:message.role, content:String(message.text || message.md || "").slice(0,2000) }));
+        const response = await fetch("/api/gemini-voice", { method:"POST", headers:{ "Content-Type":"application/json", ...(await apiAuthHeaders()) }, body:JSON.stringify({ subject:R.subject(subject)?.name || "general learning", history }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Voice chat could not connect.");
+        if (!voiceSession || generation !== geminiGeneration) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        geminiAudio = new AudioContextClass(); await geminiAudio.resume();
+        if (!voiceSession || generation !== geminiGeneration) return;
+        let lastMicSpeech=0,heardMicSpeech=false;
+        const playbackMeter=geminiAudio.createAnalyser();playbackMeter.fftSize=256;playbackMeter.connect(geminiAudio.destination);
+        const outputSamples=new Uint8Array(playbackMeter.fftSize);const outputTick=()=>{if(!voiceSession||generation!==geminiGeneration)return;if(geminiSources.size&&geminiPlaybackTime>geminiAudio.currentTime){playbackMeter.getByteTimeDomainData(outputSamples);const rms=Math.sqrt(outputSamples.reduce((sum,v)=>sum+((v-128)/128)**2,0)/outputSamples.length);if(!["error","connecting"].includes(voiceScreen.dataset.state))voiceState("speaking",Math.min(1,rms*5));}requestAnimationFrame(outputTick);};requestAnimationFrame(outputTick);
+        geminiSocket = new WebSocket(`wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=${encodeURIComponent(data.token)}`);
+        const socket = geminiSocket;
+        socket.onopen = () => socket.send(JSON.stringify({ setup:{ model:`models/${data.model}` } }));
+        socket.onmessage = async (event) => {
+          if (generation !== geminiGeneration) return;
+          let message;
+          try { message = JSON.parse(typeof event.data === "string" ? event.data : await event.data.text()); } catch { return; }
+          if (!voiceSession || generation !== geminiGeneration) return;
+          if (message.setupComplete) {
+            const input = geminiAudio.createMediaStreamSource(voiceStream);
+            geminiProcessor = geminiAudio.createScriptProcessor(4096, 1, 1);
+            input.connect(geminiProcessor); geminiProcessor.connect(geminiAudio.destination);
+            geminiProcessor.onaudioprocess = (audioEvent) => {
+              if (socket.readyState !== WebSocket.OPEN || voiceMicMuted) return;
+              const inputSamples = audioEvent.inputBuffer.getChannelData(0), ratio = geminiAudio.sampleRate / 16000;
+              const rms=Math.sqrt(inputSamples.reduce((sum,v)=>sum+v*v,0)/inputSamples.length),now=performance.now(),state=voiceScreen.dataset.state;
+              // Local silence is a waiting indicator, not an assertion about model reasoning.
+              if(state==="listening"||state==="thinking"){
+                if(rms>.025){lastMicSpeech=now;heardMicSpeech=true;if(state==="thinking")voiceState("listening",Math.min(1,rms*5),"I'm listening.");}
+                if(state==="listening"){
+                  R.updateVoiceVisualizer(voiceScreen.querySelector("[data-voice-orb]"),"listening",Math.min(1,rms*5));
+                  if(heardMicSpeech&&now-lastMicSpeech>850){heardMicSpeech=false;voiceState("thinking",0,"Waiting for Recalro’s response…");}
+                }
+              }else{heardMicSpeech=false;}
+              const pcm = new Int16Array(Math.floor(inputSamples.length / ratio));
+              for (let i = 0; i < pcm.length; i++) { const sample = Math.max(-1, Math.min(1, inputSamples[Math.floor(i * ratio)])); pcm[i] = sample < 0 ? sample * 32768 : sample * 32767; }
+              const bytes = new Uint8Array(pcm.buffer); let binary = "";
+              for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+              socket.send(JSON.stringify({ realtimeInput:{ audio:{ mimeType:"audio/pcm;rate=16000", data:btoa(binary) } } }));
+            };
+            voiceConnecting = false; voiceState("listening", 0, "Speak naturally. Recalro will answer out loud.");
+          }
+          const content = message.serverContent;
+          if (!content) return;
+          if (content.inputTranscription?.text) geminiUserText += content.inputTranscription.text;
+          if (content.outputTranscription?.text) { if (geminiUserText.trim()) { addVoiceMessage("user", geminiUserText); geminiUserText = ""; } geminiAssistantText += content.outputTranscription.text; if(!geminiSources.size&&!voiceMicMuted)voiceState("thinking",0,"Preparing spoken response…"); }
+          if (content.interrupted) { geminiSources.forEach(source => { try { source.stop(); } catch {} }); geminiSources.clear(); geminiPlaybackTime = 0; if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiAssistantText = ""; heardMicSpeech=false; voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"I’m listening."); }
+          for (const part of content.modelTurn?.parts || []) {
+            if (!part.inlineData?.data) continue;
+            const binary = atob(part.inlineData.data), bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+            const samples = new Int16Array(bytes.buffer), buffer = geminiAudio.createBuffer(1, samples.length, 24000), channel = buffer.getChannelData(0);
+            for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
+            const source = geminiAudio.createBufferSource(); source.buffer = buffer; source.connect(playbackMeter); geminiSources.add(source); source.onended = () => {geminiSources.delete(source);if(!geminiSources.size&&voiceSession&&generation===geminiGeneration&&voiceScreen.dataset.state!=="error")voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"Your turn. I’m listening.");};
+            geminiPlaybackTime = Math.max(geminiAudio.currentTime, geminiPlaybackTime); source.start(geminiPlaybackTime); geminiPlaybackTime += buffer.duration;heardMicSpeech=false;voiceState("speaking",0,geminiAssistantText.slice(-280)||"Recalro is answering.");
+          }
+          if (content.turnComplete) { if (geminiUserText.trim()) addVoiceMessage("user", geminiUserText); if (geminiAssistantText.trim()) addVoiceMessage("assistant", geminiAssistantText); geminiUserText = ""; geminiAssistantText = ""; if(!geminiSources.size)voiceState(voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":"Your turn. I’m listening."); }
+        };
+        socket.onerror = () => { if (generation === geminiGeneration) voiceState("error", 0, "The voice connection failed. Tap the microphone to retry."); };
+        socket.onclose = () => { if (generation === geminiGeneration && voiceSession) { voiceConnecting = false; voiceState("error", 0, "Voice session ended. Tap the microphone to reconnect."); } };
+      } catch (error) {
+        if (generation !== geminiGeneration) return;
+        stopVoiceTransport(); voiceSession = true; voiceState("error", 0, error.message || "Voice chat could not connect.");
+      }
+    }
+    async function startOpenAiVoiceMode() {
       if (voiceConnecting || (voiceSession && voicePeer?.connectionState === "connected")) return;
       void flushVoiceUsage();
       stopVoiceTransport(); voiceSession = true; voiceMicMuted = false;
@@ -714,11 +828,18 @@
     function closeVoiceMode() {
       if (pendingVoiceAssistantText) saveVoiceAssistantTranscript();
       void flushVoiceUsage();
-      voiceSession = false; speechCancel(); stopVoiceTransport(); voiceScreen.hidden = true;
+      voiceSession = false; speechCancel(); stopVoiceTransport(); voiceState("idle",0,"Voice chat ready."); voiceScreen.hidden = true;
       root.classList.remove("is-voice"); R.setFocusMode(false);
     }
     async function toggleVoiceCapture() {
       if (!voiceSession) return;
+      if (geminiSocket) {
+        if (voiceScreen.dataset.state === "error") { await startGeminiVoiceMode(); return; }
+        voiceMicMuted = !voiceMicMuted;
+        voiceStream?.getAudioTracks().forEach(track => { track.enabled = !voiceMicMuted; });
+        voiceState(geminiSources.size?"speaking":voiceMicMuted?"muted":"listening",0,voiceMicMuted?"Your microphone is off.":geminiSources.size?"Recalro is answering.":"I’m listening.");
+        return;
+      }
       if (voiceAudioBlocked && voiceAudio) {
         try { await voiceAudio.play(); voiceAudioBlocked = false; voiceState("listening", 0, "Speak naturally. Recalro will answer out loud."); } catch { voiceState("error", 0, "Audio is blocked. Tap again to enable playback."); }
         return;
@@ -740,13 +861,16 @@
       if (e.target.closest("[data-voice-options]")) openMoreMenu();
     });
 
+    thread.addEventListener("change",e=>{if(e.target.matches(".tw-iq input[type=radio]")){const card=e.target.closest(".tw-iq"),check=card?.querySelector("[data-iq-check]");if(check)check.disabled=false;}});
     thread.addEventListener("click", async (e) => {
       const s = e.target.closest("[data-send]"); if (s) { send(s.dataset.send); return; }
       const msgEl = e.target.closest(".tw-msg"), idx = msgEl ? Number(msgEl.dataset.idx) : -1, m = chat?.messages[idx];
       if (e.target.closest("[data-copy-code]")) { copy(e.target.closest(".md-code").querySelector("code").textContent, e.target.closest("button")); return; }
       if (!m) return;
-      if (e.target.closest("[data-copy]")) copy(m.md ?? msgEl.querySelector(".tw-md").innerText, e.target.closest("button"));
       const sl = e.target.closest("[data-save-lesson]"); if (sl) { await saveAsLesson(idx, sl); return; }
+      if(e.target.closest("[data-iq-next]")){if(!streaming&&!request)send("Give me another knowledge check on this topic.");return;}
+      if(e.target.closest("[data-iq-check]")){if(streaming||request||m.interactionResult!=null)return;const card=e.target.closest(".tw-iq"),selected=card.querySelector("input:checked");if(!selected)return;const i=Number(selected.value),q=m.interaction;if(!q||!Number.isInteger(i)||i<0||i>=q.options.length)return;m.interactionResult=i;R.save();card.outerHTML=R.tutorInteractionMarkup(m,idx);if(q.kind==="choice")await send(q.question+"\nMy choice: "+q.options[i]);return;}
+      if (e.target.closest("[data-copy]")) copy(m.md ?? msgEl.querySelector(".tw-md").innerText, e.target.closest("button"));
       if (e.target.closest("[data-speak]")) speakText(msgEl.querySelector(".tw-md")?.innerText || "");
       const fb = e.target.closest("[data-fb]");
       if (fb) {
@@ -755,7 +879,7 @@
         if (m.feedback) { R.animate(fb, [{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1)" }], { duration: 320, easing: "cubic-bezier(.3,1.6,.5,1)" }); R.toast("Thanks. Feedback is kept in this browser until a provider is connected.", { icon: "check-circle" }); }
       }
       if (e.target.closest("[data-regen]") || e.target.closest("[data-retry]")) {
-        if (streaming) return;
+        if (streaming||request) return;
         const prompt = [...chat.messages.slice(0, idx)].reverse().find((x) => x.role === "user")?.text || m.prompt || "";
         await respond(prompt, idx);
       }
@@ -770,7 +894,7 @@
     };
     const onKey = (e) => {
       if (!view.isConnected) return;
-      if (e.key === "Escape" && streaming) { e.preventDefault(); stopStream(); }
+      if (e.key === "Escape" && (streaming||request)) { e.preventDefault(); stopStream(); }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "o") { e.preventDefault(); newChat(); }
     };
     document.addEventListener("keydown", onKey);
@@ -779,7 +903,7 @@
     if (ctx.query.ask) composer.setValue(String(ctx.query.ask).slice(0, 1500)); // prefilled from Past Questions; the learner reviews it before sending
     else if (ctx.query.topic) composer.setValue(`Help me understand ${ctx.query.topic}`);
     if (!phone()) composer.focus();
-    return () => { closeVoiceMode(); composer.stopDictation(); stopStream(); document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", flushVoiceUsageOnPageHide); };
+    return () => { disposed=true; closeVoiceMode(); composer.stopDictation(); stopStream(); document.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", flushVoiceUsageOnPageHide); };
   }
   let explainWs = null;
 
@@ -788,8 +912,9 @@
     el.innerHTML = `<form class="tw-form" novalidate>
         <div class="tw-attach" hidden></div>
         <div class="tw-input">
-          <label class="tw-tool" data-tip="Attach an image or document"><input type="file" accept="image/*,.pdf,.txt,.md,.docx" class="sr-only" aria-label="Attach an image or document">${icon("plus")}</label>
           <textarea rows="1" aria-label="Message the tutor" enterkeyhint="send"></textarea>
+          <label class="tw-tool" data-tip="Attach an image or document"><input type="file" accept="image/*,.pdf,.txt,.md,.docx" class="sr-only" aria-label="Attach an image or document">${icon("plus")}</label>
+          <button type="button" class="tw-tool" data-mode-select aria-label="Choose learning mode" title="Learning mode">${icon("sliders")}</button>
           <button type="button" class="tw-tool" data-mic aria-label="Dictate a message" title="Dictate a message">${icon("mic")}</button>
           <button type="submit" class="tw-send" aria-label="Send message" disabled>${icon("arrow-up")}</button>
         </div>
@@ -797,7 +922,7 @@
       </form>`;
     const form = el.querySelector("form"), ta = el.querySelector("textarea"), sendBtn = el.querySelector(".tw-send"), file = el.querySelector("input[type=file]"), prev = el.querySelector(".tw-attach"), micBtn = el.querySelector("[data-mic]");
     let streaming = false, hasAttachment = false;
-    const grow = () => { ta.style.height = "auto"; ta.style.height = `${Math.min(phone() ? 140 : 220, ta.scrollHeight)}px`; };
+    const grow = () => { ta.style.height="auto";const limit=phone()?Math.max(44,Math.min(112,Math.floor((window.visualViewport?.height||innerHeight)*.25))):220;ta.style.height=`${Math.min(limit,ta.scrollHeight)}px`; };
     const sync = () => {
       if (streaming) return;
       const ready = !!ta.value.trim() || hasAttachment;
@@ -820,12 +945,13 @@
         if (!on) sync();
       },
     };
+    el.querySelector("[data-mode-select]").onclick=()=>R.picker({title:"Learning mode",options:[["ask","Ask anything"],["simple","Explain simply"],["notes","Study my notes"],["summary","Summarize"],["quiz","Interactive knowledge check"],["steps","Step-by-step"]].map(([value,label])=>({value,label})),onSelect:v=>{api.setMode(v);el.querySelector("[data-mode-select]").setAttribute("title","Learning mode: "+v);}});
     api.setPlaceholder();
     sync();
     ta.addEventListener("input", () => { grow(); sync(); });
-    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !(phone() && !e.ctrlKey && !e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+    ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing ) { e.preventDefault(); form.requestSubmit(); } });
     // On phones, keep the newest message in view when the keyboard opens.
-    ta.addEventListener("focus", () => setTimeout(() => { const s = el.closest(".tw-main")?.querySelector(".tw-scroll"); if (s) s.scrollTop = s.scrollHeight; }, 300));
+    ta.addEventListener("focus",()=>{const scroll=el.closest(".tw-main")?.querySelector(".tw-scroll");const near=scroll&&scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<100;if(near)setTimeout(()=>{if(el.isConnected&&document.activeElement===ta)scroll.scrollTop=scroll.scrollHeight;},300);});
     form.addEventListener("submit", (e) => { e.preventDefault(); if (streaming) return; onSend(ta.value); });
     sendBtn.addEventListener("click", (e) => { if (streaming) { e.preventDefault(); onStop(); } else if (sendBtn.classList.contains("is-voice")) { e.preventDefault(); onVoiceMode?.(); } });
     file.addEventListener("change", () => {
@@ -838,7 +964,7 @@
       };
       const allowed = f.type.startsWith("image/") || f.type === "application/pdf" || /\.(txt|md|docx)$/i.test(f.name);
       if (!allowed) { R.toast("Choose an image, PDF, DOCX, TXT or Markdown file.", { icon: "info" }); return; }
-      if (f.size > 3 * 1024 * 1024) { R.toast("Please keep attachments under 3 MB.", { icon: "info" }); return; }
+      if (f.size > 12 * 1024 * 1024) { R.toast("Please keep attachments under 12 MB.", { icon: "info" }); return; }
       const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f);
       file.value = "";
     });
@@ -860,7 +986,7 @@
           const blob = new Blob(chunks, { type: recorder.mimeType || recordStream?.getAudioTracks()[0]?.getSettings?.().mimeType || "audio/webm" });
           recordStream?.getTracks().forEach((track) => track.stop()); recordStream = null;
           if (discardRecording) { discardRecording = false; return; }
-          onVoice?.(blob);
+          micBtn.classList.remove("is-recording");micBtn.setAttribute("aria-label","Dictate a message");onVoice?.(blob);
         };
         recorder.start();
         stopTimer = setTimeout(() => stopRecording(), 30000);

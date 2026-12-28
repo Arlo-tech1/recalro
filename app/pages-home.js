@@ -250,7 +250,7 @@
 
   /* ======================= EXAM READINESS ======================= */
   R.page("readiness", { title: "Exam Readiness", render(view, ctx) {
-    // Recalro Library subjects and courses (app/learn-practice.js) sit alongside the student's own subjects.
+    // Recalro lesson subjects and courses (app/learn-practice.js) sit alongside the student's own subjects.
     // Subjects created only to hold saved lesson flashcards are measured through their library subject.
     const q = ctx.query.subject || "";
     const viaLib = R.subject(q)?.librarySubject && R.subject(q).librarySubject !== "ai-lessons" ? `lib:${R.subject(q).librarySubject}` : null;
@@ -267,7 +267,7 @@
       });
       return;
     }
-    if (R.learnPractice && !R.library.ready()) R.library.load().then(() => { const sel = R.$("#rdSubject", view); if (sel && !sel.querySelector("optgroup[label='Recalro Library']")) sel.insertAdjacentHTML("beforeend", R.learnPractice.readinessOptions("")); }).catch(() => {});
+    if (R.learnPractice && !R.library.ready()) R.library.load().then(() => { const sel = R.$("#rdSubject", view); if (sel && !sel.querySelector("optgroup[label='Recalro lessons']")) sel.insertAdjacentHTML("beforeend", R.learnPractice.readinessOptions("")); }).catch(() => {});
     const subjectId = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : own[0]?.id;
     if (!subjectId) { view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "Your readiness will take shape as you add subjects, study cards and answer questions." })}${ui.empty({ icon: "book", title: "Add a subject to begin", body: "Your readiness view uses your own study materials and answers.", action: ui.link("Add your first subject", "subjects?new=1", { icon: "plus" }) })}`; return; }
     const s = R.subject(subjectId), r = R.readiness(subjectId);

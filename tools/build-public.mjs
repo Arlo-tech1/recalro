@@ -17,15 +17,20 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const pub = require("../lib/publication.js");
 const ROOT = pub.ROOT;
-const DIST = path.join(ROOT, "dist");
+// --out <dir> builds somewhere else (used by tests); it must be inside the project.
+const outArg = process.argv.indexOf("--out");
+const DIST = outArg > 0 ? path.resolve(ROOT, process.argv[outArg + 1] || "") : path.join(ROOT, "dist");
+if (DIST === ROOT || !DIST.startsWith(ROOT + path.sep)) { console.error("Output must be a folder inside the project."); process.exit(1); }
 const sets = pub.clearedSets(pub.loadClearance());
-const SKIP_DIRS = new Set([".git", "node_modules", "dist", "the-pdf", "private-content", "Recalro-EKSU-Materials", "content", "docs", "tests", "tools", "design", "supabase", "lib", "api"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "dist", "public", "the-pdf", "private-content", "Recalro-EKSU-Materials", "content", "docs", "tests", "tools", "design", "supabase", "api", path.relative(ROOT, DIST).split(path.sep).join("/")]);
 
 /* ---------- 1. Copy ---------- */
 fs.rmSync(DIST, { recursive: true, force: true });
 let copied = 0, bytes = 0;
 (function walk(dir) {
-  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+  let entries;
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { if (e.code === "ENOENT") return; throw e; } // a folder removed mid-walk
+  for (const ent of entries) {
     const abs = path.join(dir, ent.name);
     const rel = path.relative(ROOT, abs).split(path.sep).join("/");
     if (ent.isDirectory()) { if (!SKIP_DIRS.has(rel) && !ent.name.startsWith(".")) walk(abs); continue; }
@@ -90,7 +95,7 @@ if (files.includes("data/pastq/paper-library.json")) {
   for (const p of pl?.papers || []) if (!sets.papers.has(p.id)) problems.push(`paper library lists uncleared paper ${p.id} (${p.code})`);
 }
 
-const summary = `dist/: ${copied} files, ${(bytes / 1048576).toFixed(1)} MB. Published topics: ${publishedTopics.size}. Cleared: ${sets.collections.size} past-question collection(s), ${sets.papers.size} PDF(s), ${sets.books.size} book(s).`;
+const summary = `${path.relative(ROOT, DIST)}/: ${copied} files, ${(bytes / 1048576).toFixed(1)} MB. Published topics: ${publishedTopics.size}. Cleared: ${sets.collections.size} past-question collection(s), ${sets.papers.size} PDF(s), ${sets.books.size} book(s).`;
 if (problems.length) {
   console.error(`Public build REFUSED: ${problems.length} problem(s)\n  ${problems.slice(0, 50).join("\n  ")}`);
   fs.rmSync(DIST, { recursive: true, force: true });

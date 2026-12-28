@@ -1,99 +1,67 @@
-/* Debounced, per-user persistence for the Recalro state document.
-
-   Conflict safety (no schema change needed): every write is conditional on the row's
-   `updated_at` still matching the version this device last saw. If another device saved
-   in between, this device fetches the newer copy, merges it with its own state
-   (app/state-merge.js) and retries, so progress from both devices is kept. */
+/* Debounced, per-user persistence for the existing Recalro state document. */
 (function () {
   "use strict";
 
   const OWNER_KEY = "recalro-app-state-owner";
-  const MAX_CONFLICT_RETRIES = 3;
-  const WARN_BYTES = 1.5 * 1024 * 1024;
   let activeUserId = null;
-  let remoteVersion = null; // updated_at of the cloud row this device last read or wrote
-  let hasRow = false;
   let timer = 0;
-  let pending = false;
+  let pending = null;
   let writing = null;
+  let revision = null, conflicted = false;
+  const backupKey = id => "recalro-sync-conflict:"+id;
+  function saveConflict(state) { return local(()=>{localStorage.setItem(backupKey(activeUserId),JSON.stringify({savedAt:new Date().toISOString(),state}));return true;})===true; }
+  function markConflict(state){conflicted=true;const saved=saveConflict(state);window.R?.toast(saved?"Another device saved newer progress. Export your local recovery copy from Support & notices before reloading.":"Another device saved newer progress. Recovery storage is full; do not reload until you export your study data.",{icon:"info"});}
+  function recovery(){const id=window.RecalroAuth?.currentUser()?.id;if(!id||id!==activeUserId)return null;return local(()=>localStorage.getItem(backupKey(id)));}
 
   const client = async () => window.RecalroSupabase?.ready;
   const local = (fn) => { try { return fn(); } catch { return null; } };
-  const merge = (preferred, other) => window.RecalroStateMerge.mergeStates(preferred, other);
-  const snapshot = () => JSON.parse(JSON.stringify(window.R.state));
-
-  async function fetchRemote(db, userId) {
-    const { data, error } = await db.from("user_app_state").select("state, updated_at").eq("user_id", userId).maybeSingle();
-    if (error) throw error;
-    return data;
-  }
-
-  async function writeOnce(db, userId) {
-    const state = snapshot();
-    const size = JSON.stringify(state).length;
-    if (size > WARN_BYTES) console.warn(`Recalro: learning state is large (${Math.round(size / 1024)} KB).`);
-    const updatedAt = new Date().toISOString();
-    if (!hasRow) {
-      const { data, error } = await db.from("user_app_state").insert({ user_id: userId, state, updated_at: updatedAt }).select("updated_at").maybeSingle();
-      if (error && error.code === "23505") return "conflict"; // another device created the row first
-      if (error) throw error;
-      hasRow = true; remoteVersion = data?.updated_at || updatedAt;
-      return "ok";
-    }
-    const { data, error } = await db.from("user_app_state").update({ state, updated_at: updatedAt }).eq("user_id", userId).eq("updated_at", remoteVersion).select("updated_at");
-    if (error) throw error;
-    if (Array.isArray(data) && data.length === 1) { remoteVersion = data[0].updated_at || updatedAt; return "ok"; }
-    return "conflict";
-  }
-
-  async function resolveConflict(db, userId) {
-    const remote = await fetchRemote(db, userId);
-    if (!remote) { hasRow = false; remoteVersion = null; return; }
-    hasRow = true; remoteVersion = remote.updated_at;
-    if (remote.state && typeof remote.state === "object" && !Array.isArray(remote.state)) {
-      window.R.replaceState(merge(snapshot(), remote.state));
-      window.R.emit("sync-merged");
-    }
-  }
 
   async function writePending() {
     if (writing) return writing;
     if (!pending) return true;
+    if(conflicted)return saveConflict(pending.state);
     writing = (async () => {
+      let payload = null;
       try {
         const db = await client();
-        if (!db || !activeUserId) return false;
-        while (pending) {
-          pending = false;
-          let outcome = await writeOnce(db, activeUserId);
-          for (let i = 0; outcome === "conflict" && i < MAX_CONFLICT_RETRIES; i++) {
-            await resolveConflict(db, activeUserId);
-            outcome = await writeOnce(db, activeUserId);
-          }
-          if (outcome !== "ok") throw new Error("Learning progress changed on another device and could not be merged yet.");
+        if (!db) return false;
+        while (pending && db) {
+          payload = pending;
+          pending = null;
+          const table=db.from("user_app_state");
+          const result=revision===null?await table.insert(payload).select("updated_at").single():await table.update({state:payload.state}).eq("user_id",payload.user_id).eq("updated_at",revision).select("updated_at").maybeSingle();
+          if(result.error?.code==="23505"||(!result.error&&!result.data)){pending=pending||payload;markConflict(pending.state);return saveConflict(pending.state);}
+          if(result.error)throw result.error;
+          revision=result.data.updated_at;
         }
         return true;
       } catch (error) {
-        pending = true;
+        if (!pending && payload) pending = payload;
         window.R?.emit("save-error", error);
         console.error("Recalro: cloud save failed.", error);
         return false;
       }
     })();
-    try { return await writing; } finally { writing = null; }
+    try {
+      return await writing;
+    } finally {
+      writing = null;
+    }
   }
 
+  function snapshot() { const state=JSON.parse(JSON.stringify(window.R.state)); state.materials=(state.materials||[]).filter(f=>f.storage!=="cloud"); return state; }
   function schedule() {
     if (!activeUserId || !window.R) return;
-    pending = true;
+    pending = { user_id: activeUserId, state: snapshot(), updated_at: new Date().toISOString() };
     clearTimeout(timer);
+    if(conflicted){saveConflict(pending.state);return;}
     timer = setTimeout(() => void writePending(), 700);
   }
 
   async function flush() {
     clearTimeout(timer);
     if (activeUserId && window.R) {
-      pending = true;
+      pending = { user_id: activeUserId, state: snapshot(), updated_at: new Date().toISOString() };
       if (!await writePending()) throw new Error("Learning progress could not sync. Check your connection and try again before switching accounts.");
     }
   }
@@ -106,36 +74,29 @@
 
     const previousOwner = local(() => localStorage.getItem(OWNER_KEY));
     if (activeUserId) await flush();
-    // Anonymous or another account's data must never be attached to this user.
-    const sameOwner = previousOwner === userId;
-    if (!sameOwner) window.R.resetForCloudUser();
+    // Anonymous prototype data must never be attached to the first signed-in user.
+    // Existing accounts are restored from their cloud row immediately below.
+    if (!previousOwner || previousOwner !== userId) window.R.resetForCloudUser();
     activeUserId = null;
-    pending = false;
+    pending = null; revision=null; conflicted=false;
 
-    const remote = await fetchRemote(db, userId);
-    hasRow = Boolean(remote);
-    remoteVersion = remote?.updated_at || null;
-    const remoteState = remote?.state && typeof remote.state === "object" && !Array.isArray(remote.state) && Object.keys(remote.state).length ? remote.state : null;
-    let needsWrite = !remoteState;
-    if (remoteState) {
-      if (sameOwner) {
-        // Keep anything this device recorded that never reached the cloud (e.g. offline study).
-        const merged = merge(snapshot(), remoteState);
-        needsWrite = JSON.stringify(merged) !== JSON.stringify(remoteState);
-        window.R.replaceState(merged);
-      } else window.R.replaceState(remoteState);
+    const { data, error } = await db.from("user_app_state").select("state,updated_at").eq("user_id", userId).maybeSingle();
+    if (error) throw error;
+
+    if (data?.state && typeof data.state === "object" && !Array.isArray(data.state) && Object.keys(data.state).length) {
+      window.R.replaceState(data.state);
     }
     local(() => localStorage.setItem(OWNER_KEY, userId));
-    activeUserId = userId;
-    if (needsWrite) await flush();
+    activeUserId = userId; revision=data?.updated_at||null;
+    if(recovery())window.R?.toast("A saved recovery copy is available under Support & notices.",{icon:"info"});
+    try { await window.R.refreshCloudMaterials?.(); } catch(error) { console.warn("Library sync unavailable",error); }
+    if (!data || !Object.keys(data.state || {}).length) await flush();
   }
 
   async function deactivate() {
     await flush();
     activeUserId = null;
-    pending = false;
-    remoteVersion = null;
-    hasRow = false;
+    pending = null;
     clearTimeout(timer);
   }
 
@@ -144,11 +105,9 @@
     if (writing) await writing.catch(() => false);
     clearTimeout(timer);
     activeUserId = null;
-    pending = false;
-    remoteVersion = null;
-    hasRow = false;
+    pending = null;
     local(() => localStorage.removeItem(OWNER_KEY));
   }
 
-  window.RecalroCloudSync = { activate, deactivate, flush, forget, schedule };
+  window.RecalroCloudSync = { activate, deactivate, flush, forget, schedule, recovery };
 })();
