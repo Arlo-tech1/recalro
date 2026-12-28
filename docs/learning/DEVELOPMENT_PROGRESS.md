@@ -1,5 +1,7 @@
 # Built-in learning ecosystem: development progress report
 
+> **Update, 2026-12-28:** the past papers and question collections are public again by the site owner's decision, without written permission on file. See `PAST_QUESTIONS_REMEDIATION.md`.
+
 Updated: 28 December 2026 · Branch `feature/intelligent-learning-ecosystem` (11 commits ahead of `main`).
 
 - **Committed on the branch only. Nothing pushed or deployed. No production system touched.**

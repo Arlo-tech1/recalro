@@ -12,8 +12,8 @@
    Output (public):  data/pastq/index.json, data/pastq/paper-library.json,
                      data/pastq/<cleared collection>.json, past-papers/<cleared id>.pdf
 
-   Only items listed as cleared in content/publication/clearance.json (with a
-   permission reference, approver and date) are copied. Anything already in the
+   Only items listed for publication in content/publication/clearance.json (cleared
+   with a permission reference, or ownerPublished) are copied. Anything already in the
    public folders that is not cleared is removed from them; the private
    originals are never touched. */
 import fs from "node:fs";
@@ -27,7 +27,7 @@ const CHECK = process.argv.includes("--check");
 const HOLD = path.join(ROOT, "private-content", "eksu", "public-hold");
 const OUT = path.join(ROOT, "data", "pastq");
 const PDF_OUT = path.join(ROOT, "past-papers");
-const NOTICE = "Historical examination questions appear here only after the institution has given written permission to publish them. Explanations are written by Recalro. Recalro is not affiliated with or endorsed by any university.";
+const NOTICE = "Historical examination questions. Answers checked and explanations written by Recalro, not by the university. Recalro is not affiliated with or endorsed by any university.";
 
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return fallback; } };
 const sets = clearedSets(loadClearance());

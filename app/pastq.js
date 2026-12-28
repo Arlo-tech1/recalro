@@ -194,7 +194,7 @@
   /* ======================= Hub ======================= */
   function Hub(view, tab, query) {
     if (bank.state !== "ready") {
-      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>Past questions appear here only after the university gives written permission to publish them.</p><p class="pq-notice">${icon("info")}<span>Until then, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "practice", { icon: "target" })}${ui.link("Go to Learn", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
+      view.innerHTML = `<section class="pq-hero"><div class="pq-hero-copy"><span class="pq-inst"><b>EKSU</b>Past Questions</span><h1>Past Questions</h1><p>No past questions are available right now.</p><p class="pq-notice">${icon("info")}<span>Meanwhile, practise with Recalro's own lessons and practice questions. They are original material, not past examination questions.</span></p><div class="pq-hero-actions">${ui.link("Practise built-in topics", "practice", { icon: "target" })}${ui.link("Go to Learn", "learn", { tone: "soft", icon: "search" })}</div></div></section>`;
       return;
     }
     const due = dueMistakes().length, p = performance();
@@ -405,7 +405,7 @@
         // Nothing to search or filter yet (CSS display rules override the hidden attribute here).
         for (const el of [input.closest("label"), R.$(".pq-paper-filters", panel)]) if (el) el.style.display = "none";
         count.textContent = "";
-        list.innerHTML = `<li class="pq-doc-empty">No past-paper PDFs are published yet. Papers appear here only after the university gives written permission to share them. Meanwhile, practise with the built-in lessons.</li>`;
+        list.innerHTML = `<li class="pq-doc-empty">No past-paper PDFs are available right now. Meanwhile, practise with the built-in lessons.</li>`;
         list.insertAdjacentHTML("afterend", `<p>${ui.link("Go to Learn", "learn", { icon: "search" })}</p>`);
         return;
       }

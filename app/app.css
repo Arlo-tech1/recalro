@@ -62,8 +62,9 @@ img, svg { display: block; max-width: 100%; }
 .ic.bad { color: var(--bad); } .ic.good { color: var(--good); }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 6px; } /* solid: 3.2:1 on white, 5.4:1 on dark (WCAG 1.4.11) */
 kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--surface); font: 600 11px "DM Sans", sans-serif; color: var(--text-2); }
-#app h1, #app h2, #app h3, .r-dialog h2, .r-dialog h3 { font-family: Manrope, system-ui, sans-serif; margin: 0; letter-spacing: -.02em; }
-#app p { margin: 0; }
+#app h1, #app h2, #app h3, .r-dialog h2, .r-dialog h3 { font-family: Manrope, system-ui, sans-serif; letter-spacing: -.02em; }
+/* Zero-specificity resets: with #app they silently cancelled every component's own spacing. */
+:where(#app) :where(h1, h2, h3, p), :where(.r-dialog) :where(h2, h3) { margin: 0; }
 .muted { color: var(--text-2); } .small { font-size: 13px; line-height: 1.5; } .center { text-align: center; }
 .muted.small .ic, p.small .ic { width: 15px; height: 15px; display: inline; vertical-align: -3px; margin-right: 4px; }
 

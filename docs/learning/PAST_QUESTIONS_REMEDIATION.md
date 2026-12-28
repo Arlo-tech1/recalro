@@ -1,5 +1,7 @@
 # EKSU past questions: what is protected, what is still exposed, what to do
 
+> **Update, 2026-12-28: published again by the site owner's decision.** All 91 PDFs and the 4 question collections are back on the live site. No written permission from EKSU is on file, and `content/publication/clearance.json` says so (`pastq.ownerPublished`, `writtenPermission: false`). To take an item down, move its id from `ownerPublished` to `withheld`, run `node tools/pastq/publish.mjs` and `npm run library:build`, and redeploy. The sections below describe the position before this decision.
+
 Status: **safeguards are built on this branch. The remaining exposure is outside this branch and needs owner decisions.** No original has been deleted. Nothing on the live site, GitHub or Vercel has been changed.
 
 ## 1. Where things stand

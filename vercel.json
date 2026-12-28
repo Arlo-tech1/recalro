@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/library.js": {
+      "includeFiles": "past-papers/**"
+    }
+  },
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node tools/build-public.mjs",
   "outputDirectory": "dist",

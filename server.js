@@ -298,7 +298,7 @@ async function handleRequest(req, res) {
       if (!/^[a-f0-9]{64}$/.test(paperId)) return await finishAI(req,res,400,{error:'Select a valid past paper.'});
       const library = require('./data/pastq/paper-library.json');
       const paper = library.papers.find(item => item.id === paperId && item.file === `/past-papers/${paperId}.pdf`);
-      // Second layer: only papers with written permission (content/publication/clearance.json) are ever read.
+      // Second layer: only papers listed for publication in content/publication/clearance.json are ever read.
       if (!paper || !publicationSets().papers.has(paperId)) return await finishAI(req,res,404,{error:'This past paper is not in the library.'});
       let file;
       try { file = await fs.promises.readFile(path.join(__dirname, 'past-papers', `${paperId}.pdf`)); }

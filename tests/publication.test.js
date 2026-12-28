@@ -27,11 +27,12 @@ test('draft library preview is public only when explicitly enabled', () => {
   assert.equal(isStaticPathAllowed('/data/library-preview/index.json'), false, 'server default must not serve drafts');
 });
 
-test('past questions and PDFs are withheld unless cleared with permission, approver and date', () => {
+test('past questions and PDFs are withheld unless listed for publication', () => {
   assert.equal(pub.isPublicPath('data/pastq/eksu-gst118-2011-2012.json'), false);
   assert.equal(pub.isPublicPath(`past-papers/${PAPER}.pdf`), false);
-  assert.equal(isStaticPathAllowed(`/past-papers/${PAPER}.pdf`), false);
-  assert.equal(isStaticPathAllowed('/data/pastq/eksu-gst118-2011-2012.json'), false);
+  // The running server follows content/publication/clearance.json: anything not listed there is refused.
+  assert.equal(isStaticPathAllowed(`/past-papers/${'a'.repeat(64)}.pdf`), false);
+  assert.equal(isStaticPathAllowed('/data/pastq/eksu-abc999-2020-2021.json'), false);
   const clearance = { pastq: { collections: [cleared('eksu-gst118-2011-2012')], papers: [cleared(PAPER)] }, books: [] };
   assert.equal(pub.isPublicPath('data/pastq/eksu-gst118-2011-2012.json', { clearance }), true);
   assert.equal(pub.isPublicPath(`past-papers/${PAPER}.pdf`, { clearance }), true);
@@ -46,6 +47,20 @@ test('a clearance entry without a permission reference, approver or date clears 
   const c = pub.loadClearance(file);
   assert.equal(c.pastq.collections.length + c.pastq.papers.length + c.books.length, 0);
   assert.equal(pub.loadClearance(path.join(dir, 'missing.json')).pastq.collections.length, 0, 'missing file: nothing cleared');
+});
+
+test('owner-published past questions: only named items, only with an honest record, never books', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'recalro-owner-')), file = path.join(dir, 'clearance.json');
+  const load = (block) => { fs.writeFileSync(file, JSON.stringify({ pastq: { ownerPublished: block }, books: { ownerPublished: block, cleared: [] } })); return pub.loadClearance(file); };
+  const block = { decidedBy: 'Owner', decidedOn: '2026-12-28', writtenPermission: false, collections: [{ id: 'eksu-gst118-2011-2012' }], papers: [{ id: PAPER }] };
+  const clearance = load(block);
+  assert.equal(pub.isPublicPath(`past-papers/${PAPER}.pdf`, { clearance }), true);
+  assert.equal(pub.isPublicPath(`past-papers/${'a'.repeat(64)}.pdf`, { clearance }), false, 'unlisted papers stay private');
+  assert.equal(clearance.books.length, 0);
+  for (const bad of [{ decidedBy: '' }, { decidedOn: 'soon' }, { writtenPermission: true }, { writtenPermission: undefined }]) {
+    const c = load({ ...block, ...bad });
+    assert.equal(c.pastq.collections.length + c.pastq.papers.length, 0, JSON.stringify(bad));
+  }
 });
 
 test('books: only cleared books are public', () => {
@@ -74,7 +89,7 @@ test('production build: dist/ contains only published, cleared, allow-listed fil
   assert.ok(out.includes('index.html') && out.includes('app/learn.js') && out.includes('data/library/index.json'));
   for (const f of out) {
     // lib/ is server-only apart from the two browser PDF modules (lib/publication.js PUBLIC_LIB).
-    assert.ok(!/^(content|docs|tests|tools|lib|api|private-content|the-pdf|data\/library-preview|supabase|past-papers)\//.test(f) || pub.PUBLIC_LIB.has(f), f);
+    assert.ok(!/^(content|docs|tests|tools|lib|api|private-content|the-pdf|data\/library-preview|supabase)\//.test(f) || pub.PUBLIC_LIB.has(f), f);
     // Markdown only as third-party licence notices next to the bundled browser libraries.
     assert.ok(!/\.(md|zip|env|sql|mjs)$/.test(f) || /^assets\/vendor\/[^/]+\.md$/.test(f), f);
   }

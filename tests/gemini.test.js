@@ -29,7 +29,7 @@ global.fetch = async (url, options) => {
   if (options?.body && JSON.parse(options.body)?.contents?.[0]?.parts?.some(part => part.inlineData)) return Response.json({ candidates:[{ finishReason:paperFinishReason, content:{ parts:[{ text:'1. Explain the cell.' }] } }] });
   return Response.json({ candidates:[{ content:{ parts:[{ text:'[{"front":"Question?","back":"Answer"}]' }] } }] });
 };
-// Past-paper PDFs are withheld until the institution gives written permission, so the
+// Only papers listed in content/publication/clearance.json are served, so the
 // transcription tests use a test-only paper: a tiny PDF, a catalogue entry and a clearance entry.
 const fs = require('node:fs'), path = require('node:path');
 const TEST_PAPER = 'f'.repeat(64);

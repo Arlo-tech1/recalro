@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated": "2026-12-27",
- "policy": "Default deny. An item is published only when it is listed under cleared with a written permission reference (permission.reference), the person who approved publication (approvedBy) and the date (approvedOn). Internal owner approval alone does not clear institutional examination material. tools/build-public.mjs, server.js and tests/publication.test.js all enforce this file.",
+ "updated": "2026-12-28",
+ "policy": "Default deny. An item is published only when it is listed either (1) under cleared, with a written permission reference (permission.reference), the person who approved publication (approvedBy) and the date (approvedOn), or (2) for past questions only, under pastq.ownerPublished: named items the site owner has decided to publish without written permission yet. Books always need (1). tools/build-public.mjs, server.js and tests/publication.test.js all enforce this file.",
  "entryShape": {
   "id": "<collection id | paper id | book id>",
   "permission": {
@@ -18,8 +18,11 @@
    "collections": [],
    "papers": []
   },
-  "withheld": {
-   "reason": "No written permission from Ekiti State University to publish its examination papers. Withdrawn from public build on 2026-12-27 pending the permission request in docs/learning/PERMISSION_REQUESTS.md. Originals are kept privately in private-content/eksu/ (not committed).",
+  "ownerPublished": {
+   "decidedBy": "Recalro site owner",
+   "decidedOn": "2026-12-28",
+   "writtenPermission": false,
+   "note": "The owner asked for the papers that were on the live site before 2026-12-28 to be put back. No written permission from Ekiti State University is recorded. When it arrives, move the items to cleared with the letter reference. To take items down, move them to withheld.",
    "collections": [
     {
      "id": "eksu-gst112-2010-2011",
@@ -507,6 +510,11 @@
      "session": "2022/2023"
     }
    ]
+  },
+  "withheld": {
+   "reason": "Nothing is withheld at present. Items listed here are not published.",
+   "collections": [],
+   "papers": []
   }
  },
  "books": {

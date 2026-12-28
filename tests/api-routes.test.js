@@ -16,8 +16,7 @@ test('six Vercel entry points and each legacy path maps to the correct operation
   assert.equal(resolveApiPath(url(r.source)),r.source);
   assert.equal(resolveApiPath(url(r.destination)),r.source);
  }
- // Past-paper PDFs are withheld until cleared, so no function bundles them.
- assert.ok(!config.functions?.['api/library.js']?.includeFiles?.includes('past-papers'));
+ assert.equal(config.functions['api/library.js'].includeFiles,'past-papers/**');
  assert.equal(resolveApiPath(url('/api/tutor')),'/api/tutor');
 });
 test('invalid, inherited, duplicate and cross-group operation names are rejected',()=>{

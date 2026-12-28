@@ -1,5 +1,7 @@
 # Learning ecosystem completion: report against the two briefs
 
+> **Update, 2026-12-28:** the past papers and question collections are public again by the site owner's decision, without written permission on file. See `PAST_QUESTIONS_REMEDIATION.md`.
+
 Date: 28 December 2026 · Branch `feature/intelligent-learning-ecosystem` (12 commits ahead of `main`).
 
 **Nothing has been pushed, deployed, published or sent.** No production database, Vercel setting, GitHub setting or environment variable was changed.
