@@ -34,7 +34,7 @@ body.dark .ob-spot { box-shadow: 0 0 0 2px #4FD0CE, 0 0 0 7px rgba(79, 208, 206,
 
 /* ---------- Welcome ---------- */
 @media (min-width: 768px) { .ob-welcome { width: min(520px, calc(100% - 24px)); } }
-body .r-dialog.ob-welcome, body .r-dialog.ob-guide { background: var(--surface) !important; } /* long text: solid, not glass */
+body .r-dialog.ob-welcome, body .r-sheet.ob-guide { background: var(--surface) !important; } /* long text: solid, not glass */
 .ob-welcome .r-dialog-body { padding: 34px 36px 28px; text-align: center; }
 .ob-w-art { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 20px; }
 .ob-w-art img { width: 54px; height: 54px; animation: ob-pop .6s var(--spring) both; }
