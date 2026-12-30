@@ -276,7 +276,7 @@
     R.emit("change");
   };
   if (R.migrated) R.save();
-  R.resetDemo = () => { const keep = R.state.settings; R.state = defaults(); R.state.settings = { ...R.state.settings, sidebarCollapsed: keep.sidebarCollapsed, navOpen: keep.navOpen }; R.save(); R.emit("change"); };
+  R.resetDemo = () => { const keep = R.state.settings, guide = R.state.onboarding; /* a reset clears learning, not the fact that this person knows the app */ R.state = defaults(); R.state.settings = { ...R.state.settings, sidebarCollapsed: keep.sidebarCollapsed, navOpen: keep.navOpen }; if (guide) R.state.onboarding = guide; R.save(); R.emit("change"); };
   R.update = (fn) => { fn(R.state); R.save(); R.emit("change"); };
 
   /* ---------- Lookups ---------- */

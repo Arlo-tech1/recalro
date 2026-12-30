@@ -48,6 +48,7 @@
         </section>
 
         <div class="dash-quick" aria-label="Quick access">${[["subjects","book","My subjects","Organise notes and courses"],["library","archive","Library","Find and download papers"],["pastq","cap","Past questions","Practise with CBT"],["tutor","sparkles","AI Tutor","Get help with a topic"]].map(([route,glyph,title,description])=>`<a href="#/app/${route}" class="dash-quick-link"><span class="dash-quick-icon">${icon(glyph)}</span><span><b>${title}</b><small>${description}</small></span>${icon("chevron-right")}</a>`).join("")}</div>
+        <div class="ob-check-slot" id="obCheckSlot">${R.onboarding?.checklistHTML() || ""}</div>
         ${R.learn ? R.learn.dashboardHTML() : ""}
 
         <div class="stat-row" aria-label="Your learning at a glance">

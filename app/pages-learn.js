@@ -124,7 +124,7 @@
             <div class="sc-foot">${due ? ui.pill(`${due} due`, "teal", "refresh") : ""}${s.sample ? ui.sample() : ui.pill("Yours", "neutral")}<small>${last ? `Studied ${R.relTime(last)}` : "Not started"}</small></div>
           </a>`; }).join("")}
           <button type="button" class="subject-card add-card" data-add>${icon("plus")}<b>Add a subject</b><small>Organise your next learning goal</small></button></div>`
-        : !R.subjects().length && !q && filter === "all" ? ui.empty({ icon: "book", title: "Your subjects will live here", body: "Add a subject to organise your notes, flashcards and study progress.", action: ui.btn("Add your first subject", { tone: "primary", icon: "plus", attrs: "data-add" }) }) : ui.empty({ icon: "search", title: "No subjects match", body: "Try a different search or filter.", action: ui.btn("Clear filters", { tone: "soft", attrs: "data-clear" }) })}`;
+        : !R.subjects().length && !q && filter === "all" ? ui.empty({ icon: "book", title: "Give each course its own home", body: "A subject keeps your notes, flashcards and progress for one course together. Studying without notes? You can learn any topic straight away.", action: `<div class="empty-actions">${ui.btn("Add your first subject", { tone: "primary", icon: "plus", attrs: "data-add" })}${ui.link("Learn a topic", "learn", { tone: "soft", icon: "search" })}</div>` }) : ui.empty({ icon: "search", title: "No subjects match", body: "Try a different search or filter.", action: ui.btn("Clear filters", { tone: "soft", attrs: "data-clear" }) })}`;
       const search = R.$("#subjSearch", view);
       let t;
       search.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { history.replaceState(null, "", `#/app/subjects?filter=${filter}&q=${encodeURIComponent(search.value)}`); R.renderRouteQuiet(); }, 250); });
@@ -209,7 +209,7 @@
   /* ======================= ROADMAP ======================= */
   R.page("roadmap", { title: "Learning Roadmap", render(view, ctx) {
     const sid = ctx.query.subject && R.subject(ctx.query.subject) ? ctx.query.subject : R.subjects()[0]?.id;
-    if (!sid) { view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "Learning roadmap", desc: "Your topic path will appear here once you add a subject." })}${ui.empty({ icon: "map", title: "Create your first learning path", body: "Add a subject and its modules to build a roadmap that belongs to you.", action: ui.link("Add a subject", "subjects?new=1", { icon: "plus" }) })}`; return; }
+    if (!sid) { view.innerHTML = `${ui.header({ eyebrow: "My learning", title: "Learning roadmap", desc: "Your topic path will appear here once you add a subject." })}${ui.empty({ icon: "map", title: "Every great learning journey starts somewhere", body: "A roadmap puts a subject's modules in order and shows how far you've got, so you always know what to study next.", action: `<div class="empty-actions">${ui.link("Plan a subject", "subjects?new=1", { icon: "plus" })}${ui.link("Discover topics", "learn", { tone: "soft", icon: "search" })}</div>` })}`; return; }
     const s = R.subject(sid), mods = R.moduleStatus(s), active = mods.find((m) => m.status === "active");
     const done = mods.filter((m) => m.status === "done").length, overall = R.subjectMastery(sid);
     const milestones = R.state.milestones.filter((m) => m.subject === sid);
@@ -284,7 +284,9 @@
           <h3>${esc(v.title)}</h3>
           <div class="vc-detail ${v.category === "formula" ? "is-formula" : ""}" id="vd-${v.id}">${R.texText(v.detail)}</div>
           <div class="vc-foot">${v.subject ? `<span>${ui.subjectDot(v.subject)}${esc(R.subject(v.subject)?.name || "")}</span>` : "<span></span>"}<div>${v.sample ? "" : `<button type="button" class="icon-btn sm" data-delv="${v.id}" aria-label="Delete ${esc(v.title)}">${icon("trash")}</button>`}<button type="button" class="btn btn-soft btn-sm" data-recall="${v.id}" aria-controls="vd-${v.id}" aria-expanded="${!recall}">${recall ? "Reveal" : "Quick recall"}</button></div></div>
-        </article>`; }).join("") : ui.empty({ icon: "archive", title: q ? `Nothing matches “${esc(q)}”` : "Nothing here yet", body: "Save formulas, laws, definitions and dates you want to keep within reach.", action: ui.btn("Save knowledge", { icon: "plus", attrs: "data-addv" }) });
+        </article>`; }).join("") : q ? ui.empty({ icon: "search", title: `Nothing matches “${esc(q)}”`, body: "Try a shorter word, or save it as something new.", action: ui.btn("Save knowledge", { icon: "plus", tone: "soft", attrs: "data-addv" }) })
+        : R.vaultItems().length ? ui.empty({ icon: "archive", title: "Nothing of this type yet", body: "Pick another type above, or add your first one here.", action: ui.btn("Save knowledge", { icon: "plus", tone: "soft", attrs: "data-addv" }) })
+        : ui.empty({ icon: "archive", title: "Your personal collection of important knowledge", body: "Keep formulas, laws and definitions in one place, then test yourself on them before an exam. Lessons can add their key facts here too.", action: `<div class="empty-actions">${ui.btn("Save something", { icon: "plus", attrs: "data-addv" })}${ui.link("Find facts in a lesson", "learn", { tone: "soft", icon: "search" })}</div>` });
     };
     const counts = { all: R.vaultItems().length, fav: R.state.favorites.length };
     R.content.vaultCategories.forEach((c) => (counts[c.id] = R.vaultItems().filter((v) => v.category === c.id).length));

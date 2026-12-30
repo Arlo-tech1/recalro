@@ -55,6 +55,7 @@
   R.ACCOUNT = [
     { route: "profile", label: "Profile", icon: "user", keywords: "me avatar" },
     { route: "settings", label: "Settings", icon: "settings", keywords: "preferences theme goal" },
+    { route: "help", label: "Help & getting started", icon: "help", keywords: "help tour tutorial guide how faq getting started replay" },
     { route: "support", label: "Support & notices", icon: "info", keywords: "support tickets announcements feedback reports" },
   ];
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.
@@ -102,6 +103,7 @@
     if(ctx.page!=="tutor")R.animate(view, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260 });
     window.scrollTo(0, 0);
     view.focus({ preventScroll: true });
+    R.emit("route", ctx);
   };
   R.currentRoute = () => current?.ctx;
   // Pages that change their own URL (e.g. the tutor giving a new chat its id) use this
@@ -188,10 +190,12 @@
             <a class="chip chip-streak" href="#/app/quests" id="chipStreak">${icon("flame")}<b data-streak>0</b><span class="sr-only"> day streak</span></a>
             <a class="chip chip-gem" href="#/app/store" id="chipGem">${icon("gem")}<b data-gems>0</b><span class="sr-only"> gems</span></a>
             <a class="chip chip-xp" href="#/app/achievements" id="chipXp" data-xp-chip><span class="chip-lv">Lv <b data-level>1</b></span><span class="chip-bar"><i data-xpbar></i></span><span class="sr-only" data-xp-sr></span></a>
+            <button type="button" class="icon-btn tb-help" id="helpBtn" aria-label="Help with this page" data-tip="Help with this page">${icon("help")}</button>
             <button type="button" class="icon-btn tb-bell" id="bellBtn" aria-label="Notifications" aria-haspopup="dialog">${icon("bell")}<i class="bell-dot" hidden></i></button>
             <button type="button" class="tb-avatar" id="avatarBtn" data-account aria-label="Account" aria-haspopup="dialog"></button>
           </div>
         </header>
+        <div class="ob-host" id="obHost"></div>
         <main id="view" class="view" tabindex="-1"></main>
       </div>
       <nav class="tabbar" id="tabbar" aria-label="Main">
@@ -383,6 +387,7 @@
       <a class="menu-item" href="#/app/profile">${icon("user")}Profile${icon("chevron-right", "menu-go")}</a>
       <a class="menu-item" href="#/app/settings">${icon("settings")}Settings${icon("chevron-right", "menu-go")}</a>
       <a class="menu-item" href="#/app/achievements">${icon("award")}Achievements${icon("chevron-right", "menu-go")}</a>
+      <a class="menu-item" href="#/app/help">${icon("help")}Help and getting started${icon("chevron-right", "menu-go")}</a>
       <div class="menu-theme"><span>Theme</span>${R.ui.segmented("theme", [["light", "Light"], ["dark", "Dark"], ["system", "Auto"]], R.getTheme())}</div>
       <button type="button" class="menu-item menu-signout" data-signout>${icon("logout")}Sign out</button>`;
   }
@@ -404,7 +409,7 @@
     R.showMobileNav = () => { clearTimeout(idle); set(false); lastY = window.scrollY; };
     const update = () => {
       ticking = false;
-      if (!phoneMq.matches || R.$("#app").classList.contains("hidden")) { set(false); return; }
+      if (!phoneMq.matches || R.$("#app").classList.contains("hidden") || document.body.classList.contains("ob-touring")) { set(false); return; }
       const y = Math.max(0, window.scrollY), dy = y - lastY;
       if (y < TOP_ZONE) set(false);
       else if (dy > THRESHOLD) set(true);
@@ -441,6 +446,7 @@
     R.$("#tabMore").addEventListener("click", openHub);
     R.$$("[data-cmd]").forEach((b) => b.addEventListener("click", R.openCommand));
     R.$("#bellBtn").addEventListener("click", openNotifications);
+    R.$("#helpBtn").addEventListener("click", () => R.openHelp?.());
     R.$$("[data-account]").forEach((b) => b.addEventListener("click", () => openAccount(b)));
     document.addEventListener("keydown", (e) => {
       if (R.$("#app").classList.contains("hidden")) return;
@@ -494,6 +500,7 @@
       { kind: "Action", label: "Read text aloud", icon: "volume", keywords: "audio speech listen", run: () => R.go("summaries/listen") },
       { kind: "Action", label: "Save to Knowledge Vault", icon: "bookmark", keywords: "add formula definition", run: () => R.go("vault?new=1") },
       { kind: "Action", label: "Add a subject", icon: "plus", keywords: "create course", run: () => R.go("subjects?new=1") },
+      { kind: "Action", label: "Take the product tour", icon: "flag", keywords: "help onboarding guide show me around", run: () => R.onboarding?.startTour() },
       { kind: "Action", label: "Toggle dark mode", icon: "moon", keywords: "theme appearance light", run: () => R.setTheme(document.body.classList.contains("dark") ? "light" : "dark") },
       { kind: "Action", label: "Sign out", icon: "logout", keywords: "log out", run: () => R.signOut() },
     );
@@ -552,6 +559,7 @@
     document.documentElement.classList.remove("tutor-viewport");document.body.classList.remove("tutor-viewport","kb-open");
     if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
     current = null; lastHash = null;
+    R.emit("app-closed");
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (location.hash.startsWith("#/app")) history.replaceState(null, "", location.pathname + location.search);
     document.title = "Recalro — Learn with purpose. Remember for life.";

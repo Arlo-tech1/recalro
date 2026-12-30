@@ -416,7 +416,7 @@ window.RecalroSignup.init(wizardEl, {
       await window.RecalroCloudSync?.flush();
     }
     openApp(authScreen.dataset.nextRoute || "dashboard");
-    toast(`Welcome to Recalro, ${displayName.split(" ")[0]}!`, { icon:"sparkles" });
+    if (!window.R.onboarding?.isNew()) toast(`Welcome to Recalro, ${displayName.split(" ")[0]}!`, { icon:"sparkles" }); // new accounts get the full welcome instead
   },
 });
 /* ---------- Marketing page ---------- */

@@ -389,11 +389,6 @@
           <span class="sw-kicker">Welcome to Recalro</span>
           <h1 id="sw-title-7" tabindex="-1">Your next chapter starts here.</h1>
           <p class="sw-greet">Welcome, <b>${esc(firstName())}</b>. ${where ? `Your learning space for <b>${esc(where)}</b> is ready.` : "Your learning space is ready."}${mins ? ` We'll aim for <b>${esc(mins.label)}</b> a day.` : ""}</p>
-          <ul class="sw-first">
-            <li style="--i:0"><span>${icon("book")}</span><b>Add your first subject</b><small>Organise your learning around a course or topic.</small></li>
-            <li style="--i:1"><span>${icon("cards")}</span><b>Create flashcards</b><small>Build a deck from your own study material.</small></li>
-            <li style="--i:2"><span>${icon("sparkles")}</span><b>Meet your AI tutor</b><small>Ask about any topic.</small></li>
-          </ul>
           <p class="sw-proto">${icon("check")}Your profile and learning progress will sync to your account.</p>
         </div>`;
     },
