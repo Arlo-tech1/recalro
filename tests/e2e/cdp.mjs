@@ -5,8 +5,10 @@ const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export async function launch({ port = 9333, profile }) {
   const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-extensions", "about:blank"], { stdio: "ignore" });
   process.on("exit", () => proc.kill());
+  for (const sig of ["SIGINT", "SIGTERM", "SIGALRM"]) process.once(sig, () => process.exit(1));
+  if (await fetch(`http://127.0.0.1:${port}/json`).then(() => true, () => false)) throw new Error(`Port ${port} is already used by another browser`);
   let tabs;
-  for (let i = 0; i < 50; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (tabs.length) break; } catch {} await new Promise((r) => setTimeout(r, 200)); }
+  for (let i = 0; i < 200; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (tabs.length) break; } catch {} await new Promise((r) => setTimeout(r, 200)); }
   const page = tabs.find((t) => t.type === "page");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
