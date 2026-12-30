@@ -27,7 +27,7 @@
   const env = (f, given) => { const e = {}; for (const v of f.vars) { const k = v.s in given ? given[v.s] : v.const; if (k != null) e[v.s] = v.deg ? (k * Math.PI) / 180 : k; } return e; };
   const value = (f, given, find) => { const v = M.evaluate(parse(f, f.solve[find]), env(f, given)); return V(f, find).deg ? (v * 180) / Math.PI : v; };
   const num = (n) => M.show(n, 4).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/\b(\d{2,3})(\d{3})\b/, "$1\\,$2");
-  const unitTex = (u) => (u === "°" ? "°" : u ? `\\text{ ${u}}` : "");
+  const unitTex = (u) => (u === "°" ? "°" : u === "%" ? "\\%" : u ? `\\text{ ${u}}` : "");
 
   const UNIT_POOLS = {
     physics: ["m/s", "m/s²", "N", "J", "W", "Pa", "kg", "s", "m", "V", "A", "Ω", "C", "T", "Hz", "K"],

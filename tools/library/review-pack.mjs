@@ -10,11 +10,11 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 import { loadFormulas } from "./formulas.mjs";
 import { formulaSheet } from "./formula-sheet.mjs";
-import { contentHash } from "./review-lib.mjs";
+import { contentHash, STATE_LABELS } from "./review-lib.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../.."), R = ROOT + "/";
 const katex = createRequire(import.meta.url)("../../vendor/katex/katex.min.js");
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const inl=s=>{const m=[];s=s.replace(/\$\$?([^$]+)\$\$?/g,(x,t)=>{m.push(katex.renderToString(t,{throwOnError:true,displayMode:x.startsWith('$$')}));return `\u0001${m.length-1}\u0001`});return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((http[^)]+)\)/g,'<a href="$2">$1</a>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\u0001(\d+)\u0001/g,(_,i)=>m[i])};
+const inl=s=>{const m=[];s=s.replace(/\$\$?([^$]+)\$\$?/g,(x,t)=>{m.push(katex.renderToString(t,{throwOnError:true,strict:'ignore',displayMode:x.startsWith('$$')}));return `\u0001${m.length-1}\u0001`});return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((http[^)]+)\)/g,'<a href="$2">$1</a>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\u0001(\d+)\u0001/g,(_,i)=>m[i])};
 const md=t=>{const out=[];let mode='';const close=()=>{if(mode){out.push(mode==='table'?'</table>':`</${mode}>`);mode=''}};
  for(const l of t.split('\n')){let m;
   if(!l.trim()){if(mode==='table')close();continue}
@@ -45,7 +45,7 @@ for (const want of args) {
       toc.push(`<li>${esc(f.name)}</li>`);
       forms.push(`<section class="f"><p class="k">${esc(g.title)} · Formula ${n} of ${total}</p><h1>${esc(f.name)}</h1>${md(t.slice(t.indexOf("## The formula")))}
         <div class="rv"><h2>Your review</h2><table class="c"><tr><th>Check</th><th>What to confirm</th><th>Pass</th><th>Fix</th><th>N/A</th></tr>${checks.map((c) => `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>☐</td><td>☐</td><td>☐</td></tr>`).join("")}</table><p><b>Corrections needed</b></p><div class="ln"></div><div class="ln"></div><div class="ln"></div>
-        <p class="sg"><span>Reviewer</span><span>Signature</span><span>Date</span></p><p class="ref">Record reference: ${id}, version ${f.review.version}, ${contentHash(f)}</p></div></section>`);
+        <p class="sg"><span>Reviewer</span><span>Signature</span><span>Date</span></p><p class="ref">Record reference: ${id}, version ${f.review.version}, ${contentHash(f)}<br>Status when printed (${today}): ${STATE_LABELS[f.review.state]}. ${f.review.reviewedBy ? `Reviewed by ${esc(f.review.reviewedBy)} on ${f.review.reviewedAt}.` : "No academic has reviewed it yet."}</p></div></section>`);
     }
     toc.push("</ol>");
   }

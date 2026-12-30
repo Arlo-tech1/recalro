@@ -86,7 +86,7 @@
  "uses": [
   {
    "path": "statics",
-   "q": "Two forces at right angles, 9 and 12 units long on a scale drawing, are added. Find the length of the resultant.",
+   "q": "A triangular frame has a 9 m base and a 12 m upright at right angles. Find the length of the sloping member.",
    "given": {
     "a": 9,
     "b": 12

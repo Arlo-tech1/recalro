@@ -15,6 +15,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { reviewProblems } from "./review-lib.mjs";
+const katex = createRequire(import.meta.url)("../../vendor/katex/katex.min.js");
+
+/* Maths in the text that would show as an error, or lose its end, on the page. */
+export function brokenTeX(value) {
+  const out = [], walk = (x) => {
+    if (typeof x === "string") { for (const [, a, b] of x.matchAll(/\$\$([^$]+)\$\$|\$([^$]+)\$/g)) { const t = a || b; try { katex.renderToString(t, { throwOnError: true, strict: "ignore" }); if (/(^|[^\\])%/.test(t)) out.push(t); } catch { out.push(t); } } }
+    else if (x && typeof x === "object") Object.values(x).forEach(walk);
+  };
+  walk(value);
+  return out;
+}
 const M = createRequire(import.meta.url)("../../app/formula-math.js");
 
 const KINDS = new Set(["relation", "rule"]);
@@ -65,6 +76,7 @@ export function checkFormula(f, { sources, topics } = {}) {
   }
   if (f.kind === "relation") relation(f, rhs, parse, bad); else rule(f, rhs, parse, bad);
   simulation(f, parse, bad);
+  for (const t of brokenTeX([f, ...[f.lhsTex, f.rhsTex, ...f.vars.map((v) => v.tex)].filter(Boolean).map((t) => `$${t}$`)])) bad(`maths "${t}" can't be shown`);
   out.push(...reviewProblems(f));
   return out;
 }

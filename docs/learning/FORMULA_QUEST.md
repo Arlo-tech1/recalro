@@ -2,7 +2,7 @@
 
 A guided path for learning formulas: see one, take it apart, rebuild it, rearrange it, use it, and recall it on later days.
 
-**Status:** 28 formulas in 3 paths (Mechanics 12, Differentiation 9, Fluid Mechanics 7). All are `ai-draft`: no academic has reviewed them, so the public build contains none of them and the site shows no Formula Quest entry, badge or quest. On your own machine they appear with a "Preview" notice.
+**Status:** 166 formulas in 31 paths (Mathematics 64 formulas, Physics 50, Engineering 33, Chemistry 19). A formula used by several subjects is stored once and shares one progress record. All are `ai-draft`: no academic has reviewed them, so the public build contains none of them and Formula Quest stays hidden.
 
 ## How it fits the app
 
@@ -43,9 +43,31 @@ The commands are the same as for lessons (see [ACADEMIC_REVIEW_WORKFLOW.md](ACAD
 
 The public build fails if an unpublished formula appears in the index, a path file or the search index.
 
+## Tools beyond the paths
+
+`app/formula-tools.js` loads on first use and holds the Formula Book, quick practice, formula exams and the progress page. It also supplies:
+
+- **Exam Readiness:** a separate Formulas view, based only on recorded answers.
+- **Past Questions:** after a wrong calculation, a link to learn or practise the formula and a way back to the question. No public past-question course has calculations yet, so this has been tested only with a made-up question.
+
+## Saving on several devices
+
+`app/cloud-sync.js` saves the state document. If another device saved first, it fetches that copy, combines the two with `app/state-merge.js` and tries again. Work done offline is kept and joined on the next sign-in. Completed steps have fixed ids, so the same session finished on two devices pays XP once.
+
+## Browser and account tests
+
+Start a drafts server first: `npm run library:preview`, then `RECALRO_LIBRARY_PREVIEW=1 PORT=5178 node server.js`. The tests need Google Chrome.
+
+| Command | Checks |
+| --- | --- |
+| `node tests/e2e/fq1.mjs`, and `fq3` to `fq7` | Paths, questions, revision, rewards, widths |
+| `node tests/e2e/fq2.mjs 9601 390 844 light` | Screens at one size. `t1`, `t2` and `t3` take the same values and cover the book and progress, exams, and links from other pages |
+| `node tests/e2e/sweep.mjs 9602 360 dark` | Overflow, contrast, button size and maths on each page |
+| `node tests/e2e/perf.mjs 9603` | A slow phone and network, and reduced motion |
+| `node tests/e2e/staging.mjs` | Accounts, on local staging (`node tools/dev/staging/start.mjs`, needs PostgreSQL and PostgREST) |
+
+Local staging uses a real database with this project's migrations and access rules. Sign-in is imitated, so it doesn't replace a test on a Supabase test project.
+
 ## Not included
 
-- **Shared formula leaderboards.** Learning tiers shows a student's own formula XP by subject. Comparing students needs a server-side table of verified results with row-level security and an opt-in, because XP is currently calculated on the student's device.
-- **Integral and derivative tiles** in the formula keyboard. No current formula needs them: derivatives are answered by building the resulting expression.
-- **Exam Readiness, Quick Practice and the Exam Simulator** don't use formula answers. Formula work counts in activity, study time and accuracy, but not in a readiness score.
-- **Past Questions** links to a formula only when the question's concept is mapped to a published lesson that also has a formula.
+- **Shared formula leaderboards.** See the [proposal](proposals/RANKED_CHALLENGES.md). Nothing is ranked today: Learning tiers shows only a student's own formula XP.

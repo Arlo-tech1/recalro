@@ -38,7 +38,7 @@
   document.body.append(btn);
   btn.onclick = () => R.sheet({ title: "Test panel", cls: "fq-sheet", body: `<div class="tst">
     ${published ? "<p><b>Showing the site as students see it today.</b> Formula Quest is hidden.</p>" : ""}
-    <section><h3>Steps</h3><p>Open every step on all three paths, so you can try any of them.</p><div class="tst-row">${b("unlock", "Unlock every step")}</div></section>
+    <section><h3>Steps</h3><p>Open every step on every path, so you can try any of them.</p><div class="tst-row">${b("unlock", "Unlock every step")}</div></section>
     <section><h3>Time</h3><p>Pretend days have passed. Formulas then fall due, and recalling them builds real mastery.</p><div class="tst-row">${b("d1", "Skip 1 day")}${b("d7", "Skip 7 days")}</div></section>
     <section><h3>Celebrations</h3><p>See how they look. These don't change your progress.</p><div class="tst-row">${b("badge", "Next badge")}${b("streak", "Streak")}${b("level", "Level up")}</div></section>
     <section><h3>Views</h3><div class="tst-row">${b("theme", "Light or dark")}${b("phone", "Phone sizes")}${b("live", published ? "Show drafts again" : "See what students see today")}${b("reset", "Start over")}</div></section>

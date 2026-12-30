@@ -91,6 +91,12 @@ npm run build:public        # rebuilds data/library (published only) and audits 
 
 Commit the changed lesson file and `data/library/`. The lesson becomes visible on the next deployment, and deploying needs approval as usual.
 
+## Formula review packs
+
+`npm run review:pack -- mathematics physics engineering chemistry --out <folder>` makes one printable PDF per subject. A path id, such as `mechanics`, makes a smaller pack. Each formula has its own sheet with a checklist, space for corrections, and the reviewer's name, signature and date. The sheet also prints the content version, a fingerprint of the content and the status on the day of printing.
+
+Record each signed sheet with the `verify` command above. If the content changes afterwards, its fingerprint no longer matches and it must be reviewed again. Automatic and AI checks never count as academic approval.
+
 ## Textbooks are separate
 
 Hosted textbook chapters (`content/library/books/`) are not lessons and do not use this workflow. They are published per book through `content/publication/clearance.json` (`books.cleared`), after the owner has checked the licence, attribution and conversion. See `TEXTBOOK_LIBRARY.md`.

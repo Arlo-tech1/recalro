@@ -1,0 +1,46 @@
+/* The proposed ranking database, against local staging only:
+   node tools/dev/staging/start.mjs docs/learning/proposals/ranked-challenges.sql   then   node tests/e2e/ranked-proposal.mjs [gateway port] */
+import { execFileSync } from "node:child_process";
+const G = +(process.argv[2] || 5191), PG = G + 2, run = Date.now(); let bad = 0;
+const ok = (n, c, x = "") => { if (!c) bad++; console.log(c ? "PASS" : "FAIL", n, c ? "" : JSON.stringify(x)); };
+const sql = (q) => execFileSync("/opt/homebrew/bin/psql", ["-h", "127.0.0.1", "-p", PG, "-U", "postgres", "-qAt", "-v", "ON_ERROR_STOP=1", "-c", q], { encoding: "utf8" }).trim();
+const post = async (p, body, tok) => { const r = await fetch(`http://127.0.0.1:${G}${p}`, { method: "POST", headers: { "content-type": "application/json", ...(tok ? { authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify(body) }); return { s: r.status, b: await r.json().catch(() => null) }; };
+const user = async (n) => { const e = `rank-${n}-${run}@example.test`, password = "Test-pass-9182!"; await post("/auth/v1/signup", { email: e, password }); const r = (await post("/auth/v1/token?grant_type=password", { email: e, password })).b, id = r.user.id; return { id, tok: r.access_token, rank: (a, d = {}) => post("/rest/v1/rpc/recalro_ranked", { p_action: a, p_data: d }, r.access_token), circle: (a, d) => post("/rest/v1/rpc/recalro_circle_ops", { p_action: a, p_data: d }, r.access_token) }; };
+sql(`insert into recalro_private.ranked_bank select s||'-'||n,s,'test','Test question '||n,'["a","b","c","d"]',n%4,'Test only','Test fixture',current_date from generate_series(1,12) n, unnest(array['physics','maths','chem','eng']) s on conflict do nothing`);
+const [A, B, C, D] = await Promise.all(["a", "b", "c", "d"].map(user));
+const id = (await A.circle("create", { alias: "Ada", name: "Test", focus: "Physics", goal: 50 })).b.id, code = sql(`select invite_code from recalro_private.study_circles where id='${id}'`);
+await B.circle("join", { alias: "Ben", invite_code: code }); await C.circle("join", { alias: "Cy", invite_code: code });
+const key = (aid) => JSON.parse(sql(`select jsonb_agg((x->>'answer')::int) from recalro_private.ranked_attempts, jsonb_array_elements(questions) x where id='${aid}'`));
+
+ok("signed-out visitors are refused", (await post("/rest/v1/rpc/recalro_ranked", { p_action: "start", p_data: { subject: "physics" } })).s >= 400);
+ok("tables can't be read directly", (await fetch(`http://127.0.0.1:${G}/rest/v1/ranked_bank`, { headers: { authorization: `Bearer ${A.tok}` } })).status === 404);
+ok("people outside the circle are refused", (await D.rank("board", { circle: id })).s >= 400 && (await D.rank("join", { circle: id })).s >= 400);
+let r = await A.rank("board", { circle: id }); ok("nobody is listed by default", r.b.available === false && r.b.joined === false, r);
+await A.rank("join", { circle: id }); await B.rank("join", { circle: id });
+r = await A.rank("board", { circle: id }); ok("no board until three people join", r.b.available === false && r.b.needed === 1, r);
+const s = (await A.rank("start", { subject: "physics" })).b;
+ok("answers are not sent with the questions", s.questions.length === 8 && s.questions.every((q) => !("answer" in q) && !("explanation" in q)), s);
+ok("restarting gives the same attempt", (await A.rank("start", { subject: "physics" })).b.id === s.id);
+ok("another student can't submit it", (await B.rank("submit", { id: s.id, answers: key(s.id) })).s >= 400);
+ok("a made-up score is ignored and bad answers refused", (await A.rank("submit", { id: s.id, score: 8 })).s >= 400 && (await A.rank("submit", { id: s.id, answers: Array(8).fill(9) })).s >= 400);
+r = await A.rank("submit", { id: s.id, answers: key(s.id) }); ok("the database marks it", r.b.score === 8, r);
+ok("it can't be submitted twice", (await A.rank("submit", { id: s.id, answers: key(s.id) })).s >= 400);
+ok("one attempt per subject per day", (await A.rank("start", { subject: "physics" })).b.submitted === true);
+for (const x of ["maths", "chem"]) await A.rank("start", { subject: x });
+ok("three challenges a day at most", (await A.rank("start", { subject: "eng" })).s >= 400);
+const both = await Promise.all([1, 2, 3, 4].map(() => B.rank("start", { subject: "physics" }))); ok("simultaneous starts give one attempt", new Set(both.map((x) => x.b.id)).size === 1, both);
+const bid = both[0].b.id, half = key(bid).map((k, i) => (i < 5 ? k : (k + 1) % 4)); r = await B.rank("submit", { id: bid, answers: half }); ok("part marks", r.b.score === 5, r);
+const late = (await B.rank("start", { subject: "maths" })).b.id; sql(`update recalro_private.ranked_attempts set started_at=now()-interval '11 minutes' where id='${late}'`);
+ok("late answers are refused", (await B.rank("submit", { id: late, answers: key(late) })).s >= 400);
+const early = (await C.rank("start", { subject: "physics" })).b.id; r = await C.rank("submit", { id: early, answers: [...key(early).slice(0, 7), null] }); ok("an unanswered question is wrong, not an error", r.b?.score === 7, r);
+await C.rank("join", { circle: id });
+r = (await A.rank("board", { circle: id })).b;
+ok("points are right, in order, by alias only", JSON.stringify(r.rows) === JSON.stringify([{ me: true, alias: "Ada", place: 1, value: 50 }, { me: false, alias: "Ben", place: 2, value: 35 }]), r);
+ok("work from before joining isn't counted or shown", !r.rows.some((x) => x.alias === "Cy"));
+ok("no ids or emails in the board", !JSON.stringify(r).includes("@") && ![A, B, C].some((x) => JSON.stringify(r).includes(x.id)));
+r = (await A.rank("board", { circle: id, sort: "mastered" })).b; ok("completed mastery challenges", r.rows.length === 1 && r.rows[0].value === 1, r);
+r = (await A.rank("board", { circle: id, sort: "accuracy", subject: "physics" })).b; ok("accuracy needs two attempts", r.rows.length === 0, r);
+r = (await A.rank("board", { circle: id, sort: "days" })).b; ok("study days", r.rows.length === 2 && r.rows.every((x) => x.value === 1 && x.place === 1), r);
+await B.rank("leave", { circle: id }); r = (await A.rank("board", { circle: id })).b; ok("leaving removes a student at once", r.available === false, r);
+sql(`delete from auth.users where id='${A.id}'`); ok("deleting an account deletes its results", sql(`select count(*) from recalro_private.ranked_attempts where user_id='${A.id}'`) === "0");
+console.log(bad ? `${bad} FAILED` : "ALL PASS"); process.exit(bad ? 1 : 0);

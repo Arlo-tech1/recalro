@@ -120,3 +120,14 @@ test('two devices keep each other’s nodes; an unfinished challenge is taken wh
   assert.ok(['a', 'b'].includes(m.active.id));
   assert.equal(m.active.steps.length, m.active.id === 'a' ? 4 : 1);
 });
+test('maths in every generated question, answer and review sheet can be shown', async () => {
+  const { m, q, drafts } = await all, { formulaSheet } = await import('../tools/library/formula-sheet.mjs');
+  assert.deepEqual(m.brokenTeX('$90\\text{ %}$ and $90\\%$'), ['90\\text{ %}'], 'the check itself works');
+  const map = new Map([...drafts.bundles.values()].flatMap((b) => b.formulas || []).map((f) => [f.id, f]));
+  for (const f of q.formulas.values()) assert.deepEqual(m.brokenTeX(formulaSheet(f, 'today')), [], `sheet ${f.id}`);
+  assert.ok(map.size >= q.formulas.size);
+  for (const f of map.values()) for (const kind of ['learn', 'recall', 'apply', 'mastery', 'calcs']) for (const spec of Z.plan(kind, [f], 3, { limit: 8 })) {
+    const { f: _, ...s } = Z.build(spec, map);
+    assert.deepEqual(m.brokenTeX([s, `$${s.answerTex || 'x'}$`]), [], `${f.id} ${spec.type}`);
+  }
+});

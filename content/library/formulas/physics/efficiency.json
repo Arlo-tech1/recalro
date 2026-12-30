@@ -105,7 +105,7 @@
    "Use $\\eta = \\frac{100E_{out}}{E_{in}}$.",
    "Substitute the values: $\\eta = \\frac{100 \\times {162\\,000}}{{180\\,000}}$."
   ],
-  "answer": "$\\eta = 90\\text{ %}$"
+  "answer": "$\\eta = 90\\,\\%$"
  },
  "assume": [
   "Both energies are for the same time.",
