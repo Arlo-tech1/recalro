@@ -68,6 +68,10 @@ Start a drafts server first: `npm run library:preview`, then `RECALRO_LIBRARY_PR
 
 Local staging uses a real database with this project's migrations and access rules. Sign-in is imitated, so it doesn't replace a test on a Supabase test project.
 
+## Launch
+
+See [FORMULA_QUEST_LAUNCH.md](FORMULA_QUEST_LAUNCH.md).
+
 ## Not included
 
 - **Shared formula leaderboards.** See the [proposal](proposals/RANKED_CHALLENGES.md). Nothing is ranked today: Learning tiers shows only a student's own formula XP.

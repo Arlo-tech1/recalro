@@ -79,12 +79,15 @@ if (files.includes("data/library/search.json")) {
 // Formulas: only published ones, in the index, the path files and the count the app reads.
 let formulaCount = 0;
 const publishedFormulas = new Set();
-for (const rel of files.filter((f) => f.startsWith("data/library/formulas/"))) {
+const BOOK = "data/library/formulas/book.json";
+for (const rel of files.filter((f) => f.startsWith("data/library/formulas/") && f !== BOOK)) {
   const doc = readJSON(rel);
   const list = !doc ? [] : Array.isArray(doc.formulas) ? doc.formulas : Object.values(doc.formulas || {});
   if (rel.endsWith("/index.json")) formulaCount = list.length;
   for (const f of list) if (f.review?.state === "published") publishedFormulas.add(f.id); else problems.push(`${rel}: formula ${f.id} is "${f.review?.state}", not published`);
 }
+// The Formula Book file is keyed by formula id and holds no review record, so check its ids against the published ones.
+if (files.includes(BOOK)) for (const id of Object.keys(readJSON(BOOK)?.formulas || {})) if (!publishedFormulas.has(id)) problems.push(`${BOOK}: formula ${id} is not published`);
 if (libIndex && (libIndex.formulas || 0) !== formulaCount) problems.push(`library index: says ${libIndex.formulas} formula(s), found ${formulaCount}`);
 if (files.includes("data/library/search.json")) for (const d of readJSON("data/library/search.json")?.docs || []) if (d.quest && !publishedFormulas.has(d.quest)) problems.push(`search index: entry ${d.id} points at unpublished formula ${d.quest}`);
 for (const rel of files.filter((f) => f.startsWith("data/library/books/") && f.split("/").length > 4)) {
