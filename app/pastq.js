@@ -644,7 +644,7 @@
         ${hasSim ? `<button type="button" class="btn btn-soft btn-sm" data-sim-q="${q.id}">${icon("target")}<span>Similar questions</span></button>` : ""}
         <a class="btn btn-ghost btn-sm" href="${tutorLink(q, m.lastChosen)}">${icon("sparkles")}<span>Ask the tutor</span></a>
         ${(R.learn?.pastqLink(q.course, q.concept) || "").replace('class="btn btn-soft"', 'class="btn btn-soft btn-sm"')}
-      </div></li>`;
+      </div>${R.formulas?.pastqHTML?.(q.course, q.concept) || ""}</li>`;
   }
   function startMistakeRun(qids, label = "My Mistakes") {
     const list = qids.filter(qOf).slice(0, 20);
@@ -947,6 +947,7 @@
             <div class="is-right"><dt>${icon("check")}Correct answer</dt><dd><b>${KEYS[q.answer]}</b> ${esc(q.options[q.answer])}</dd></div>
           </dl>
           ${ExplanationPanel(q, chosen, true)}
+          ${R.formulas?.pastqHTML?.(q.course, q.concept) || ""}
           <p class="cfb-saved">${icon("bookmark")}<span>Added to <a href="#/app/pastq/mistakes">My Mistakes</a> so you can revise it later.</span></p>
           ${run.similar ? `<div class="cfb-actions"><button type="button" class="btn btn-primary" data-continue data-focus>${continueLabel()}${icon("arrow-right")}</button>${tutorBtn}</div>`
             : sim.list.length ? `<div class="cfb-sim"><p><b>Would you like to practise similar questions before continuing?</b><small>${R.plural(sim.list.length, "verified question")} on ${sim.sameConcept ? `the same idea (${esc(human(q.concept))})` : esc(q.topic)}. You'll come straight back here afterwards.</small></p>
@@ -1120,7 +1121,7 @@
       <p class="pq-ra ${ok ? "good" : "bad"}">Your answer: ${none ? "<i>Not answered</i>" : `<b>${KEYS[chosen]}</b> ${esc(q.options[chosen])}`}${flagged ? ` <span class="pq-rflag">${icon("flag")}Flagged</span>` : ""}</p>
       ${ok ? "" : `<p class="pq-ra good">Correct answer: <b>${KEYS[q.answer]}</b> ${esc(q.options[q.answer])}</p>`}
       <details class="cfb-why" ${ok ? "" : "open"}><summary>Explanation</summary>${ExplanationPanel(q, chosen)}</details>
-      ${ok ? "" : (R.learn?.pastqLink(q.course, q.concept) || "").replace('class="btn btn-soft"', 'class="btn btn-soft btn-sm"')}
+      ${ok ? "" : (R.learn?.pastqLink(q.course, q.concept) || "").replace('class="btn btn-soft"', 'class="btn btn-soft btn-sm"') + (R.formulas?.pastqHTML?.(q.course, q.concept) || "")}
       <p class="cbt-src">${sourceLine(q)}</p></li>`;
   }
 

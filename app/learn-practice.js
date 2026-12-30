@@ -100,6 +100,7 @@
     const active = L().quick && !L().quick.done ? L().quick : null;
     const counts = { weak: weakIds().size, studied: studiedIds().length, missed: [...lastResults().values()].filter((v) => v === false).length };
     view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Quick practice", desc: "Practise Recalro's built-in topics. No uploads needed: every answer updates your lesson progress and weak spots." })}
+      ${R.formulas?.slotHTML?.("practice") || ""}
       ${ownQuestions ? `<p class="lx-source-switch">${icon("info")}<span>Practising Recalro topics. <a href="#/app/practice?source=mine">Use your own question set instead</a>.</span></p>` : ""}
       ${active ? `<a class="pq-resume" href="#/app/practice?resume=1">${icon("play")}<span><b>Resume your practice</b><small>${esc(active.label)} · question ${Math.min(active.index + 1, active.queue.length)} of ${active.queue.length}</small></span>${icon("chevron-right")}</a>` : ""}
       ${!subs.length && !aiTopicIds().length ? ui.empty({ icon: "book", title: "No built-in topics to practise yet", body: "Reviewed lessons appear here once they're published. Meanwhile, search a topic for an AI lesson (clearly labelled) and practise it here.", action: ui.link("Go to Learn", "learn", { icon: "search" }) }) : `
@@ -240,6 +241,7 @@
     const history = R.state.examHistory.filter((h) => h.source === "library" && h.mode === "exam").slice(-6).reverse();
     const cfg = { subject: ctx.query.subject && R.library.subject(ctx.query.subject) ? ctx.query.subject : "", topics: null, difficulty: "mixed", count: 10, timed: true, includeAI: false };
     view.innerHTML = `${ui.header({ eyebrow: "Study tools", title: "Exam simulator", desc: "Build a mock exam from Recalro's built-in topics. Timed or untimed, with a full review at the end." })}
+      ${R.formulas?.slotHTML?.("exam") || ""}
       ${ownQuestions ? `<p class="lx-source-switch">${icon("info")}<span>Using Recalro topics. <a href="#/app/exam?source=mine">Use your own question set instead</a>.</span></p>` : ""}
       ${!subs.length && !hasAI ? ui.empty({ icon: "clipboard", title: "No built-in topics for an exam yet", body: "Reviewed lessons appear here once they're published. You can also build an exam from AI lessons you've generated.", action: ui.link("Go to Learn", "learn", { icon: "search" }) }) : `
       <div class="grid-12">

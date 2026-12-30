@@ -29,6 +29,12 @@
   const num = (n) => M.show(n, 4).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/\b(\d{2,3})(\d{3})\b/, "$1\\,$2");
   const unitTex = (u) => (u === "°" ? "°" : u ? `\\text{ ${u}}` : "");
 
+  const UNIT_POOLS = {
+    physics: ["m/s", "m/s²", "N", "J", "W", "Pa", "kg", "s", "m", "V", "A", "Ω", "C", "T", "Hz", "K"],
+    engineering: ["m/s", "N", "J", "W", "Pa", "kg/m³", "N·m", "m²", "m³/s", "K", "W/(m·K)", "V", "Ω", "rad/s", "s"],
+    chemistry: ["mol", "mol/L", "g/mol", "J/mol", "J/K", "K", "Pa", "L", "V", "C", "s⁻¹", "kg"],
+    mathematics: ["m", "m²", "m³", "s", "s⁻¹", "K"],
+  };
   /* ---------- Question types ---------- */
   const TYPES = {
     /* Pick the right formula */
@@ -63,8 +69,8 @@
     },
     /* For formulas with one symbol: what does the result tell you? */
     meaning(f, r) {
-      const options = shuffle([{ t: f.what, ok: true }, { t: "It gives the area between the curve and the x-axis." }, { t: "It gives the height of the curve at that point." }], r);
-      return { skill: "variables", kind: "options", long: true, prompt: `What does this tell you?`, show: f.tex, options: options.map((o) => ({ html: o.t, ok: !!o.ok, why: "A derivative is about slope: how fast the function changes." })), hint: "Think about what a derivative measures.", explain: f.what };
+      const options = shuffle([{ t: f.what, ok: true }, ...(f.op === "int" ? [{ t: "It gives the slope of the curve at that point." }, { t: "It gives the largest value the function reaches." }] : f.kind === "rule" ? [{ t: "It gives the area between the curve and the x-axis." }, { t: "It gives the height of the curve at that point." }] : f.wrong.map((w) => ({ t: w.why })))], r);
+      return { skill: "variables", kind: "options", long: true, prompt: `What does this tell you?`, show: f.tex, options: options.map((o) => ({ html: o.t, ok: !!o.ok, why: f.op === "int" ? "An integral undoes a derivative and adds up area." : f.kind === "rule" ? "A derivative is about slope: how fast the function changes." : "Read the formula again and say it in words." })), hint: f.op === "int" ? "Think about what differentiating the answer would give." : f.kind === "rule" ? "Think about what a derivative measures." : f.why, explain: f.what };
     },
     units(f, r) {
       const withUnits = uniq(shuffle(f.vars.filter((v) => v.unit), r), (v) => v.unit).slice(0, 4);
@@ -74,7 +80,7 @@
     unit(f, r) {
       const v = pick(f.vars.filter((x) => x.unit), r);
       if (!v) return TYPES.match(f, r);
-      const pool = ["m/s", "m/s²", "N", "J", "W", "Pa", "kg", "kg/m³", "kg·m/s", "s", "m", "N/m³", "m²", "Pa·s"].filter((u) => u !== v.unit);
+      const pool = (UNIT_POOLS[f.subject] || UNIT_POOLS.physics).filter((u) => { const a = M.parseUnit(u), b = M.parseUnit(v.unit); return u !== v.unit && !(a && b && M.sameDims(a, b)); });
       return { skill: "units", kind: "options", compact: true, prompt: `What is the SI unit of ${v.name}, $${v.tex}$?`, options: shuffle([v.unit, ...shuffle(pool, r).slice(0, 3)], r).map((u) => ({ html: u, ok: u === v.unit, why: `${cap(v.name)} is measured in ${v.unit}.` })), hint: v.about, explain: `${cap(v.name)} is measured in ${v.unit}. ${v.about}` };
     },
     /* Put the steps of a rearrangement in order */
@@ -103,7 +109,7 @@
       if (f.kind === "rule" || !f.range) return TYPES.problem(f, r, spec);
       const given = {};
       for (const [k, [lo, hi, st]] of Object.entries(f.range)) given[k] = +(lo + Math.floor(r() * (Math.round((hi - lo) / st) + 1)) * st).toFixed(6);
-      const list = Object.keys(given).map((k) => { const v = V(f, k); return `$${v.tex} = ${num(given[k])}${unitTex(v.unit)}$`; }), c = f.vars.filter((v) => v.const != null).map((v) => `$${v.tex} = ${v.const}${unitTex(v.unit)}$`);
+      const list = Object.keys(given).map((k) => { const v = V(f, k); return `$${v.tex} = ${num(given[k])}${unitTex(v.unit)}$`; }), c = f.vars.filter((v) => v.const != null).map((v) => `$${v.tex} = ${num(v.const)}${unitTex(v.unit)}$`);
       const t = V(f, f.target);
       return numeric(f, `Find the ${t.name}, $${t.tex}$, when ${join([...list, ...c])}.`, given, f.target);
     },
@@ -118,26 +124,26 @@
   /* Symbols and operators the student may need, plus a few believable extras. */
   function builder(f, r, q) {
     const need = parse(f, q.target), used = [...M.varsIn(need)], fns = new Set(), nums = new Set();
-    let root = false, pow = false, neg = false, frac = false, par = false;
+    let root = false, pi = false;
     (function walk(e) {
       if (!e) return;
-      if (e.n != null) nums.add(String(e.n)); if (e.neg) neg = true;
+      if (e.n != null) nums.add(String(e.n)); if (e.v === "pi") pi = true;
       if (e.fn === "sqrt") root = true; else if (e.fn) fns.add(e.fn);
-      if (e.op === "^") pow = true; if (e.op === "/") frac = true;
-      if ((e.op === "*" || e.op === "^") && [e.a, e.b].some((x) => x.op === "+" || x.op === "-")) par = true;
       [e.a, e.b, e.neg].forEach(walk);
     })(need);
     const extra = shuffle(f.vars.map((v) => v.s).filter((s) => !used.includes(s) && s !== q.subject && !(q.skill === "recall" && s === f.target)), r).slice(0, 2);
-    const spare = used.length + extra.length < 3 ? shuffle(["t", "k", "h", "c"].filter((s) => !f.vars.some((v) => v.s === s)), r).slice(0, 3 - used.length - extra.length) : [];
-    if (f.kind === "rule" && fns.size) ["sin", "cos", "sec"].forEach((n) => fns.add(n));
+    const spare = used.length + extra.length < 3 ? shuffle(["t", "k", "h", "c", "w"].filter((s) => !f.vars.some((v) => v.s === s)), r).slice(0, 3 - used.length - extra.length) : [];
+    if (f.kind === "rule" && [...fns].some((n) => /sin|cos|tan|sec/.test(n))) ["sin", "cos", "sec"].forEach((n) => fns.add(n));
     nums.add("2");
     const symbols = shuffle([...used, ...extra, ...spare], r).map((s) => ({ s, tex: texOf(f)(s), name: V(f, s)?.name || s }));
+    if (pi) symbols.push({ s: "pi", tex: "\\pi", name: "pi" });
     return { type: "build", kind: "build", ...q, keys: { symbols, nums: [...nums].sort((a, b) => a - b), ops: ["+", "-", "*"], fns: [...fns], frac: true, pow: true, root: root || q.skill === "rearrange", par: true, digits: !!q.digits }, answerTex: `${q.lhs} = ${tex(f, q.target)}` };
   }
   function derive(f, r, p) {
-    const shown = p.fTex || M.toTex(M.parse(p.f, ["x"])), given = M.parse(p.f, ["x"]), fns = [...new Set([...`${p.ans} ${p.f}`.matchAll(/sin|cos|tan|sec/g)].map((m) => m[0]))];
-    return { type: "derive", kind: "build", skill: "apply", prompt: `Differentiate $${shown}$ with respect to $x$.`, lhs: "\\frac{dy}{dx}", target: p.ans, answerTex: `\\frac{dy}{dx} = ${M.toTex(M.parse(p.ans, ["x"]))}`, given: p.f, hint: `Use the ${f.name.toLowerCase()}: $${f.tex}$`, explain: p.steps.join(" "), steps: p.steps,
-      keys: { symbols: [{ s: "x", tex: "x", name: "x" }], nums: [], ops: ["+", "-", "*"], fns: fns.length ? [...new Set([...fns, "sin", "cos"])] : [], frac: true, pow: true, root: false, par: true, digits: true }, hasGiven: M.varsIn(given).size > 0 };
+    const shown = p.fTex || M.toTex(M.parse(p.f, ["x"])), given = M.parse(p.f, ["x"]), fns = [...new Set([...`${p.ans} ${p.f}`.matchAll(/sin|cos|tan|sec|ln|exp/g)].map((m) => m[0]))];
+    const int = f.op === "int", lhs = int ? `\\int ${M.parse(p.f, ["x"]).op === "+" || M.parse(p.f, ["x"]).op === "-" ? `\\left(${shown}\\right)` : shown}\\,dx` : "\\frac{dy}{dx}";
+    return { type: "derive", int, kind: "build", skill: "apply", prompt: int ? `Integrate $${shown}$ with respect to $x$. You can leave out the constant $C$.` : `Differentiate $${shown}$ with respect to $x$.`, lhs, target: p.ans, answerTex: `${lhs} = ${M.toTex(M.parse(p.ans, ["x"]))}${int ? " + C" : ""}`, given: p.f, hint: `Use the ${f.name.toLowerCase()}: $${f.tex}$`, explain: p.steps.join(" "), steps: p.steps,
+      keys: { symbols: [{ s: "x", tex: "x", name: "x" }, ...(int ? [{ s: "C", tex: "C", name: "constant" }] : [])], nums: [], ops: ["+", "-", "*"], fns: fns.length ? [...new Set([...fns, ...(fns.some((n) => /sin|cos|tan|sec/.test(n)) ? ["sin", "cos"] : ["ln", "exp"])])] : [], frac: true, pow: true, root: false, par: true, digits: true }, hasGiven: M.varsIn(given).size > 0 };
   }
   function numeric(f, q, given, find) {
     const v = V(f, find), ans = value(f, given, find), sub = f.vars.filter((x) => x.s in given || x.const != null);
@@ -160,15 +166,20 @@
     if (q.kind === "match") { const bad = q.left.filter((l) => v[l.id] !== l.id); return bad.length ? { ok: false, why: `${bad.length === 1 ? "One pair is" : `${bad.length} pairs are`} wrong.`, bad: bad.map((b) => b.id) } : { ok: true }; }
     if (q.kind === "order") { const i = v.findIndex((id, k) => id !== q.order[k]); return i < 0 ? { ok: true } : { ok: false, why: `Step ${i + 2} is where it goes wrong. Each step must follow from the one before.` }; }
     if (q.kind === "number") {
-      const g = M.gradeNumber(v, q.answer, q.unit, { rel: f.tol || 0.01 });
+      const g = M.gradeNumber(v, q.answer, q.unit, { rel: f.tol || 0.01, diff: !!V(f, q.find).diff });
       if (g.ok) return { ok: true };
       const names = { unit: `The unit doesn't fit. ${cap(V(f, q.find).name)} is measured in ${q.unit}.`, sign: "The size is right but the sign is wrong. Check which direction is positive.", size: "The digits are right but the size is off by a power of ten. Check your unit conversions." };
       if (g.reason === "number") return { ok: null, why: "Type a number, for example 12.5 or 3 × 10^4." };
       return { ok: false, why: names[g.reason] || slip(f, q, g.value) || "The method or the arithmetic has slipped. Follow the working below and compare." };
     }
     let t;
-    try { t = M.parse(v, q.type === "derive" ? ["x"] : syms(f).concat(q.keys.symbols.map((s) => s.s))); } catch (e) { return { ok: null, why: e.message === "Nothing entered yet" ? "Build your answer first." : `${e.message}. Finish the expression, then check it.` }; }
+    try { t = M.parse(v, q.type === "derive" ? ["x", "C"] : syms(f).concat(q.keys.symbols.map((s) => s.s))); } catch (e) { return { ok: null, why: e.message === "Nothing entered yet" ? "Build your answer first." : `${e.message}. Finish the expression, then check it.` }; }
     const target = q.type === "derive" ? M.parse(q.target, ["x"]) : parse(f, q.target);
+    if (q.int) {
+      if (M.isDerivative(t, M.parse(q.given, ["x"]))) return { ok: true };
+      if (M.equivalent(t, M.parse(q.given, ["x"]), { signed: ["x"] })) return { ok: false, why: "That is the original function. Integrate it." };
+      return { ok: false, why: M.isDerivative({ neg: t }, M.parse(q.given, ["x"])) ? "Only the sign is wrong. Differentiate your answer to see it." : "Differentiate your answer: it should give back the function you started with." };
+    }
     if (M.equivalent(t, target, { signed: ["x"] })) return { ok: true };
     if (q.type === "derive") {
       if (M.equivalent(t, M.parse(q.given, ["x"]), { signed: ["x"] })) return { ok: false, why: "That is the original function. Differentiate it." };
@@ -197,7 +208,7 @@
   }
 
   /* ---------- Sessions ---------- */
-  function plan(kind, fs, seed, { weakest = {}, limit } = {}) {
+  function plan(kind, fs, seed, { weakest = {}, limit, level } = {}) {
     const r = M.rng(seed), out = [], next = () => Math.floor(r() * 1e9) + 1;
     const add = (f, type, n) => out.push({ f: f.id, type, seed: next(), ...(n != null ? { n } : {}) });
     const f = fs[0], has = (x, s) => x.skills.includes(s);
@@ -208,6 +219,24 @@
       add(f, "problem", 0); add(f, "problem", 1); if (f.kind === "rule") add(f, "problem", 2); else add(f, "calc");
       add(f, "compare"); add(f, "build"); if (has(f, "units")) add(f, "units");
     } else if (kind === "timed") { const types = ["missing", "choose", "unit", "missing", "choose"]; for (let i = 0; i < (limit || 24); i++) { const x = fs[i % fs.length], t = types[Math.floor(r() * types.length)]; add(x, t === "unit" && !has(x, "units") ? "choose" : t); } }
+    else if (kind === "calcs") { const n = limit || 10; for (let i = 0; i < n; i++) { const x = fs[i % fs.length], turn = Math.floor(i / fs.length); add(x, turn % 2 && x.range ? "calc" : "problem", x.range ? turn >> 1 : turn); } }
+    else if (kind === "practice" || kind === "exam") {
+      const LEVEL = { easy: ["choose", "missing", "match", "unit"], medium: ["build", "problem", "compare", "mistake", "calc"], hard: ["problem", "rearrange", "calc", "steps", "build"] };
+      const want = kind === "practice" ? ["weak", "build", "problem", "rearrange", "compare", "calc", "mistake", "unit"] : LEVEL[level] || ["build", "problem", "missing", "rearrange", "calc", "compare", "match", "problem"];
+      const n = limit || 10, used = new Set(), off = Math.floor(r() * want.length);
+      for (let i = 0; i < n; i++) {
+        const x = fs[i % fs.length];
+        // The next kind of question this formula supports and hasn't been asked yet.
+        for (let k = 0; k <= want.length; k++) {
+          let type = want[(off + i + k) % want.length];
+          if (type === "weak") type = forSkill(x, weakest[x.id] || "recall");
+          if ((type === "unit" && !has(x, "units")) || ((type === "rearrange" || type === "steps") && !has(x, "rearrange")) || (type === "calc" && !x.range) || (type === "steps" && !Object.values(x.steps || {}).some((s) => s.length > 2))) { if (k < want.length) continue; type = "build"; }
+          if (used.has(`${x.id}:${type}`) && k < want.length) continue;
+          used.add(`${x.id}:${type}`); add(x, type, type === "problem" ? Math.floor(i / fs.length) : undefined); break;
+        }
+      }
+      if (kind === "exam") shuffle(out.splice(0), r).forEach((s) => out.push(s));
+    }
     else if (kind === "revise") fs.forEach((x) => { add(x, "build"); add(x, forSkill(x, weakest[x.id] || (has(x, "rearrange") ? pick(["rearrange", "apply"], r) : "apply"))); });
     else if (kind === "focus") { const order = weakest[f.id] ? [weakest[f.id], ...f.skills.filter((s) => s !== weakest[f.id])] : f.skills; order.slice(0, 5).forEach((s) => add(f, forSkill(f, s))); if (order.length < 5) add(f, "problem"); }
     else { // mixed, review, mastery, placement, daily: every formula is rebuilt, then used
@@ -220,7 +249,7 @@
     }
     return out;
   }
-  const forSkill = (f, s) => ({ recall: "build", variables: "match", units: "units", rearrange: "rearrange", apply: "problem" })[s] || "build";
+  const forSkill = (f, s) => ({ recall: "build", variables: f.vars.length > 1 ? "match" : "meaning", units: "units", rearrange: "rearrange", apply: "problem" })[s] || "build";
   /* A similar question to try after a mistake. */
   const similar = (spec, f, seed) => ({ f: spec.f, seed, type: ({ choose: "missing", missing: "choose", build: "missing", memory: "missing", steps: "rearrange", mistake: "choose", problem: f.range || f.kind === "rule" ? "calc" : "problem", unit: "units", units: "unit", compare: "problem" })[spec.type] || spec.type, ...(spec.type === "problem" ? { n: (spec.n ?? 0) + 1 } : {}) });
   return { build, grade, plan, similar, tex, lhsTex, value, env, num, join, cap };

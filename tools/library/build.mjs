@@ -294,7 +294,7 @@ for (const s of sources.values()) for (const ch of s.chapters || []) {
 for (const s of sources.values()) docs.push({ id: `source:${s.id}`, kind: s.book && (DRAFTS || clearedBooks.has(s.book)) ? "book" : "reading", source: s.id, subject: s.subject || null, title: s.title, aliases: [], snippet: `${s.publisher} · ${s.license}${s.book && (DRAFTS || clearedBooks.has(s.book)) ? " · read in Recalro" : " · external link"}`, book: s.book && (DRAFTS || clearedBooks.has(s.book)) ? s.book : undefined, text: clip(`${s.title} ${(s.topics || []).join(" ")} ${s.subjectTitle || ""}`, 400) });
 
 /* Formulas: a formula that is already a Knowledge Vault entry keeps that one search result. */
-const formulas = buildFormulas(quest, { drafts: DRAFTS });
+const formulas = buildFormulas(quest, { drafts: DRAFTS, pastqMap: pastqMap.formulas });
 const formulaCount = Object.keys(formulas.index.formulas).length;
 for (const d of formulas.docs) { const known = docs.find((x) => x.id === `vault:${d.quest}`); if (known) known.quest = d.quest; else docs.push(d); }
 
@@ -351,6 +351,7 @@ for (const t of included) {
 if (formulaCount) {
   fs.mkdirSync(path.join(OUT, "formulas"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "formulas", "index.json"), JSON.stringify(formulas.index));
+  fs.writeFileSync(path.join(OUT, "formulas", "book.json"), JSON.stringify(formulas.book));
   for (const [id, b] of formulas.bundles) fs.writeFileSync(path.join(OUT, "formulas", `${id}.json`), JSON.stringify(b));
 }
 fs.mkdirSync(path.join(OUT, "books"), { recursive: true });

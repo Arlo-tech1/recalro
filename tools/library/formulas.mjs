@@ -18,7 +18,7 @@ import { reviewProblems } from "./review-lib.mjs";
 const M = createRequire(import.meta.url)("../../app/formula-math.js");
 
 const KINDS = new Set(["relation", "rule"]);
-const SCENES = new Set(["track", "push", "lift", "tank", "press", "pipe", "curve"]);
+const SCENES = new Set(["track", "push", "lift", "tank", "press", "pipe", "curve", "graph", "area", "wave", "spring", "circuit", "orbit", "triangle", "gas", "beaker", "bar", "bars", "chance", "ray"]);
 const str = (v) => typeof v === "string" && v.trim().length > 0;
 const range = ([lo, hi, step]) => { const out = []; for (let i = 0; lo + i * step <= hi + step * 1e-6; i++) out.push(+(lo + i * step).toFixed(6)); return out; };
 const walk = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".json") ? [path.join(dir, d.name)] : [])) : []);
@@ -70,7 +70,7 @@ export function checkFormula(f, { sources, topics } = {}) {
 }
 
 function relation(f, rhs, parse, bad) {
-  const lhs = parse(f.lhs || "", "lhs"), unit = Object.fromEntries(f.vars.map((v) => [v.s, M.parseUnit(v.unit)?.d || [0, 0, 0]]));
+  const lhs = parse(f.lhs || "", "lhs"), unit = Object.fromEntries(f.vars.map((v) => [v.s, M.parseUnit(v.unit)?.d || [0, 0, 0, 0, 0, 0]]));
   if (!lhs) return;
   try { const a = M.dimsOf(lhs, (s) => unit[s]), b = M.dimsOf(rhs, (s) => unit[s]); if (a.some((x, i) => Math.abs(x - b[i]) > 1e-9)) bad("the two sides have different dimensions"); } catch (e) { bad(`dimensions: ${e.message}`); }
   const used = new Set([...M.varsIn(lhs), ...M.varsIn(rhs)]);
@@ -83,7 +83,7 @@ function relation(f, rhs, parse, bad) {
     if (M.varsIn(t).has(sym)) bad(`solve ${sym} still contains ${sym}`);
     try { const d = M.dimsOf(t, (s) => unit[s]); if (d.some((x, i) => Math.abs(x - unit[sym][i]) > 1e-9)) bad(`solve ${sym}: wrong dimensions`); } catch (e) { bad(`solve ${sym}: ${e.message}`); }
     let good = 0;
-    for (let i = 0; i < 200 && good < 10; i++) {
+    for (let i = 0; i < 600 && good < 10; i++) {
       const env = Object.fromEntries(f.vars.map((v) => [v.s, 0.4 + r() * (v.deg ? 1 : 4)]));
       env[sym] = M.evaluate(t, env);
       const a = M.evaluate(lhs, env), b = M.evaluate(rhs, env);
@@ -94,14 +94,16 @@ function relation(f, rhs, parse, bad) {
     if (good < 6) bad(`solve ${sym} could not be checked`);
   }
   for (const [sym, steps] of Object.entries(f.steps || {})) if (!f.solve?.[sym] || !(steps.length > 1)) bad(`steps for ${sym} need a solve form and at least two steps`);
-  for (const p of f.problems) {
+  if (new Set((f.wrong || []).map((w) => w.why)).size !== (f.wrong || []).length) bad("two wrong answers share the same explanation");
+  for (const p of [...f.problems, ...(f.uses || [])]) {
     const t = f.solve?.[p.find] && parse(f.solve[p.find], "solve");
     if (!t) { bad(`problem "${p.q.slice(0, 40)}": can't solve for ${p.find}`); continue; }
     const v = M.evaluate(t, envOf(f, p.given));
     if (!Number.isFinite(v)) bad(`problem "${p.q.slice(0, 40)}": not enough values given`);
     const digits = p.q.replace(/(\d)[\s,\u202f](?=\d{3}\b)/g, "$1");
-    for (const [k, g] of Object.entries(p.given)) if (g !== 0 && g !== 1 && !digits.includes(String(g))) bad(`problem "${p.q.slice(0, 40)}": ${k} = ${g} isn't in the question`);
-    if (Math.abs(v) < 1e-12) bad(`problem "${p.q.slice(0, 40)}": answer is zero`);
+    const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", powers = [...p.q.matchAll(/(\d+\.?\d*) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map((m) => Number(`${m[1]}e${[...m[2]].map((c) => (c === "⁻" ? "-" : SUP.indexOf(c))).join("")}`));
+    for (const [k, g] of Object.entries(p.given)) if (g !== 0 && g !== 1 && !digits.includes(String(g)) && !powers.some((x) => Math.abs(x - g) <= Math.abs(g) * 1e-9)) bad(`problem "${p.q.slice(0, 40)}": ${k} = ${g} isn't in the question`);
+    if (v === 0 || (Math.abs(v) < 1e-12 && Object.values(p.given).every((g) => !g || Math.abs(g) > 1e-9))) bad(`problem "${p.q.slice(0, 40)}": answer is zero`);
   }
   if (f.range) {
     const t = parse(f.solve[f.target], "solve"), at = (pick) => M.evaluate(t, envOf(f, Object.fromEntries(Object.entries(f.range).map(([k, v]) => [k, pick(range(v))]))));
@@ -112,27 +114,32 @@ function relation(f, rhs, parse, bad) {
 function rule(f, rhs, parse, bad) {
   if (!str(f.lhsTex)) bad("a rule needs lhsTex");
   const c = f.check || {};
-  if (c.f != null) { const a = parse(c.f, "check"), b = parse(c.ans, "check"); if (a && b && !M.isDerivative(a, b)) bad("the rule fails its derivative check"); if (b && c.ans !== "0" && !M.equivalent(b, rhs, { signed: ["x"] })) bad("check doesn't match the rule"); }
+  if (c.f != null) { const a = parse(c.f, "check"), b = parse(c.ans, "check"); if (a && b && !(f.op === "int" ? M.isDerivative(b, a) : M.isDerivative(a, b))) bad(`the rule fails its ${f.op === "int" ? "integral" : "derivative"} check`); if (b && c.ans !== "0" && !M.equivalent(b, rhs, { signed: ["x"] })) bad("check doesn't match the rule"); }
   else if (c.of) {
     // Try the general rule on several pairs of functions.
     const at = (u, v) => { for (const x of [0.4, 0.9, 1.7]) { const P = (s) => M.parse(s, ["x"]), U = P(u), V = P(v); const env = { x, u: M.evaluate(U, { x }), v: M.evaluate(V, { x }), du: M.derivative(U, "x", { x }), dv: M.derivative(V, "x", { x }) }; const want = M.derivative(P(c.of.replace("u", `(${u})`).replace(/v$/, `(${v})`)), "x", { x }); if (Math.abs(M.evaluate(rhs, env) - want) > 1e-5 * Math.max(1, Math.abs(want))) return false; } return true; };
     if (![["x^2+1", "sin(x)+2"], ["cos(x)", "x^3+1"], ["exp(x)", "x+3"]].every(([u, v]) => at(u, v))) bad("the rule fails its derivative check");
   } else if (c.chain) { if (!M.equivalent(rhs, M.parse("yu*ux", ["yu", "ux"]))) bad("the chain rule must be the product of the two rates"); }
-  else bad("a rule needs a derivative check");
-  for (const p of f.problems) { const a = parse(p.f, "problem"), b = parse(p.ans, "answer"); if (a && b && !M.isDerivative(a, b)) bad(`"${p.ans}" is not the derivative of "${p.f}"`); if (!p.steps?.length) bad(`problem "${p.f}" needs steps`); }
+  else if (c.parts) {
+    // u*v - W must have the derivative u*dv, where W is any antiderivative of v*du.
+    if (!["x", "x^2+1", "sin(x)"].every((u) => ["exp(x)", "x^3", "cos(x)"].every((v) => [0.5, 1.2].every((x) => { const P = (s) => M.parse(s, ["x"]), at = (s) => M.evaluate(P(s), { x }), du = M.derivative(P(u), "x", { x }), dv = M.derivative(P(v), "x", { x }); const e = 1e-4, g = (d) => M.evaluate(rhs, { u: M.evaluate(P(u), { x: x + d }), v: M.evaluate(P(v), { x: x + d }), W: at(v) * du * d }); return Math.abs((g(e) - g(-e)) / (2 * e) - at(u) * dv) < 1e-3 * Math.max(1, Math.abs(at(u) * dv)); })))) bad("the rule fails its integration-by-parts check");
+  } else bad("a rule needs a derivative or integral check");
+  for (const p of f.problems) { const a = parse(p.f, "problem"), b = parse(p.ans, "answer"); if (a && b && !(f.op === "int" ? M.isDerivative(b, a) : M.isDerivative(a, b))) bad(`"${p.ans}" is not the ${f.op === "int" ? "integral" : "derivative"} of "${p.f}"`); if (!p.steps?.length) bad(`problem "${p.f}" needs steps`); }
 }
 
 function simulation(f, parse, bad) {
   const s = f.sim;
   if (!s) return bad("needs a simulation");
   if (!SCENES.has(s.scene)) bad(`unknown scene ${s.scene}`);
+  const flat = s.scene === "curve" || s.scene === "area";
+  for (const [role, sym] of Object.entries(s.map || {})) if (!f.vars.some((v) => v.s === sym)) bad(`simulation part ${role} uses unknown symbol ${sym}`);
   if (!str(s.look) || !s.tasks?.length) bad("the simulation needs look and tasks");
-  const t = s.scene === "curve" ? null : f.solve?.[s.out] && parse(f.solve[s.out], "sim");
-  if (s.scene !== "curve" && !t) return bad(`simulation output ${s.out} has no solve form`);
-  if (s.scene === "curve") { let g; try { g = M.parse(s.f, [...Object.keys(s.inputs), "x"]); const d = M.parse(s.df, [...Object.keys(s.inputs), "x"]); if (!M.isDerivative(g, d)) bad("the simulation's slope is wrong"); } catch (e) { bad(`simulation: ${e.message}`); return; } }
-  const tree = s.scene === "curve" ? M.parse(s.df, [...Object.keys(s.inputs), "x"]) : t;
+  const t = flat ? null : f.solve?.[s.out] && parse(f.solve[s.out], "sim");
+  if (!flat && !t) return bad(`simulation output ${s.out} has no solve form`);
+  if (flat) { let g; try { g = M.parse(s.f, [...Object.keys(s.inputs), "x"]); const d = M.parse(s.df, [...Object.keys(s.inputs), "x"]); if (!(s.scene === "area" ? M.isDerivative(d, g) : M.isDerivative(g, d))) bad(`the simulation's ${s.scene === "area" ? "area" : "slope"} is wrong`); } catch (e) { bad(`simulation: ${e.message}`); return; } }
+  const tree = flat ? M.parse(s.df, [...Object.keys(s.inputs), "x"]) : t;
   const keys = Object.keys(s.inputs), lists = keys.map((k) => range(s.inputs[k]));
-  const val = (inp) => M.evaluate(tree, s.scene === "curve" ? inp : envOf(f, { ...(s.fixed || {}), ...inp }));
+  const val = (inp) => { const y = M.evaluate(tree, flat ? inp : envOf(f, { ...(s.fixed || {}), ...inp })); return !flat && f.vars.find((v) => v.s === s.out)?.deg ? (y * 180) / Math.PI : y; };
   const start = Object.fromEntries(keys.map((k) => [k, s.inputs[k][3]]));
   keys.forEach((k, i) => { if (!lists[i].some((v) => Math.abs(v - start[k]) < 1e-6)) bad(`simulation start value for ${k} isn't on its scale`); });
   if (!Number.isFinite(val(start))) bad("the simulation has no value at its start");
@@ -163,13 +170,15 @@ export function loadFormulas(SRC, refs = {}) {
   const seen = new Set(), units = new Set();
   for (const p of doc.paths) {
     for (const k of ["id", "subject", "subjectTitle", "section", "description"]) if (!str(p[k])) errors.push({ file: pathFile, msg: `path ${p.id}: missing ${k}` });
+    const here = new Set();
     for (const u of p.units || []) {
       if (units.has(u.id)) errors.push({ file: pathFile, msg: `duplicate unit ${u.id}` }); units.add(u.id);
       if (!str(u.title) || !str(u.goal) || !u.formulas?.length) errors.push({ file: pathFile, msg: `unit ${u.id} needs title, goal and formulas` });
       if (u.sim && !u.formulas.includes(u.sim)) errors.push({ file: pathFile, msg: `unit ${u.id}: simulation formula isn't in the unit` });
       for (const id of u.formulas || []) {
         if (!formulas.has(id)) errors.push({ file: pathFile, msg: `unit ${u.id}: unknown formula ${id}` });
-        if (seen.has(id)) errors.push({ file: pathFile, msg: `formula ${id} is in two units` }); seen.add(id);
+        // One formula can belong to several paths (shared progress), but only once in each.
+        if (here.has(id)) errors.push({ file: pathFile, msg: `formula ${id} is twice in ${p.id}` }); here.add(id); seen.add(id);
       }
     }
   }
@@ -178,22 +187,29 @@ export function loadFormulas(SRC, refs = {}) {
 }
 
 /* Output for the browser. Only published formulas unless drafts are asked for. */
-export function buildFormulas({ formulas, paths }, { drafts = false } = {}) {
+export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = {} } = {}) {
   const show = (id) => { const s = formulas.get(id)?.review.state; return drafts ? s && s !== "archived" : s === "published"; };
-  const outPaths = [], index = {}, bundles = new Map();
+  const outPaths = [], index = {}, bundles = new Map(), book = {};
   for (const p of paths) {
     const units = p.units.map((u) => ({ ...u, formulas: u.formulas.filter(show) })).filter((u) => u.formulas.length).map((u) => ({ ...u, sim: u.formulas.includes(u.sim) ? u.sim : null }));
     if (!units.length) continue;
     outPaths.push({ ...p, units });
     const list = units.flatMap((u) => u.formulas.map((id) => {
       const f = formulas.get(id), { review, schema, check, ...rest } = f, tex = texMap(f), syms = symsOf(f), t = (s) => M.toTex(M.parse(s, syms), tex);
-      const full = `${f.lhsTex || t(f.lhs)} = ${t(f.rhs)}`;
+      const full = `${f.lhsTex || t(f.lhs)} = ${f.rhsTex || t(f.rhs)}`;
       const hasUnits = f.kind === "relation" && f.vars.some((v) => v.unit), skills = ["recall", "variables", ...(hasUnits ? ["units"] : []), ...(Object.keys(f.steps || {}).length ? ["rearrange"] : []), "apply"];
-      index[id] = { id, name: f.name, tex: full, cue: f.cue, category: f.category, kind: f.kind, subject: p.subject, path: p.id, unit: u.id, topic: f.topic, concepts: f.concepts, skills, related: (f.related || []).filter(show), what: f.what, review: { state: review.state, version: review.version } };
+      // A shared formula keeps its first path as home, and can bring an example from each path it appears in.
+      const own = (f.uses || []).filter((x) => x.path === p.id).map(({ path: _, ...x }) => x), others = (f.uses || []).filter((x) => x.path !== p.id).map(({ path: _, ...x }) => x);
+      if (own.length || others.length) rest.problems = [...own, ...f.problems, ...others];
+      delete rest.uses;
+      if (index[id]) index[id].also = [...(index[id].also || []), p.id];
+      book[id] ||= { syms: f.vars.map((v) => v.s), solve: Object.fromEntries(Object.entries(f.solve || {})), forms: [`${f.lhs || ""}=${f.rhs}`, ...Object.entries(f.solve || {}).map(([s, e]) => `${s}=${e}`)], names: f.vars.map((v) => v.name).join(" ") };
+      index[id] ||= { id, name: f.name, tex: full, cue: f.cue, category: f.category, kind: f.kind, subject: p.subject, path: p.id, unit: u.id, topic: f.topic, concepts: f.concepts, skills, related: (f.related || []).filter(show), what: f.what, review: { state: review.state, version: review.version } };
       return { ...rest, tex: full, skills, related: (f.related || []).filter(show), review: { state: review.state, version: review.version } };
     }));
     bundles.set(p.id, { schema: "recalro.formula-path/1", id: p.id, formulas: list });
   }
   const docs = Object.values(index).map((f) => ({ id: `quest:${f.id}`, kind: "formula", quest: f.id, topic: null, subject: f.subject, title: f.name, aliases: [`${f.name} formula`, f.cue], formula: f.tex, snippet: "", text: f.what }));
-  return { index: { schema: "recalro.formulas/1", paths: outPaths, formulas: index }, bundles, docs };
+  const pastq = Object.fromEntries(Object.entries(pastqMap).map(([k, ids]) => [k, ids.filter((id) => index[id])]).filter(([, ids]) => ids.length));
+  return { index: { schema: "recalro.formulas/1", paths: outPaths, formulas: index, pastq }, bundles, docs, book: { schema: "recalro.formula-book/1", formulas: book } };
 }

@@ -20,7 +20,7 @@
   else root.RecalroFormulaMath = api;
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: (x) => 1 / Math.cos(x), acos: Math.acos, ln: Math.log, exp: Math.exp, sqrt: Math.sqrt };
+  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: (x) => 1 / Math.cos(x), asin: Math.asin, acos: Math.acos, atan: Math.atan, log: Math.log10, ln: Math.log, exp: Math.exp, sqrt: Math.sqrt };
   const TIDY = [[/[×·∙]/g, "*"], [/÷/g, "/"], [/[−–]/g, "-"], [/²/g, "^2"], [/³/g, "^3"], [/½/g, "(1/2)"], [/√/g, "sqrt"], [/π/g, "pi"]];
   const tidy = (s) => TIDY.reduce((t, [a, b]) => t.replace(a, b), String(s));
 
@@ -78,7 +78,8 @@
   const varsIn = (e, out = new Set()) => { if (e.v && e.v !== "pi") out.add(e.v); [e.a, e.b, e.neg].forEach((x) => x && varsIn(x, out)); return out; };
 
   /* ---------- TeX ---------- */
-  const prec = (e) => (e.op === "+" || e.op === "-" ? 1 : e.neg ? 1.5 : e.op === "*" ? 2 : e.op === "/" ? 4 : e.op === "^" ? 3 : 4);
+  const lead = (e) => (e.op === "*" ? lead(e.a) : !!e.neg); // a product that starts with a minus sign
+  const prec = (e) => (e.op === "*" && lead(e) ? 1.5 : e.op === "+" || e.op === "-" ? 1 : e.neg ? 1.5 : e.op === "*" ? 2 : e.op === "/" ? 4 : e.op === "^" ? 3 : 4);
   function toTex(e, texOf = (v) => v) {
     const tex = (x) => toTex(x, texOf), wrap = (x, min) => (prec(x) < min ? `\\left(${tex(x)}\\right)` : tex(x));
     if (e.n != null) return String(e.n);
@@ -86,15 +87,16 @@
     if (e.neg) return `-${wrap(e.neg, 2)}`;
     if (e.fn === "sqrt") return `\\sqrt{${tex(e.a)}}`;
     if (e.fn === "exp") return `e^{${tex(e.a)}}`;
-    if (e.fn) return `\\${e.fn === "acos" ? "cos^{-1}" : e.fn}${e.a.v || e.a.n != null ? ` ${tex(e.a)}` : `\\left(${tex(e.a)}\\right)`}`;
+    if (e.fn) return `\\${{ acos: "cos^{-1}", asin: "sin^{-1}", atan: "tan^{-1}" }[e.fn] || e.fn}${e.a.v || e.a.n != null ? ` ${tex(e.a)}` : `\\left(${tex(e.a)}\\right)`}`;
     if (e.op === "/") return `\\frac{${tex(e.a)}}{${tex(e.b)}}`;
     if (e.op === "^") {
       if (e.a.fn && e.a.fn !== "sqrt" && e.a.fn !== "exp") return `\\${e.a.fn}^{${tex(e.b)}}${e.a.a.v ? ` ${tex(e.a.a)}` : `\\left(${tex(e.a.a)}\\right)`}`;
       return `${e.a.op === "/" || /\\frac/.test(tex(e.a)) ? `\\left(${tex(e.a)}\\right)` : wrap(e.a, 4)}^{${tex(e.b)}}`;
     }
+    if (e.op === "*" && lead(e)) { const pos = (x) => (x.neg ? x.neg : { ...x, a: pos(x.a) }); return `-${wrap(pos(e), 2)}`; }
     if (e.op === "*") {
       const a = wrap(e.a, 2), b = wrap(e.b, 2), num = (x) => (x.n != null ? true : x.op === "*" || x.op === "^" ? num(x.a) : x.op === "/" ? true : false);
-      const tight = !num(e.b) && !/\\frac/.test(b);
+      const tight = !num(e.b) && !/^(\\left\()?\\frac/.test(b);
       return tight ? `${a}${/[a-zA-Z]$/.test(a) && /\\[a-zA-Z]+$/.test(a) ? " " : ""}${e.b.fn ? "\\," : ""}${b}` : `${a} \\times ${b}`.replace(/\\times (\\frac\{d)/, "\\cdot $1");
     }
     return `${tex(e.a)} ${e.op} ${wrap(e.b, e.op === "-" ? 1.6 : 1)}`;
@@ -133,19 +135,32 @@
   }
 
   /* ---------- Units: [mass, length, time, temperature, amount, current] ---------- */
-  const U = { "": [1, 0, 0, 0], kg: [1, 1, 0, 0], g: [1e-3, 1, 0, 0], t: [1e3, 1, 0, 0], tonne: [1e3, 1, 0, 0], m: [1, 0, 1, 0], s: [1, 0, 0, 1], min: [60, 0, 0, 1], h: [3600, 0, 0, 1], hr: [3600, 0, 0, 1], N: [1, 1, 1, -2], J: [1, 1, 2, -2], W: [1, 1, 2, -3], Pa: [1, 1, -1, -2], bar: [1e5, 1, -1, -2], L: [1e-3, 0, 3, 0], Hz: [1, 0, 0, -1], rad: [1, 0, 0, 0], "°": [1, 0, 0, 0] };
+  const U = (() => {
+    const K = { M: 0, L: 1, T: 2, K: 3, N: 4, I: 5 }, u = {};
+    const add = (name, f, dims = {}) => { const d = [0, 0, 0, 0, 0, 0]; for (const k in dims) d[K[k]] = dims[k]; u[name] = [f, ...d]; };
+    add("", 1); add("rad", 1); add("°", 1); add("%", 0.01);
+    add("kg", 1, { M: 1 }); add("g", 1e-3, { M: 1 }); add("t", 1e3, { M: 1 }); add("tonne", 1e3, { M: 1 });
+    add("m", 1, { L: 1 }); add("L", 1e-3, { L: 3 });
+    add("s", 1, { T: 1 }); add("min", 60, { T: 1 }); add("h", 3600, { T: 1 }); add("hr", 3600, { T: 1 }); add("Hz", 1, { T: -1 });
+    add("K", 1, { K: 1 }); add("°C", 1, { K: 1 }); add("mol", 1, { N: 1 }); add("A", 1, { I: 1 });
+    add("N", 1, { M: 1, L: 1, T: -2 }); add("J", 1, { M: 1, L: 2, T: -2 }); add("kWh", 3.6e6, { M: 1, L: 2, T: -2 }); add("W", 1, { M: 1, L: 2, T: -3 });
+    add("Pa", 1, { M: 1, L: -1, T: -2 }); add("bar", 1e5, { M: 1, L: -1, T: -2 }); add("atm", 101325, { M: 1, L: -1, T: -2 });
+    add("C", 1, { I: 1, T: 1 }); add("V", 1, { M: 1, L: 2, T: -3, I: -1 }); add("Ω", 1, { M: 1, L: 2, T: -3, I: -2 }); add("F", 1, { M: -1, L: -2, T: 4, I: 2 });
+    add("T", 1, { M: 1, T: -2, I: -1 }); add("Wb", 1, { M: 1, L: 2, T: -2, I: -1 }); add("H", 1, { M: 1, L: 2, T: -2, I: -2 });
+    return u;
+  })();
   const PRE = { k: 1e3, M: 1e6, G: 1e9, c: 1e-2, m: 1e-3, d: 1e-1, "μ": 1e-6, "µ": 1e-6 };
   function unitAtom(s) {
     if (U[s]) return U[s];
     const p = PRE[s[0]], base = U[s.slice(1)];
-    return p && base && s.length > 1 && !["kg", "min", "h", "hr", "t", "tonne", "bar", "°", "rad"].includes(s.slice(1)) ? [p * base[0], ...base.slice(1)] : null;
+    return p && base && s.length > 1 && !["", "kg", "min", "h", "hr", "t", "tonne", "atm", "kWh", "°", "°C", "%", "rad"].includes(s.slice(1)) ? [p * base[0], ...base.slice(1)] : null;
   }
   /* "kg m/s^2", "N·s", "kg/(m·s)", "m s⁻¹" -> { f: factor to SI, d: [M,L,T] } or null */
   function parseUnit(text) {
     const SUP = { "⁰": 0, "¹": 1, "²": 2, "³": 3, "⁴": 4, "⁻": "-" };
     const s = String(text ?? "").trim().replace(/[⁰¹²³⁴⁻]+/g, (m) => `^${[...m].map((c) => SUP[c]).join("")}`).replace(/[·∙*×]/g, " ").replace(/\s+/g, " ");
-    if (!s) return { f: 1, d: [0, 0, 0] };
-    let f = 1, sign = 1; const d = [0, 0, 0], stack = [];
+    if (!s) return { f: 1, d: [0, 0, 0, 0, 0, 0] };
+    let f = 1, sign = 1; const d = [0, 0, 0, 0, 0, 0], stack = [];
     let after = 1;
     for (const tk of s.match(/\(|\)|\/|[^\s()/]+/g) || []) {
       if (tk === "/") { after = -1; continue; }
@@ -154,21 +169,22 @@
       const m = tk.match(/^([^\d^-]+)(?:\^?(-?\d+))?$/), a = m && unitAtom(m[1]);
       if (!a) return null;
       const k = (m[2] ? Number(m[2]) : 1) * sign * after; after = 1;
-      f *= a[0] ** k; for (let i = 0; i < 3; i++) d[i] += a[i + 1] * k;
+      f *= a[0] ** k; for (let i = 0; i < 6; i++) d[i] += a[i + 1] * k;
     }
     return stack.length ? null : { f, d };
   }
   const sameDims = (a, b) => a.d.every((x, i) => Math.abs(x - b.d[i]) < 1e-9);
-  /* Dimensions of an expression; dimOf(symbol) gives [M,L,T]. */
+  /* Dimensions of an expression; dimOf(symbol) gives the six powers above. */
   function dimsOf(e, dimOf) {
-    const zero = [0, 0, 0], eq = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
+    const zero = [0, 0, 0, 0, 0, 0], eq = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 1e-9);
     if (e.n != null) return zero;
     if (e.v) return e.v === "pi" ? zero : dimOf(e.v);
     if (e.neg) return dimsOf(e.neg, dimOf);
     if (e.fn === "sqrt") return dimsOf(e.a, dimOf).map((x) => x / 2);
     if (e.fn) { if (!eq(dimsOf(e.a, dimOf), zero)) throw new Error(`${e.fn} of a quantity with units`); return zero; }
     const a = dimsOf(e.a, dimOf);
-    if (e.op === "^") { if (e.b.n == null && !(e.b.neg?.n != null)) throw new Error("exponent must be a number"); const k = evaluate(e.b); return a.map((x) => x * k); }
+    if (e.op === "^" && eq(a, zero)) { if (!eq(dimsOf(e.b, dimOf), zero)) throw new Error("exponent has units"); return zero; }
+    if (e.op === "^") { if (e.b.op === "/" && e.b.a.n != null && e.b.b.n != null) return a.map((x) => x * evaluate(e.b)); if (e.b.n == null && !(e.b.neg?.n != null)) throw new Error("exponent must be a number"); const k = evaluate(e.b); return a.map((x) => x * k); }
     const b = dimsOf(e.b, dimOf);
     if (e.op === "*") return a.map((x, i) => x + b[i]);
     if (e.op === "/") return a.map((x, i) => x - b[i]);
@@ -188,13 +204,13 @@
     return Number.isFinite(value) ? { value, unit: m[4].trim() } : null;
   }
   /* Result: { ok, reason: "" | "number" | "unit" | "size" | "sign" }. A unit is optional; if typed it must fit, and is converted. */
-  function gradeNumber(text, answer, unit = "", { rel = 0.01, abs = 0 } = {}) {
+  function gradeNumber(text, answer, unit = "", { rel = 0.01, abs = 0, diff = false } = {}) {
     const q = parseQuantity(text);
     if (!q) return { ok: false, reason: "number" };
     let v = q.value;
     if (q.unit) {
       const a = parseUnit(q.unit), b = parseUnit(unit);
-      if (!a || !b || !sameDims(a, b) || (unit === "°") !== (q.unit === "°")) return { ok: false, reason: "unit" };
+      if (!a || !b || !sameDims(a, b) || (unit === "°") !== (q.unit === "°") || (/°C/.test(q.unit) && !/°C/.test(unit) && !diff)) return { ok: false, reason: "unit" };
       v = (v * a.f) / b.f;
     }
     const tol = Math.max(Math.abs(answer) * rel, abs, 1e-12);

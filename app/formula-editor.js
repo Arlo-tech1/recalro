@@ -12,13 +12,27 @@
 (function () {
   "use strict";
   const R = window.R, esc = R.esc, icon = R.icon;
-  const GREEK = { rho: "ρ", mu: "μ", gamma: "γ", theta: "θ", pi: "π", alpha: "α", beta: "β", Delta: "Δ", omega: "ω", sigma: "σ", tau: "τ", eta: "η", lambda: "λ" };
+  const GREEK = { rho: "ρ", mu: "μ", gamma: "γ", theta: "θ", pi: "π", alpha: "α", beta: "β", delta: "δ", Delta: "Δ", omega: "ω", sigma: "σ", tau: "τ", eta: "η", lambda: "λ", varepsilon: "ε", Phi: "Φ", phi: "φ", circ: "°", infty: "∞", mid: " | ", cap: " ∩ ", cup: " ∪ ", sum: "∑", int: "∫", ",": " " };
   /* Small TeX symbols as HTML, so tiles and the builder show without waiting for KaTeX. */
   function symHTML(tex) {
-    const f = tex.match(/^\\frac\{(.+)\}\{(.+)\}$/);
-    if (f) return `<span class="fe-dy"><i>${esc(f[1])}</i><i>${esc(f[2])}</i></span>`;
-    const t = tex.replace(/\\([A-Za-z]+)/g, (_, g) => GREEK[g] || g), m = t.match(/^(.+?)_\{?(\w+)\}?$/);
-    return m ? `${esc(m[1])}<sub>${esc(m[2])}</sub>` : esc(t).replace(/'|&#39;/g, "′");
+    let i = 0;
+    const arg = () => { while (tex[i] === " ") i++; if (tex[i] === "{") { i++; const h = run("}"); i++; return h; } return one(); };
+    function one() {
+      const c = tex[i++];
+      if (c === "_") return `<sub>${arg()}</sub>`;
+      if (c === "^") { const h = arg(); return h === "°" ? h : `<sup>${h}</sup>`; }
+      if (c === "'") return "′";
+      if (c === "{") { const h = run("}"); i++; return h; }
+      if (c !== "\\") return c === " " ? "" : esc(c);
+      const g = tex.slice(i).match(/^([A-Za-z]+|.)/)[0]; i += g.length;
+      if (g === "text" || g === "mathbf") return `<span class="fe-up">${arg()}</span>`;
+      if (g === "dot") return `${arg()}\u0307`;
+      if (g === "bar") return `${arg()}\u0304`;
+      if (g === "frac") return `<span class="fe-dy"><i>${arg()}</i><i>${arg()}</i></span>`;
+      return GREEK[g] ?? esc(g);
+    }
+    function run(end) { let h = ""; while (i < tex.length && tex[i] !== end) h += one(); return h; }
+    return run();
   }
   const OPS = { "+": ["+", "plus"], "-": ["−", "minus"], "*": ["×", "times"] };
 
@@ -40,7 +54,7 @@
           ${tile('data-tpl="pow"', 'x<sup>▫</sup>', "power")}
           ${keys.root ? tile('data-tpl="root"', "√", "square root") : ""}
           ${tile('data-tpl="par"', "( )", "brackets")}
-          ${(keys.fns || []).map((f) => tile(`data-fn="${f}"`, f, f === "sin" ? "sine" : f === "cos" ? "cosine" : f === "tan" ? "tangent" : f === "sec" ? "secant" : f, "is-fn")).join("")}
+          ${(keys.fns || []).map((f) => tile(`data-fn="${f}"`, FN_SHOW[f] || f, f === "asin" ? "inverse sine" : f === "acos" ? "inverse cosine" : f === "ln" ? "natural log" : f === "exp" ? "e to the power" : f === "sin" ? "sine" : f === "cos" ? "cosine" : f === "tan" ? "tangent" : f === "sec" ? "secant" : f, "is-fn")).join("")}
         </div>
         <div class="fe-edit">${tile('data-act="left"', icon("chevron-left"), "move left")}${tile('data-act="right"', icon("chevron-right"), "move right")}${tile('data-act="undo"', icon("refresh", "fe-undo"), "undo")}${tile('data-act="clear"', "Clear", "clear")}${tile('data-act="back"', icon("arrow-left"), "delete", "is-back")}</div>
       </div></div>`;
@@ -63,7 +77,7 @@
       if (p.k === "pow") return `<sup class="fe-pw" ${a}>${rowHTML(p.a)}</sup>`;
       if (p.k === "root") return `<span class="fe-rt" ${a}><b>√</b><span>${rowHTML(p.a)}</span></span>`;
       if (p.k === "par") return `<span class="fe-pa" ${a}><b>(</b>${rowHTML(p.a)}<b>)</b></span>`;
-      return `<span class="fe-pa" ${a}><b class="fe-fn">${p.f}</b><b>(</b>${rowHTML(p.a)}<b>)</b></span>`;
+      return `<span class="fe-pa" ${a}><b class="fe-fn">${FN_SHOW[p.f] || p.f}</b><b>(</b>${rowHTML(p.a)}<b>)</b></span>`;
     }
     const words = (r) => r.map((p) => p.s ? symName[p.s]?.name || p.s : p.n || (p.o ? OPS[p.o][1] : p.k === "frac" ? `fraction ${words(p.a) || "blank"} over ${words(p.b) || "blank"}, end fraction` : p.k === "pow" ? `to the power ${words(p.a) || "blank"}` : p.k === "root" ? `square root of ${words(p.a) || "blank"}` : p.k === "par" ? `open bracket ${words(p.a) || "blank"} close bracket` : `${p.f} of ${words(p.a) || "blank"}`)).join(" ");
     const text = (r = row) => r.map((p, i) => {
@@ -176,5 +190,6 @@
     draw(false);
     return ed;
   };
+  const FN_SHOW = { asin: "sin⁻¹", acos: "cos⁻¹", atan: "tan⁻¹" };
   R.formulaSymbol = symHTML;
 })();

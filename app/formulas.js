@@ -108,7 +108,7 @@
     return loading;
   }
   function bundle(pathId) {
-    if (!bundles.has(pathId)) bundles.set(pathId, load().then(() => getJSON(`${R.library.index().mode === "preview" ? "/data/library-preview/" : "/data/library/"}formulas/${encodeURIComponent(pathId)}.json`)).then((b) => new Map(b.formulas.map((f) => [f.id, f]))).catch((e) => { bundles.delete(pathId); throw e; }));
+    if (!bundles.has(pathId)) bundles.set(pathId, load().then(() => getJSON(`${R.formulas.base()}formulas/${encodeURIComponent(pathId)}.json`)).then((b) => new Map(b.formulas.map((f) => [f.id, f]))).catch((e) => { bundles.delete(pathId); throw e; }));
     return bundles.get(pathId);
   }
 
@@ -201,11 +201,20 @@
   /* ---------- Recording ---------- */
   /* One answer. XP matches lessons: 10, 5 with help, 3 for a try. The same question again
      today, or more than four of one skill on one formula in a day, earns nothing. */
-  function answer({ f, skill, item, correct, assisted, retry, built, session }, anchor) {
+  function answer({ f, skill, item, correct, assisted, retry, built, session, id }, anchor) {
+    // A fixed id means a refresh, a retry or a second device can never record or reward the same answer twice.
+    if (id && R.state.activity.some((a) => a.id === id)) return { xp: 0, items: [{ xp: 0 }], quests: [], achievements: [] };
     const today = R.dayKey(), mine = evidence(f.id).filter((a) => R.dayKey(a.at) === today);
     const repeat = !!retry || mine.some((a) => a.item === item) || mine.filter((a) => a.skill === skill && a.xp).length >= 4;
     const xp = repeat ? 0 : correct ? (assisted ? 5 : C.xp.answerCorrect) : C.xp.answerWrong;
-    return R.record({ t: "learn", kind: "formula", formula: f.id, skill, topic: `formula:${f.id}`, item, concepts: [`formula:${f.id}`], correct, assisted: !!assisted, repeat, xp, session, libSubject: summary(f.id)?.subject, ...(retry ? { retry: true } : {}), ...(built ? { built: true } : {}) }, anchor);
+    return R.record({ ...(id ? { id } : {}), t: "learn", kind: "formula", formula: f.id, skill, topic: `formula:${f.id}`, item, concepts: [`formula:${f.id}`], correct, assisted: !!assisted, repeat, xp, session, libSubject: summary(f.id)?.subject, ...(retry ? { retry: true } : {}), ...(built ? { built: true } : {}) }, anchor);
+  }
+  /* Update the revision schedule from a set of first answers. */
+  function schedule(answers) {
+    for (const id of new Set(answers.map((a) => a.formula))) {
+      const rating = X.ratingFor(answers.filter((a) => a.formula === id)), key = cardKey(id), known = R.state.cards[key];
+      if (rating && (!known || rating === "Again" || R.isDue(key))) R.scheduleItem(key, rating);
+    }
   }
   /* Finishing a session: node, revision schedule, first-time bonus, personal records. */
   function finish(s, { score, total, answers, clean, passed }) {
@@ -216,17 +225,14 @@
     if (s.kind === "placement" && passed) for (const id of s.places || []) if (!nodeDone(id)) q.nodes[id] = { ...(q.nodes[id] || {}), placed: at };
     if (s.kind === "daily") q.daily[R.dayKey()] = { score, total, at };
     // Introductions never start the schedule: there is nothing to retain until it has been recalled.
-    if (s.kind !== "learn" && s.kind !== "sim") for (const id of new Set(answers.map((a) => a.formula))) {
-      const rating = X.ratingFor(answers.filter((a) => a.formula === id)), key = cardKey(id), known = R.state.cards[key];
-      if (rating && (!known || rating === "Again" || R.isDue(key))) R.scheduleItem(key, rating);
-    }
+    if (s.kind !== "learn" && s.kind !== "sim") schedule(answers);
     const records = [];
     const best = (key, value, label) => { if (value > (q.records[key]?.value || 0)) { if (q.records[key]) records.push(label); q.records[key] = { value, at }; } };
     let run = 0, longest = 0; answers.forEach((a) => { run = a.correct && !a.assisted ? run + 1 : 0; longest = Math.max(longest, run); });
     best("run", longest, `${longest} right in a row`);
     if (s.kind === "timed") best(`timed:${s.unit}`, score, `${score} in one timed round`);
     q.active = null;
-    const result = R.record({ t: "formula", kind: "session", formula: s.formula || null, node: s.kind, path: s.path || null, unit: s.unit || null, score, total, clean, passed, xp: first && s.kind !== "placement" ? 10 : 0, libSubject: s.subject || null }, false);
+    const result = R.record({ ...(s.id ? { id: `${s.id}:end` } : {}), t: "formula", kind: "session", formula: s.formula || null, node: s.kind, path: s.path || null, unit: s.unit || null, score, total, clean, passed, xp: first && s.kind !== "placement" ? 10 : 0, libSubject: s.subject || null }, false);
     return { first, stars, records, result };
   }
   /* One reward per unit, and only after its mastery challenge has really been passed. */
@@ -235,7 +241,7 @@
     if (q.milestones[unitId] || !q.nodes[`${unitId}/mastery`]?.at) return null;
     q.milestones[unitId] = { at: now() };
     R.state.gems += 15;
-    return R.record({ t: "bonus", kind: "formula-milestone", unit: unitId, xp: 25 }, anchor);
+    return R.record({ id: `fq-milestone:${unitId}`, t: "bonus", kind: "formula-milestone", unit: unitId, xp: 25 }, anchor);
   }
 
   /* ---------- Knowledge Vault and flashcards (shared ids, never duplicated) ---------- */
@@ -269,6 +275,8 @@
     A("first", "First Formula", "Understand your first formula: rebuild it and name its symbols without hints.", "sigma", 10, 1, (s) => s.understood),
     A("physics", "Physics Apprentice", "Understand 5 physics formulas.", "bolt", 20, 5, (s) => s.by("physics").understood),
     A("engineering", "Engineering Mind", "Understand 5 engineering formulas.", "settings", 20, 5, (s) => s.by("engineering").understood),
+    A("chemistry", "Chemistry Catalyst", "Understand 5 chemistry formulas.", "sparkles", 20, 5, (s) => s.by("chemistry").understood),
+    A("maths", "Mathematical Mind", "Understand 5 mathematics formulas.", "chart", 20, 5, (s) => s.by("mathematics").understood),
     A("algebra", "Algebra Explorer", "Rearrange 15 formulas without hints.", "scale", 20, 15, (s) => s.rearranged),
     A("architect", "Equation Architect", "Rebuild 25 formulas from memory.", "edit", 25, 25, (s) => s.built),
     A("perfect", "Perfect Recall", "Finish a revision or mastery session of 5 or more questions with no mistakes or hints.", "star", 25, 1, (s) => s.perfect),
@@ -279,15 +287,67 @@
   const WEEKLY = { id: "wk-formulas", title: "Rebuild 12 formulas from memory", icon: "sigma", target: 12, xp: 50, gems: 20, count: (a) => new Set(a.filter((x) => x.built && x.correct && !x.assisted && !x.retry).map((x) => x.formula + R.dayKey(x.at))).size };
   const DAILY = { id: "formula-recall", title: "Recall 3 formulas without hints", icon: "sigma", target: 3, xp: 15, route: "formulas/revision", when: () => !!index && Object.values(Q().nodes).some((n) => n.at), count: (a) => new Set(a.filter((x) => x.kind === "formula" && x.skill === "recall" && x.correct && !x.assisted && !x.retry).map((x) => x.formula)).size };
   /* A badge is only listed if the published formulas make it possible to earn. */
-  const possible = { "fq-physics": () => allIds().filter((i) => summary(i).subject === "physics").length >= 5, "fq-engineering": () => allIds().filter((i) => summary(i).subject === "engineering").length >= 5, "fq-master": () => allIds().length >= 10, "fq-mechanics": () => !!path("mechanics") };
+  const possible = { "fq-physics": () => allIds().filter((i) => summary(i).subject === "physics").length >= 5, "fq-engineering": () => allIds().filter((i) => summary(i).subject === "engineering").length >= 5, "fq-chemistry": () => allIds().filter((i) => summary(i).subject === "chemistry").length >= 5, "fq-maths": () => allIds().filter((i) => summary(i).subject === "mathematics").length >= 5, "fq-master": () => allIds().length >= 10, "fq-mechanics": () => !!path("mechanics") };
   function enable() {
     ACHIEVEMENTS.forEach((a) => { if (!C.achievements.some((x) => x.id === a.id) && (possible[a.id]?.() ?? true)) C.achievements.push(a); });
     if (!C.challenges.some((c) => c.id === WEEKLY.id)) C.challenges.push(WEEKLY);
     C.extraQuests = [...(C.extraQuests || []).filter((q) => q.id !== DAILY.id), DAILY];
     const study = R.NAV.find((g) => g.id === "study");
-    if (study && !study.items.some((i) => i.route === "formulas")) { study.items.splice(2, 0, { route: "formulas", label: "Formula Quest", icon: "sigma", keywords: "formulas equations path mastery units rearrange physics maths engineering" }); R.refreshNav?.(); }
+    if (study && !study.items.some((i) => i.route === "formulas")) { study.items.splice(2, 0, { route: "formulas", label: "Formula Quest", icon: "sigma", keywords: "formulas equations path mastery units rearrange physics maths engineering chemistry" }); R.refreshNav?.(); }
     R.emit("formulas-ready");
   }
+
+  /* ---------- Readiness and analytics: recorded answers only ---------- */
+  const SPLIT = { recall: ["recall", "variables", "units"], calc: ["rearrange", "apply"] };
+  const firstTries = (list, kind) => list.filter((a) => !a.retry && !a.assisted && (!kind || SPLIT[kind].includes(a.skill)));
+  /* Four parts, each averaged over every formula in the scope. A formula with no answers
+     scores zero, so part of a topic can never look like all of it. */
+  function readiness(ids) {
+    const share = (l) => (l.length ? (l.filter((a) => a.correct).length / l.length) * Math.min(1, l.length / 3) : 0);
+    const rows = ids.map((id) => { const e = firstTries(evidence(id)).slice(-20), m = progress(id); return { id, n: e.length, recall: share(firstTries(e, "recall")), application: share(firstTries(e, "calc")), retention: m.later ? R.retention(cardKey(id)) ?? 0 : 0, mastery: m.state === "mastered" ? 1 : 0 }; });
+    const avg = (k) => (rows.length ? R.sum(rows, (r) => r[k]) / rows.length : 0), part = { recall: avg("recall"), application: avg("application"), retention: avg("retention"), mastery: avg("mastery") };
+    const tried = rows.filter((r) => r.n).length, answers = R.sum(rows, (r) => r.n);
+    return { score: Math.round(100 * (0.35 * part.recall + 0.35 * part.application + 0.2 * part.retention + 0.1 * part.mastery)), parts: Object.fromEntries(Object.entries(part).map(([k, v]) => [k, Math.round(v * 100)])), total: ids.length, tried, answers, enough: answers >= 5, rows };
+  }
+  function analytics() {
+    const known = new Set(allIds()), all = R.state.activity.filter((a) => a.t === "learn" && a.kind === "formula" && known.has(a.formula)), solo = firstTries(all), count = { discovered: 0, learning: 0, understood: 0, mastered: 0, due: due().length };
+    known.forEach((id) => { const m = progress(id), b = m.state === "mastered" ? "mastered" : ORDER.indexOf(m.base) >= 3 ? "understood" : m.base; if (b in count) count[b]++; });
+    const acc = (l) => ({ n: l.length, ok: l.filter((a) => a.correct).length, pct: l.length ? Math.round((l.filter((a) => a.correct).length / l.length) * 100) : null });
+    const subjects = [...new Map(paths().map((p) => [p.subject, p.subjectTitle]))].map(([id, title]) => ({ id, title, ...acc(solo.filter((a) => summary(a.formula).subject === id)) })).filter((s) => s.n).sort((a, b) => b.pct - a.pct);
+    const rated = subjects.filter((s) => s.n >= 8), per = {}; all.forEach((a) => { const k = R.dayKey(a.at); per[k] = (per[k] || 0) + 1; });
+    const at = (n) => R.addDays(new Date(), -n), weeks = Array.from({ length: 8 }, (_, i) => { const from = R.dayKey(at((7 - i) * 7 + 6)), to = R.dayKey(at((7 - i) * 7)); return { day: at((7 - i) * 7 + 6), ...acc(solo.filter((a) => { const k = R.dayKey(a.at); return k >= from && k <= to; })) }; });
+    return { count, answers: all.length, recall: acc(firstTries(all, "recall")), calc: acc(firstTries(all, "calc")), subjects, strongest: rated.length > 1 ? rated[0] : null, weakest: rated.length > 1 ? rated[rated.length - 1] : null, streak: streak(), days: Array.from({ length: 28 }, (_, i) => ({ day: at(27 - i), n: per[R.dayKey(at(27 - i))] || 0 })), weeks };
+  }
+
+  /* ---------- Which paths suit this student ---------- */
+  /* Signup answers, weak formulas and unfinished work decide the order. Nothing is hidden:
+     one suggestion always comes from outside the student's own field. */
+  function suggest(n = 3) {
+    if (!index) return [];
+    const o = R.state.profile?.onboarding || {}, details = Object.values(o.details || {}).flat().join(" ").toLowerCase(), likes = [...(o.interests || []), ...(o.goals || [])].join(" ").toLowerCase();
+    const early = /secondary/.test(o.path || "") || /\b(100|200) level|year [12]\b|\b(ss|jss|shs|jhs) ?\d|grade (8|9|1[0-2])/.test(details), late = /postgraduate|professional/.test(o.path || "") || /[3-6]00 level|year [3-5]/.test(details);
+    const poor = new Set([...weak().map((w) => w.id), ...mistakes().map((m) => m.formula)]);
+    const list = paths().map((p, i) => {
+      const ids = pathFormulas(p), started = ids.some((id) => rank(id) > 0), { current } = pathNodes(p), bad = ids.filter((id) => poor.has(id)).length, field = (p.for || []).find((w) => details.includes(w)), like = (p.for || []).find((w) => likes.includes(w));
+      let score = -i / 100, why = "";
+      if (field) { score += 3; why = "Fits what you're studying"; } if (like) { score += 2; why ||= "Matches your interests"; }
+      if ((early && p.level === 1) || (late && p.level === 3)) { score += 1; if (score > 0) why ||= "Right for your level"; } if (early && p.level === 3) score -= 2;
+      if (started && current) { score += 4; why = "You've started this"; } if (bad) { score += 3; why = `${bad} to strengthen here`; }
+      if (!current) score -= 6;
+      return { p, score, why, own: !!(field || like || started) };
+    }).sort((a, b) => b.score - a.score);
+    const top = list.filter((x) => x.why && x.score > 0).slice(0, n);
+    if (top.length === n && top.every((x) => x.own)) { const other = list.find((x) => !x.own && !top.includes(x) && x.p.level === 1 && !top.some((y) => y.p.subject === x.p.subject)); if (other) top[n - 1] = { ...other, why: "Something different" }; }
+    return top;
+  }
+
+  /* ---------- Past questions: a wrong calculation leads to its formula ---------- */
+  const forPastq = (course, concept) => (index?.pastq?.[`${course}:${concept}`] || []).filter(summary);
+  function pastqHTML(course, concept) {
+    return forPastq(course, concept).slice(0, 2).map((id) => { const u = (x) => `${to(`formula/${encodeURIComponent(id)}`)}?from=pastq${x}`; return `<div class="fq-fix"><p>${ic("sigma")}<span>This uses <b>${esc(summary(id).name)}</b></span></p><div class="fq-fix-act"><a class="btn btn-soft btn-sm" data-fq-from href="${u("")}">Learn this formula</a><a class="btn btn-ghost btn-sm" data-fq-from href="${u("&do=calc")}">Practise this calculation</a><a class="btn btn-ghost btn-sm" data-fq-from href="${u("&at=symbols")}">Understand the variables</a><a class="btn btn-ghost btn-sm" data-fq-from href="${u("&at=worked")}">Review a worked example</a></div></div>`; }).join("");
+  }
+  // Remember where the student came from, so Formula Quest can offer the way back.
+  document.addEventListener("click", (e) => { if (e.target.closest?.("[data-fq-from]")) try { sessionStorage.setItem("fq-return", location.hash); } catch { /* private mode: no way back is offered */ } }, true);
 
   /* ---------- Suggestions used by Overview and Weak areas ---------- */
   function next() {
@@ -338,10 +398,33 @@
     const l = allIds().filter((id) => R.state.cards[cardKey(id)]).map((id) => ({ id, r: R.retention(cardKey(id)), l: recall(id) })).sort((a, b) => a.r - b.r);
     return l.length ? R.ui.card(`<ul class="mini-list">${l.slice(0, 6).map((x) => `<li><span>${link(x.id)}</span><b class="${x.r < 0.6 ? "bad" : ""}">${x.l.label} · ${R.pct(x.r * 100)}</b></li>`).join("")}</ul>${R.ui.link(due().length ? `Revise ${R.plural(due().length, "due formula")}` : "Formula revision", "formulas/revision", { size: "block", tone: "soft", icon: "refresh" })}`, { title: "Formulas you're remembering", icon: "sigma", cls: "span-6", sub: "Estimated recall now" }) : "";
   }
+  /* Ways in from Quick Practice and the Exam Simulator. */
+  const slots = {
+    promo: () => promoHTML(),
+    practice: () => (!index ? "" : `<section class="fq-way" aria-labelledby="fqWayP"><div><h2 id="fqWayP">${ic("sigma")}Practise formulas</h2><p>Rebuild them, rearrange them and use them with numbers.</p></div><div class="fq-way-act"><a class="btn btn-soft" href="${to("practice")}">Surprise me</a><a class="btn btn-ghost" href="${to("practice?mode=calc")}">Calculations</a>${weak().length ? `<a class="btn btn-ghost" href="${to("practice?mode=weak")}">Weak formulas</a>` : ""}${mistakes().length ? `<a class="btn btn-ghost" href="${to("practice?mode=missed")}">Missed last time</a>` : ""}${due().length ? `<a class="btn btn-ghost" href="${to("practice?mode=due")}">${due().length} due now</a>` : ""}</div></section>`),
+    exam: () => { if (!index) return ""; const x = Q().exam, on = x && !x.done; return `<section class="fq-way" aria-labelledby="fqWayE"><div><h2 id="fqWayE">${ic("sigma")}Formula exam</h2><p>${on ? `Your exam on ${esc(x.label)} is still open.` : "Choose topics and difficulty, timed or untimed."}</p></div><div class="fq-way-act"><a class="btn btn-soft" href="${to(on ? "exam/run" : "exam")}">${on ? "Continue the exam" : "Set up a formula exam"}</a></div></section>`; },
+  };
+  const slotHTML = (k) => `<div class="fq-slot" data-fq-slot="${k}">${slots[k]()}</div>`;
+  /* Readiness for formulas: every topic, or one of them. */
+  function readinessView(view, key, actions) {
+    const p = path(key.split(":")[1] || ""), ids = p ? pathFormulas(p) : allIds(), r = readiness(ids), PART = [["recall", "Recall", "Rebuilding formulas and knowing their symbols and units"], ["application", "Application", "Rearranging and solving with numbers"], ["retention", "Retention", "Still remembered on a later day"], ["mastery", "Mastery", "Every skill shown twice, over more than one day"]];
+    const low = r.rows.filter((x) => x.n && (x.recall < 0.7 || x.application < 0.7)).sort((a, b) => a.recall + a.application - b.recall - b.application).slice(0, 4);
+    view.innerHTML = `${R.ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "Worked out from your answers. It is not a prediction of your result.", actions })}<div class="grid-12">
+      ${R.ui.card(`<div class="readiness">${R.ui.ring(r.score, { size: 180, stroke: 14, label: `${r.score}%`, sub: "estimated", aria: `Estimated formula readiness ${r.score}%` })}<h2>${esc(p ? `${p.section} formulas` : "All formulas")}</h2><p>${r.tried} of ${R.plural(r.total, "formula")} answered on.</p>${r.enough ? "" : `<p class="note-warn">${ic("info")}Limited data: answer at least 5 questions without hints for a meaningful estimate.</p>`}</div>`, { cls: "span-5" })}
+      ${R.ui.card(`${R.chart.hbars(PART.map(([k, label, sub]) => ({ label, value: r.parts[k], sub })))}<p class="chart-note">Recall 35%, application 35%, retention 20%, mastery 10%. Formulas you haven't answered on count as zero.</p>`, { title: "What it's made of", icon: "gauge", cls: "span-7" })}
+      ${R.ui.card(`<ul class="lx-units-mini">${(p ? [p] : paths()).map((x) => { const y = p ? r : readiness(pathFormulas(x)); return `<li><span><a href="${to(`path/${x.id}`)}">${esc(x.section)}</a> <small class="muted">${y.tried} of ${y.total}</small></span>${R.ui.progress(y.score, { label: `${x.section}: ${y.score}%` })}</li>`; }).join("")}</ul>`, { title: "Coverage by topic", icon: "map", cls: "span-6" })}
+      ${R.ui.card(`<ul class="lx-recs">${low.map((x) => `<li><span class="rec-icon">${ic("target")}</span><div><b>${esc(summary(x.id).name)}</b><small>${x.recall < x.application ? "Rebuild it from memory" : "Practise using it"}</small></div><a class="btn btn-soft btn-sm" href="${to(`formula/${encodeURIComponent(x.id)}`)}">Open</a></li>`).join("")}<li><span class="rec-icon">${ic("clipboard")}</span><div><b>Sit a formula exam</b><small>No hints until you submit</small></div><a class="btn btn-soft btn-sm" href="${to(`exam${p ? `?path=${p.id}` : ""}`)}">Set up</a></li></ul>`, { title: "What to do next", icon: "flag", cls: "span-6" })}</div>`;
+    view.querySelector("#rdSubject")?.addEventListener("change", (e) => R.go(`readiness?subject=${encodeURIComponent(e.target.value)}`));
+  }
+  const readinessOptions = (sel) => (index ? `<optgroup label="Formulas"><option value="formulas" ${sel === "formulas" ? "selected" : ""}>All formulas</option>${paths().map((p) => `<option value="formulas:${p.id}" ${sel === `formulas:${p.id}` ? "selected" : ""}>${esc(p.section)}</option>`).join("")}</optgroup>` : "");
+  function analyticsHTML() {
+    if (!index) return ""; const a = analytics(); if (!a.answers) return "";
+    return R.ui.card(`<ul class="mini-list"><li><span>Understood or mastered</span><b>${a.count.understood + a.count.mastered} of ${allIds().length}</b></li><li><span>Recall, first try</span><b>${a.recall.pct == null ? "No answers yet" : `${a.recall.pct}%`}</b></li><li><span>Calculations, first try</span><b>${a.calc.pct == null ? "No answers yet" : `${a.calc.pct}%`}</b></li></ul>${R.ui.link("Formula progress", "formulas/progress", { size: "block", tone: "soft" })}`, { title: "Formulas", icon: "sigma", cls: "span-6" });
+  }
   const queueHTML = () => { if (!index || !allIds().some((id) => R.state.cards[cardKey(id)])) return ""; const n = due().length; return `<a class="queue-card q-due ${n ? "" : "is-empty"}" href="${to("revision")}"><span class="q-ic">${ic("sigma")}</span><div><b>${n}</b><span>${n === 1 ? "Formula" : "Formulas"} due</span><small>Rebuild them from memory</small></div>${n ? R.icon("arrow-right", "q-go") : R.ui.pill("Clear", "teal", "check")}</a>`; };
   const tiersHTML = () => { const by = [...new Set(paths().map((p) => p.subject))].map((s) => ({ name: paths().find((p) => p.subject === s).subjectTitle, xp: formulaXP(s) })).filter((x) => x.xp).sort((a, b) => b.xp - a.xp); return by.length ? R.ui.card(`<div class="circle-members">${by.map((x) => `<div class="circle-member"><b>${esc(x.name)}</b><strong>${R.fmt(x.xp)} XP</strong></div>`).join("")}</div>`, { title: "Formula XP by subject", icon: "sigma" }) : ""; };
 
-  R.formulas = { topicLink, topicCard, promoHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
+  R.formulas = { readiness, analytics, suggest, schedule, forPastq, pastqHTML, slotHTML, readinessView, readinessOptions, analyticsHTML, base: () => `${R.library.index().mode === "preview" ? "/data/library-preview/" : "/data/library/"}`, topicLink, topicCard, promoHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
 
   /* ---------- Page: loads the rest of Formula Quest on first use ---------- */
   let ui = null;
@@ -349,8 +432,8 @@
   const ensureUI = () => (ui ||= Promise.all(["app/formula-math.js", "app/formula-quiz.js", "app/formula-sim.js", "app/formula-editor.js"].map(script)).then(() => script("app/formulas-ui.js")).catch((e) => { ui = null; throw e; }));
   R.page("formulas", {
     title: "Formula Quest",
-    crumb: (ctx) => { const [a, b] = ctx.sub; return a === "path" ? path(b)?.section || null : a === "formula" ? summary(b)?.name || null : a === "revision" ? "Revision" : a === "session" ? "Challenge" : null; },
-    leave: (ctx) => R.formulas.leave?.(ctx) ?? true,
+    crumb: (ctx) => { const [a, b] = ctx.sub; return a === "path" ? path(b)?.section || null : a === "formula" ? summary(b)?.name || null : a === "revision" ? "Revision" : a === "book" ? "Formula Book" : a === "practice" ? "Practice" : a === "exam" ? "Exam" : a === "progress" ? "Progress" : a === "session" ? "Challenge" : null; },
+    leave: (ctx) => { R.formulas.examLeave?.(ctx); return R.formulas.leave?.(ctx) ?? true; },
     render(view, ctx) {
       let off = null, dead = false;
       const go = () => { if (!dead && view.isConnected) off = R.formulas.render(view, ctx) || null; };
@@ -364,7 +447,7 @@
       return () => { dead = true; off?.(); };
     },
   });
-  R.on("formulas-ready", () => R.$$("[data-fq-slot]").forEach((el) => { el.innerHTML = promoHTML(); }));
+  R.on("formulas-ready", () => R.$$("[data-fq-slot]").forEach((el) => { el.innerHTML = slots[el.dataset.fqSlot || "promo"](); }));
   // Learn what this site offers once the library is there; never fetch it just for this.
   R.on("library-ready", () => { load().catch(() => {}); });
   // Someone who already practises formulas should see them wherever they land first.

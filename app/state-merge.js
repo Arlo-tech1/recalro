@@ -16,7 +16,7 @@
    Works in the browser (window.RecalroStateMerge) and in Node (module.exports) for tests. */
 (function (root) {
   "use strict";
-  const ATOMIC = new Set(["pastq.active", "learn.active", "formulaQuest.active"]);
+  const ATOMIC = new Set(["pastq.active", "learn.active", "formulaQuest.active", "formulaQuest.exam"]);
   const TS_FIELDS = ["updatedAt", "last", "finishedAt", "at"];
   const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
   const stamp = (v) => {

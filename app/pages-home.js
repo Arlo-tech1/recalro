@@ -181,6 +181,7 @@
         ${ui.card(s.some((d) => d.accuracy != null) ? R.chart.line(s.map((d) => R.fmtDate(d.day)), [{ name: "Accuracy", color: "var(--teal)", values: s.map((d) => d.accuracy) }], { max: 100, unit: "%", aria: "Accuracy trend" }) + R.chart.table(["Day", "Accuracy", "Attempts"], s.filter((d) => d.attempts).map((d) => [R.fmtDate(d.day), R.pct(d.accuracy), d.attempts])) : ui.empty({ icon: "target", title: "No accuracy data in this range", body: "Practice questions and reviews will add accuracy data." }), { title: "Accuracy trend", icon: "target", cls: "span-6" })}
         ${ui.card(masteryChart, { title: "Subject mastery", icon: "map", cls: "span-6", sub: "Share of each subject's cards you recall reliably" })}
         ${ui.card(consistencyChart, { title: "Study consistency", icon: "calendar", cls: "span-6" })}
+        ${R.formulas?.analyticsHTML?.() || ""}
         ${ui.card(types.length ? R.chart.hbars(types.map((t) => ({ label: t.label, value: (t.mins / totalTypeMins) * 100, sub: `${R.fmt(t.n)} · ~${Math.round(t.mins)} min` }))) : ui.empty({ icon: "clock", title: "Your study time breaks down here", body: "Lessons, reviews and practice each get their own bar once you've done some in this period.", action: ui.link("Start studying", "learn", { icon: "play", tone: "soft" }) }), { title: "Where your time goes", icon: "clock", cls: "span-6", sub: "Share of estimated study time" })}
       </div>`;
     view.addEventListener("click", (e) => { const seg = e.target.closest("[data-seg='range']"); if (seg) R.go(`analytics?range=${seg.dataset.value}`); });
@@ -256,13 +257,17 @@
     // Subjects created only to hold saved lesson flashcards are measured through their library subject.
     const q = ctx.query.subject || "";
     const viaLib = R.subject(q)?.librarySubject && R.subject(q).librarySubject !== "ai-lessons" ? `lib:${R.subject(q).librarySubject}` : null;
-    const libKey = /^(lib|course):/.test(q) ? q : viaLib;
+    const libKey = /^(lib|course):|^formulas(:|$)/.test(q) ? q : viaLib;
     const own = R.subjects().filter((x) => !x.librarySubject);
-    const picker = (sel) => `<label class="select-inline"><span class="sr-only">Subject or course</span><select id="rdSubject">${own.length ? `<optgroup label="My subjects">${own.map((x) => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""}${R.learnPractice?.readinessOptions(sel) || ""}</select></label>`;
+    const picker = (sel) => `<label class="select-inline"><span class="sr-only">Subject or course</span><select id="rdSubject">${own.length ? `<optgroup label="My subjects">${own.map((x) => `<option value="${x.id}" ${x.id === sel ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""}${R.learnPractice?.readinessOptions(sel) || ""}${R.formulas?.readinessOptions?.(sel) || ""}</select></label>`;
     if (R.learnPractice && (libKey || !own.length)) {
       view.innerHTML = `<div class="pq-loading" role="status"><span class="pq-skel"></span><span class="pq-skel short"></span><span class="sr-only">Loading…</span></div>`;
-      R.library.load().catch(() => null).then(() => {
+      R.library.load().then(() => R.formulas?.load()).catch(() => null).then(() => {
         if (!view.isConnected) return;
+        if (/^formulas/.test(libKey || "")) {
+          if (R.formulas?.ready()) return R.formulas.readinessView(view, libKey, picker(libKey));
+          view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness" })}${ui.empty({ icon: "gauge", title: "Nothing to measure here yet", body: "Formula Quest isn't open yet.", action: ui.link("Go to Learn", "learn") })}`; return;
+        }
         const key = libKey || R.learnPractice.defaultReadinessKey();
         if (key) return R.learnPractice.readiness(view, key, { subjectOptions: picker(key) });
         view.innerHTML = `${ui.header({ eyebrow: "Insights", title: "Exam readiness", desc: "Your readiness takes shape as you answer questions in lessons, practice and exams." })}${ui.empty({ icon: "book", title: "Start with a lesson", body: "Readiness is measured from your answers in Recalro lessons or your own subjects.", action: ui.link("Open the Library", "learn", { icon: "search" }) })}`;
