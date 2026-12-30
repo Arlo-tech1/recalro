@@ -76,7 +76,7 @@
   },
   {
    "e": "F*L^3/(48*E*I)",
-   "why": "That is for a beam held at both ends and loaded in the middle."
+   "why": "That is for a beam resting on supports at both ends and loaded in the middle."
   },
   {
    "e": "F*L^3/(8*E*I)",

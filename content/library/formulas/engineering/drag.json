@@ -47,7 +47,7 @@
   }
  ],
  "what": "Drag grows with fluid density, speed squared, shape and frontal area.",
- "why": "At motorway speed, most of a car's fuel goes into beating drag.",
+ "why": "At motorway speed, most of the force driving a car goes into beating drag.",
  "where": [
   "Car design",
   "Parachutes",

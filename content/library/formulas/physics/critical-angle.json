@@ -34,7 +34,7 @@
   }
  ],
  "what": "The sine of the critical angle is the smaller index divided by the larger one.",
- "why": "Light that hits at a steeper angle than this stays trapped. That is how optical fibres carry the internet.",
+ "why": "Light that hits at a larger angle from the normal than this stays trapped. That is how optical fibres carry the internet.",
  "where": [
   "Optical fibres",
   "Sparkling diamonds",
