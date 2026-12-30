@@ -10,4 +10,6 @@ const out = buildFormulas({ formulas, paths: all.paths }), to = path.join(copy, 
 fs.mkdirSync(to, { recursive: true });
 fs.writeFileSync(path.join(to, "index.json"), JSON.stringify(out.index)); fs.writeFileSync(path.join(to, "book.json"), JSON.stringify(out.book));
 for (const [id, b] of out.bundles) fs.writeFileSync(path.join(to, `${id}.json`), JSON.stringify(b));
+// The real build records the count here, and the app looks at it first.
+const idx = path.join(copy, "data/library/index.json"), j = JSON.parse(fs.readFileSync(idx, "utf8")); j.formulas = Object.keys(out.index.formulas).length; fs.writeFileSync(idx, JSON.stringify(j));
 console.log(`Rehearsal copy: ${Object.keys(out.index.formulas).length} formulas in ${out.index.paths.length} paths: ${out.index.paths.map((p) => p.id).join(", ")}`);
