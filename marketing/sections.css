@@ -2,7 +2,7 @@
    Marketing motion layer: hero headline and floating UI, the scroll story,
    and the interactive feature theatre (dm-* = demo internals).
    ========================================================================== */
-@property --p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --mk-p { syntax: "<number>"; inherits: false; initial-value: 0; }
 
 .mk-skip {
   position: fixed; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 12px;
@@ -50,11 +50,11 @@
 .mk-hf-teal { background: rgba(20, 160, 159, .22); }
 .mk-hf-ic svg { width: 17px; height: 17px; fill: none; stroke: #6FD0CE; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mk-hf-ring {
-  --p: var(--target); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  background: conic-gradient(#6FD0CE calc(var(--p) * 1%), rgba(255, 255, 255, .12) 0);
-  transition: --p 1.4s var(--mk-ease) 1.4s; animation: mk-ring-in 1.6s 1.2s var(--mk-ease) both;
+  --mk-p: var(--target); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: conic-gradient(#6FD0CE calc(var(--mk-p) * 1%), rgba(255, 255, 255, .12) 0);
+  transition: --mk-p 1.4s var(--mk-ease) 1.4s; animation: mk-ring-in 1.6s 1.2s var(--mk-ease) both;
 }
-@keyframes mk-ring-in { from { --p: 0; } }
+@keyframes mk-ring-in { from { --mk-p: 0; } }
 .mk-hf-ring b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #11191D; color: #EDF5F4; font: 800 9px Manrope, sans-serif; }
 .mk-live-badge { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(247, 117, 3, .2); color: #FFB37A; font-weight: 700; }
 .mk-tutor-typing { display: inline-flex; gap: 3px; padding: 4px 0; }
@@ -181,8 +181,8 @@
 .sc-line { width: 100%; height: 150px; overflow: visible; }
 .sc-line path { fill: none; stroke: #6FD0CE; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; transition: stroke-dashoffset 1.6s cubic-bezier(.4, 0, .2, 1) .2s; }
 .is-active .sc-line path { stroke-dashoffset: 0; }
-.sc-ring { --p: 0; display: grid; place-items: center; align-content: center; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, #1B252A 78%, transparent 79%), conic-gradient(var(--mk-orange) calc(var(--p) * 1%), rgba(255, 255, 255, .1) 0); transition: --p 1.4s var(--mk-ease) .4s; }
-.is-active .sc-ring { --p: var(--target); }
+.sc-ring { --mk-p: 0; display: grid; place-items: center; align-content: center; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, #1B252A 78%, transparent 79%), conic-gradient(var(--mk-orange) calc(var(--mk-p) * 1%), rgba(255, 255, 255, .1) 0); transition: --mk-p 1.4s var(--mk-ease) .4s; }
+.is-active .sc-ring { --mk-p: var(--target); }
 .sc-ring b { font-size: 30px; line-height: 1; }
 .sc-ring small { font-size: 11px; color: #AEBCBF; }
 .sc-stats { grid-column: 1 / -1; display: flex; gap: 10px; justify-content: center; }
@@ -382,7 +382,7 @@
 .dm-why { margin: 0; font-size: 14px; font-weight: 600; }
 .dm-why.ok { color: #1A6F47; } .dm-why.no { color: #A1321F; }
 .dm-result { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 10px 0; }
-.dm-ring { display: grid; place-items: center; align-content: center; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(closest-side, var(--mk-surface) 78%, transparent 79%), conic-gradient(var(--mk-teal) calc(var(--p) * 1%), var(--mk-surface-2) 0); transition: --p 1.2s var(--mk-ease); }
+.dm-ring { display: grid; place-items: center; align-content: center; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(closest-side, var(--mk-surface) 78%, transparent 79%), conic-gradient(var(--mk-teal) calc(var(--mk-p) * 1%), var(--mk-surface-2) 0); transition: --mk-p 1.2s var(--mk-ease); }
 .dm-ring b { font: 800 32px/1 Manrope, sans-serif; }
 .dm-ring small { font-size: 12px; color: var(--mk-muted); }
 .dm-result h4 { margin: 0; font: 800 22px Manrope, sans-serif; }

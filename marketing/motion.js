@@ -61,7 +61,7 @@
 
   function AnimatedProgress(el, value, { prop = "width" } = {}) {
     if (!el) return;
-    if (prop === "ring") el.style.setProperty("--p", value);
+    if (prop === "ring") el.style.setProperty("--mk-p", value);
     else el.style.width = `${value}%`;
   }
 

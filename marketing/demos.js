@@ -266,7 +266,7 @@
       const score = answers.filter(Boolean).length, pct = Math.round((score / EXAM.length) * 100);
       root.innerHTML = `
         <div class="dm-result">
-          <span class="dm-ring" style="--p:0"><b>${pct}%</b><small>${score} of ${EXAM.length}</small></span>
+          <span class="dm-ring" style="--mk-p:0"><b>${pct}%</b><small>${score} of ${EXAM.length}</small></span>
           <div class="dm-result-body">
             <h4>${pct >= 70 ? "You're on track" : "A few gaps to close"}</h4>
             <p>${pct >= 70 ? "Above the 70% practice target." : "Below the 70% practice target, so Recalro adds these topics to tomorrow's review."}</p>
@@ -274,7 +274,7 @@
             <button type="button" class="dm-btn" data-exam="restart">Try again</button>
           </div>
         </div>`;
-      requestAnimationFrame(() => requestAnimationFrame(() => root.querySelector(".dm-ring")?.style.setProperty("--p", pct)));
+      requestAnimationFrame(() => requestAnimationFrame(() => root.querySelector(".dm-ring")?.style.setProperty("--mk-p", pct)));
     }
     function start() { r.fresh(); i = 0; answers = []; left = PER_Q; render(); startTimer(); }
     root.addEventListener("click", (e) => {
