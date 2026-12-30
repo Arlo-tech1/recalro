@@ -94,6 +94,9 @@
         return;
       }
       const box = { l: Math.max(4, r.left - pad), t: Math.max(4, r.top - pad), r: Math.min(W - 4, r.right + pad), b: Math.min(H - 4, r.bottom + pad) };
+      // A target too tall to sit beside the card: light up its top part, so the card never covers what's lit.
+      const beside = !phone() && (W - box.r - gap - edge >= tw || box.l - gap - edge >= tw);
+      if (!beside && H - box.b - gap - edge < th && box.t - gap - edge < th) box.b = Math.max(box.t + 56, H - th - gap - edge);
       Object.assign(spot.style, { left: `${box.l}px`, top: `${box.t}px`, width: `${Math.max(0, box.r - box.l)}px`, height: `${Math.max(0, box.b - box.t)}px`, borderRadius: `${Math.min(26, (parseFloat(getComputedStyle(target).borderTopLeftRadius) || 8) + pad)}px` });
       const room = { right: W - box.r - gap - edge, left: box.l - gap - edge, bottom: H - box.b - gap - edge, top: box.t - gap - edge };
       const fits = { right: room.right >= tw, left: room.left >= tw, bottom: room.bottom >= th, top: room.top >= th };
@@ -223,7 +226,7 @@
     o.tour = { ...o.tour, status: "active", step: steps[at].id, at: now() }; save();
     run({ steps, start: at, label: "Product tour",
       onStep: (step, i) => { const t = O().tour; t.step = step.id; t.at = now(); if (i === steps.length - 1) t.status = "done"; save(); },
-      onEnd: (how) => { const t = O().tour; if (how === "skipped" && t.status !== "done") { t.status = "skipped"; R.toast("Tour closed. You'll find it in Help whenever you want it.", { icon: "help" }); } t.at = now(); save(); drawChecklist(); } });
+      onEnd: (how) => { const t = O().tour; if (how === "skipped" && t.status !== "done") { t.status = "skipped"; R.toast("Tour closed. Replay it from Help.", { icon: "help" }); } t.at = now(); save(); drawChecklist(); } });
   }
 
   /* A published lesson that fits what the student said they study; otherwise the first beginner one. */
@@ -260,6 +263,7 @@
       onClose() {
         if (choice === "tour") return void startTour();
         const t = O().tour; if (t.status === "none") { t.status = "skipped"; t.at = now(); save(); }
+        drawChecklist();
         $("#view")?.focus({ preventScroll: true });
       } });
   }

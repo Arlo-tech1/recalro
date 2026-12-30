@@ -55,7 +55,7 @@
   R.ACCOUNT = [
     { route: "profile", label: "Profile", icon: "user", keywords: "me avatar" },
     { route: "settings", label: "Settings", icon: "settings", keywords: "preferences theme goal" },
-    { route: "help", label: "Help & getting started", icon: "help", keywords: "help tour tutorial guide how faq getting started replay" },
+    { route: "help", label: "Help", icon: "help", keywords: "help tour tutorial guide how faq getting started replay" },
     { route: "support", label: "Support & notices", icon: "info", keywords: "support tickets announcements feedback reports" },
   ];
   // Bottom bar on phones: four destinations + More. Each claims the routes it covers.

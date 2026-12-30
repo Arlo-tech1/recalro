@@ -103,3 +103,6 @@
 #app .lx-player .lx-ai-note.is-banner { margin: 0 0 18px; padding: 12px 16px; line-height: 1.5; }
 #app .lx-stages { gap: 8px; margin: 0 0 16px; }
 #app .vault-grid > .empty { grid-column: 1 / -1; }
+
+/* The daily goal sits inside the hero card on phones; it doesn't need a second box. */
+@media (max-width: 767px) { #app .dash-modern .hero-goal { padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; } #app .dash-modern .hero-goal > * { min-width: 0; width: 100%; } }
