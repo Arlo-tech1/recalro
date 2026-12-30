@@ -33,6 +33,10 @@ Mastery is **worked out from recorded answers, never stored**. It needs every sk
 
 Questions are generated from the file, so no separate question bank is needed.
 
+## Testing the drafts yourself
+
+`npm run test:formulas`, then open http://localhost:5180/#/app/formulas (or `/phone` for phone sizes). This uses a local test account with no cloud connection, and adds a Test panel that can open every step, skip days and preview celebrations. It lives in `tools/dev/` and is never part of the public site.
+
 ## Review and publication
 
 The commands are the same as for lessons (see [ACADEMIC_REVIEW_WORKFLOW.md](ACADEMIC_REVIEW_WORKFLOW.md)): `npm run review -- sheet|submit|verify|approve|publish <formula id>`. The automatic checks prove the algebra. They do not judge wording, scope or suitability for a course: that is the reviewer's job.

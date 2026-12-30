@@ -311,12 +311,22 @@
   const topicFormulas = (topic) => allIds().filter((id) => summary(id).topic === topic);
   const topicLink = (topic) => { const id = topicFormulas(topic)[0]; return id ? `<a class="btn btn-ghost" href="${to(`formula/${encodeURIComponent(id)}`)}">${ic("sigma")}<span>Practise the formula</span></a>` : ""; };
   const topicCard = (topic) => { const l = topicFormulas(topic); return l.length ? `<section class="card lx-card"><h2>Formulas from this lesson</h2><ul class="lx-list">${l.map((id) => `<li>${link(id)} <span class="muted small">${STATES[progress(id).state].label}</span></li>`).join("")}</ul></section>` : ""; };
-  function dashboardHTML() {
-    const n = next(); if (!n) return "";
-    const d = due().length, started = allIds().some((id) => rank(id) > 0), g = group(pathFormulas(n.p));
-    return `<h3 class="lx-dash-h">Formula Quest</h3><a class="fq-dash" href="${to(started ? `path/${n.p.id}` : "")}"><span class="fq-dash-ic">${ic("sigma")}</span><span><b>${started ? `Continue ${esc(n.p.section)}` : "Learn formulas you can actually use"}</b><small>${started ? `${g.understood} of ${g.total} formulas understood${d ? ` · ${d} due for revision` : ""}` : "Rebuild, rearrange and apply them, one short step at a time."}</small></span>${ic("chevron-right")}</a>`;
+  /* The way in from Overview and Learn: what it is for a newcomer, the real next step for everyone else. */
+  function promoHTML() {
+    if (!index) return "";
+    const n = next(), d = due().length, all = group(allIds()), started = allIds().some((id) => rank(id) > 0);
+    const f = started && n?.current.formula ? summary(n.current.formula) : null;
+    const title = !started ? "Learn formulas you can rebuild, not just recognise" : d ? `${R.plural(d, "formula")} to revise` : n ? (f ? f.name : n.p.units[n.current.ui].title) : "Every path finished";
+    const line = !started ? `${R.plural(all.total, "formula")} in ${paths().map((p) => p.section).join(", ").replace(/, ([^,]*)$/, " and $1")}. Short steps, on a path you can follow at your own pace.`
+      : d ? `Recall ${d === 1 ? "it" : "them"} now, before ${d === 1 ? "it fades" : "they fade"}.` : n ? `Your next step in ${n.p.section}. ${all.understood} of ${all.total} formulas understood so far.` : "Keep your formulas fresh with a short revision.";
+    const main = !started ? [to(""), "Start Formula Quest"] : d ? [to("revision"), "Revise now"] : n ? [to(`path/${n.p.id}`), "Continue"] : [to("revision"), "Open revision"];
+    return `<section class="fq-promo" aria-labelledby="fqPromo"><div class="fq-promo-t"><p class="fq-promo-k">${ic("sigma")}Formula Quest</p><h2 id="fqPromo">${esc(title)}</h2><p>${esc(line)}</p>
+      <div class="fq-promo-act"><a class="btn btn-lg" href="${main[0]}"><span>${main[1]}</span>${ic("arrow-right")}</a>${started ? `<a class="fq-promo-all" href="${to("")}">All paths</a>` : ""}</div></div>
+      <svg class="fq-promo-art" viewBox="0 0 260 170" aria-hidden="true"><path class="l" d="M34 136C34 92 96 128 98 88S160 78 164 46"/><path class="l is-todo" d="M164 46C168 18 200 20 226 30"/>
+        <g class="n"><rect x="12" y="118" width="44" height="44" rx="14"/><path d="m24 140 7 7 14-15"/></g><g class="n"><rect x="76" y="68" width="44" height="44" rx="14"/><path d="m88 90 7 7 14-15"/></g>
+        <g class="n is-now"><rect x="138" y="20" width="52" height="52" rx="16"/><text x="164" y="54">F</text></g><g class="n is-next"><rect x="208" y="10" width="38" height="38" rx="12"/></g>
+        <g class="q"><rect x="138" y="100" width="108" height="50" rx="14"/><text x="156" y="132">F = </text><rect class="gap" x="204" y="111" width="24" height="28" rx="6"/></g></svg></section>`;
   }
-  const learnHTML = () => (index ? `<section class="lx-section"><h2>Formulas</h2>${dashboardHTML().replace(/^<h3.*?<\/h3>/, "") || `<a class="fq-dash" href="${to("")}"><span class="fq-dash-ic">${ic("sigma")}</span><span><b>Formula Quest</b><small>Every path finished. Keep them fresh with revision.</small></span>${ic("chevron-right")}</a>`}</section>` : "");
   function weakHTML() {
     const w = weak(); if (!w.length) return "";
     const open = mistakes();
@@ -331,7 +341,7 @@
   const queueHTML = () => { if (!index || !allIds().some((id) => R.state.cards[cardKey(id)])) return ""; const n = due().length; return `<a class="queue-card q-due ${n ? "" : "is-empty"}" href="${to("revision")}"><span class="q-ic">${ic("sigma")}</span><div><b>${n}</b><span>${n === 1 ? "Formula" : "Formulas"} due</span><small>Rebuild them from memory</small></div>${n ? R.icon("arrow-right", "q-go") : R.ui.pill("Clear", "teal", "check")}</a>`; };
   const tiersHTML = () => { const by = [...new Set(paths().map((p) => p.subject))].map((s) => ({ name: paths().find((p) => p.subject === s).subjectTitle, xp: formulaXP(s) })).filter((x) => x.xp).sort((a, b) => b.xp - a.xp); return by.length ? R.ui.card(`<div class="circle-members">${by.map((x) => `<div class="circle-member"><b>${esc(x.name)}</b><strong>${R.fmt(x.xp)} XP</strong></div>`).join("")}</div>`, { title: "Formula XP by subject", icon: "sigma" }) : ""; };
 
-  R.formulas = { topicLink, topicCard, dashboardHTML, learnHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
+  R.formulas = { topicLink, topicCard, promoHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
 
   /* ---------- Page: loads the rest of Formula Quest on first use ---------- */
   let ui = null;
@@ -354,6 +364,7 @@
       return () => { dead = true; off?.(); };
     },
   });
+  R.on("formulas-ready", () => R.$$("[data-fq-slot]").forEach((el) => { el.innerHTML = promoHTML(); }));
   // Learn what this site offers once the library is there; never fetch it just for this.
   R.on("library-ready", () => { load().catch(() => {}); });
   // Someone who already practises formulas should see them wherever they land first.

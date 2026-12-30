@@ -396,11 +396,11 @@
         ${searchBox("", { big: true })}
         <div class="lx-try">Try: ${["Newton's second law", "What is differentiation?", "GST 118", "scientific method"].map((q) => `<a href="#/app/learn/search?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join("")}</div>
       </section>
+      <div class="fq-slot" data-fq-slot>${R.formulas?.promoHTML?.() || ""}</div>
       ${preview ? `<p class="lx-preview">${icon("info")}<span><b>Local preview.</b> ${esc(R.library.notice())} Students on the live site only see reviewed lessons.</span></p>` : ""}
       ${cont.length ? `<section class="lx-section"><h2>Continue learning</h2><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div></section>` : ""}
       ${(L().bookmarks || []).length ? `<section class="lx-section"><h2>Bookmarks</h2><ul class="lx-marks">${L().bookmarks.slice(0, 4).map((b) => `<li><a href="#/app/learn/lesson/${b.topic}?step=${b.step}${b.course ? `&course=${encodeURIComponent(b.course)}` : ""}">${icon("bookmark")}<span><b>${esc(b.label)}</b><small>${esc(b.title)}</small></span></a></li>`).join("")}</ul></section>` : ""}
       ${weak.length ? `<section class="lx-section"><h2>Concepts to revisit</h2><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)} · missed ${w.errors} of your last ${w.attempts}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul></section>` : ""}
-      ${R.formulas?.learnHTML?.() || ""}
       <section class="lx-section"><h2>Subjects</h2>
         ${subjects.length ? `<div class="lx-subjects">${subjects.map((s) => { const n = R.library.lessonCount(s.id); return `<a class="lx-subject" href="#/app/learn/subject/${s.id}"><span class="lx-subject-ic">${icon(s.icon || "book")}</span><b>${esc(s.title)}</b><small>${R.plural(n, "lesson")}</small></a>`; }).join("")}</div>`
           : `<div class="lx-empty-lib">${icon("book")}<div><b>Reviewed lessons are on their way</b><p>Recalro's own lessons appear here once an academic reviewer has approved them. Meanwhile, search any topic for an AI-generated lesson (clearly labelled), or practise verified past questions.</p><a class="btn btn-soft btn-sm" href="#/app/pastq">${icon("cap")}<span>Past questions</span></a></div></div>`}
@@ -1127,7 +1127,7 @@
 
   /* ======================= Dashboard + cross-feature hooks ======================= */
   function dashboardHTML() {
-    return `<section class="card dash-section lx-dash" id="lxDash" aria-labelledby="lxDashTitle">
+    return `<div class="fq-slot" data-fq-slot></div><section class="card dash-section lx-dash" id="lxDash" aria-labelledby="lxDashTitle">
       <div class="card-head"><div class="card-title"><h2 id="lxDashTitle">Learn something new</h2><p>Search any topic, or pick up where you left off.</p></div>${ui.link("Open Learn", "learn", { tone: "ghost", size: "sm", iconRight: "arrow-right" })}</div>
       ${searchBox("", { id: "dashLearnQ" })}
       <div id="lxDashBody">${libraryLoading()}</div></section>`;
@@ -1136,13 +1136,13 @@
     wireSearch(view);
     const fill = () => {
       const box = R.$("#lxDashBody", view); if (!box) return;
+      const promo = R.$("[data-fq-slot]", view); if (promo) promo.innerHTML = R.formulas?.promoHTML?.() || "";
       const cont = continueList().slice(0, 2), weak = weakConcepts().slice(0, 2), subjects = R.library.ready() ? R.library.subjectsWithLessons().slice(0, 6) : [];
       const courses = R.library.ready() ? (R.library.index().courses || []).filter((c) => c.units.some((u) => u.topics.length)).slice(0, 2) : [];
       const popular = R.library.ready() ? Object.values(R.library.index().topics).slice(0, 4) : [];
       box.innerHTML = `
         ${cont.length ? `<h3 class="lx-dash-h">Continue learning</h3><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div>` : ""}
         ${weak.length ? `<h3 class="lx-dash-h">Revisit</h3><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul>` : ""}
-        ${R.formulas?.dashboardHTML?.() || ""}
         ${subjects.length ? `<h3 class="lx-dash-h">Subjects</h3><div class="lx-chips">${subjects.map((s) => `<a class="lx-chip" href="#/app/learn/subject/${s.id}">${icon(s.icon || "book")}${esc(s.title)}</a>`).join("")}</div>` : ""}
         ${!cont.length && popular.length ? `<h3 class="lx-dash-h">Start with</h3><div class="lx-chips">${popular.map((t) => `<a class="lx-chip" href="#/app/learn/topic/${t.id}">${esc(t.title)}</a>`).join("")}</div>` : ""}
         ${courses.length ? `<h3 class="lx-dash-h">Courses</h3><div class="lx-courses">${courses.map(courseCard).join("")}</div>` : ""}

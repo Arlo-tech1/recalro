@@ -7,6 +7,7 @@
     "start": "node --env-file-if-exists=.env server.js",
     "check": "node --check server.js && node --check app.js && for f in app/*.js lib/*.js; do node --check $f || exit 1; done",
     "pilot": "node --env-file-if-exists=.env tools/pilot-server.js",
+    "test:formulas": "node tools/dev/formula-quest-tester.mjs",
     "test": "node --test tests/*.test.js",
     "library:check": "node tools/library/build.mjs --check",
     "library:build": "node tools/library/build.mjs",

@@ -180,5 +180,15 @@ body.reduce-motion :is(.fq-node.is-current::before, .fq-wait i, .fe-caret) { ani
 body .r-sheet.fq-sheet { background: var(--surface) !important; } /* formulas need a solid ground, not glass */
 body:has(.fqs) .toast { top: calc(8px + env(safe-area-inset-top)); bottom: auto; width: max-content; } /* never over the answer buttons */
 .fe-key sup { font-size: .6em; line-height: 0; } .fe-key > .fe-t { display: inline-flex; align-items: baseline; }
-.fq-dash { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-decoration: none; } .fq-dash:hover { border-color: var(--teal-300); }
-.fq-dash > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 3px; } .fq-dash small { color: var(--text-2); font-size: 13.5px; line-height: 1.45; } .fq-dash-ic { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 13px; background: var(--teal-50); color: var(--teal-600); } .fq-dash > .ic { width: 18px; color: var(--text-3); }
+
+/* ---------- Way in from Overview and Learn ---------- */
+.fq-slot:empty { display: none; } #app .dash-modern > .fq-slot { grid-column: 1 / -1; }
+.fq-promo { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 26px 30px; border-radius: var(--r-xl); background: #0B5F5D; color: #fff; overflow: hidden; } .lx-hero + .fq-slot { margin: 20px 0; }
+.fq-promo-t { flex: 1; min-width: 0; max-width: 560px; } .fq-promo-k { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; font-size: 14px; color: #FFC48A; } .fq-promo-k .ic { width: 18px; }
+#app .fq-promo h2 { margin: 8px 0; font-size: clamp(21px, 2.6vw, 28px); line-height: 1.2; color: #fff; } .fq-promo-t > p:not(.fq-promo-k) { margin: 0; line-height: 1.55; color: #DDF0EE; }
+.fq-promo-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px; } #app .fq-promo .btn { background: #FF9B45; border-color: transparent; color: #1F1206; box-shadow: 0 4px 0 #B85A06; } #app .fq-promo .btn:hover { background: #FFAA60; } #app .fq-promo .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #B85A06; }
+.fq-promo-all { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-weight: 600; } #app .fq-promo a.fq-promo-all { color: #fff; } .fq-promo a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fq-promo-art { width: 260px; flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; } .fq-promo-art .l { stroke: #FF9B45; stroke-width: 7; } .fq-promo-art .l.is-todo { stroke: rgba(255,255,255,.28); stroke-dasharray: 1 13; }
+.fq-promo-art .n rect { fill: #FF9B45; } .fq-promo-art .n path { stroke: #1F1206; stroke-width: 4.5; } .fq-promo-art .n.is-now rect { stroke: rgba(255,255,255,.55); stroke-width: 5; } .fq-promo-art .n.is-next rect { fill: rgba(255,255,255,.2); } .fq-promo-art text { font: italic 27px KaTeX_Main, "Times New Roman", serif; fill: #14302F; } .fq-promo-art .n text { text-anchor: middle; font-size: 30px; } .fq-promo-art .q > rect:first-child { fill: #fff; } .fq-promo-art .gap { stroke: #B85A06; stroke-width: 2; stroke-dasharray: 4 4; }
+@media (max-width: 767px) { .fq-promo { padding: 22px 20px; } .fq-promo-art { display: none; } .fq-promo-act .btn { width: 100%; justify-content: center; } }
+@media (min-width: 768px) and (max-width: 900px) { .fq-promo-art { width: 190px; } }
