@@ -335,7 +335,7 @@
 
   /* ---------- Page: loads the rest of Formula Quest on first use ---------- */
   let ui = null;
-  const script = (src) => new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); bad(new Error(`Could not load ${src}`)); }; document.head.append(s); });
+  const script = (src) => new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.async = false; /* downloads together, runs in order: the quiz needs the maths */ s.onload = ok; s.onerror = () => { s.remove(); bad(new Error(`Could not load ${src}`)); }; document.head.append(s); });
   const ensureUI = () => (ui ||= Promise.all(["app/formula-math.js", "app/formula-quiz.js", "app/formula-sim.js", "app/formula-editor.js"].map(script)).then(() => script("app/formulas-ui.js")).catch((e) => { ui = null; throw e; }));
   R.page("formulas", {
     title: "Formula Quest",

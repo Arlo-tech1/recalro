@@ -28,7 +28,7 @@ test("the past-questions guide is hidden without a question bank", () => {
 });
 
 test("every feature guide is complete and every route exists", () => {
-  assert.deepEqual(CFG.features.map((f) => f.id), ["learn", "library", "lesson", "tutor", "flashcards", "pastq", "vault", "roadmap", "progress"]);
+  assert.deepEqual(CFG.features.map((f) => f.id), ["learn", "library", "lesson", "tutor", "flashcards", "pastq", "formulas", "vault", "roadmap", "progress"]);
   for (const f of CFG.features) {
     assert.ok(f.title && f.line && f.points.length >= 3 && f.steps.length >= 2, f.id);
     if (f.route) assert.ok(pages.has(f.route), `${f.id}: no page "${f.route}"`);

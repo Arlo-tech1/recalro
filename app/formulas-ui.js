@@ -185,7 +185,7 @@
     if (ids.some((id) => !S(id))) { Q().active = null; R.save(); return R.go("formulas"); }
     view.innerHTML = '<div class="fq-wait" role="status"><span class="sr-only">Loading your challenge</span><i></i><i></i><i></i></div>';
     let off = null, dead = false;
-    Promise.all([...new Set(ids.map((id) => S(id).path))].map(F.bundle)).then((maps) => { if (dead) return; const m = new Map(maps.flatMap((x) => [...x])); off = play(view, a, m); }).catch(() => { if (!dead) view.innerHTML = ui.empty({ icon: "info", title: "This challenge couldn't load", body: "Check your connection. Your progress is saved.", action: ui.link("Formula Quest", "formulas") }); });
+    Promise.all([...new Set(ids.map((id) => S(id).path))].map(F.bundle)).then((maps) => { if (dead) return; const m = new Map(maps.flatMap((x) => [...x])); off = play(view, a, m); }).catch((e) => { console.error("Formula Quest: challenge failed to open", e); if (!dead) view.innerHTML = ui.empty({ icon: "info", title: "This challenge couldn't load", body: "Check your connection. Your progress is saved.", action: ui.link("Formula Quest", "formulas") }); });
     return () => { dead = true; off?.(); live = null; };
   }
   function play(view, a, formulas) {
