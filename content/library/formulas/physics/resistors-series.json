@@ -1,0 +1,177 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.resistors-series",
+ "name": "Resistors in series",
+ "category": "formula",
+ "cue": "the total resistance of two resistors in a line",
+ "target": "R",
+ "lhs": "R",
+ "rhs": "R1+R2",
+ "vars": [
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "total resistance",
+   "unit": "Ω",
+   "about": "One resistor that would do the same job."
+  },
+  {
+   "s": "R1",
+   "tex": "R_1",
+   "name": "first resistor",
+   "unit": "Ω",
+   "about": "The current goes through this one."
+  },
+  {
+   "s": "R2",
+   "tex": "R_2",
+   "name": "second resistor",
+   "unit": "Ω",
+   "about": "The same current goes through this one too."
+  }
+ ],
+ "what": "In series, resistances add.",
+ "why": "The current has to get through both, one after the other.",
+ "where": [
+  "Voltage dividers",
+  "Old fairy lights",
+  "Limiting current"
+ ],
+ "solve": {
+  "R": "R1+R2",
+  "R1": "R-R2"
+ },
+ "steps": {
+  "R1": [
+   "Start with $R = R_1 + R_2$.",
+   "Subtract $R_2$ from both sides: $R_1 = R - R_2$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "R1*R2/(R1+R2)",
+   "why": "That is for two resistors in parallel."
+  },
+  {
+   "e": "R1*R2",
+   "why": "They add. They don't multiply."
+  },
+  {
+   "e": "1/(1/R1+1/R2)",
+   "why": "That is the parallel formula."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 220 Ω and a 330 Ω resistor are in series. Find the total resistance.",
+   "given": {
+    "R1": 220,
+    "R2": 330
+   },
+   "find": "R"
+  },
+  {
+   "q": "Two resistors in series total 1000 Ω. One is 680 Ω. Find the other.",
+   "given": {
+    "R": 1000,
+    "R2": 680
+   },
+   "find": "R1"
+  }
+ ],
+ "range": {
+  "R1": [
+   10,
+   100,
+   10
+  ],
+  "R2": [
+   10,
+   100,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Find the total of 47 Ω and 100 Ω in series.",
+  "steps": [
+   "Write down what you know: $R_1 = 47\\text{ Ω}$ and $R_2 = 100\\text{ Ω}$.",
+   "Use $R = R_1 + R_2$.",
+   "Substitute the values: $R = {47} + {100}$."
+  ],
+  "answer": "$R = 147\\text{ Ω}$"
+ },
+ "assume": [
+  "The same current flows through both, with no branch between them."
+ ],
+ "compare": {
+  "q": "You add another resistor in series. The current from the battery…",
+  "options": [
+   "Goes up",
+   "Goes down",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "The total resistance is higher."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "R1": [
+    10,
+    100,
+    10,
+    30
+   ],
+   "R2": [
+    10,
+    100,
+    10,
+    40
+   ]
+  },
+  "look": "The total is always bigger than either resistor.",
+  "out": "R",
+  "tasks": [
+   {
+    "out": 100
+   },
+   {
+    "out": 50
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.resistors-parallel",
+  "physics.vault.ohms-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "10.2 Resistors in Series and Parallel",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "396bf2d5a9541268",
+    "note": "First draft"
+   }
+  ]
+ }
+}

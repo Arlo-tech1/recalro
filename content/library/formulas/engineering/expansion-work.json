@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.expansion-work",
+ "name": "Work done by an expanding gas",
+ "category": "formula",
+ "cue": "the work a gas does at constant pressure",
+ "target": "W",
+ "lhs": "W",
+ "rhs": "P*V",
+ "rhsTex": "P\\,\\Delta V",
+ "vars": [
+  {
+   "s": "W",
+   "tex": "W",
+   "name": "work done by the gas",
+   "unit": "J",
+   "about": "Positive when the gas expands."
+  },
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "pressure",
+   "unit": "Pa",
+   "about": "Stays the same throughout."
+  },
+  {
+   "s": "V",
+   "tex": "\\Delta V",
+   "name": "change in volume",
+   "unit": "m³",
+   "about": "Final volume minus starting volume."
+  }
+ ],
+ "what": "The work is the pressure times the change in volume.",
+ "why": "It is how a gas pushes a piston and does something useful.",
+ "where": [
+  "Engine cylinders",
+  "Steam engines",
+  "Pneumatic tools"
+ ],
+ "solve": {
+  "W": "P*V",
+  "V": "W/P",
+  "P": "W/V"
+ },
+ "steps": {
+  "V": [
+   "Start with $W = P\\Delta V$.",
+   "Divide both sides by $P$: $\\Delta V = \\frac{W}{P}$."
+  ],
+  "P": [
+   "Start with $W = P\\Delta V$.",
+   "Divide both sides by $\\Delta V$: $P = \\frac{W}{\\Delta V}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P/V",
+   "why": "A bigger expansion does more work, so multiply."
+  },
+  {
+   "e": "V/P",
+   "why": "A higher pressure does more work, so multiply."
+  },
+  {
+   "e": "1/2*P*V",
+   "why": "The pressure is constant, so there is no half."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A gas at 200000 Pa expands by 0.003 m³ at constant pressure. Find the work done.",
+   "given": {
+    "P": 200000,
+    "V": 0.003
+   },
+   "find": "W"
+  },
+  {
+   "q": "A gas at 100000 Pa does 500 J of work at constant pressure. Find its change in volume.",
+   "given": {
+    "P": 100000,
+    "W": 500
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "P": [
+   100000,
+   500000,
+   50000
+  ],
+  "V": [
+   0.001,
+   0.01,
+   0.001
+  ]
+ },
+ "worked": {
+  "q": "Steam at 400000 Pa expands by 0.02 m³ at constant pressure. Find the work done.",
+  "steps": [
+   "Write down what you know: $P = 400\\,000\\text{ Pa}$ and $\\Delta V = 0.02\\text{ m³}$.",
+   "Use $W = P\\,\\Delta V$.",
+   "Substitute the values: $W = {400\\,000} \\times {0.02}$."
+  ],
+  "answer": "$W = 8000\\text{ J}$"
+ },
+ "assume": [
+  "The pressure stays constant. Otherwise, find the area under the pressure–volume graph."
+ ],
+ "compare": {
+  "q": "A gas is heated in a sealed, rigid tank. The work it does is…",
+  "options": [
+   "Zero",
+   "Positive",
+   "Negative"
+  ],
+  "answer": 0,
+  "why": "The volume can't change."
+ },
+ "sim": {
+  "inputs": {
+   "V": [
+    0,
+    0.01,
+    0.001,
+    0.003
+   ],
+   "P": [
+    100000,
+    500000,
+    50000,
+    200000
+   ]
+  },
+  "look": "Set the change in volume to zero. High pressure alone does no work.",
+  "scene": "graph",
+  "out": "W",
+  "tasks": [
+   {
+    "out": 5000
+   },
+   {
+    "out": 400
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.first-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "3.2 Work, Heat, and Internal Energy",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "dbe467726ab73128",
+    "note": "First draft"
+   }
+  ]
+ }
+}

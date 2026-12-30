@@ -1,0 +1,164 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.particles",
+ "name": "Number of particles",
+ "category": "formula",
+ "cue": "the number of particles in an amount of substance",
+ "target": "N",
+ "lhs": "N",
+ "rhs": "n*A",
+ "vars": [
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "number of particles",
+   "unit": "",
+   "about": "Atoms, molecules or ions."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount",
+   "unit": "mol",
+   "about": "The number of moles."
+  },
+  {
+   "s": "A",
+   "tex": "N_A",
+   "name": "Avogadro constant",
+   "unit": "mol⁻¹",
+   "about": "6.02 × 10²³ for every substance.",
+   "const": 6.02e+23
+  }
+ ],
+ "what": "The number of particles is the moles times the Avogadro constant.",
+ "why": "It turns an amount you can weigh into a count of atoms.",
+ "where": [
+  "Counting atoms in a sample",
+  "Nanotechnology",
+  "Checking formulas"
+ ],
+ "solve": {
+  "N": "n*A",
+  "n": "N/A"
+ },
+ "steps": {
+  "n": [
+   "Start with $N = nN_A$.",
+   "Divide both sides by $N_A$: $n = \\frac{N}{N_A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n/A",
+   "why": "One mole holds a huge number of particles, so multiply."
+  },
+  {
+   "e": "A/n",
+   "why": "More moles means more particles, so multiply."
+  },
+  {
+   "e": "n+A",
+   "why": "Every mole holds that many, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "How many molecules are in 0.5 mol of water? Use $N_A = 6.02 \\times 10^{23}$ mol⁻¹.",
+   "given": {
+    "n": 0.5
+   },
+   "find": "N"
+  },
+  {
+   "q": "A sample holds 1.505 × 10²³ atoms. How many moles is that?",
+   "given": {
+    "N": 1.505e+23
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "n": [
+   0.1,
+   5,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "How many atoms are in 2 mol of helium?",
+  "steps": [
+   "Write down what you know: $n = 2\\text{ mol}$ and $N_A = 6.02 \\times 10^{23}\\text{ mol⁻¹}$.",
+   "Use $N = nN_A$.",
+   "Substitute the values: $N = {2} \\times {6.02 \\times 10^{23}}$."
+  ],
+  "answer": "$N = 1.204 \\times 10^{24}$"
+ },
+ "assume": [
+  "Say which particle you are counting. One mole of O₂ holds two moles of oxygen atoms."
+ ],
+ "compare": {
+  "q": "One mole of helium and one mole of lead have…",
+  "options": [
+   "The same mass",
+   "The same number of atoms",
+   "The same volume"
+  ],
+  "answer": 1,
+  "why": "That is what a mole means."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    0,
+    5,
+    0.25,
+    1
+   ]
+  },
+  "look": "Even a tenth of a mole is an enormous number.",
+  "scene": "graph",
+  "out": "N",
+  "tasks": [
+   {
+    "out": 1.5e+23
+   },
+   {
+    "out": 1.2e+24
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "3.1 Formula Mass and the Mole Concept",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7210a535f913e156",
+    "note": "First draft"
+   }
+  ]
+ }
+}

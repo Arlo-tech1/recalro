@@ -1,0 +1,210 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.centripetal-force",
+ "name": "Centripetal force",
+ "category": "formula",
+ "cue": "the force that keeps something moving in a circle",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "m*v^2/r",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "The total force towards the centre."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much matter there is."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "Along the circle."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Radius of the path."
+  }
+ ],
+ "what": "It is the mass times the centripetal acceleration.",
+ "why": "Something must supply this force: a string, friction, gravity or a track. If it can't, the object leaves the circle.",
+ "where": [
+  "Tyres on a bend",
+  "Satellites",
+  "Spin dryers"
+ ],
+ "solve": {
+  "F": "m*v^2/r",
+  "v": "sqrt(F*r/m)",
+  "r": "m*v^2/F"
+ },
+ "steps": {
+  "v": [
+   "Start with $F = \\frac{mv^{2}}{r}$.",
+   "Multiply both sides by $r$, then divide by $m$: $\\frac{Fr}{m} = v^{2}$.",
+   "Take the square root of both sides: $v = \\sqrt{\\frac{Fr}{m}}$."
+  ],
+  "r": [
+   "Start with $F = \\frac{mv^{2}}{r}$.",
+   "Multiply both sides by $r$, then divide by $F$: $r = \\frac{mv^{2}}{F}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*v/r",
+   "why": "The speed must be squared."
+  },
+  {
+   "e": "m*v^2*r",
+   "why": "A tighter circle needs more force, so divide by the radius."
+  },
+  {
+   "e": "1/2*m*v^2",
+   "why": "That is kinetic energy."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 1000 kg car takes a 40 m radius bend at 12 m/s. Find the force needed.",
+   "given": {
+    "m": 1000,
+    "v": 12,
+    "r": 40
+   },
+   "find": "F"
+  },
+  {
+   "q": "A string can take 50 N. It swings a 0.5 kg ball in a circle of radius 1 m. Find the greatest speed.",
+   "given": {
+    "F": 50,
+    "m": 0.5,
+    "r": 1
+   },
+   "find": "v"
+  }
+ ],
+ "range": {
+  "m": [
+   0.5,
+   5,
+   0.5
+  ],
+  "v": [
+   2,
+   10,
+   1
+  ],
+  "r": [
+   0.5,
+   5,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A 0.2 kg ball moves at 6 m/s in a circle of radius 1.5 m. Find the force.",
+  "steps": [
+   "Write down what you know: $m = 0.2\\text{ kg}$, $v = 6\\text{ m/s}$ and $r = 1.5\\text{ m}$.",
+   "Use $F = \\frac{mv^{2}}{r}$.",
+   "Substitute the values: $F = \\frac{{0.2} \\times {6}^{2}}{{1.5}}$."
+  ],
+  "answer": "$F = 4.8\\text{ N}$"
+ },
+ "assume": [
+  "The path is a circle.",
+  "F is the total force towards the centre, not an extra force."
+ ],
+ "compare": {
+  "q": "The string breaks while a ball is whirling round. The ball…",
+  "options": [
+   "Flies straight out from the centre",
+   "Carries on in a straight line along the tangent",
+   "Keeps circling"
+  ],
+  "answer": 1,
+  "why": "With no force to turn it, it keeps the velocity it had at that moment."
+ },
+ "sim": {
+  "scene": "orbit",
+  "map": {
+   "r": "r",
+   "speed": "v",
+   "force": "F"
+  },
+  "inputs": {
+   "v": [
+    1,
+    10,
+    1,
+    3
+   ],
+   "r": [
+    1,
+    6,
+    0.5,
+    3
+   ],
+   "m": [
+    0.5,
+    4,
+    0.5,
+    1
+   ]
+  },
+  "look": "Double the speed, then double the mass. Compare what each does to the force.",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 4
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.centripetal-acceleration",
+  "physics.vault.newton2",
+  "physics.vault.gravitation"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "6.3 Centripetal Force",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "efa9451d0cfca8ac",
+    "note": "First draft"
+   }
+  ]
+ }
+}

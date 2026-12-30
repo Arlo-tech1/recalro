@@ -1,0 +1,175 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integral-power",
+ "name": "Power rule for integration",
+ "category": "formula",
+ "cue": "the integral of x to the power n",
+ "op": "int",
+ "lhsTex": "\\int x^n\\,dx",
+ "rhs": "x^(n+1)/(n+1)+C",
+ "check": {
+  "f": "x^n",
+  "ans": "x^(n+1)/(n+1)+C"
+ },
+ "vars": [
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "power",
+   "unit": "",
+   "about": "The power of x before you integrate. It can't be −1."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are integrating with respect to."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "constant",
+   "unit": "",
+   "about": "Any fixed number. It disappears when you differentiate, so it has to be put back."
+  }
+ ],
+ "what": "Add 1 to the power, then divide by the new power.",
+ "why": "It undoes the power rule for derivatives, and handles every polynomial.",
+ "where": [
+  "Distance from velocity",
+  "Area under a curve",
+  "Work done by a changing force"
+ ],
+ "wrong": [
+  {
+   "e": "n*x^(n-1)+C",
+   "why": "That is differentiating."
+  },
+  {
+   "e": "x^(n+1)/n+C",
+   "why": "Divide by the new power, n + 1."
+  },
+  {
+   "e": "x^(n+1)+C",
+   "why": "You still need to divide by the new power."
+  }
+ ],
+ "problems": [
+  {
+   "f": "x^4",
+   "ans": "x^5/5",
+   "steps": [
+    "Add 1 to the power: $x^5$.",
+    "Divide by the new power, 5."
+   ]
+  },
+  {
+   "f": "6*x^2",
+   "ans": "2*x^3",
+   "steps": [
+    "Add 1 to the power: $x^3$.",
+    "Divide by 3: $\\frac{6x^3}{3} = 2x^3$."
+   ]
+  },
+  {
+   "f": "x^3+4*x",
+   "ans": "x^4/4+2*x^2",
+   "steps": [
+    "Integrate each term.",
+    "$x^3$ becomes $\\frac{x^4}{4}$ and $4x$ becomes $2x^2$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int 10x^4\\,dx$.",
+  "steps": [
+   "Add 1 to the power: $x^5$.",
+   "Divide by the new power: $\\frac{10x^5}{5}$.",
+   "Simplify and add the constant."
+  ],
+  "answer": "$2x^5 + C$"
+ },
+ "assume": [
+  "n is not −1. For 1/x the answer is ln x.",
+  "It applies to one term at a time."
+ ],
+ "compare": {
+  "q": "Why does the answer include + C?",
+  "options": [
+   "To make it positive",
+   "Because constants vanish when you differentiate",
+   "Because x can be zero"
+  ],
+  "answer": 1,
+  "why": "Differentiate your answer. It should give back the function you started with. Any constant would work, so all of them are allowed."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "x^n",
+  "df": "x^(n+1)/(n+1)",
+  "inputs": {
+   "x": [
+    0,
+    3,
+    0.25,
+    1
+   ],
+   "n": [
+    0,
+    3,
+    1,
+    1
+   ]
+  },
+  "look": "With n = 0 the shape is a rectangle. With n = 1 it is a triangle, and its area is x²/2.",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 0.25
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.power-rule",
+  "maths.vault.integral-reciprocal",
+  "maths.vault.definite-integral"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "4.10 Antiderivatives",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives"
+  },
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.4 Integration Formulas and the Net Change Theorem",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "24b768d8047694b1",
+    "note": "First draft"
+   }
+  ]
+ }
+}

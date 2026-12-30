@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.arithmetic-term",
+ "name": "nth term of an arithmetic sequence",
+ "category": "formula",
+ "cue": "any term of a sequence that goes up by the same amount",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "a+(n-1)*d",
+ "lhsTex": "T_n",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T_n",
+   "name": "nth term",
+   "unit": "",
+   "about": "The value of the term you want."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first term",
+   "unit": "",
+   "about": "Where the sequence starts."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "position",
+   "unit": "",
+   "about": "A whole number: 1 for the first term."
+  },
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "common difference",
+   "unit": "",
+   "about": "What you add each time. It can be negative."
+  }
+ ],
+ "what": "Start at the first term and add the difference n − 1 times.",
+ "why": "You can jump to the 500th term without listing the others.",
+ "where": [
+  "Regular savings",
+  "Seats in rows",
+  "Evenly spaced readings"
+ ],
+ "solve": {
+  "T": "a+(n-1)*d",
+  "n": "(T-a)/d+1",
+  "d": "(T-a)/(n-1)"
+ },
+ "steps": {
+  "n": [
+   "Start with $T_n = a + \\left(n - 1\\right)d$.",
+   "Subtract $a$ from both sides: $T_n - a = \\left(n - 1\\right)d$.",
+   "Divide both sides by $d$: $\\frac{T_n - a}{d} = n - 1$.",
+   "Add $1$ to both sides: $n = \\frac{T_n - a}{d} + 1$."
+  ],
+  "d": [
+   "Start with $T_n = a + \\left(n - 1\\right)d$.",
+   "Subtract $a$ from both sides: $T_n - a = \\left(n - 1\\right)d$.",
+   "Divide both sides by $n - 1$: $d = \\frac{T_n - a}{n - 1}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a+n*d",
+   "why": "The first term has had nothing added, so it is n − 1 steps."
+  },
+  {
+   "e": "a*d^(n-1)",
+   "why": "That is a geometric sequence."
+  },
+  {
+   "e": "(a+n-1)*d",
+   "why": "Only the n − 1 multiplies the difference."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sequence starts at 5 and goes up by 3 each time. Find the 20th term.",
+   "given": {
+    "a": 5,
+    "d": 3,
+    "n": 20
+   },
+   "find": "T"
+  },
+  {
+   "q": "A sequence starts at 4 and goes up by 6. Which term is 100?",
+   "given": {
+    "T": 100,
+    "a": 4,
+    "d": 6
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "a": [
+   1,
+   9,
+   1
+  ],
+  "d": [
+   2,
+   7,
+   1
+  ],
+  "n": [
+   8,
+   30,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A sequence starts at 50 and changes by -4 each time. Find the 10th term.",
+  "steps": [
+   "Write down what you know: $a = 50$, $n = 10$ and $d = -4$.",
+   "Use $T_n = a + \\left(n - 1\\right)d$.",
+   "Substitute the values: $T_n = {50} + \\left({10} - 1\\right) \\times (-4)$."
+  ],
+  "answer": "$T_n = 14$"
+ },
+ "assume": [
+  "The difference between neighbouring terms is always the same."
+ ],
+ "compare": {
+  "q": "Which sequence is arithmetic?",
+  "options": [
+   "2, 4, 8, 16",
+   "7, 10, 13, 16",
+   "1, 4, 9, 16"
+  ],
+  "answer": 1,
+  "why": "It goes up by 3 every time."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    1,
+    20,
+    1,
+    3
+   ],
+   "d": [
+    -3,
+    6,
+    1,
+    2
+   ],
+   "a": [
+    0,
+    10,
+    1,
+    1
+   ]
+  },
+  "look": "Set n to 1. Whatever d is, you get the first term.",
+  "scene": "graph",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.arithmetic-sum",
+  "maths.vault.geometric-term"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.2 Arithmetic Sequences",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-2-arithmetic-sequences"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "3e3ed13746b965f6",
+    "note": "First draft"
+   }
+  ]
+ }
+}

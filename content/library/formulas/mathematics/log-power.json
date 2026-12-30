@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.log-power",
+ "name": "Log of a power",
+ "category": "law",
+ "cue": "the logarithm of a number raised to a power",
+ "target": "L",
+ "lhs": "L",
+ "rhs": "n*ln(a)",
+ "lhsTex": "\\ln\\left(a^n\\right)",
+ "vars": [
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "log of the power",
+   "unit": "",
+   "about": "The natural log of a to the power n."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "power",
+   "unit": "",
+   "about": "The power can come out in front of the log."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "number",
+   "unit": "",
+   "about": "Must be positive."
+  }
+ ],
+ "what": "The power inside a log can be moved to the front as a multiplier.",
+ "why": "It brings an unknown power down to where you can solve for it.",
+ "where": [
+  "Finding how long an investment takes to double",
+  "Half-life problems",
+  "Reading straight lines on log graphs"
+ ],
+ "solve": {
+  "L": "n*ln(a)",
+  "n": "L/ln(a)"
+ },
+ "steps": {
+  "n": [
+   "Start with $\\ln\\left(a^n\\right) = n\\,\\ln a$.",
+   "Divide both sides by $\\ln a$: $n = \\frac{L}{\\ln a}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "ln(a)^n",
+   "why": "The power is on a, not on the whole log."
+  },
+  {
+   "e": "n+ln(a)",
+   "why": "The power multiplies the log. It isn't added."
+  },
+  {
+   "e": "ln(n*a)",
+   "why": "Only a stays inside the log."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find $\\ln(7^3)$, the natural log of 7 to the power 3.",
+   "given": {
+    "a": 7,
+    "n": 3
+   },
+   "find": "L"
+  },
+  {
+   "q": "The natural log of $2^n$ is 5.545. Find $n$, using $a = 2$.",
+   "given": {
+    "L": 5.545,
+    "a": 2
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   9,
+   1
+  ],
+  "n": [
+   2,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find $\\ln(10^4)$, the natural log of 10 to the power 4.",
+  "steps": [
+   "Write down what you know: $n = 4$ and $a = 10$.",
+   "Use $\\ln\\left(a^n\\right) = n\\,\\ln a$.",
+   "Substitute the values: $L = {4}\\,\\ln {10}$."
+  ],
+  "answer": "$L \\approx 9.21$"
+ },
+ "assume": [
+  "a is positive.",
+  "It works in any base."
+ ],
+ "compare": {
+  "q": "Solve 3ˣ = 20. What is the best first step?",
+  "options": [
+   "Divide 20 by 3",
+   "Take logs of both sides",
+   "Take the cube root of 20"
+  ],
+  "answer": 1,
+  "why": "Logs bring the power down: x ln 3 = ln 20."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    -3,
+    6,
+    1,
+    1
+   ],
+   "a": [
+    2,
+    10,
+    1,
+    2
+   ]
+  },
+  "look": "The graph against n is a straight line. Its slope is ln a.",
+  "scene": "graph",
+  "out": "L",
+  "tasks": [
+   {
+    "out": -2.2
+   },
+   {
+    "out": 3.3
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.log-product",
+  "maths.vault.change-of-base"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "6.5 Logarithmic Properties",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-5-logarithmic-properties"
+  },
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "6.6 Exponential and Logarithmic Equations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-6-exponential-and-logarithmic-equations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "18cf15f377443d6b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

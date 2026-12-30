@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.orbital-speed",
+ "name": "Orbital speed",
+ "category": "formula",
+ "cue": "the speed needed to stay in a circular orbit",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "sqrt(G*M/r)",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "orbital speed",
+   "unit": "m/s",
+   "about": "Along the orbit."
+  },
+  {
+   "s": "G",
+   "tex": "G",
+   "name": "gravitational constant",
+   "unit": "N·m²/kg²",
+   "about": "The same everywhere: 6.67 × 10⁻¹¹.",
+   "const": 6.67e-11
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "mass of the central body",
+   "unit": "kg",
+   "about": "The planet or star being orbited."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "orbit radius",
+   "unit": "m",
+   "about": "From the centre of the planet, not its surface."
+  }
+ ],
+ "what": "At one speed for each radius, gravity supplies exactly the force needed for the circle.",
+ "why": "It explains why low satellites race round and high ones drift.",
+ "where": [
+  "Placing satellites",
+  "Weighing the Sun",
+  "Space station speeds"
+ ],
+ "solve": {
+  "v": "sqrt(G*M/r)",
+  "r": "G*M/(v^2)",
+  "M": "v^2*r/G"
+ },
+ "steps": {
+  "r": [
+   "Start with $v = \\sqrt{\\frac{GM}{r}}$.",
+   "Square both sides: $v^{2} = \\frac{GM}{r}$.",
+   "Multiply both sides by $r$, then divide by $v^{2}$: $r = \\frac{GM}{v^{2}}$."
+  ],
+  "M": [
+   "Start with $v = \\sqrt{\\frac{GM}{r}}$.",
+   "Square both sides: $v^{2} = \\frac{GM}{r}$.",
+   "Multiply both sides by $r$, then divide by $G$: $M = \\frac{v^{2}r}{G}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "G*M/r",
+   "why": "That is the speed squared. Take the square root."
+  },
+  {
+   "e": "sqrt(G*M*r)",
+   "why": "Higher orbits are slower, so divide by r."
+  },
+  {
+   "e": "sqrt(G*M)/r",
+   "why": "The radius goes inside the root."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the speed of a satellite 6.8 × 10⁶ m from Earth's centre. Earth's mass is 6 × 10²⁴ kg.",
+   "given": {
+    "M": 6e+24,
+    "r": 6800000
+   },
+   "find": "v"
+  },
+  {
+   "q": "A moon orbits at 1000 m/s round a planet of mass 2 × 10²⁴ kg. Find the orbit radius.",
+   "given": {
+    "v": 1000,
+    "M": 2e+24
+   },
+   "find": "r"
+  }
+ ],
+ "worked": {
+  "q": "Find the speed for an orbit 4 × 10⁷ m from the centre of Earth, mass 6 × 10²⁴ kg.",
+  "steps": [
+   "Write down what you know: $G = 6.67 \\times 10^{-11}\\text{ N·m²/kg²}$, $M = 6 \\times 10^{24}\\text{ kg}$ and $r = 4 \\times 10^{7}\\text{ m}$.",
+   "Use $v = \\sqrt{\\frac{GM}{r}}$.",
+   "Substitute the values: $v = \\sqrt{\\frac{{6.67 \\times 10^{-11}} \\times {6 \\times 10^{24}}}{{4 \\times 10^{7}}}}$."
+  ],
+  "answer": "$v \\approx 3163\\text{ m/s}$"
+ },
+ "assume": [
+  "The orbit is a circle.",
+  "The satellite is much lighter than the planet."
+ ],
+ "compare": {
+  "q": "Two satellites share an orbit. One is twice as heavy. Its speed is…",
+  "options": [
+   "Twice as fast",
+   "Half as fast",
+   "The same"
+  ],
+  "answer": 2,
+  "why": "The satellite's own mass cancels out."
+ },
+ "sim": {
+  "scene": "orbit",
+  "map": {
+   "r": "r",
+   "speed": "v"
+  },
+  "inputs": {
+   "r": [
+    7000000,
+    40000000,
+    1000000,
+    10000000
+   ]
+  },
+  "fixed": {
+   "M": 6e+24
+  },
+  "look": "Move outwards. The orbit gets bigger and the speed gets lower.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 4000
+   },
+   {
+    "out": 5550
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.gravitation",
+  "physics.vault.centripetal-force"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "13.4 Satellite Orbits and Energy",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b7910b3ffbe16ce9",
+    "note": "First draft"
+   }
+  ]
+ }
+}

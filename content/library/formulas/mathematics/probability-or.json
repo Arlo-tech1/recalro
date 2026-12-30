@@ -1,0 +1,211 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.probability-or",
+ "name": "Addition rule for probability",
+ "category": "law",
+ "cue": "the probability that A or B happens",
+ "target": "U",
+ "lhs": "U",
+ "rhs": "A+B-J",
+ "lhsTex": "P(A \\cup B)",
+ "vars": [
+  {
+   "s": "U",
+   "tex": "P(A \\cup B)",
+   "name": "probability of A or B",
+   "unit": "",
+   "about": "At least one of them happens."
+  },
+  {
+   "s": "A",
+   "tex": "P(A)",
+   "name": "probability of A",
+   "unit": "",
+   "about": "Between 0 and 1."
+  },
+  {
+   "s": "B",
+   "tex": "P(B)",
+   "name": "probability of B",
+   "unit": "",
+   "about": "Between 0 and 1."
+  },
+  {
+   "s": "J",
+   "tex": "P(A \\cap B)",
+   "name": "probability of both",
+   "unit": "",
+   "about": "A and B happen together."
+  }
+ ],
+ "what": "Add the two probabilities, then take away the overlap so it isn't counted twice.",
+ "why": "People who take both maths and physics would otherwise be counted in each group.",
+ "where": [
+  "Card and dice games",
+  "Survey results",
+  "Faults in a system with two weak points"
+ ],
+ "solve": {
+  "U": "A+B-J",
+  "J": "A+B-U",
+  "A": "U-B+J"
+ },
+ "steps": {
+  "J": [
+   "Start with $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+   "Add $P(A \\cap B)$ to both sides and subtract the left side: $P(A \\cap B) = P(A) + P(B) - P(A \\cup B)$."
+  ],
+  "A": [
+   "Start with $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+   "Subtract $P(B)$ from both sides and add $P(A \\cap B)$: $P(A) = P(A \\cup B) - P(B) + P(A \\cap B)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A+B",
+   "why": "This counts the cases where both happen twice."
+  },
+  {
+   "e": "A+B+J",
+   "why": "The overlap is subtracted, not added."
+  },
+  {
+   "e": "A*B",
+   "why": "Multiplying gives both together, and only for independent events."
+  }
+ ],
+ "problems": [
+  {
+   "q": "In a class, 0.6 take maths, 0.5 take physics and 0.3 take both. Find the probability that a student takes at least one.",
+   "given": {
+    "A": 0.6,
+    "B": 0.5,
+    "J": 0.3
+   },
+   "find": "U"
+  },
+  {
+   "q": "P(A) is 0.4, P(B) is 0.35 and P(A or B) is 0.65. Find the probability of both.",
+   "given": {
+    "U": 0.65,
+    "A": 0.4,
+    "B": 0.35
+   },
+   "find": "J"
+  }
+ ],
+ "range": {
+  "A": [
+   0.3,
+   0.5,
+   0.05
+  ],
+  "B": [
+   0.3,
+   0.5,
+   0.05
+  ],
+  "J": [
+   0.05,
+   0.25,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "P(A) is 0.5, P(B) is 0.4 and P(both) is 0.2. Find P(A or B).",
+  "steps": [
+   "Write down what you know: $P(A) = 0.5$, $P(B) = 0.4$ and $P(A \\cap B) = 0.2$.",
+   "Use $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+   "Substitute the values: $P(A \\cup B) = {0.5} + {0.4} - {0.2}$."
+  ],
+  "answer": "$P(A \\cup B) = 0.7$"
+ },
+ "assume": [
+  "It works for any two events.",
+  "If they can't both happen, the overlap is zero."
+ ],
+ "compare": {
+  "q": "One card is drawn. A is “king”, B is “queen”. What is P(A and B)?",
+  "options": [
+   "1/13",
+   "2/13",
+   "0"
+  ],
+  "answer": 2,
+  "why": "One card can't be both, so there is no overlap."
+ },
+ "sim": {
+  "scene": "chance",
+  "map": {
+   "a": "A"
+  },
+  "inputs": {
+   "J": [
+    0,
+    0.3,
+    0.05,
+    0.1
+   ],
+   "A": [
+    0.3,
+    0.5,
+    0.05,
+    0.4
+   ],
+   "B": [
+    0.3,
+    0.5,
+    0.05,
+    0.3
+   ]
+  },
+  "look": "Increase the overlap. The chance of getting at least one goes down.",
+  "out": "U",
+  "tasks": [
+   {
+    "out": 0.8
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.conditional-probability"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "3.3 Two Basic Rules of Probability",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability"
+  },
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.7 Probability",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-7-probability"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "cd526f08f8437139",
+    "note": "First draft"
+   }
+  ]
+ }
+}

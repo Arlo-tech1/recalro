@@ -1,0 +1,175 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.pendulum-period",
+ "name": "Period of a pendulum",
+ "category": "formula",
+ "cue": "the time for one swing of a simple pendulum",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "2*pi*sqrt(l/g)",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "period",
+   "unit": "s",
+   "about": "There and back again."
+  },
+  {
+   "s": "l",
+   "tex": "l",
+   "name": "length",
+   "unit": "m",
+   "about": "From the pivot to the centre of the bob."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "About 9.8 m/s² near Earth's surface.",
+   "const": 9.8
+  }
+ ],
+ "what": "The time depends on the length and on gravity. It doesn't depend on the mass.",
+ "why": "It made accurate clocks possible, and it gives a simple way to measure g.",
+ "where": [
+  "Pendulum clocks",
+  "Measuring g in a lab",
+  "Swinging loads on cranes"
+ ],
+ "solve": {
+  "T": "2*pi*sqrt(l/g)",
+  "l": "(T/(2*pi))^2*g",
+  "g": "l/((T/(2*pi))^2)"
+ },
+ "steps": {
+  "l": [
+   "Start with $T = 2\\pi \\,\\sqrt{\\frac{l}{g}}$.",
+   "Divide both sides by $2\\pi$: $\\frac{T}{2\\pi} = \\sqrt{\\frac{l}{g}}$.",
+   "Square both sides: $\\left(\\frac{T}{2\\pi}\\right)^{2} = \\frac{l}{g}$.",
+   "Multiply both sides by $g$: $l = \\left(\\frac{T}{2\\pi}\\right)^{2}g$."
+  ],
+  "g": [
+   "Start with $T = 2\\pi \\,\\sqrt{\\frac{l}{g}}$.",
+   "Divide both sides by $2\\pi$: $\\frac{T}{2\\pi} = \\sqrt{\\frac{l}{g}}$.",
+   "Square both sides: $\\left(\\frac{T}{2\\pi}\\right)^{2} = \\frac{l}{g}$.",
+   "Multiply both sides by $g$, then divide by $\\left(\\frac{T}{2\\pi}\\right)^{2}$: $g = \\frac{l}{\\left(\\frac{T}{2\\pi}\\right)^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*pi*sqrt(g/l)",
+   "why": "The fraction is upside down. Longer pendulums swing more slowly."
+  },
+  {
+   "e": "2*pi*l/g",
+   "why": "Don't forget the square root."
+  },
+  {
+   "e": "sqrt(l/g)",
+   "why": "The 2π is missing."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the period of a 1 m pendulum, with $g = 9.8$ m/s².",
+   "given": {
+    "l": 1
+   },
+   "find": "T"
+  },
+  {
+   "q": "A clock pendulum must have a period of 2 s. Find its length, with $g = 9.8$ m/s².",
+   "given": {
+    "T": 2
+   },
+   "find": "l"
+  }
+ ],
+ "range": {
+  "l": [
+   0.2,
+   3,
+   0.2
+  ]
+ },
+ "worked": {
+  "q": "Find the period of a pendulum 0.25 m long.",
+  "steps": [
+   "Write down what you know: $l = 0.25\\text{ m}$ and $g = 9.8\\text{ m/s²}$.",
+   "Use $T = 2\\pi \\,\\sqrt{\\frac{l}{g}}$.",
+   "Substitute the values: $T = 2\\pi \\,\\sqrt{\\frac{{0.25}}{{9.8}}}$."
+  ],
+  "answer": "$T \\approx 1.004\\text{ s}$"
+ },
+ "assume": [
+  "The swing is small, up to about 15°.",
+  "The string is light and the bob is small."
+ ],
+ "compare": {
+  "q": "You swap the bob for one twice as heavy. The period…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "Mass isn't in the formula."
+ },
+ "sim": {
+  "inputs": {
+   "l": [
+    0.1,
+    4,
+    0.1,
+    1
+   ]
+  },
+  "look": "Make the pendulum four times as long. The period only doubles.",
+  "scene": "graph",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 3.3
+   },
+   {
+    "out": 1.1
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.spring-period",
+  "physics.vault.period-frequency"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "15.4 Pendulums",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6fdf5a6e01f89966",
+    "note": "First draft"
+   }
+  ]
+ }
+}

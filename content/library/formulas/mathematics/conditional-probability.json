@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.conditional-probability",
+ "name": "Conditional probability",
+ "category": "formula",
+ "cue": "the probability of A when you know B has happened",
+ "target": "G",
+ "lhs": "G",
+ "rhs": "J/B",
+ "lhsTex": "P(A \\mid B)",
+ "vars": [
+  {
+   "s": "G",
+   "tex": "P(A \\mid B)",
+   "name": "probability of A given B",
+   "unit": "",
+   "about": "The chance of A once you know B happened."
+  },
+  {
+   "s": "J",
+   "tex": "P(A \\cap B)",
+   "name": "probability of both",
+   "unit": "",
+   "about": "A and B happen together."
+  },
+  {
+   "s": "B",
+   "tex": "P(B)",
+   "name": "probability of B",
+   "unit": "",
+   "about": "Not zero, because B has happened."
+  }
+ ],
+ "what": "Look only at the cases where B happens, and ask what fraction of them also have A.",
+ "why": "New information changes a probability. This tells you by how much.",
+ "where": [
+  "Medical test results",
+  "Weather given cloud cover",
+  "Quality control"
+ ],
+ "solve": {
+  "G": "J/B",
+  "J": "G*B",
+  "B": "J/G"
+ },
+ "steps": {
+  "J": [
+   "Start with $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$.",
+   "Multiply both sides by $P(B)$: $P(A \\cap B) = P(A \\mid B)P(B)$."
+  ],
+  "B": [
+   "Start with $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$.",
+   "Multiply both sides by $P(B)$, then divide by $P(A \\mid B)$: $P(B) = \\frac{P(A \\cap B)}{P(A \\mid B)}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "B/J",
+   "why": "It is upside down. The known event goes underneath."
+  },
+  {
+   "e": "J*B",
+   "why": "Divide by P(B), because you have narrowed down to those cases."
+  },
+  {
+   "e": "B-J",
+   "why": "That gives B without A."
+  }
+ ],
+ "problems": [
+  {
+   "q": "On 0.4 of days it is cloudy, and on 0.3 it is cloudy and it rains. Given that it is cloudy, find the probability of rain.",
+   "given": {
+    "B": 0.4,
+    "J": 0.3
+   },
+   "find": "G"
+  },
+  {
+   "q": "P(A given B) is 0.25 and P(B) is 0.6. Find the probability of both.",
+   "given": {
+    "G": 0.25,
+    "B": 0.6
+   },
+   "find": "J"
+  }
+ ],
+ "range": {
+  "J": [
+   0.05,
+   0.3,
+   0.05
+  ],
+  "B": [
+   0.4,
+   0.8,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "P(both) is 0.12 and P(B) is 0.48. Find P(A given B).",
+  "steps": [
+   "Write down what you know: $P(A \\cap B) = 0.12$ and $P(B) = 0.48$.",
+   "Use $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$.",
+   "Substitute the values: $P(A \\mid B) = \\frac{{0.12}}{{0.48}}$."
+  ],
+  "answer": "$P(A \\mid B) = 0.25$"
+ },
+ "assume": [
+  "P(B) is more than zero."
+ ],
+ "compare": {
+  "q": "A and B are independent. P(A given B) equals…",
+  "options": [
+   "P(A)",
+   "P(B)",
+   "0"
+  ],
+  "answer": 0,
+  "why": "Knowing about B tells you nothing new about A."
+ },
+ "sim": {
+  "scene": "chance",
+  "inputs": {
+   "B": [
+    0.3,
+    1,
+    0.1,
+    0.5
+   ],
+   "J": [
+    0.05,
+    0.3,
+    0.05,
+    0.1
+   ]
+  },
+  "look": "Shrink P(B) towards the overlap. Given B, A becomes almost certain.",
+  "out": "G",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 0.1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.probability-or",
+  "maths.vault.bayes"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "3.1 Terminology",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology"
+  },
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "3.2 Independent and Mutually Exclusive Events",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-2-independent-and-mutually-exclusive-events"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4c7488d047d8288a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

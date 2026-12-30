@@ -1,0 +1,208 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.line-equation",
+ "name": "Equation of a straight line",
+ "category": "formula",
+ "cue": "y anywhere on a straight line",
+ "target": "y",
+ "lhs": "y",
+ "rhs": "m*x+c",
+ "vars": [
+  {
+   "s": "y",
+   "tex": "y",
+   "name": "vertical value",
+   "unit": "",
+   "about": "The height of the line at x."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "gradient",
+   "unit": "",
+   "about": "How steep the line is."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "horizontal value",
+   "unit": "",
+   "about": "How far along you are."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "y-intercept",
+   "unit": "",
+   "about": "Where the line crosses the y-axis."
+  }
+ ],
+ "what": "Start at c, then go up m for every 1 you move along.",
+ "why": "Many real relationships are close to a straight line, and two numbers describe the whole thing.",
+ "where": [
+  "Taxi fares with a fixed charge",
+  "Calibration lines",
+  "Trend lines in data"
+ ],
+ "solve": {
+  "y": "m*x+c",
+  "m": "(y-c)/x",
+  "c": "y-m*x",
+  "x": "(y-c)/m"
+ },
+ "steps": {
+  "m": [
+   "Start with $y = mx + c$.",
+   "Subtract $c$ from both sides: $y - c = mx$.",
+   "Divide both sides by $x$: $m = \\frac{y - c}{x}$."
+  ],
+  "c": [
+   "Start with $y = mx + c$.",
+   "Subtract $mx$ from both sides: $c = y - mx$."
+  ],
+  "x": [
+   "Start with $y = mx + c$.",
+   "Subtract $c$ from both sides: $y - c = mx$.",
+   "Divide both sides by $m$: $x = \\frac{y - c}{m}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*(x+c)",
+   "why": "Only x is multiplied by the gradient."
+  },
+  {
+   "e": "c*x+m",
+   "why": "The gradient multiplies x. The intercept stands alone."
+  },
+  {
+   "e": "m*x-c",
+   "why": "The intercept is added. If it is negative, its own sign shows that."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A line has gradient 4 and crosses the y-axis at -3. Find $y$ when $x = 5$.",
+   "given": {
+    "m": 4,
+    "c": -3,
+    "x": 5
+   },
+   "find": "y"
+  },
+  {
+   "q": "A line has gradient 2.5 and passes through (4, 13). Find where it crosses the y-axis.",
+   "given": {
+    "m": 2.5,
+    "x": 4,
+    "y": 13
+   },
+   "find": "c"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   6,
+   1
+  ],
+  "x": [
+   2,
+   9,
+   1
+  ],
+  "c": [
+   1,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A taxi charges 3 for every kilometre plus 5 to start. Find the fare for 8 km, with $m = 3$, $c = 5$ and $x = 8$.",
+  "steps": [
+   "Write down what you know: $m = 3$, $x = 8$ and $c = 5$.",
+   "Use $y = mx + c$.",
+   "Substitute the values: $y = {3} \\times {8} + {5}$."
+  ],
+  "answer": "$y = 29$"
+ },
+ "assume": [
+  "The relationship is a straight line."
+ ],
+ "compare": {
+  "q": "Two lines have the same gradient but different intercepts. They are…",
+  "options": [
+   "Parallel",
+   "At right angles",
+   "The same line"
+  ],
+  "answer": 0,
+  "why": "Same steepness, different starting height, so they never meet."
+ },
+ "sim": {
+  "inputs": {
+   "x": [
+    -5,
+    5,
+    0.5,
+    1
+   ],
+   "m": [
+    -3,
+    3,
+    0.5,
+    1
+   ],
+   "c": [
+    -4,
+    4,
+    1,
+    1
+   ]
+  },
+  "look": "Change c and the line slides up or down. Change m and it tilts.",
+  "scene": "graph",
+  "out": "y",
+  "tasks": [
+   {
+    "out": -9
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.gradient"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "4.1 Linear Functions",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/4-1-linear-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0a53edd1ea4c819a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

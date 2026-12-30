@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.snells-law",
+ "name": "Snell's law",
+ "category": "law",
+ "cue": "how light bends when it crosses into another material",
+ "target": "w",
+ "lhs": "n1*sin(q)",
+ "rhs": "n2*sin(w)",
+ "vars": [
+  {
+   "s": "n1",
+   "tex": "n_1",
+   "name": "first refractive index",
+   "unit": "",
+   "about": "The material the light starts in."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta_1",
+   "name": "angle of incidence",
+   "unit": "°",
+   "about": "From the normal, not from the surface.",
+   "deg": true
+  },
+  {
+   "s": "n2",
+   "tex": "n_2",
+   "name": "second refractive index",
+   "unit": "",
+   "about": "The material the light enters."
+  },
+  {
+   "s": "w",
+   "tex": "\\theta_2",
+   "name": "angle of refraction",
+   "unit": "°",
+   "about": "From the normal, on the other side.",
+   "deg": true
+  }
+ ],
+ "what": "The index times the sine of the angle is the same on both sides of the surface.",
+ "why": "It lets you design lenses, and explains why a straw looks bent in water.",
+ "where": [
+  "Lens design",
+  "Optical fibres",
+  "Judging the depth of water"
+ ],
+ "solve": {
+  "w": "asin(n1*sin(q)/n2)",
+  "n2": "n1*sin(q)/sin(w)"
+ },
+ "steps": {
+  "w": [
+   "Start with $n_1\\,\\sin \\theta_1 = n_2\\,\\sin \\theta_2$.",
+   "Divide both sides by $n_2$: $\\frac{n_1\\,\\sin \\theta_1}{n_2} = \\sin \\theta_2$.",
+   "Take the inverse sine of both sides: $\\theta_2 = \\sin^{-1}\\left(\\frac{n_1\\,\\sin \\theta_1}{n_2}\\right)$."
+  ],
+  "n2": [
+   "Start with $n_1\\,\\sin \\theta_1 = n_2\\,\\sin \\theta_2$.",
+   "Divide both sides by $\\sin \\theta_2$: $n_2 = \\frac{n_1\\,\\sin \\theta_1}{\\sin \\theta_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n2*cos(w)",
+   "why": "Angles are measured from the normal, so both sides use sine."
+  },
+  {
+   "e": "sin(w)/n2",
+   "why": "Each side is the index times the sine."
+  },
+  {
+   "e": "n2*w",
+   "why": "Use the sine of the angle, not the angle itself."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Light goes from air (index 1) into glass (index 1.5) at 40° to the normal. Find the angle in the glass.",
+   "given": {
+    "n1": 1,
+    "q": 40,
+    "n2": 1.5
+   },
+   "find": "w"
+  },
+  {
+   "q": "Light enters a liquid from air (index 1) at 50° and bends to 35°. Find the liquid's refractive index.",
+   "given": {
+    "n1": 1,
+    "q": 50,
+    "w": 35
+   },
+   "find": "n2"
+  }
+ ],
+ "range": {
+  "n1": [
+   1,
+   1,
+   1
+  ],
+  "q": [
+   10,
+   80,
+   5
+  ],
+  "n2": [
+   1.3,
+   2.4,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Light goes from air (index 1) into water (index 1.33) at 30°. Find the angle in the water.",
+  "steps": [
+   "Write down what you know: $n_1 = 1$, $\\theta_1 = 30°$ and $n_2 = 1.33$.",
+   "Use $\\theta_2 = \\sin^{-1}\\left(\\frac{n_1\\,\\sin \\theta_1}{n_2}\\right)$.",
+   "Substitute the values: $\\theta_2 = \\sin^{-1}\\left(\\frac{{1}\\,\\sin 30°}{{1.33}}\\right)$."
+  ],
+  "answer": "$\\theta_2 \\approx 22.08°$"
+ },
+ "assume": [
+  "Both angles are measured from the normal.",
+  "If the sine would be more than 1, the light reflects instead."
+ ],
+ "compare": {
+  "q": "Light goes from air into glass. It bends…",
+  "options": [
+   "Towards the normal",
+   "Away from the normal",
+   "Not at all"
+  ],
+  "answer": 0,
+  "why": "Glass has a larger index, so the angle must be smaller."
+ },
+ "sim": {
+  "scene": "ray",
+  "map": {
+   "in": "q",
+   "out": "w"
+  },
+  "inputs": {
+   "q": [
+    0,
+    85,
+    5,
+    40
+   ],
+   "n2": [
+    1,
+    2.4,
+    0.1,
+    1.5
+   ]
+  },
+  "fixed": {
+   "n1": 1
+  },
+  "look": "Set both indices equal to 1. The ray goes straight through.",
+  "out": "w",
+  "tasks": [
+   {
+    "out": 40
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.refractive-index",
+  "physics.vault.critical-angle"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-3",
+   "title": "1.3 Refraction",
+   "url": "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "182e710b4fe4909e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

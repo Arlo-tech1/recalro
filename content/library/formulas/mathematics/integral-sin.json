@@ -1,0 +1,154 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integral-sin",
+ "name": "Integral of sin x",
+ "category": "formula",
+ "cue": "the integral of sin x",
+ "op": "int",
+ "lhsTex": "\\int \\sin x\\,dx",
+ "rhs": "-cos(x)+C",
+ "check": {
+  "f": "sin(x)",
+  "ans": "-cos(x)+C"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are integrating with respect to."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "constant",
+   "unit": "",
+   "about": "Any fixed number. It disappears when you differentiate, so it has to be put back."
+  }
+ ],
+ "what": "The integral of sine is minus cosine.",
+ "why": "The slope of cosine is minus sine, so the minus sign is needed to cancel that.",
+ "where": [
+  "Average value of an AC voltage",
+  "Velocity from acceleration in vibrations",
+  "Waves"
+ ],
+ "wrong": [
+  {
+   "e": "cos(x)+C",
+   "why": "The minus sign is missing. Differentiate your answer. It should give back the function you started with."
+  },
+  {
+   "e": "-sin(x)+C",
+   "why": "Integrating changes sine into cosine."
+  },
+  {
+   "e": "sin(x)+C",
+   "why": "Sine isn't its own integral."
+  }
+ ],
+ "problems": [
+  {
+   "f": "2*sin(x)",
+   "ans": "-2*cos(x)",
+   "steps": [
+    "The 2 stays in front.",
+    "$\\sin x$ becomes $-\\cos x$."
+   ]
+  },
+  {
+   "f": "sin(3*x)",
+   "ans": "-cos(3*x)/3",
+   "steps": [
+    "$\\sin$ becomes $-\\cos$.",
+    "Divide by 3, because the inside is $3x$."
+   ]
+  },
+  {
+   "f": "sin(x)+cos(x)",
+   "ans": "-cos(x)+sin(x)",
+   "steps": [
+    "Integrate each term.",
+    "$\\sin x$ becomes $-\\cos x$ and $\\cos x$ becomes $\\sin x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int 8\\sin 2x\\,dx$.",
+  "steps": [
+   "$\\sin$ becomes $-\\cos$.",
+   "Divide by 2: $\\frac{8}{2} = 4$."
+  ],
+  "answer": "$-4\\cos 2x + C$"
+ },
+ "assume": [
+  "x is in radians."
+ ],
+ "compare": {
+  "q": "The area under one arch of sin x, from 0 to π, is…",
+  "options": [
+   "1",
+   "2",
+   "π"
+  ],
+  "answer": 1,
+  "why": "−cos π + cos 0 = 1 + 1 = 2."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "sin(x)",
+  "df": "1-cos(x)",
+  "inputs": {
+   "x": [
+    0,
+    6.25,
+    0.25,
+    0.5
+   ]
+  },
+  "look": "The area reaches its largest value, 2, at the end of the first arch.",
+  "tasks": [
+   {
+    "out": 1.8
+   },
+   {
+    "out": 0.46
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.integral-cos",
+  "maths.vault.derivative-cos"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.4 Integration Formulas and the Net Change Theorem",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "9c8fa3d98ab6567e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

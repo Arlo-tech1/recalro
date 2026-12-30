@@ -1,0 +1,216 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.gradient",
+ "name": "Gradient of a line",
+ "category": "formula",
+ "cue": "how steep the line through two points is",
+ "target": "m",
+ "lhs": "m",
+ "rhs": "(y2-y1)/(x2-x1)",
+ "vars": [
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "gradient",
+   "unit": "",
+   "about": "How much y changes for each 1 that x increases."
+  },
+  {
+   "s": "y2",
+   "tex": "y_2",
+   "name": "y at the second point",
+   "unit": "",
+   "about": "Use the same point for x₂."
+  },
+  {
+   "s": "y1",
+   "tex": "y_1",
+   "name": "y at the first point",
+   "unit": "",
+   "about": "Use the same point for x₁."
+  },
+  {
+   "s": "x2",
+   "tex": "x_2",
+   "name": "x at the second point",
+   "unit": "",
+   "about": "Different from x₁."
+  },
+  {
+   "s": "x1",
+   "tex": "x_1",
+   "name": "x at the first point",
+   "unit": "",
+   "about": "Start of the horizontal change."
+  }
+ ],
+ "what": "Gradient is the change in y divided by the change in x.",
+ "why": "It is a rate of change. Speed, density and resistance can all be read as the gradient of a graph.",
+ "where": [
+  "Speed from a distance–time graph",
+  "Road and roof slopes",
+  "Lab graphs"
+ ],
+ "solve": {
+  "m": "(y2-y1)/(x2-x1)",
+  "y2": "m*(x2-x1)+y1",
+  "x2": "(y2-y1)/m+x1"
+ },
+ "steps": {
+  "y2": [
+   "Start with $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+   "Multiply both sides by $x_2 - x_1$: $m\\left(x_2 - x_1\\right) = y_2 - y_1$.",
+   "Add $y_1$ to both sides: $y_2 = m\\left(x_2 - x_1\\right) + y_1$."
+  ],
+  "x2": [
+   "Start with $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+   "Multiply both sides by $x_2 - x_1$, then divide by $m$: $\\frac{y_2 - y_1}{m} = x_2 - x_1$.",
+   "Add $x_1$ to both sides: $x_2 = \\frac{y_2 - y_1}{m} + x_1$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(x2-x1)/(y2-y1)",
+   "why": "It is upside down. The change in y goes on top."
+  },
+  {
+   "e": "(y2-y1)/(x1-x2)",
+   "why": "Take the points in the same order on top and bottom."
+  },
+  {
+   "e": "(y2+y1)/(x2+x1)",
+   "why": "You need the changes, so subtract."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the gradient of the line through (2, 3) and (6, 11).",
+   "given": {
+    "x1": 2,
+    "y1": 3,
+    "x2": 6,
+    "y2": 11
+   },
+   "find": "m"
+  },
+  {
+   "q": "A line of gradient 3 passes through (1, 4). Find $y$ where $x = 5$.",
+   "given": {
+    "m": 3,
+    "x1": 1,
+    "y1": 4,
+    "x2": 5
+   },
+   "find": "y2"
+  }
+ ],
+ "range": {
+  "x1": [
+   0,
+   2,
+   1
+  ],
+  "y1": [
+   1,
+   4,
+   1
+  ],
+  "x2": [
+   4,
+   8,
+   1
+  ],
+  "y2": [
+   6,
+   14,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the gradient of the line through (1, 9) and (4, 3).",
+  "steps": [
+   "Write down what you know: $y_2 = 3$, $y_1 = 9$, $x_2 = 4$ and $x_1 = 1$.",
+   "Use $m = \\frac{y_2 - y_1}{x_2 - x_1}$.",
+   "Substitute the values: $m = \\frac{{3} - {9}}{{4} - {1}}$."
+  ],
+  "answer": "$m = -2$"
+ },
+ "assume": [
+  "The line is straight.",
+  "The line isn't vertical, because x₂ − x₁ would be zero."
+ ],
+ "compare": {
+  "q": "A line slopes down from left to right. Its gradient is…",
+  "options": [
+   "Positive",
+   "Zero",
+   "Negative"
+  ],
+  "answer": 2,
+  "why": "y falls while x rises, so the top is negative."
+ },
+ "sim": {
+  "inputs": {
+   "y2": [
+    -6,
+    10,
+    1,
+    4
+   ],
+   "x2": [
+    2,
+    8,
+    1,
+    4
+   ]
+  },
+  "fixed": {
+   "x1": 0,
+   "y1": 1
+  },
+  "look": "Bring y₂ level with y₁. The gradient passes through zero.",
+  "scene": "graph",
+  "out": "m",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.line-equation"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "4.1 Linear Functions",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/4-1-linear-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "02c780c695c3ef72",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.cell-potential",
+ "name": "Standard cell potential",
+ "category": "formula",
+ "cue": "the voltage of a cell from its two electrodes",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "C-A",
+ "lhsTex": "E^\\circ_{\\text{cell}}",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E^\\circ_{\\text{cell}}",
+   "name": "standard cell potential",
+   "unit": "V",
+   "about": "Positive when the cell works by itself."
+  },
+  {
+   "s": "C",
+   "tex": "E^\\circ_{\\text{cathode}}",
+   "name": "cathode potential",
+   "unit": "V",
+   "about": "Where reduction happens. Read it straight from the table."
+  },
+  {
+   "s": "A",
+   "tex": "E^\\circ_{\\text{anode}}",
+   "name": "anode potential",
+   "unit": "V",
+   "about": "Where oxidation happens. Also the reduction value from the table."
+  }
+ ],
+ "what": "It is the cathode's reduction potential minus the anode's.",
+ "why": "It predicts a battery's voltage before you build it.",
+ "where": [
+  "Battery design",
+  "Rust prevention",
+  "Extracting metals"
+ ],
+ "solve": {
+  "E": "C-A",
+  "C": "E+A",
+  "A": "C-E"
+ },
+ "steps": {
+  "C": [
+   "Start with $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+   "Add $E^\\circ_{\\text{anode}}$ to both sides: $E^\\circ_{\\text{cathode}} = E^\\circ_{\\text{cell}} + E^\\circ_{\\text{anode}}$."
+  ],
+  "A": [
+   "Start with $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+   "Add $E^\\circ_{\\text{anode}}$ to both sides and subtract the left side: $E^\\circ_{\\text{anode}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{cell}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A-C",
+   "why": "It is the cathode minus the anode."
+  },
+  {
+   "e": "C+A",
+   "why": "Using table values for both, you subtract the anode."
+  },
+  {
+   "e": "C/A",
+   "why": "It is a difference between two voltages."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Copper (0.34 V) is the cathode and zinc (-0.76 V) is the anode. Find the standard cell potential.",
+   "given": {
+    "C": 0.34,
+    "A": -0.76
+   },
+   "find": "E"
+  },
+  {
+   "q": "A cell gives 1.56 V with silver (0.8 V) as the cathode. Find the anode's potential.",
+   "given": {
+    "E": 1.56,
+    "C": 0.8
+   },
+   "find": "A"
+  }
+ ],
+ "worked": {
+  "q": "Silver (0.8 V) is the cathode and copper (0.34 V) is the anode. Find the standard cell potential.",
+  "steps": [
+   "Write down what you know: $E^\\circ_{\\text{cathode}} = 0.8\\text{ V}$ and $E^\\circ_{\\text{anode}} = 0.34\\text{ V}$.",
+   "Use $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$.",
+   "Substitute the values: $E^\\circ_{\\text{cell}} = {0.8} - {0.34}$."
+  ],
+  "answer": "$E^\\circ_{\\text{cell}} = 0.46\\text{ V}$"
+ },
+ "assume": [
+  "Both values are reduction potentials from the table. Don't change the anode's sign first.",
+  "Standard conditions: 1 mol/L solutions at 25 °C."
+ ],
+ "compare": {
+  "q": "You double the size of a cell. Its voltage…",
+  "options": [
+   "Doubles",
+   "Stays the same",
+   "Halves"
+  ],
+  "answer": 1,
+  "why": "It depends on the materials, not on how much there is."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "C": [
+    -1,
+    2,
+    0.1,
+    0.3
+   ],
+   "A": [
+    -3,
+    1,
+    0.1,
+    -0.8
+   ]
+  },
+  "look": "Make the anode potential higher than the cathode's. The cell no longer works by itself.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.nernst"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "17.3 Electrode and Cell Potentials",
+   "url": "https://openstax.org/books/chemistry-2e/pages/17-3-electrode-and-cell-potentials"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b52bde1e4d8be487",
+    "note": "First draft"
+   }
+  ]
+ }
+}

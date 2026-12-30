@@ -1,0 +1,230 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.rate-law",
+ "name": "Rate law",
+ "category": "law",
+ "cue": "how reaction rate depends on concentration",
+ "target": "r",
+ "lhs": "r",
+ "rhs": "k*A^m*B^n",
+ "vars": [
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "reaction rate",
+   "unit": "",
+   "about": "Number of mol/L that react each second."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "rate constant",
+   "unit": "",
+   "about": "Depends on the reaction and the temperature. Its unit depends on the orders."
+  },
+  {
+   "s": "A",
+   "tex": "[A]",
+   "name": "concentration of A",
+   "unit": "",
+   "about": "As a number of mol/L."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "order in A",
+   "unit": "",
+   "about": "Found by experiment. Often 0, 1 or 2."
+  },
+  {
+   "s": "B",
+   "tex": "[B]",
+   "name": "concentration of B",
+   "unit": "",
+   "about": "As a number of mol/L."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "order in B",
+   "unit": "",
+   "about": "Found by experiment. Often 0, 1 or 2."
+  }
+ ],
+ "what": "The rate is a constant times each concentration raised to its order.",
+ "why": "It shows which reactant to add to speed a reaction up.",
+ "where": [
+  "Drug breakdown",
+  "Catalyst testing",
+  "Pollution chemistry"
+ ],
+ "solve": {
+  "r": "k*A^m*B^n",
+  "k": "r/(A^m*B^n)"
+ },
+ "steps": {
+  "k": [
+   "Start with $r = k[A]^{m}[B]^{n}$.",
+   "Divide both sides by $[A]^{m}[B]^{n}$: $k = \\frac{r}{[A]^{m}[B]^{n}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*(A^m+B^n)",
+   "why": "Multiply the terms. Don't add them."
+  },
+  {
+   "e": "k*m*A*n*B",
+   "why": "The orders are powers."
+  },
+  {
+   "e": "A^m*B^n/k",
+   "why": "A larger rate constant means a faster reaction, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction has $k = 0.5$, first order in A ($m = 1$) and second order in B ($n = 2$). [A] is 0.2 and [B] is 0.3 mol/L. Find the rate in mol/L each second.",
+   "given": {
+    "k": 0.5,
+    "A": 0.2,
+    "m": 1,
+    "B": 0.3,
+    "n": 2
+   },
+   "find": "r"
+  },
+  {
+   "q": "A reaction runs at 0.012 mol/L each second with [A] 0.2 and [B] 0.6 mol/L. It is first order in both ($m = 1$, $n = 1$). Find the rate constant.",
+   "given": {
+    "r": 0.012,
+    "A": 0.2,
+    "B": 0.6,
+    "m": 1,
+    "n": 1
+   },
+   "find": "k"
+  }
+ ],
+ "range": {
+  "k": [
+   0.1,
+   2,
+   0.1
+  ],
+  "A": [
+   0.1,
+   1,
+   0.1
+  ],
+  "B": [
+   0.1,
+   1,
+   0.1
+  ],
+  "m": [
+   1,
+   2,
+   1
+  ],
+  "n": [
+   1,
+   2,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the rate when $k = 2$, [A] is 0.1, [B] is 0.4 mol/L, $m = 2$ and $n = 1$.",
+  "steps": [
+   "Write down what you know: $k = 2$, $[A] = 0.1$, $m = 2$, $[B] = 0.4$ and $n = 1$.",
+   "Use $r = k[A]^{m}[B]^{n}$.",
+   "Substitute the values: $r = {2} \\times {0.1}^{{2}} \\times {0.4}^{{1}}$."
+  ],
+  "answer": "$r = 0.008$"
+ },
+ "assume": [
+  "The orders come from experiments, not from the balanced equation.",
+  "The temperature is constant."
+ ],
+ "compare": {
+  "q": "A reaction is zero order in A. You double [A]. The rate…",
+  "options": [
+   "Doubles",
+   "Stays the same",
+   "Goes up four times"
+  ],
+  "answer": 1,
+  "why": "Anything to the power 0 is 1."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "A": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ],
+   "m": [
+    0,
+    2,
+    1,
+    1
+   ],
+   "B": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ]
+  },
+  "fixed": {
+   "k": 1,
+   "n": 1
+  },
+  "look": "Set the order in A to zero, then change [A]. Nothing happens.",
+  "out": "r",
+  "tasks": [
+   {
+    "out": 0.02
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.arrhenius",
+  "chem.vault.equilibrium-constant"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "12.3 Rate Laws",
+   "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "df63885b364d3a51",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.standard-error",
+ "name": "Standard error of the mean",
+ "category": "formula",
+ "cue": "how far a sample mean is likely to be from the true mean",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "s/sqrt(n)",
+ "lhsTex": "SE",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "SE",
+   "name": "standard error",
+   "unit": "",
+   "about": "The typical error in a sample mean."
+  },
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "standard deviation",
+   "unit": "",
+   "about": "The spread of single values."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "sample size",
+   "unit": "",
+   "about": "How many values were averaged."
+  }
+ ],
+ "what": "Averages vary less than single values, by the square root of the sample size.",
+ "why": "It tells you how much to trust an average, and how big a sample you need.",
+ "where": [
+  "Opinion polls",
+  "Clinical trials",
+  "Averaging lab readings"
+ ],
+ "solve": {
+  "E": "s/sqrt(n)",
+  "n": "(s/E)^2",
+  "s": "E*sqrt(n)"
+ },
+ "steps": {
+  "n": [
+   "Start with $SE = \\frac{s}{\\sqrt{n}}$.",
+   "Multiply both sides by $\\sqrt{n}$, then divide by $SE$: $\\frac{s}{SE} = \\sqrt{n}$.",
+   "Square both sides: $n = \\left(\\frac{s}{SE}\\right)^{2}$."
+  ],
+  "s": [
+   "Start with $SE = \\frac{s}{\\sqrt{n}}$.",
+   "Multiply both sides by $\\sqrt{n}$: $s = SE\\,\\sqrt{n}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "s/n",
+   "why": "Divide by the square root of n."
+  },
+  {
+   "e": "s*sqrt(n)",
+   "why": "A bigger sample makes the error smaller."
+  },
+  {
+   "e": "sqrt(s/n)",
+   "why": "Only n is under the root."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Readings have a standard deviation of 12. Find the standard error for a sample of 36.",
+   "given": {
+    "s": 12,
+    "n": 36
+   },
+   "find": "E"
+  },
+  {
+   "q": "The standard deviation is 15. How many values are needed for a standard error of 1.5?",
+   "given": {
+    "s": 15,
+    "E": 1.5
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "s": [
+   4,
+   20,
+   2
+  ],
+  "n": [
+   16,
+   100,
+   12
+  ]
+ },
+ "worked": {
+  "q": "A sample of 25 has a standard deviation of 10. Find the standard error.",
+  "steps": [
+   "Write down what you know: $s = 10$ and $n = 25$.",
+   "Use $SE = \\frac{s}{\\sqrt{n}}$.",
+   "Substitute the values: $SE = \\frac{{10}}{\\sqrt{{25}}}$."
+  ],
+  "answer": "$SE = 2$"
+ },
+ "assume": [
+  "The values are independent of each other."
+ ],
+ "compare": {
+  "q": "You want to halve the standard error. You need a sample…",
+  "options": [
+   "Twice as big",
+   "Four times as big",
+   "Half as big"
+  ],
+  "answer": 1,
+  "why": "The error falls with the square root of n."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    1,
+    100,
+    1,
+    4
+   ],
+   "s": [
+    2,
+    20,
+    2,
+    10
+   ]
+  },
+  "look": "The first few extra readings help a lot. After that, each one helps less.",
+  "scene": "graph",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 8
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.margin-of-error",
+  "maths.vault.mean-value"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "7.1 The Central Limit Theorem for Sample Means (Averages)",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/7-1-the-central-limit-theorem-for-sample-means-averages"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "5b894fe4433350f8",
+    "note": "First draft"
+   }
+  ]
+ }
+}

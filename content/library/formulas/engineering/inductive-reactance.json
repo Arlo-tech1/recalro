@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.inductive-reactance",
+ "name": "Inductive reactance",
+ "category": "formula",
+ "cue": "how strongly a coil resists alternating current",
+ "target": "X",
+ "lhs": "X",
+ "rhs": "2*pi*f*L",
+ "lhsTex": "X_L",
+ "vars": [
+  {
+   "s": "X",
+   "tex": "X_L",
+   "name": "inductive reactance",
+   "unit": "Ω",
+   "about": "Like resistance, but it doesn't use up energy."
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency",
+   "unit": "Hz",
+   "about": "Cycles per second. 50 Hz for many mains supplies."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "inductance",
+   "unit": "H",
+   "about": "A property of the coil."
+  }
+ ],
+ "what": "Reactance is 2π times the frequency times the inductance.",
+ "why": "Coils let slow currents through and block fast ones, which makes them useful filters.",
+ "where": [
+  "Loudspeaker crossovers",
+  "Power supply filters",
+  "Radio tuning"
+ ],
+ "solve": {
+  "X": "2*pi*f*L",
+  "L": "X/(2*pi*f)",
+  "f": "X/(2*pi*L)"
+ },
+ "steps": {
+  "L": [
+   "Start with $X_L = 2\\pi fL$.",
+   "Divide both sides by $2\\pi f$: $L = \\frac{X_L}{2\\pi f}$."
+  ],
+  "f": [
+   "Start with $X_L = 2\\pi fL$.",
+   "Divide both sides by $2\\pi L$: $f = \\frac{X_L}{2\\pi L}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/(2*pi*f*L)",
+   "why": "That shape is for a capacitor. A coil's reactance rises with frequency."
+  },
+  {
+   "e": "f*L",
+   "why": "Include the 2π."
+  },
+  {
+   "e": "2*pi*L/f",
+   "why": "Higher frequency means more reactance, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the reactance of a 0.2 H coil at 50 Hz.",
+   "given": {
+    "L": 0.2,
+    "f": 50
+   },
+   "find": "X"
+  },
+  {
+   "q": "A coil has a reactance of 100 Ω at 60 Hz. Find its inductance.",
+   "given": {
+    "X": 100,
+    "f": 60
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "f": [
+   50,
+   1000,
+   50
+  ],
+  "L": [
+   0.01,
+   0.5,
+   0.01
+  ]
+ },
+ "worked": {
+  "q": "Find the reactance of a 0.05 H coil at 1000 Hz.",
+  "steps": [
+   "Write down what you know: $f = 1000\\text{ Hz}$ and $L = 0.05\\text{ H}$.",
+   "Use $X_L = 2\\pi fL$.",
+   "Substitute the values: $X_L = 2\\pi {1000} \\times {0.05}$."
+  ],
+  "answer": "$X_L \\approx 314.2\\text{ Ω}$"
+ },
+ "assume": [
+  "The current is a sine wave.",
+  "The coil's own resistance is ignored."
+ ],
+ "compare": {
+  "q": "For steady DC, an ideal coil acts like…",
+  "options": [
+   "A plain wire",
+   "A break in the circuit",
+   "A large resistor"
+  ],
+  "answer": 0,
+  "why": "The frequency is zero, so the reactance is zero."
+ },
+ "sim": {
+  "inputs": {
+   "f": [
+    0,
+    1000,
+    50,
+    50
+   ],
+   "L": [
+    0.01,
+    0.5,
+    0.01,
+    0.1
+   ]
+  },
+  "look": "Turn the frequency down to zero. The coil stops resisting.",
+  "scene": "graph",
+  "out": "X",
+  "tasks": [
+   {
+    "out": 2000
+   },
+   {
+    "out": 1100
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.impedance",
+  "eng.vault.resonant-frequency"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "15.2 Simple AC Circuits",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/15-2-simple-ac-circuits"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "826a7238d0b02cb5",
+    "note": "First draft"
+   }
+  ]
+ }
+}

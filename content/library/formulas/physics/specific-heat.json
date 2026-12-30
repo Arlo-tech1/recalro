@@ -1,0 +1,215 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.specific-heat",
+ "name": "Specific heat capacity",
+ "category": "formula",
+ "cue": "the heat needed to change a material's temperature",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "m*c*T",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "heat",
+   "unit": "J",
+   "about": "Energy in, or out when it cools."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much there is to heat."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "specific heat capacity",
+   "unit": "J/(kg·K)",
+   "about": "Heat needed for 1 kg to warm by 1 K. Water's is 4200."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "temperature change",
+   "unit": "K",
+   "about": "A change of 1 K is the same as a change of 1 °C.",
+   "diff": true
+  }
+ ],
+ "what": "The heat is the mass times the specific heat capacity times the temperature change.",
+ "why": "Water takes a lot of heat to warm up, which is why it is used for cooling and heating.",
+ "where": [
+  "Heating a home",
+  "Engine cooling",
+  "Cooking"
+ ],
+ "solve": {
+  "Q": "m*c*T",
+  "T": "Q/(m*c)",
+  "c": "Q/(m*T)"
+ },
+ "steps": {
+  "T": [
+   "Start with $Q = mc\\Delta T$.",
+   "Divide both sides by $mc$: $\\Delta T = \\frac{Q}{mc}$."
+  ],
+  "c": [
+   "Start with $Q = mc\\Delta T$.",
+   "Divide both sides by $m\\Delta T$: $c = \\frac{Q}{m\\Delta T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*c/T",
+   "why": "A bigger temperature change needs more heat, so multiply."
+  },
+  {
+   "e": "c*T",
+   "why": "Include the mass. A full kettle needs more heat than a cup."
+  },
+  {
+   "e": "m*T/c",
+   "why": "A higher heat capacity needs more heat, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the heat needed to warm 2 kg of water by 30 K. Water's specific heat capacity is 4200 J/(kg·K).",
+   "given": {
+    "m": 2,
+    "c": 4200,
+    "T": 30
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 0.5 kg metal block takes in 9000 J and warms by 40 K. Find its specific heat capacity.",
+   "given": {
+    "Q": 9000,
+    "m": 0.5,
+    "T": 40
+   },
+   "find": "c"
+  }
+ ],
+ "uses": [
+  {
+   "path": "thermochemistry",
+   "q": "A reaction warms 0.1 kg of solution by 6 K. Its specific heat capacity is 4180 J/(kg·K). Find the heat released.",
+   "given": {
+    "m": 0.1,
+    "c": 4180,
+    "T": 6
+   },
+   "find": "Q"
+  }
+ ],
+ "range": {
+  "m": [
+   0.5,
+   5,
+   0.5
+  ],
+  "c": [
+   400,
+   4200,
+   200
+  ],
+  "T": [
+   5,
+   60,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A 1.5 kg iron pan with $c = 450$ J/(kg·K) warms by 100 K. Find the heat.",
+  "steps": [
+   "Write down what you know: $m = 1.5\\text{ kg}$, $c = 450\\text{ J/(kg·K)}$ and $\\Delta T = 100\\text{ K}$.",
+   "Use $Q = mc\\Delta T$.",
+   "Substitute the values: $Q = {1.5} \\times {450} \\times {100}$."
+  ],
+  "answer": "$Q = 67\\,500\\text{ J}$"
+ },
+ "assume": [
+  "Nothing melts, boils or freezes.",
+  "No heat is lost to the surroundings."
+ ],
+ "compare": {
+  "q": "Equal masses of water and iron get the same heat. Which warms up more?",
+  "options": [
+   "Water",
+   "Iron",
+   "Both the same"
+  ],
+  "answer": 1,
+  "why": "Iron has a much smaller heat capacity."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "T": [
+    0,
+    80,
+    5,
+    20
+   ],
+   "m": [
+    0.5,
+    5,
+    0.5,
+    1
+   ],
+   "c": [
+    400,
+    4200,
+    200,
+    1000
+   ]
+  },
+  "look": "Go from a metal's low heat capacity up to water's.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 500000
+   },
+   {
+    "out": 5000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.latent-heat"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "1.4 Heat Transfer, Specific Heat, and Calorimetry",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ff58430d83903e48",
+    "note": "First draft"
+   }
+  ]
+ }
+}

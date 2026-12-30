@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.second-moment-rectangle",
+ "name": "Second moment of area of a rectangle",
+ "category": "formula",
+ "cue": "how well a rectangular section resists bending",
+ "target": "I",
+ "lhs": "I",
+ "rhs": "b*h^3/12",
+ "vars": [
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "second moment of area",
+   "unit": "m⁴",
+   "about": "About the axis through the middle, across the width."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "width",
+   "unit": "m",
+   "about": "Across the bending direction."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "depth",
+   "unit": "m",
+   "about": "In the bending direction."
+  }
+ ],
+ "what": "It is the width times the depth cubed, divided by 12.",
+ "why": "Depth is cubed, which is why beams stand on edge.",
+ "where": [
+  "Floor joists",
+  "Bridge beams",
+  "Shelves"
+ ],
+ "solve": {
+  "I": "b*h^3/12",
+  "h": "(12*I/b)^(1/3)",
+  "b": "12*I/(h^3)"
+ },
+ "steps": {
+  "h": [
+   "Start with $I = \\frac{bh^{3}}{12}$.",
+   "Multiply both sides by $12$, then divide by $b$: $\\frac{12I}{b} = h^{3}$.",
+   "Take the cube root of both sides: $h = \\left(\\frac{12I}{b}\\right)^{\\frac{1}{3}}$."
+  ],
+  "b": [
+   "Start with $I = \\frac{bh^{3}}{12}$.",
+   "Multiply both sides by $12$, then divide by $h^{3}$: $b = \\frac{12I}{h^{3}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "b^3*h/12",
+   "why": "The depth is cubed, not the width."
+  },
+  {
+   "e": "b*h^2/6",
+   "why": "That is the section modulus."
+  },
+  {
+   "e": "b*h^3/3",
+   "why": "That is about the bottom edge, not the middle."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A beam is 0.1 m wide and 0.3 m deep. Find its second moment of area.",
+   "given": {
+    "b": 0.1,
+    "h": 0.3
+   },
+   "find": "I"
+  },
+  {
+   "q": "A beam 0.05 m wide needs a second moment of area of 3.6 × 10⁻⁶ m⁴. Find its depth.",
+   "given": {
+    "b": 0.05,
+    "I": 0.0000036
+   },
+   "find": "h"
+  }
+ ],
+ "range": {
+  "b": [
+   0.05,
+   0.3,
+   0.05
+  ],
+  "h": [
+   0.1,
+   0.6,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "A joist is 0.05 m wide and 0.2 m deep. Find its second moment of area.",
+  "steps": [
+   "Write down what you know: $b = 0.05\\text{ m}$ and $h = 0.2\\text{ m}$.",
+   "Use $I = \\frac{bh^{3}}{12}$.",
+   "Substitute the values: $I = \\frac{{0.05} \\times {0.2}^{3}}{12}$."
+  ],
+  "answer": "$I \\approx 3.333 \\times 10^{-5}\\text{ m⁴}$"
+ },
+ "assume": [
+  "The section is a solid rectangle.",
+  "It bends about the axis through its middle."
+ ],
+ "compare": {
+  "q": "You turn a 50 × 200 mm plank from flat to on edge. Its resistance to bending is…",
+  "options": [
+   "4 times",
+   "16 times",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "h³ goes up 64 times and b falls to a quarter."
+ },
+ "sim": {
+  "inputs": {
+   "h": [
+    0.05,
+    0.6,
+    0.05,
+    0.2
+   ],
+   "b": [
+    0.05,
+    0.3,
+    0.05,
+    0.1
+   ]
+  },
+  "look": "Double the width, then double the depth instead. Depth wins easily.",
+  "scene": "graph",
+  "out": "I",
+  "tasks": [
+   {
+    "out": 0.0002
+   },
+   {
+    "out": 0.000025
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.bending-stress",
+  "eng.vault.cantilever-deflection"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Second moment of area",
+   "url": "https://en.wikipedia.org/wiki/Second_moment_of_area"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0597af676064d4fa",
+    "note": "First draft"
+   }
+  ]
+ }
+}

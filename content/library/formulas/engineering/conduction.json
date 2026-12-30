@@ -1,0 +1,224 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.conduction",
+ "name": "Heat conduction through a wall",
+ "category": "formula",
+ "cue": "the heat conducted through a wall each second",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "k*A*T/L",
+ "lhsTex": "\\dot Q",
+ "rhsTex": "\\frac{kA\\,\\Delta T}{L}",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "\\dot Q",
+   "name": "rate of heat flow",
+   "unit": "W",
+   "about": "Heat passing through each second."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "thermal conductivity",
+   "unit": "W/(m·K)",
+   "about": "High for metals, low for insulation."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The area of the wall."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "temperature difference",
+   "unit": "K",
+   "about": "Between the two faces. The same number in °C.",
+   "diff": true
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "thickness",
+   "unit": "m",
+   "about": "The distance the heat travels."
+  }
+ ],
+ "what": "Heat flow grows with conductivity, area and temperature difference, and falls with thickness.",
+ "why": "It tells you how much insulation is worth fitting.",
+ "where": [
+  "House insulation",
+  "Heat sinks",
+  "Oven walls"
+ ],
+ "solve": {
+  "Q": "k*A*T/L",
+  "L": "k*A*T/Q",
+  "k": "Q*L/(A*T)"
+ },
+ "steps": {
+  "L": [
+   "Start with $\\dot Q = \\frac{kA\\Delta T}{L}$.",
+   "Multiply both sides by $L$, then divide by $\\dot Q$: $L = \\frac{kA\\Delta T}{\\dot Q}$."
+  ],
+  "k": [
+   "Start with $\\dot Q = \\frac{kA\\Delta T}{L}$.",
+   "Multiply both sides by $L$, then divide by $A\\Delta T$: $k = \\frac{\\dot QL}{A\\Delta T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*A*L/T",
+   "why": "Thickness slows the heat, so it goes underneath."
+  },
+  {
+   "e": "k*T/L",
+   "why": "That is for each square metre. Include the area."
+  },
+  {
+   "e": "A*T/(k*L)",
+   "why": "Higher conductivity passes more heat, so it goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 10 m² brick wall is 0.2 m thick with $k = 0.7$ W/(m·K). The faces differ by 15 K. Find the heat flow.",
+   "given": {
+    "A": 10,
+    "L": 0.2,
+    "k": 0.7,
+    "T": 15
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 5 m² cold-store wall has insulation with $k = 0.04$ W/(m·K) and faces 30 K apart. How thick must it be to let through only 60 W?",
+   "given": {
+    "A": 5,
+    "k": 0.04,
+    "T": 30,
+    "Q": 60
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "k": [
+   0.1,
+   2,
+   0.1
+  ],
+  "A": [
+   5,
+   50,
+   5
+  ],
+  "T": [
+   5,
+   40,
+   5
+  ],
+  "L": [
+   0.05,
+   0.4,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "A 2 m² window is 0.004 m thick with $k = 0.8$ W/(m·K). Its faces differ by 2 K. Find the heat flow.",
+  "steps": [
+   "Write down what you know: $k = 0.8\\text{ W/(m·K)}$, $A = 2\\text{ m²}$, $\\Delta T = 2\\text{ K}$ and $L = 0.004\\text{ m}$.",
+   "Use $\\dot Q = \\frac{kA\\,\\Delta T}{L}$.",
+   "Substitute the values: $\\dot Q = \\frac{{0.8} \\times {2} \\times {2}}{{0.004}}$."
+  ],
+  "answer": "$\\dot Q = 800\\text{ W}$"
+ },
+ "assume": [
+  "The temperatures are steady.",
+  "The wall is flat and one material.",
+  "T is measured between the wall's own faces, not the air on each side."
+ ],
+ "compare": {
+  "q": "You double the thickness of insulation. The heat flow…",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "Thickness is underneath."
+ },
+ "sim": {
+  "inputs": {
+   "L": [
+    0.02,
+    0.4,
+    0.02,
+    0.1
+   ],
+   "T": [
+    5,
+    40,
+    5,
+    20
+   ],
+   "k": [
+    0.05,
+    1,
+    0.05,
+    0.5
+   ]
+  },
+  "fixed": {
+   "A": 10
+  },
+  "look": "The first few centimetres of insulation save the most.",
+  "scene": "graph",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 300
+   },
+   {
+    "out": 9000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.convection",
+  "eng.vault.radiation"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "1.6 Mechanisms of Heat Transfer",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c6e5fff6b70693d2",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.change-of-base",
+ "name": "Change of base",
+ "category": "formula",
+ "cue": "a logarithm in any base, using natural logs",
+ "target": "L",
+ "lhs": "L",
+ "rhs": "ln(a)/ln(b)",
+ "lhsTex": "\\log_b a",
+ "vars": [
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "log of a in base b",
+   "unit": "",
+   "about": "The power you raise b to, to get a."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "number",
+   "unit": "",
+   "about": "Must be positive."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "base",
+   "unit": "",
+   "about": "Positive, and not 1."
+  }
+ ],
+ "what": "It rewrites a log in any base as one natural log divided by another.",
+ "why": "Most calculators only have ln and log base 10. This gives you every other base.",
+ "where": [
+  "Counting bits (base 2)",
+  "Number of halvings or doublings",
+  "Checking algorithm running times"
+ ],
+ "solve": {
+  "L": "ln(a)/ln(b)",
+  "a": "exp(L*ln(b))"
+ },
+ "steps": {
+  "a": [
+   "Start with $\\log_b a = \\frac{\\ln a}{\\ln b}$.",
+   "Multiply both sides by $\\ln b$: $L\\,\\ln b = \\ln a$.",
+   "Raise $e$ to the power of each side: $a = e^{L\\,\\ln b}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "ln(b)/ln(a)",
+   "why": "It is upside down. The base goes underneath."
+  },
+  {
+   "e": "ln(a/b)",
+   "why": "That is the log of a quotient, a different rule."
+  },
+  {
+   "e": "ln(a)-ln(b)",
+   "why": "The logs are divided, not subtracted."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find $\\log_2 50$, the log of 50 in base 2.",
+   "given": {
+    "a": 50,
+    "b": 2
+   },
+   "find": "L"
+  },
+  {
+   "q": "$\\log_5 a = 3$. Find $a$ when the log is 3 and the base is 5.",
+   "given": {
+    "L": 3,
+    "b": 5
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "a": [
+   20,
+   90,
+   10
+  ],
+  "b": [
+   2,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find $\\log_3 81$, the log of 81 in base 3.",
+  "steps": [
+   "Write down what you know: $a = 81$ and $b = 3$.",
+   "Use $\\log_b a = \\frac{\\ln a}{\\ln b}$.",
+   "Substitute the values: $L = \\frac{\\ln {81}}{\\ln {3}}$."
+  ],
+  "answer": "$L = 4$"
+ },
+ "assume": [
+  "a and b are positive.",
+  "b is not 1."
+ ],
+ "compare": {
+  "q": "log₂ 100 lies between which whole numbers?",
+  "options": [
+   "6 and 7",
+   "49 and 51",
+   "2 and 3"
+  ],
+  "answer": 0,
+  "why": "2⁶ = 64 and 2⁷ = 128."
+ },
+ "sim": {
+  "inputs": {
+   "a": [
+    2,
+    100,
+    2,
+    10
+   ],
+   "b": [
+    2,
+    10,
+    1,
+    2
+   ]
+  },
+  "look": "A bigger base needs a smaller power to reach the same number.",
+  "scene": "graph",
+  "out": "L",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.log-power"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "6.5 Logarithmic Properties",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-5-logarithmic-properties"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6bd8bca6772af8f6",
+    "note": "First draft"
+   }
+  ]
+ }
+}

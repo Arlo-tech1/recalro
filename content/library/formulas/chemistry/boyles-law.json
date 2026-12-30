@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.boyles-law",
+ "name": "Boyle's law",
+ "category": "law",
+ "cue": "the new pressure of a gas when its volume changes",
+ "target": "P2",
+ "lhs": "P2",
+ "rhs": "P1*V1/V2",
+ "vars": [
+  {
+   "s": "P1",
+   "tex": "P_1",
+   "name": "starting pressure",
+   "unit": "Pa",
+   "about": "Absolute pressure, before the change."
+  },
+  {
+   "s": "V1",
+   "tex": "V_1",
+   "name": "starting volume",
+   "unit": "m³",
+   "about": "Before the change. Any volume unit works if both match."
+  },
+  {
+   "s": "P2",
+   "tex": "P_2",
+   "name": "final pressure",
+   "unit": "Pa",
+   "about": "In the same unit as the first pressure."
+  },
+  {
+   "s": "V2",
+   "tex": "V_2",
+   "name": "final volume",
+   "unit": "m³",
+   "about": "After the change."
+  }
+ ],
+ "what": "At a steady temperature, pressure times volume doesn't change: $P_1V_1 = P_2V_2$.",
+ "why": "Squeeze a gas into half the space and its pressure doubles.",
+ "where": [
+  "Bicycle pumps",
+  "Syringes",
+  "Scuba diving"
+ ],
+ "solve": {
+  "P2": "P1*V1/V2",
+  "V2": "P1*V1/P2",
+  "P1": "P2*V2/V1"
+ },
+ "steps": {
+  "V2": [
+   "Start with $P_2 = \\frac{P_1V_1}{V_2}$.",
+   "Multiply both sides by $V_2$, then divide by $P_2$: $V_2 = \\frac{P_1V_1}{P_2}$."
+  ],
+  "P1": [
+   "Start with $P_2 = \\frac{P_1V_1}{V_2}$.",
+   "Multiply both sides by $V_2$, then divide by $V_1$: $P_1 = \\frac{P_2V_2}{V_1}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P1*V2/V1",
+   "why": "A larger final volume must give a lower pressure, so V₂ goes underneath."
+  },
+  {
+   "e": "P1*V1*V2",
+   "why": "Divide by the final volume."
+  },
+  {
+   "e": "P1/(V1*V2)",
+   "why": "The starting volume goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A gas at 100000 Pa and 0.006 m³ is squeezed to 0.002 m³ at a steady temperature. Find the new pressure.",
+   "given": {
+    "P1": 100000,
+    "V1": 0.006,
+    "V2": 0.002
+   },
+   "find": "P2"
+  },
+  {
+   "q": "A 0.01 m³ cylinder of gas at 500000 Pa is let out to 100000 Pa at a steady temperature. What volume does it fill?",
+   "given": {
+    "V1": 0.01,
+    "P1": 500000,
+    "P2": 100000
+   },
+   "find": "V2"
+  }
+ ],
+ "range": {
+  "P1": [
+   50000,
+   500000,
+   50000
+  ],
+  "V1": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "V2": [
+   0.001,
+   0.01,
+   0.001
+  ]
+ },
+ "worked": {
+  "q": "A gas at 200000 Pa and 0.003 m³ expands to 0.005 m³ at a steady temperature. Find the new pressure.",
+  "steps": [
+   "Write down what you know: $P_1 = 200\\,000\\text{ Pa}$, $V_1 = 0.003\\text{ m³}$ and $V_2 = 0.005\\text{ m³}$.",
+   "Use $P_2 = \\frac{P_1V_1}{V_2}$.",
+   "Substitute the values: $P_2 = \\frac{{200\\,000} \\times {0.003}}{{0.005}}$."
+  ],
+  "answer": "$P_2 = 120\\,000\\text{ Pa}$"
+ },
+ "assume": [
+  "The temperature stays the same.",
+  "No gas gets in or out."
+ ],
+ "compare": {
+  "q": "A diver breathes out a bubble. As it rises, it…",
+  "options": [
+   "Grows",
+   "Shrinks",
+   "Stays the same size"
+  ],
+  "answer": 0,
+  "why": "The water pressure falls, so the volume goes up."
+ },
+ "sim": {
+  "scene": "gas",
+  "map": {
+   "V": "V2",
+   "P": "P2"
+  },
+  "inputs": {
+   "V2": [
+    0.001,
+    0.01,
+    0.001,
+    0.006
+   ],
+   "P1": [
+    50000,
+    300000,
+    50000,
+    100000
+   ]
+  },
+  "fixed": {
+   "V1": 0.006
+  },
+  "look": "Push the piston in. The particles hit the walls more often.",
+  "out": "P2",
+  "tasks": [
+   {
+    "out": 50000
+   },
+   {
+    "out": 300000
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.charles-law",
+  "chem.vault.combined-gas-law",
+  "physics.vault.ideal-gas"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+   "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7d46e8e5437f1abe",
+    "note": "First draft"
+   }
+  ]
+ }
+}

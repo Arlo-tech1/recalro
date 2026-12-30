@@ -1,0 +1,207 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.convection",
+ "name": "Newton's law of convection",
+ "category": "law",
+ "cue": "the heat a moving fluid carries away from a surface each second",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "h*A*T",
+ "lhsTex": "\\dot Q",
+ "rhsTex": "hA\\,\\Delta T",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "\\dot Q",
+   "name": "rate of heat flow",
+   "unit": "W",
+   "about": "Heat leaving the surface each second."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "heat transfer coefficient",
+   "unit": "W/(m²·K)",
+   "about": "About 10 for still air, and hundreds or more for moving water."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "surface area",
+   "unit": "m²",
+   "about": "The area touching the fluid."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "temperature difference",
+   "unit": "K",
+   "about": "Between the surface and the fluid. The same number in °C.",
+   "diff": true
+  }
+ ],
+ "what": "Heat flow is the coefficient times the area times the temperature difference.",
+ "why": "It is why fans and cooling fins work: they raise h and A.",
+ "where": [
+  "Computer coolers",
+  "Car radiators",
+  "Wind chill"
+ ],
+ "solve": {
+  "Q": "h*A*T",
+  "h": "Q/(A*T)",
+  "T": "Q/(h*A)"
+ },
+ "steps": {
+  "h": [
+   "Start with $\\dot Q = hA\\Delta T$.",
+   "Divide both sides by $A\\Delta T$: $h = \\frac{\\dot Q}{A\\Delta T}$."
+  ],
+  "T": [
+   "Start with $\\dot Q = hA\\Delta T$.",
+   "Divide both sides by $hA$: $\\Delta T = \\frac{\\dot Q}{hA}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "h*A/T",
+   "why": "A bigger temperature difference moves more heat, so multiply."
+  },
+  {
+   "e": "h*T",
+   "why": "Include the area."
+  },
+  {
+   "e": "A*T/h",
+   "why": "A higher coefficient moves more heat, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.5 m² plate is 40 K hotter than the air. $h = 12$ W/(m²·K). Find the heat it loses each second.",
+   "given": {
+    "A": 0.5,
+    "T": 40,
+    "h": 12
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 0.02 m² chip cooler must remove 60 W with $h = 100$ W/(m²·K). How much hotter than the air will it be?",
+   "given": {
+    "A": 0.02,
+    "Q": 60,
+    "h": 100
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "h": [
+   5,
+   100,
+   5
+  ],
+  "A": [
+   0.1,
+   2,
+   0.1
+  ],
+  "T": [
+   5,
+   60,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A 1.5 m² radiator is 30 K hotter than the room, with $h = 10$ W/(m²·K). Find the heat it gives out.",
+  "steps": [
+   "Write down what you know: $h = 10\\text{ W/(m²·K)}$, $A = 1.5\\text{ m²}$ and $\\Delta T = 30\\text{ K}$.",
+   "Use $\\dot Q = hA\\,\\Delta T$.",
+   "Substitute the values: $\\dot Q = {10} \\times {1.5} \\times {30}$."
+  ],
+  "answer": "$\\dot Q = 450\\text{ W}$"
+ },
+ "assume": [
+  "h is a measured average for that flow and shape.",
+  "Heat lost by radiation is counted separately."
+ ],
+ "compare": {
+  "q": "A fan blows across a hot plate. The main thing that changes is…",
+  "options": [
+   "h",
+   "The plate's area",
+   "The air's heat capacity"
+  ],
+  "answer": 0,
+  "why": "Faster flow carries heat away more easily."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "T": [
+    0,
+    80,
+    5,
+    30
+   ],
+   "h": [
+    5,
+    100,
+    5,
+    10
+   ],
+   "A": [
+    0.1,
+    2,
+    0.1,
+    0.5
+   ]
+  },
+  "look": "Raise h, as a fan does. The same surface sheds far more heat.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 2000
+   },
+   {
+    "out": 60
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.conduction",
+  "eng.vault.radiation",
+  "maths.vault.newton-cooling"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Convection (heat transfer)",
+   "url": "https://en.wikipedia.org/wiki/Convection_(heat_transfer)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0f1deff87d64217c",
+    "note": "First draft"
+   }
+  ]
+ }
+}

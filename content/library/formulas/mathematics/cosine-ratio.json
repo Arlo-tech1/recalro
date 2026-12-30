@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.cosine-ratio",
+ "name": "Cosine ratio",
+ "category": "formula",
+ "cue": "the cosine of an angle in a right-angled triangle",
+ "target": "q",
+ "lhs": "cos(q)",
+ "rhs": "A/H",
+ "vars": [
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "One of the two smaller angles in the triangle.",
+   "deg": true
+  },
+  {
+   "s": "A",
+   "tex": "\\text{adj}",
+   "name": "adjacent",
+   "unit": "m",
+   "about": "The side next to the angle."
+  },
+  {
+   "s": "H",
+   "tex": "\\text{hyp}",
+   "name": "hypotenuse",
+   "unit": "m",
+   "about": "The longest side, opposite the right angle."
+  }
+ ],
+ "what": "The cosine of an angle is the adjacent side divided by the hypotenuse.",
+ "why": "It tells you how much of a length or force lies along the direction you care about.",
+ "where": [
+  "Horizontal part of a force",
+  "Shadows",
+  "Work done by a force at an angle"
+ ],
+ "solve": {
+  "q": "acos(A/H)",
+  "A": "cos(q)*H",
+  "H": "A/cos(q)"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\cos \\theta = \\frac{\\text{adj}}{\\text{hyp}}$.",
+   "Take the inverse cosine of both sides: $\\theta = \\cos^{-1}\\left(\\frac{\\text{adj}}{\\text{hyp}}\\right)$."
+  ],
+  "A": [
+   "Start with $\\cos \\theta = \\frac{\\text{adj}}{\\text{hyp}}$.",
+   "Multiply both sides by $\\text{hyp}$: $\\text{adj} = \\cos \\theta \\text{hyp}$."
+  ],
+  "H": [
+   "Start with $\\cos \\theta = \\frac{\\text{adj}}{\\text{hyp}}$.",
+   "Multiply both sides by $\\text{hyp}$, then divide by $\\cos \\theta$: $\\text{hyp} = \\frac{\\text{adj}}{\\cos \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "H/A",
+   "why": "It is upside down. The hypotenuse goes underneath."
+  },
+  {
+   "e": "A/sqrt(H^2-A^2)",
+   "why": "Divide by the hypotenuse, not by the other short side."
+  },
+  {
+   "e": "A*H",
+   "why": "It is a ratio, so the sides are divided."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 5 m ladder makes 65° with the ground. How far is its foot from the wall? The ladder is the 5 m hypotenuse.",
+   "given": {
+    "H": 5,
+    "q": 65
+   },
+   "find": "A"
+  },
+  {
+   "q": "The adjacent side is 3 m and the hypotenuse is 5 m. Find the angle in degrees.",
+   "given": {
+    "A": 3,
+    "H": 5
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "A": [
+   1,
+   4,
+   0.5
+  ],
+  "H": [
+   5,
+   9,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "The hypotenuse is 10 m and the angle is 30°. Find the adjacent side.",
+  "steps": [
+   "Write down what you know: $\\theta = 30°$ and $\\text{hyp} = 10\\text{ m}$.",
+   "Rearrange for $\\text{adj}$: $\\text{adj} = \\cos \\theta \\text{hyp}$.",
+   "Substitute the values: $\\text{adj} = \\cos 30° \\times {10}$."
+  ],
+  "answer": "$\\text{adj} \\approx 8.66\\text{ m}$"
+ },
+ "assume": [
+  "The triangle has a right angle.",
+  "Your calculator is set to degrees if the angle is in degrees."
+ ],
+ "compare": {
+  "q": "The angle grows towards 90°. The cosine…",
+  "options": [
+   "Grows towards 1",
+   "Falls towards 0",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "The adjacent side shrinks to nothing."
+ },
+ "sim": {
+  "out": "A",
+  "inputs": {
+   "q": [
+    5,
+    85,
+    5,
+    30
+   ],
+   "H": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Keep the hypotenuse the same and raise the angle. Watch the adjacent side.",
+  "scene": "graph",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 4.6
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.tangent-ratio",
+  "maths.vault.sine-ratio"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "7.2 Right Triangle Trigonometry",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6e55d02d1be04893",
+    "note": "First draft"
+   }
+  ]
+ }
+}

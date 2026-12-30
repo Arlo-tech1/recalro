@@ -1,0 +1,191 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.buoyancy",
+ "name": "Buoyant force",
+ "category": "formula",
+ "cue": "the upward push on an object in a fluid",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "p*V*g",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "buoyant force",
+   "unit": "N",
+   "about": "Also called upthrust."
+  },
+  {
+   "s": "p",
+   "tex": "\\rho",
+   "name": "density of the fluid",
+   "unit": "kg/m³",
+   "about": "The fluid's density, not the object's."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume of fluid pushed aside",
+   "unit": "m³",
+   "about": "Only the part of the object under the surface counts."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "9.81 m/s² on Earth.",
+   "const": 9.81
+  }
+ ],
+ "what": "The upward force equals the weight of the fluid pushed aside.",
+ "why": "If it beats the object's weight, the object rises. That is how ships float.",
+ "where": [
+  "Ships and submarines",
+  "Hot-air balloons",
+  "Hydrometers"
+ ],
+ "solve": {
+  "F": "p*V*g",
+  "V": "F/(p*g)",
+  "p": "F/(V*g)"
+ },
+ "steps": {
+  "V": [
+   "Start with $F = \\rho Vg$.",
+   "Divide both sides by $\\rho g$: $V = \\frac{F}{\\rho g}$."
+  ],
+  "p": [
+   "Start with $F = \\rho Vg$.",
+   "Divide both sides by $Vg$: $\\rho = \\frac{F}{Vg}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "p*V",
+   "why": "That is the mass of the fluid. Multiply by g for its weight."
+  },
+  {
+   "e": "V*g/p",
+   "why": "A denser fluid pushes harder, so multiply."
+  },
+  {
+   "e": "p*g/V",
+   "why": "A bigger volume is pushed harder, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.05 m³ block is fully under water of density 1000 kg/m³. Find the buoyant force. Use $g = 9.81$ m/s².",
+   "given": {
+    "V": 0.05,
+    "p": 1000
+   },
+   "find": "F"
+  },
+  {
+   "q": "A raft must be held up with 7848 N in water of density 1000 kg/m³. What volume must be underwater?",
+   "given": {
+    "F": 7848,
+    "p": 1000
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "p": [
+   800,
+   1200,
+   50
+  ],
+  "V": [
+   0.01,
+   0.5,
+   0.01
+  ]
+ },
+ "worked": {
+  "q": "A 0.2 m³ buoy is held fully under seawater of density 1025 kg/m³. Find the buoyant force.",
+  "steps": [
+   "Write down what you know: $\\rho = 1025\\text{ kg/m³}$, $V = 0.2\\text{ m³}$ and $g = 9.81\\text{ m/s²}$.",
+   "Use $F = \\rho Vg$.",
+   "Substitute the values: $F = {1025} \\times {0.2} \\times {9.81}$."
+  ],
+  "answer": "$F \\approx 2011\\text{ N}$"
+ },
+ "assume": [
+  "The fluid is still.",
+  "Fluid can reach underneath the object."
+ ],
+ "compare": {
+  "q": "A steel ball and a wooden ball of the same size are both held underwater. Which has the larger buoyant force?",
+  "options": [
+   "Steel",
+   "Wood",
+   "The same"
+  ],
+  "answer": 2,
+  "why": "They push aside the same volume of water."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "V": [
+    0.01,
+    0.2,
+    0.01,
+    0.05
+   ],
+   "p": [
+    700,
+    1300,
+    50,
+    1000
+   ]
+  },
+  "look": "Compare oil (about 800) with seawater (about 1050) for the same volume.",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 1000
+   },
+   {
+    "out": 250
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.density",
+  "eng.vault.hydrostatic-pressure"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.4 Archimedes’ Principle and Buoyancy",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2ddd1c3d00fa0ea0",
+    "note": "First draft"
+   }
+  ]
+ }
+}

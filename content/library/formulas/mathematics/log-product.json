@@ -1,0 +1,174 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.log-product",
+ "name": "Log of a product",
+ "category": "law",
+ "cue": "the logarithm of two numbers multiplied together",
+ "target": "L",
+ "lhs": "L",
+ "rhs": "ln(a)+ln(b)",
+ "lhsTex": "\\ln(ab)",
+ "vars": [
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "log of the product",
+   "unit": "",
+   "about": "The natural log of a times b."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first number",
+   "unit": "",
+   "about": "Must be positive."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "second number",
+   "unit": "",
+   "about": "Must be positive."
+  }
+ ],
+ "what": "The log of a product is the sum of the logs.",
+ "why": "It turns multiplying into adding. That is why slide rules worked, and why decibels can be added.",
+ "where": [
+  "Adding decibel gains",
+  "Solving equations with unknown powers",
+  "Log scales on graphs"
+ ],
+ "solve": {
+  "L": "ln(a)+ln(b)",
+  "a": "exp(L-ln(b))"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "ln(a)*ln(b)",
+   "why": "The logs are added, not multiplied."
+  },
+  {
+   "e": "ln(a+b)",
+   "why": "The log of a sum has no simple rule."
+  },
+  {
+   "e": "ln(a)-ln(b)",
+   "why": "Subtracting gives the log of a over b."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Use natural logs to find $\\ln(5 \\times 8)$, the log of 5 times 8.",
+   "given": {
+    "a": 5,
+    "b": 8
+   },
+   "find": "L"
+  },
+  {
+   "q": "Find $\\ln(3 \\times 20)$, the log of 3 times 20.",
+   "given": {
+    "a": 3,
+    "b": 20
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   9,
+   1
+  ],
+  "b": [
+   11,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find $\\ln(2 \\times 10)$, the log of 2 times 10.",
+  "steps": [
+   "Write down what you know: $a = 2$ and $b = 10$.",
+   "Use $\\ln(ab) = \\ln a + \\ln b$.",
+   "Substitute the values: $L = \\ln {2} + \\ln {10}$."
+  ],
+  "answer": "$L \\approx 2.996$"
+ },
+ "assume": [
+  "Both numbers are positive.",
+  "The same rule works in any base, as long as it is the same throughout."
+ ],
+ "compare": {
+  "q": "Which equals log 6?",
+  "options": [
+   "log 2 × log 3",
+   "log 2 + log 3",
+   "log 12 − log 6"
+  ],
+  "answer": 1,
+  "why": "6 = 2 × 3, so the logs add."
+ },
+ "sim": {
+  "inputs": {
+   "a": [
+    1,
+    20,
+    1,
+    2
+   ],
+   "b": [
+    1,
+    10,
+    1,
+    2
+   ]
+  },
+  "look": "Doubling a always adds the same amount, however big a already is.",
+  "scene": "graph",
+  "out": "L",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 1.1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.log-power",
+  "maths.vault.index-product"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "6.5 Logarithmic Properties",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/6-5-logarithmic-properties"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "bf72a12b13417ad0",
+    "note": "First draft"
+   }
+  ]
+ }
+}

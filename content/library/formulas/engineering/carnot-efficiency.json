@@ -1,0 +1,186 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.carnot-efficiency",
+ "name": "Carnot efficiency",
+ "category": "formula",
+ "cue": "the best efficiency any heat engine could reach",
+ "target": "e",
+ "lhs": "e",
+ "rhs": "1-C/H",
+ "lhsTex": "\\eta",
+ "vars": [
+  {
+   "s": "e",
+   "tex": "\\eta",
+   "name": "maximum efficiency",
+   "unit": "",
+   "about": "Between 0 and 1. Multiply by 100 for a percentage."
+  },
+  {
+   "s": "C",
+   "tex": "T_c",
+   "name": "cold temperature",
+   "unit": "K",
+   "about": "In kelvin. Often the surroundings."
+  },
+  {
+   "s": "H",
+   "tex": "T_h",
+   "name": "hot temperature",
+   "unit": "K",
+   "about": "In kelvin. The heat source."
+  }
+ ],
+ "what": "It is 1 minus the cold temperature divided by the hot one, both in kelvin.",
+ "why": "No engine can beat it, however well made. It shows why hotter steam is better.",
+ "where": [
+  "Power stations",
+  "Jet engines",
+  "Judging invention claims"
+ ],
+ "solve": {
+  "e": "1-C/H",
+  "C": "H*(1-e)",
+  "H": "C/(1-e)"
+ },
+ "steps": {
+  "C": [
+   "Start with $\\eta = 1 - \\frac{T_c}{T_h}$.",
+   "Add $\\frac{T_c}{T_h}$ to both sides and subtract the left side: $1 - \\eta = \\frac{T_c}{T_h}$.",
+   "Multiply both sides by $T_h$: $T_c = T_h\\left(1 - \\eta\\right)$."
+  ],
+  "H": [
+   "Start with $\\eta = 1 - \\frac{T_c}{T_h}$.",
+   "Add $\\frac{T_c}{T_h}$ to both sides and subtract the left side: $1 - \\eta = \\frac{T_c}{T_h}$.",
+   "Multiply both sides by $T_h$, then divide by $1 - \\eta$: $T_h = \\frac{T_c}{1 - \\eta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1-H/C",
+   "why": "It is upside down. That gives a negative efficiency."
+  },
+  {
+   "e": "C/H",
+   "why": "Subtract this from 1."
+  },
+  {
+   "e": "(H-C)/C",
+   "why": "Compare with the hot temperature, not the cold one."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An engine runs between 600 K and 300 K. Find its maximum efficiency.",
+   "given": {
+    "H": 600,
+    "C": 300
+   },
+   "find": "e"
+  },
+  {
+   "q": "An engine rejects heat at 300 K and needs a maximum efficiency of 0.6. How hot must the source be?",
+   "given": {
+    "C": 300,
+    "e": 0.6
+   },
+   "find": "H"
+  }
+ ],
+ "range": {
+  "H": [
+   500,
+   1500,
+   50
+  ],
+  "C": [
+   270,
+   350,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Steam at 800 K drives a turbine that rejects heat at 320 K. Find the maximum efficiency.",
+  "steps": [
+   "Write down what you know: $T_c = 320\\text{ K}$ and $T_h = 800\\text{ K}$.",
+   "Use $\\eta = 1 - \\frac{T_c}{T_h}$.",
+   "Substitute the values: $\\eta = 1 - \\frac{{320}}{{800}}$."
+  ],
+  "answer": "$\\eta = 0.6$"
+ },
+ "assume": [
+  "Both temperatures are in kelvin.",
+  "It is an upper limit. Real engines do worse."
+ ],
+ "compare": {
+  "q": "Which raises the limit?",
+  "options": [
+   "A hotter source",
+   "A hotter exhaust",
+   "A bigger engine"
+  ],
+  "answer": 0,
+  "why": "Only the two temperatures matter, and the gap between them should be large."
+ },
+ "sim": {
+  "inputs": {
+   "H": [
+    350,
+    1500,
+    50,
+    500
+   ],
+   "C": [
+    250,
+    350,
+    10,
+    300
+   ]
+  },
+  "look": "Keep raising the hot temperature. The efficiency approaches 1 but never gets there.",
+  "scene": "graph",
+  "out": "e",
+  "tasks": [
+   {
+    "out": 0.2
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.first-law",
+  "eng.vault.cop"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "4.5 The Carnot Cycle",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "1a9799d2ea737724",
+    "note": "First draft"
+   }
+  ]
+ }
+}

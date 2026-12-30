@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.shaft-power",
+ "name": "Power in a rotating shaft",
+ "category": "formula",
+ "cue": "the power carried by a turning shaft",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "T*w",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "power",
+   "unit": "W",
+   "about": "Energy carried each second."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "torque",
+   "unit": "N·m",
+   "about": "The turning force on the shaft."
+  },
+  {
+   "s": "w",
+   "tex": "\\omega",
+   "name": "angular speed",
+   "unit": "rad/s",
+   "about": "Multiply rev/min by 2π and divide by 60."
+  }
+ ],
+ "what": "Power is torque times angular speed.",
+ "why": "It links what an engine delivers to how fast it spins.",
+ "where": [
+  "Engine ratings",
+  "Choosing motors",
+  "Wind turbines"
+ ],
+ "solve": {
+  "P": "T*w",
+  "T": "P/w",
+  "w": "P/T"
+ },
+ "steps": {
+  "T": [
+   "Start with $P = T\\omega$.",
+   "Divide both sides by $\\omega$: $T = \\frac{P}{\\omega}$."
+  ],
+  "w": [
+   "Start with $P = T\\omega$.",
+   "Divide both sides by $T$: $\\omega = \\frac{P}{T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "T/w",
+   "why": "Faster turning carries more power, so multiply."
+  },
+  {
+   "e": "1/2*T*w^2",
+   "why": "There is no half or square here."
+  },
+  {
+   "e": "w/T",
+   "why": "More torque carries more power, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A motor gives 25 N·m at 150 rad/s. Find its power.",
+   "given": {
+    "T": 25,
+    "w": 150
+   },
+   "find": "P"
+  },
+  {
+   "q": "A 6000 W motor turns at 300 rad/s. Find the torque.",
+   "given": {
+    "P": 6000,
+    "w": 300
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "T": [
+   10,
+   200,
+   10
+  ],
+  "w": [
+   50,
+   400,
+   25
+  ]
+ },
+ "worked": {
+  "q": "A shaft carries 80 N·m at 50 rad/s. Find the power.",
+  "steps": [
+   "Write down what you know: $T = 80\\text{ N·m}$ and $\\omega = 50\\text{ rad/s}$.",
+   "Use $P = T\\omega$.",
+   "Substitute the values: $P = {80} \\times {50}$."
+  ],
+  "answer": "$P = 4000\\text{ W}$"
+ },
+ "assume": [
+  "The speed is in radians per second.",
+  "The torque is steady."
+ ],
+ "compare": {
+  "q": "Two shafts carry the same power. The slower one has…",
+  "options": [
+   "More torque",
+   "Less torque",
+   "The same torque"
+  ],
+  "answer": 0,
+  "why": "T = P/ω."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "w": [
+    0,
+    400,
+    20,
+    100
+   ],
+   "T": [
+    10,
+    200,
+    10,
+    50
+   ]
+  },
+  "look": "Halve the speed. To keep the power you must double the torque.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 4000
+   },
+   {
+    "out": 7000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.gear-ratio",
+  "eng.vault.torsion",
+  "physics.vault.power"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "10.8 Work and Power for Rotational Motion",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4dd758bf1f591555",
+    "note": "First draft"
+   }
+  ]
+ }
+}

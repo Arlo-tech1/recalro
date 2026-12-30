@@ -1,0 +1,209 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.bending-stress",
+ "name": "Bending stress",
+ "category": "formula",
+ "cue": "the stress in a beam that is being bent",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "M*y/I",
+ "lhsTex": "\\sigma",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "bending stress",
+   "unit": "Pa",
+   "about": "Pull on one face and push on the other."
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "bending moment",
+   "unit": "N·m",
+   "about": "At the section you are checking."
+  },
+  {
+   "s": "y",
+   "tex": "y",
+   "name": "distance from the neutral axis",
+   "unit": "m",
+   "about": "Half the depth, for the outside of a rectangle."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "second moment of area",
+   "unit": "m⁴",
+   "about": "From the shape of the section."
+  }
+ ],
+ "what": "The stress is the moment times the distance from the middle, divided by the second moment of area.",
+ "why": "It tells you whether a beam will hold, and where it would break first.",
+ "where": [
+  "Beams in buildings",
+  "Axles",
+  "Aircraft wings"
+ ],
+ "solve": {
+  "s": "M*y/I",
+  "M": "s*I/y",
+  "I": "M*y/s"
+ },
+ "steps": {
+  "M": [
+   "Start with $\\sigma = \\frac{My}{I}$.",
+   "Multiply both sides by $I$, then divide by $y$: $M = \\frac{\\sigma I}{y}$."
+  ],
+  "I": [
+   "Start with $\\sigma = \\frac{My}{I}$.",
+   "Multiply both sides by $I$, then divide by $\\sigma$: $I = \\frac{My}{\\sigma}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "M*I/y",
+   "why": "A larger I spreads the load, so it goes underneath."
+  },
+  {
+   "e": "M/(I*y)",
+   "why": "Stress grows towards the outside, so y goes on top."
+  },
+  {
+   "e": "M/I",
+   "why": "Include the distance from the neutral axis."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A beam has a moment of 6000 N·m, $I$ = 2 × 10⁻⁵ m⁴ and $y = 0.1$ m. Find the largest bending stress.",
+   "given": {
+    "M": 6000,
+    "I": 0.00002,
+    "y": 0.1
+   },
+   "find": "s"
+  },
+  {
+   "q": "A beam with $I$ = 5 × 10⁻⁵ m⁴ and $y = 0.15$ m can take 1.2 × 10⁸ Pa. Find the largest moment.",
+   "given": {
+    "I": 0.00005,
+    "y": 0.15,
+    "s": 120000000
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "M": [
+   1000,
+   20000,
+   1000
+  ],
+  "y": [
+   0.05,
+   0.2,
+   0.05
+  ],
+  "I": [
+   0.00001,
+   0.0001,
+   0.00001
+  ]
+ },
+ "worked": {
+  "q": "Find the bending stress with a moment of 9000 N·m, $y = 0.12$ m and $I$ = 6 × 10⁻⁵ m⁴.",
+  "steps": [
+   "Write down what you know: $M = 9000\\text{ N·m}$, $y = 0.12\\text{ m}$ and $I = 6 \\times 10^{-5}\\text{ m⁴}$.",
+   "Use $\\sigma = \\frac{My}{I}$.",
+   "Substitute the values: $\\sigma = \\frac{{9000} \\times {0.12}}{{6 \\times 10^{-5}}}$."
+  ],
+  "answer": "$\\sigma = 1.8 \\times 10^{7}\\text{ Pa}$"
+ },
+ "assume": [
+  "The beam is straight and still elastic.",
+  "Flat sections stay flat as the beam bends."
+ ],
+ "compare": {
+  "q": "Where is the bending stress zero?",
+  "options": [
+   "At the top face",
+   "At the neutral axis",
+   "At the bottom face"
+  ],
+  "answer": 1,
+  "why": "y is zero there."
+ },
+ "sim": {
+  "scene": "bar",
+  "shape": "bend",
+  "map": {
+   "F": "M"
+  },
+  "inputs": {
+   "M": [
+    0,
+    20000,
+    1000,
+    5000
+   ],
+   "y": [
+    0,
+    0.2,
+    0.02,
+    0.1
+   ],
+   "I": [
+    0.00001,
+    0.0001,
+    0.00001,
+    0.00005
+   ]
+  },
+  "look": "Set y to zero. The middle of a beam carries no bending stress.",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 3000000
+   },
+   {
+    "out": 40000000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.second-moment-rectangle",
+  "eng.vault.cantilever-deflection",
+  "eng.vault.torsion"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Bending",
+   "url": "https://en.wikipedia.org/wiki/Bending"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "731ab71d1a55ed02",
+    "note": "First draft"
+   }
+  ]
+ }
+}

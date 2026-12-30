@@ -1,0 +1,192 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.wave-speed",
+ "name": "Wave speed",
+ "category": "formula",
+ "cue": "the speed of a wave",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "f*L",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "wave speed",
+   "unit": "m/s",
+   "about": "How fast a crest moves."
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency",
+   "unit": "Hz",
+   "about": "Waves passing each second."
+  },
+  {
+   "s": "L",
+   "tex": "\\lambda",
+   "name": "wavelength",
+   "unit": "m",
+   "about": "The distance from one crest to the next."
+  }
+ ],
+ "what": "Speed is the frequency times the wavelength.",
+ "why": "In each period, a wave moves forward by exactly one wavelength.",
+ "where": [
+  "Radio and Wi-Fi antennas",
+  "Musical instruments",
+  "Ultrasound scans"
+ ],
+ "solve": {
+  "v": "f*L",
+  "L": "v/f",
+  "f": "v/L"
+ },
+ "steps": {
+  "L": [
+   "Start with $v = f\\lambda$.",
+   "Divide both sides by $f$: $\\lambda = \\frac{v}{f}$."
+  ],
+  "f": [
+   "Start with $v = f\\lambda$.",
+   "Divide both sides by $\\lambda$: $f = \\frac{v}{\\lambda}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "f/L",
+   "why": "The frequency and wavelength are multiplied."
+  },
+  {
+   "e": "L/f",
+   "why": "Multiply by the frequency. You would divide by the period."
+  },
+  {
+   "e": "f+L",
+   "why": "Their units don't match, so they can't be added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sound has a frequency of 440 Hz and a wavelength of 0.78 m. Find its speed.",
+   "given": {
+    "f": 440,
+    "L": 0.78
+   },
+   "find": "v"
+  },
+  {
+   "q": "A radio wave travels at 3 × 10⁸ m/s with a frequency of 1 × 10⁸ Hz. Find its wavelength.",
+   "given": {
+    "v": 300000000,
+    "f": 100000000
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "f": [
+   50,
+   500,
+   50
+  ],
+  "L": [
+   0.5,
+   5,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "Water waves arrive 2 times a second, 1.5 m apart. Find their speed, with $f = 2$ Hz.",
+  "steps": [
+   "Write down what you know: $f = 2\\text{ Hz}$ and $\\lambda = 1.5\\text{ m}$.",
+   "Use $v = f\\lambda$.",
+   "Substitute the values: $v = {2} \\times {1.5}$."
+  ],
+  "answer": "$v = 3\\text{ m/s}$"
+ },
+ "assume": [
+  "It works for every kind of wave.",
+  "The speed is set by the medium, so changing the frequency changes the wavelength."
+ ],
+ "compare": {
+  "q": "Sound passes from air into water, where it goes faster. Its frequency stays the same. Its wavelength…",
+  "options": [
+   "Gets longer",
+   "Gets shorter",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "λ = v/f, so a higher speed gives a longer wavelength."
+ },
+ "sim": {
+  "scene": "wave",
+  "map": {
+   "len": "L",
+   "speed": "v"
+  },
+  "inputs": {
+   "L": [
+    0.5,
+    4,
+    0.5,
+    2
+   ],
+   "f": [
+    1,
+    10,
+    1,
+    3
+   ]
+  },
+  "look": "Keep the frequency and stretch the wavelength. The crests move faster.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 40
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.period-frequency",
+  "physics.vault.refractive-index"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "16.1 Traveling Waves",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves"
+  },
+  {
+   "source": "openstax.university-physics-1",
+   "title": "17.2 Speed of Sound",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "376bdb21eb9cfdbe",
+    "note": "First draft"
+   }
+  ]
+ }
+}

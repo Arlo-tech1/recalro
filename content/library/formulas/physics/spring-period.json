@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.spring-period",
+ "name": "Period of a mass on a spring",
+ "category": "formula",
+ "cue": "the time for one bounce of a mass on a spring",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "2*pi*sqrt(m/k)",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "period",
+   "unit": "s",
+   "about": "One full bounce, down and up."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much matter there is."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "spring constant",
+   "unit": "N/m",
+   "about": "How stiff the spring is."
+  }
+ ],
+ "what": "Heavier masses bounce more slowly. Stiffer springs bounce faster.",
+ "why": "It gives the natural frequency of anything springy, which is where it shakes the most.",
+ "where": [
+  "Car suspension",
+  "Buildings in earthquakes",
+  "Weighing astronauts in orbit"
+ ],
+ "solve": {
+  "T": "2*pi*sqrt(m/k)",
+  "k": "m/((T/(2*pi))^2)",
+  "m": "(T/(2*pi))^2*k"
+ },
+ "steps": {
+  "k": [
+   "Start with $T = 2\\pi \\,\\sqrt{\\frac{m}{k}}$.",
+   "Divide both sides by $2\\pi$: $\\frac{T}{2\\pi} = \\sqrt{\\frac{m}{k}}$.",
+   "Square both sides: $\\left(\\frac{T}{2\\pi}\\right)^{2} = \\frac{m}{k}$.",
+   "Multiply both sides by $k$, then divide by $\\left(\\frac{T}{2\\pi}\\right)^{2}$: $k = \\frac{m}{\\left(\\frac{T}{2\\pi}\\right)^{2}}$."
+  ],
+  "m": [
+   "Start with $T = 2\\pi \\,\\sqrt{\\frac{m}{k}}$.",
+   "Divide both sides by $2\\pi$: $\\frac{T}{2\\pi} = \\sqrt{\\frac{m}{k}}$.",
+   "Square both sides: $\\left(\\frac{T}{2\\pi}\\right)^{2} = \\frac{m}{k}$.",
+   "Multiply both sides by $k$: $m = \\left(\\frac{T}{2\\pi}\\right)^{2}k$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*pi*sqrt(k/m)",
+   "why": "The fraction is upside down. More mass means a longer period."
+  },
+  {
+   "e": "2*pi*m/k",
+   "why": "Don't forget the square root."
+  },
+  {
+   "e": "2*pi*sqrt(m*k)",
+   "why": "A stiffer spring is quicker, so divide by k."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.5 kg mass hangs on a 50 N/m spring. Find the period.",
+   "given": {
+    "m": 0.5,
+    "k": 50
+   },
+   "find": "T"
+  },
+  {
+   "q": "A 2 kg mass bounces with a period of 0.8 s. Find the spring constant.",
+   "given": {
+    "T": 0.8,
+    "m": 2
+   },
+   "find": "k"
+  }
+ ],
+ "uses": [
+  {
+   "path": "machines",
+   "q": "A 20 kg machine sits on springs with a total constant of 8000 N/m. Find its natural period.",
+   "given": {
+    "m": 20,
+    "k": 8000
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "m": [
+   0.2,
+   3,
+   0.2
+  ],
+  "k": [
+   20,
+   200,
+   20
+  ]
+ },
+ "worked": {
+  "q": "A 1 kg mass is on a 100 N/m spring. Find the period.",
+  "steps": [
+   "Write down what you know: $m = 1\\text{ kg}$ and $k = 100\\text{ N/m}$.",
+   "Use $T = 2\\pi \\,\\sqrt{\\frac{m}{k}}$.",
+   "Substitute the values: $T = 2\\pi \\,\\sqrt{\\frac{{1}}{{100}}}$."
+  ],
+  "answer": "$T \\approx 0.6283\\text{ s}$"
+ },
+ "assume": [
+  "The spring obeys Hooke's law.",
+  "The spring is light and there is little friction."
+ ],
+ "compare": {
+  "q": "You take the spring and mass to the Moon. The period…",
+  "options": [
+   "Gets longer",
+   "Gets shorter",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "g isn't in this formula, unlike the pendulum's."
+ },
+ "sim": {
+  "scene": "spring",
+  "map": {
+   "load": "m",
+   "stiff": "k",
+   "period": "T"
+  },
+  "inputs": {
+   "m": [
+    0.2,
+    4,
+    0.2,
+    1
+   ],
+   "k": [
+    10,
+    100,
+    10,
+    40
+   ]
+  },
+  "look": "Watch the bounce itself slow down as you add mass.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 0.77
+   },
+   {
+    "out": 1.4
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.hookes-law",
+  "physics.vault.pendulum-period"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "15.1 Simple Harmonic Motion",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "56c260b38400df6c",
+    "note": "First draft"
+   }
+  ]
+ }
+}

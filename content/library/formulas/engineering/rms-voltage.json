@@ -1,0 +1,158 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.rms-voltage",
+ "name": "RMS voltage",
+ "category": "formula",
+ "cue": "the steady voltage that heats as much as an AC supply",
+ "target": "U",
+ "lhs": "U",
+ "rhs": "V/sqrt(2)",
+ "lhsTex": "V_{\\text{rms}}",
+ "vars": [
+  {
+   "s": "U",
+   "tex": "V_{\\text{rms}}",
+   "name": "RMS voltage",
+   "unit": "V",
+   "about": "The number quoted for mains supplies."
+  },
+  {
+   "s": "V",
+   "tex": "V_0",
+   "name": "peak voltage",
+   "unit": "V",
+   "about": "The highest point of the wave."
+  }
+ ],
+ "what": "The RMS voltage is the peak voltage divided by the square root of 2.",
+ "why": "It lets you use the simple DC power formulas with AC.",
+ "where": [
+  "Mains voltage ratings",
+  "Multimeters",
+  "Audio amplifiers"
+ ],
+ "solve": {
+  "U": "V/sqrt(2)",
+  "V": "U*sqrt(2)"
+ },
+ "steps": {
+  "V": [
+   "Start with $V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}}$.",
+   "Multiply both sides by $\\sqrt{2}$: $V_0 = V_{\\text{rms}}\\,\\sqrt{2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V*sqrt(2)",
+   "why": "RMS is smaller than the peak, so divide."
+  },
+  {
+   "e": "V/2",
+   "why": "Divide by √2, not 2."
+  },
+  {
+   "e": "2*V/pi",
+   "why": "That is the average of a rectified wave."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An AC supply has a peak voltage of 325 V. Find its RMS voltage.",
+   "given": {
+    "V": 325
+   },
+   "find": "U"
+  },
+  {
+   "q": "The mains is 230 V RMS. Find the peak voltage.",
+   "given": {
+    "U": 230
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "V": [
+   10,
+   400,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A signal has a peak of 10 V. Find its RMS voltage.",
+  "steps": [
+   "Write down what you know: $V_0 = 10\\text{ V}$.",
+   "Use $V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}}$.",
+   "Substitute the values: $V_{\\text{rms}} = \\frac{{10}}{\\sqrt{2}}$."
+  ],
+  "answer": "$V_{\\text{rms}} \\approx 7.071\\text{ V}$"
+ },
+ "assume": [
+  "The wave is a sine wave. Other shapes have a different factor."
+ ],
+ "compare": {
+  "q": "Insulation for a 230 V mains cable must withstand at least…",
+  "options": [
+   "230 V",
+   "325 V",
+   "163 V"
+  ],
+  "answer": 1,
+  "why": "The voltage reaches its peak twice in every cycle."
+ },
+ "sim": {
+  "inputs": {
+   "V": [
+    0,
+    400,
+    10,
+    100
+   ]
+  },
+  "look": "The RMS value is always about 71% of the peak.",
+  "scene": "graph",
+  "out": "U",
+  "tasks": [
+   {
+    "out": 240
+   },
+   {
+    "out": 120
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.electrical-power",
+  "eng.vault.impedance"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "15.4 Power in an AC Circuit",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "cca52b5bca21dd17",
+    "note": "First draft"
+   }
+  ]
+ }
+}

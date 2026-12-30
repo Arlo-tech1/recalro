@@ -1,0 +1,191 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.coulombs-law",
+ "name": "Coulomb's law",
+ "category": "law",
+ "cue": "the force between two electric charges",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "k*q1*q2/r^2",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "Each charge feels this. Like charges repel, opposites attract."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "Coulomb constant",
+   "unit": "N·m²/C²",
+   "about": "8.99 × 10⁹ in air or a vacuum.",
+   "const": 8990000000
+  },
+  {
+   "s": "q1",
+   "tex": "q_1",
+   "name": "first charge",
+   "unit": "C",
+   "about": "Often a few microcoulombs."
+  },
+  {
+   "s": "q2",
+   "tex": "q_2",
+   "name": "second charge",
+   "unit": "C",
+   "about": "Often a few microcoulombs."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance",
+   "unit": "m",
+   "about": "Between the centres of the charges."
+  }
+ ],
+ "what": "The force grows with both charges and falls with the square of the distance.",
+ "why": "It holds atoms together, and it has the same shape as the law of gravity.",
+ "where": [
+  "Static electricity",
+  "Atomic structure",
+  "Dust removal from smoke"
+ ],
+ "solve": {
+  "F": "k*q1*q2/r^2",
+  "r": "sqrt(k*q1*q2/F)",
+  "q1": "F*r^2/(k*q2)"
+ },
+ "steps": {
+  "r": [
+   "Start with $F = \\frac{kq_1q_2}{r^{2}}$.",
+   "Multiply both sides by $r^{2}$, then divide by $F$: $\\frac{kq_1q_2}{F} = r^{2}$.",
+   "Take the square root of both sides: $r = \\sqrt{\\frac{kq_1q_2}{F}}$."
+  ],
+  "q1": [
+   "Start with $F = \\frac{kq_1q_2}{r^{2}}$.",
+   "Multiply both sides by $r^{2}$, then divide by $kq_2$: $q_1 = \\frac{Fr^{2}}{kq_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*q1*q2/r",
+   "why": "The distance must be squared."
+  },
+  {
+   "e": "k*(q1+q2)/r^2",
+   "why": "The charges are multiplied."
+  },
+  {
+   "e": "k*r^2/(q1*q2)",
+   "why": "It is upside down."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Two charges of 2 × 10⁻⁶ C and 5 × 10⁻⁶ C are 0.3 m apart. Find the force. Use $k = 8.99 \\times 10^9$.",
+   "given": {
+    "q1": 0.000002,
+    "q2": 0.000005,
+    "r": 0.3
+   },
+   "find": "F"
+  },
+  {
+   "q": "Two charges of 1 × 10⁻⁶ C push each other with 0.9 N. How far apart are they?",
+   "given": {
+    "q1": 0.000001,
+    "q2": 0.000001,
+    "F": 0.9
+   },
+   "find": "r"
+  }
+ ],
+ "worked": {
+  "q": "Two charges of 3 × 10⁻⁶ C are 0.1 m apart. Find the force.",
+  "steps": [
+   "Write down what you know: $k = 8.99 \\times 10^{9}\\text{ N·m²/C²}$, $q_1 = 3 \\times 10^{-6}\\text{ C}$, $q_2 = 3 \\times 10^{-6}\\text{ C}$ and $r = 0.1\\text{ m}$.",
+   "Use $F = \\frac{kq_1q_2}{r^{2}}$.",
+   "Substitute the values: $F = \\frac{{8.99 \\times 10^{9}} \\times {3 \\times 10^{-6}} \\times {3 \\times 10^{-6}}}{{0.1}^{2}}$."
+  ],
+  "answer": "$F = 8.091\\text{ N}$"
+ },
+ "assume": [
+  "The charges are small compared with the distance.",
+  "They are in air or a vacuum, and not moving."
+ ],
+ "compare": {
+  "q": "You halve the distance between two charges. The force is…",
+  "options": [
+   "Twice as big",
+   "Four times as big",
+   "Half as big"
+  ],
+  "answer": 1,
+  "why": "The distance is squared underneath."
+ },
+ "sim": {
+  "inputs": {
+   "r": [
+    0.1,
+    1,
+    0.05,
+    0.3
+   ],
+   "q1": [
+    0.000001,
+    0.000009,
+    0.000001,
+    0.000003
+   ]
+  },
+  "fixed": {
+   "q2": 0.000002
+  },
+  "look": "Bring the charges close together. The force climbs steeply.",
+  "scene": "graph",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 0.3
+   },
+   {
+    "out": 2.4
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.gravitation"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "5.3 Coulomb's Law",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "df2930ddf9bf0887",
+    "note": "First draft"
+   }
+  ]
+ }
+}

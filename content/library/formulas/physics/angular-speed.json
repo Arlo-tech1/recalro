@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.angular-speed",
+ "name": "Speed on a circle",
+ "category": "formula",
+ "cue": "how fast a point on a spinning object moves",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "r*w",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed along the circle",
+   "unit": "m/s",
+   "about": "Points along the tangent."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Distance from the centre of the circle."
+  },
+  {
+   "s": "w",
+   "tex": "\\omega",
+   "name": "angular speed",
+   "unit": "rad/s",
+   "about": "Angle turned each second, in radians."
+  }
+ ],
+ "what": "Speed is the radius times the angular speed.",
+ "why": "Every point on a wheel turns at the same rate, but the rim moves fastest.",
+ "where": [
+  "Wheels and pulleys",
+  "Wind turbine tips",
+  "Hard drives"
+ ],
+ "solve": {
+  "v": "r*w",
+  "w": "v/r",
+  "r": "v/w"
+ },
+ "steps": {
+  "w": [
+   "Start with $v = r\\omega$.",
+   "Divide both sides by $r$: $\\omega = \\frac{v}{r}$."
+  ],
+  "r": [
+   "Start with $v = r\\omega$.",
+   "Divide both sides by $\\omega$: $r = \\frac{v}{\\omega}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "w/r",
+   "why": "Points further out move faster, so multiply."
+  },
+  {
+   "e": "r*w^2",
+   "why": "That is the acceleration towards the centre."
+  },
+  {
+   "e": "2*pi*r*w",
+   "why": "The radians already include the 2π."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.3 m radius wheel turns at 40 rad/s. Find the speed of its rim.",
+   "given": {
+    "r": 0.3,
+    "w": 40
+   },
+   "find": "v"
+  },
+  {
+   "q": "A fan blade tip 0.5 m from the centre moves at 25 m/s. Find its angular speed.",
+   "given": {
+    "v": 25,
+    "r": 0.5
+   },
+   "find": "w"
+  }
+ ],
+ "uses": [
+  {
+   "path": "machines",
+   "q": "A belt pulley of radius 0.12 m spins at 150 rad/s. Find the belt speed.",
+   "given": {
+    "r": 0.12,
+    "w": 150
+   },
+   "find": "v"
+  }
+ ],
+ "range": {
+  "r": [
+   0.1,
+   1,
+   0.1
+  ],
+  "w": [
+   5,
+   60,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A roundabout turns at 0.8 rad/s. Find the speed of a child 2.5 m from the centre.",
+  "steps": [
+   "Write down what you know: $r = 2.5\\text{ m}$ and $\\omega = 0.8\\text{ rad/s}$.",
+   "Use $v = r\\omega$.",
+   "Substitute the values: $v = {2.5} \\times {0.8}$."
+  ],
+  "answer": "$v = 2\\text{ m/s}$"
+ },
+ "assume": [
+  "The angular speed is in radians per second."
+ ],
+ "compare": {
+  "q": "Two children ride a roundabout, one near the edge. Who has the greater angular speed?",
+  "options": [
+   "The one at the edge",
+   "The one near the centre",
+   "They are the same"
+  ],
+  "answer": 2,
+  "why": "Both turn through the same angle each second. Only their speeds differ."
+ },
+ "sim": {
+  "scene": "orbit",
+  "map": {
+   "r": "r",
+   "speed": "w"
+  },
+  "inputs": {
+   "r": [
+    0.5,
+    5,
+    0.5,
+    2
+   ],
+   "w": [
+    1,
+    10,
+    1,
+    3
+   ]
+  },
+  "look": "Move the point outwards. It covers a longer path in the same time.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 20
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.centripetal-force",
+  "maths.vault.arc-length"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "10.3 Relating Angular and Translational Quantities",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6c6c69f5d589ab4f",
+    "note": "First draft"
+   }
+  ]
+ }
+}

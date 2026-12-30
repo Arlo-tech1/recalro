@@ -1,0 +1,189 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.gibbs-equilibrium",
+ "name": "Gibbs energy and equilibrium",
+ "category": "formula",
+ "cue": "the standard Gibbs energy change from the equilibrium constant",
+ "target": "G",
+ "lhs": "G",
+ "rhs": "-R*T*ln(K)",
+ "lhsTex": "\\Delta G^\\circ",
+ "vars": [
+  {
+   "s": "G",
+   "tex": "\\Delta G^\\circ",
+   "name": "standard Gibbs energy change",
+   "unit": "J/mol",
+   "about": "With everything in its standard state."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "gas constant",
+   "unit": "J/(mol·K)",
+   "about": "8.314.",
+   "const": 8.314
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  },
+  {
+   "s": "K",
+   "tex": "K",
+   "name": "equilibrium constant",
+   "unit": "",
+   "about": "It has no unit here."
+  }
+ ],
+ "what": "The standard Gibbs energy change is minus RT times the natural log of K.",
+ "why": "It turns a table of energies into a prediction of how far a reaction goes.",
+ "where": [
+  "Industrial chemistry",
+  "Biochemistry",
+  "Battery design"
+ ],
+ "solve": {
+  "G": "-R*T*ln(K)",
+  "K": "exp((-G)/(R*T))"
+ },
+ "steps": {
+  "K": [
+   "Start with $\\Delta G^\\circ = -RT\\,\\ln K$.",
+   "Divide both sides by $-RT$: $\\frac{-\\Delta G^\\circ}{RT} = \\ln K$.",
+   "Raise $e$ to the power of each side: $K = e^{\\frac{-\\Delta G^\\circ}{RT}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "R*T*ln(K)",
+   "why": "A large K means the reaction favours products, so ΔG° must be negative."
+  },
+  {
+   "e": "-R*T*K",
+   "why": "Take the natural log of K."
+  },
+  {
+   "e": "-R*T/ln(K)",
+   "why": "The log multiplies."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction has $K = 1000$ at 298 K. Find ΔG°. Use $R = 8.314$ J/(mol·K).",
+   "given": {
+    "K": 1000,
+    "T": 298
+   },
+   "find": "G"
+  },
+  {
+   "q": "A reaction has ΔG° = -10000 J/mol at 300 K. Find its equilibrium constant.",
+   "given": {
+    "G": -10000,
+    "T": 300
+   },
+   "find": "K"
+  }
+ ],
+ "range": {
+  "T": [
+   280,
+   500,
+   10
+  ],
+  "K": [
+   2,
+   100,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find ΔG° for a reaction with $K = 50$ at 350 K.",
+  "steps": [
+   "Write down what you know: $R = 8.314\\text{ J/(mol·K)}$, $T = 350\\text{ K}$ and $K = 50$.",
+   "Use $\\Delta G^\\circ = -RT\\,\\ln K$.",
+   "Substitute the values: $\\Delta G^\\circ = -{8.314} \\times {350}\\,\\ln {50}$."
+  ],
+  "answer": "$\\Delta G^\\circ \\approx -11\\,380\\text{ J/mol}$"
+ },
+ "assume": [
+  "Temperature is in kelvin.",
+  "The log is the natural log, ln."
+ ],
+ "compare": {
+  "q": "$\\Delta G^\\circ$ is exactly zero when K is…",
+  "options": [
+   "0",
+   "1",
+   "10"
+  ],
+  "answer": 1,
+  "why": "ln 1 = 0."
+ },
+ "sim": {
+  "inputs": {
+   "K": [
+    0.1,
+    20,
+    0.1,
+    5
+   ],
+   "T": [
+    200,
+    600,
+    50,
+    300
+   ]
+  },
+  "look": "Take K below 1. The energy change becomes positive.",
+  "scene": "graph",
+  "out": "G",
+  "tasks": [
+   {
+    "out": -6000
+   },
+   {
+    "out": 350
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.equilibrium-constant",
+  "chem.vault.gibbs-energy",
+  "chem.vault.nernst"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "16.4 Free Energy",
+   "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "92b1760068ffab77",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.ohms-law",
+ "name": "Ohm's law",
+ "category": "law",
+ "cue": "the voltage across a resistor",
+ "target": "V",
+ "lhs": "V",
+ "rhs": "I*R",
+ "vars": [
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "voltage",
+   "unit": "V",
+   "about": "Energy given to each coulomb of charge."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "Charge flowing past each second."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "resistance",
+   "unit": "Ω",
+   "about": "How hard it is for current to flow."
+  }
+ ],
+ "what": "Voltage equals current times resistance.",
+ "why": "Know any two and you have the third. Almost every circuit calculation starts here.",
+ "where": [
+  "Choosing a resistor for an LED",
+  "Finding faults in wiring",
+  "Sensors"
+ ],
+ "solve": {
+  "V": "I*R",
+  "I": "V/R",
+  "R": "V/I"
+ },
+ "steps": {
+  "I": [
+   "Start with $V = IR$.",
+   "Divide both sides by $R$: $I = \\frac{V}{R}$."
+  ],
+  "R": [
+   "Start with $V = IR$.",
+   "Divide both sides by $I$: $R = \\frac{V}{I}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I/R",
+   "why": "The current and resistance are multiplied."
+  },
+  {
+   "e": "R/I",
+   "why": "More current needs more voltage, so multiply."
+  },
+  {
+   "e": "I^2*R",
+   "why": "That is the power."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A current of 0.2 A flows through a 60 Ω resistor. Find the voltage across it.",
+   "given": {
+    "I": 0.2,
+    "R": 60
+   },
+   "find": "V"
+  },
+  {
+   "q": "A 9 V battery is connected across a 450 Ω resistor. Find the current.",
+   "given": {
+    "V": 9,
+    "R": 450
+   },
+   "find": "I"
+  }
+ ],
+ "uses": [
+  {
+   "path": "engineering-circuits",
+   "q": "An LED must carry 0.02 A, with 3 V across its series resistor. Find the resistance.",
+   "given": {
+    "V": 3,
+    "I": 0.02
+   },
+   "find": "R"
+  }
+ ],
+ "range": {
+  "I": [
+   0.1,
+   2,
+   0.1
+  ],
+  "R": [
+   10,
+   200,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A heater on 230 V has a resistance of 46 Ω. Find the current.",
+  "steps": [
+   "Write down what you know: $V = 230\\text{ V}$ and $R = 46\\text{ Ω}$.",
+   "Rearrange for $I$: $I = \\frac{V}{R}$.",
+   "Substitute the values: $I = \\frac{{230}}{{46}}$."
+  ],
+  "answer": "$I = 5\\text{ A}$"
+ },
+ "assume": [
+  "The resistance stays constant, so the temperature shouldn't change much.",
+  "V is the voltage across that one component."
+ ],
+ "compare": {
+  "q": "You double the resistance and keep the same battery. The current…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "I = V/R."
+ },
+ "sim": {
+  "scene": "circuit",
+  "map": {
+   "V": "V",
+   "R": "R",
+   "I": "I"
+  },
+  "out": "I",
+  "inputs": {
+   "R": [
+    2,
+    20,
+    1,
+    6
+   ],
+   "V": [
+    1,
+    24,
+    1,
+    12
+   ]
+  },
+  "look": "Raise the resistance and the charge slows down everywhere in the loop, not just in the resistor.",
+  "tasks": [
+   {
+    "out": 6
+   },
+   {
+    "out": 0.4
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.charge",
+  "physics.vault.electrical-power",
+  "physics.vault.resistors-series"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "9.4 Ohm's Law",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "35fd74aefd9c7435",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.buffer-ph",
+ "name": "Henderson–Hasselbalch equation",
+ "category": "formula",
+ "cue": "the pH of a buffer solution",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "k+log(A/H)",
+ "lhsTex": "\\text{pH}",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "\\text{pH}",
+   "name": "pH",
+   "unit": "",
+   "about": "Of the buffer."
+  },
+  {
+   "s": "k",
+   "tex": "\\text{p}K_a",
+   "name": "pKₐ of the acid",
+   "unit": "",
+   "about": "A small value means a stronger acid."
+  },
+  {
+   "s": "A",
+   "tex": "[\\text{A}^-]",
+   "name": "concentration of the conjugate base",
+   "unit": "mol/L",
+   "about": "Usually from the salt."
+  },
+  {
+   "s": "H",
+   "tex": "[\\text{HA}]",
+   "name": "concentration of the weak acid",
+   "unit": "mol/L",
+   "about": "The part that hasn't split up."
+  }
+ ],
+ "what": "The pH is the pKₐ plus the log of base over acid.",
+ "why": "Buffers hold pH steady, and this tells you what to mix.",
+ "where": [
+  "Blood chemistry",
+  "Medicines",
+  "Fermentation"
+ ],
+ "solve": {
+  "p": "k+log(A/H)",
+  "k": "p-log(A/H)",
+  "A": "10^(p-k)*H"
+ },
+ "steps": {
+  "k": [
+   "Start with $\\text{pH} = \\text{p}K_a + \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$.",
+   "Subtract $\\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$ from both sides: $\\text{p}K_a = \\text{pH} - \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$."
+  ],
+  "A": [
+   "Start with $\\text{pH} = \\text{p}K_a + \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$.",
+   "Subtract $\\text{p}K_a$ from both sides: $\\text{pH} - \\text{p}K_a = \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$.",
+   "Raise 10 to the power of each side: $10^{\\text{pH} - \\text{p}K_a} = \\frac{[\\text{A}^-]}{[\\text{HA}]}$.",
+   "Multiply both sides by $[\\text{HA}]$: $[\\text{A}^-] = 10^{\\text{pH} - \\text{p}K_a}[\\text{HA}]$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k+log(H/A)",
+   "why": "More base raises the pH, so the base goes on top."
+  },
+  {
+   "e": "k-log(A/H)",
+   "why": "More base raises the pH, so add."
+  },
+  {
+   "e": "k*log(A/H)",
+   "why": "The two parts are added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A buffer has 0.2 mol/L ethanoate and 0.1 mol/L ethanoic acid, with pKₐ 4.76. Find its pH.",
+   "given": {
+    "A": 0.2,
+    "H": 0.1,
+    "k": 4.76
+   },
+   "find": "p"
+  },
+  {
+   "q": "A buffer of pH 7.4 uses an acid with pKₐ 7.2 at 0.05 mol/L. Find the concentration of the base.",
+   "given": {
+    "p": 7.4,
+    "k": 7.2,
+    "H": 0.05
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "k": [
+   3,
+   9,
+   0.1
+  ],
+  "A": [
+   0.05,
+   0.5,
+   0.05
+  ],
+  "H": [
+   0.05,
+   0.5,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "A buffer has 0.3 mol/L base and 0.15 mol/L acid, with pKₐ 6.1. Find its pH.",
+  "steps": [
+   "Write down what you know: $\\text{p}K_a = 6.1$, $[\\text{A}^-] = 0.3\\text{ mol/L}$ and $[\\text{HA}] = 0.15\\text{ mol/L}$.",
+   "Use $\\text{pH} = \\text{p}K_a + \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)$.",
+   "Substitute the values: $\\text{pH} = {6.1} + \\log\\left(\\frac{{0.3}}{{0.15}}\\right)$."
+  ],
+  "answer": "$\\text{pH} \\approx 6.401$"
+ },
+ "assume": [
+  "The acid is weak.",
+  "Both concentrations are much larger than the hydrogen ion concentration."
+ ],
+ "compare": {
+  "q": "The acid and base are at equal concentrations. The pH equals…",
+  "options": [
+   "7",
+   "The pKₐ",
+   "0"
+  ],
+  "answer": 1,
+  "why": "log 1 = 0."
+ },
+ "sim": {
+  "inputs": {
+   "A": [
+    0.05,
+    1,
+    0.05,
+    0.2
+   ],
+   "H": [
+    0.05,
+    1,
+    0.05,
+    0.2
+   ],
+   "k": [
+    3,
+    9,
+    0.2,
+    5
+   ]
+  },
+  "look": "Double the base. The pH hardly moves. That is what a buffer is for.",
+  "scene": "graph",
+  "out": "p",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 6
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.ph",
+  "chem.vault.equilibrium-constant"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "14.6 Buffers",
+   "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4b951325e83ba622",
+    "note": "First draft"
+   }
+  ]
+ }
+}

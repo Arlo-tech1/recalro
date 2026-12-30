@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.strain",
+ "name": "Normal strain",
+ "category": "formula",
+ "cue": "how much a bar stretches for its length",
+ "target": "e",
+ "lhs": "e",
+ "rhs": "d/L",
+ "lhsTex": "\\varepsilon",
+ "vars": [
+  {
+   "s": "e",
+   "tex": "\\varepsilon",
+   "name": "strain",
+   "unit": "",
+   "about": "It has no unit."
+  },
+  {
+   "s": "d",
+   "tex": "\\delta",
+   "name": "extension",
+   "unit": "m",
+   "about": "The change in length."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "original length",
+   "unit": "m",
+   "about": "The length before loading."
+  }
+ ],
+ "what": "Strain is the extension divided by the original length.",
+ "why": "It lets you compare stretch in parts of any size.",
+ "where": [
+  "Strain gauges",
+  "Tensile tests",
+  "Structural monitoring"
+ ],
+ "solve": {
+  "e": "d/L",
+  "d": "e*L",
+  "L": "d/e"
+ },
+ "steps": {
+  "d": [
+   "Start with $\\varepsilon = \\frac{\\delta}{L}$.",
+   "Multiply both sides by $L$: $\\delta = \\varepsilon L$."
+  ],
+  "L": [
+   "Start with $\\varepsilon = \\frac{\\delta}{L}$.",
+   "Multiply both sides by $L$, then divide by $\\varepsilon$: $L = \\frac{\\delta}{\\varepsilon}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "L/d",
+   "why": "It is upside down. Strain is usually tiny."
+  },
+  {
+   "e": "d*L",
+   "why": "It is a ratio, so divide."
+  },
+  {
+   "e": "d/(L+d)",
+   "why": "Use the original length, not the stretched one."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 2 m bar stretches by 0.001 m. Find the strain.",
+   "given": {
+    "L": 2,
+    "d": 0.001
+   },
+   "find": "e"
+  },
+  {
+   "q": "A 5 m cable must not exceed a strain of 0.002. Find the largest extension allowed.",
+   "given": {
+    "L": 5,
+    "e": 0.002
+   },
+   "find": "d"
+  }
+ ],
+ "range": {
+  "d": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "L": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A 0.5 m rod stretches by 0.0004 m. Find the strain.",
+  "steps": [
+   "Write down what you know: $\\delta = 4 \\times 10^{-4}\\text{ m}$ and $L = 0.5\\text{ m}$.",
+   "Use $\\varepsilon = \\frac{\\delta}{L}$.",
+   "Substitute the values: $\\varepsilon = \\frac{{4 \\times 10^{-4}}}{{0.5}}$."
+  ],
+  "answer": "$\\varepsilon = 8 \\times 10^{-4}$"
+ },
+ "assume": [
+  "The stretch is spread evenly along the bar.",
+  "The strain is small."
+ ],
+ "compare": {
+  "q": "A 1 m bar and a 10 m bar both stretch by 1 mm. Which has the larger strain?",
+  "options": [
+   "The 1 m bar",
+   "The 10 m bar",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The same stretch is a bigger share of a short bar."
+ },
+ "sim": {
+  "scene": "bar",
+  "map": {
+   "ext": "d",
+   "L": "L"
+  },
+  "inputs": {
+   "d": [
+    0.001,
+    0.01,
+    0.001,
+    0.002
+   ],
+   "L": [
+    1,
+    10,
+    1,
+    2
+   ]
+  },
+  "look": "Keep the stretch the same and lengthen the bar. The strain falls.",
+  "out": "e",
+  "tasks": [
+   {
+    "out": 0.002
+   },
+   {
+    "out": 0.0007
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.stress",
+  "eng.vault.axial-extension"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "12.3 Stress, Strain, and Elastic Modulus",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "634bc4f6ce29a8e8",
+    "note": "First draft"
+   }
+  ]
+ }
+}

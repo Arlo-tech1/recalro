@@ -1,0 +1,199 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.margin-of-error",
+ "name": "Margin of error",
+ "category": "formula",
+ "cue": "the half-width of a confidence interval for a mean",
+ "target": "M",
+ "lhs": "M",
+ "rhs": "z*s/sqrt(n)",
+ "vars": [
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "margin of error",
+   "unit": "",
+   "about": "Add and subtract it from the sample mean to get the interval."
+  },
+  {
+   "s": "z",
+   "tex": "z",
+   "name": "critical value",
+   "unit": "",
+   "about": "1.96 for 95% confidence."
+  },
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "standard deviation",
+   "unit": "",
+   "about": "The spread of single values."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "sample size",
+   "unit": "",
+   "about": "How many values you have."
+  }
+ ],
+ "what": "It is the number of standard errors you allow on each side of the sample mean.",
+ "why": "A result without a margin looks more certain than it is.",
+ "where": [
+  "Opinion polls",
+  "Drug trials",
+  "Calibration certificates"
+ ],
+ "solve": {
+  "M": "z*s/sqrt(n)",
+  "n": "(z*s/M)^2"
+ },
+ "steps": {
+  "n": [
+   "Start with $M = \\frac{z\\sigma}{\\sqrt{n}}$.",
+   "Multiply both sides by $\\sqrt{n}$, then divide by $M$: $\\frac{z\\sigma}{M} = \\sqrt{n}$.",
+   "Square both sides: $n = \\left(\\frac{z\\sigma}{M}\\right)^{2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "z*s/n",
+   "why": "Divide by the square root of n."
+  },
+  {
+   "e": "s/sqrt(n)",
+   "why": "Multiply by z for the confidence level you want."
+  },
+  {
+   "e": "z*sqrt(s/n)",
+   "why": "Only n is under the root."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sample of 64 comes from a population with a standard deviation of 8. Find the 95% margin of error, with $z = 1.96$.",
+   "given": {
+    "z": 1.96,
+    "s": 8,
+    "n": 64
+   },
+   "find": "M"
+  },
+  {
+   "q": "You want a margin of 2 with a standard deviation of 10 and $z = 1.96$. How many values do you need?",
+   "given": {
+    "M": 2,
+    "s": 10,
+    "z": 1.96
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "z": [
+   1.96,
+   1.96,
+   1
+  ],
+  "s": [
+   4,
+   20,
+   2
+  ],
+  "n": [
+   25,
+   100,
+   15
+  ]
+ },
+ "worked": {
+  "q": "A sample of 100 has a standard deviation of 15. Use $z = 1.96$ to find the 95% margin of error.",
+  "steps": [
+   "Write down what you know: $z = 1.96$, $\\sigma = 15$ and $n = 100$.",
+   "Use $M = \\frac{z\\sigma}{\\sqrt{n}}$.",
+   "Substitute the values: $M = \\frac{{1.96} \\times {15}}{\\sqrt{{100}}}$."
+  ],
+  "answer": "$M = 2.94$"
+ },
+ "assume": [
+  "The population's standard deviation is known, or the sample is large.",
+  "The sample was chosen at random."
+ ],
+ "compare": {
+  "q": "You ask for 99% confidence instead of 95%. The interval gets…",
+  "options": [
+   "Wider",
+   "Narrower",
+   "No different"
+  ],
+  "answer": 0,
+  "why": "To be more certain of catching the true value, you need a wider net."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    10,
+    200,
+    10,
+    30
+   ],
+   "s": [
+    5,
+    20,
+    5,
+    10
+   ],
+   "z": [
+    1.6,
+    2.6,
+    0.2,
+    2
+   ]
+  },
+  "look": "Raise z for more confidence, then see how much bigger the sample must be to win the width back.",
+  "scene": "graph",
+  "out": "M",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 4
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.standard-error",
+  "maths.vault.z-score"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "8.1 A Single Population Mean using the Normal Distribution",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0b7baf10b555f27c",
+    "note": "First draft"
+   }
+  ]
+ }
+}

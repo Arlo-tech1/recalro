@@ -1,0 +1,173 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.quadratic-formula",
+ "name": "Quadratic formula",
+ "category": "formula",
+ "cue": "the solutions of a quadratic equation (build the larger one, with a plus sign)",
+ "target": "x",
+ "lhs": "x",
+ "rhs": "(-b+sqrt(b^2-4*a*c))/(2*a)",
+ "rhsTex": "\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "solution",
+   "unit": "",
+   "about": "A value that makes the equation true. The plus sign gives one solution, the minus sign the other."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "number in front of x²",
+   "unit": "",
+   "about": "It can't be zero, or the equation isn't quadratic."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "number in front of x",
+   "unit": "",
+   "about": "Include its sign."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "constant term",
+   "unit": "",
+   "about": "The number on its own. Include its sign."
+  }
+ ],
+ "what": "It gives the values of x that solve ax² + bx + c = 0.",
+ "why": "It works for every quadratic, including ones you can't factorise.",
+ "where": [
+  "Time of flight of a projectile",
+  "Break-even points",
+  "Finding where a curve crosses the x-axis"
+ ],
+ "solve": {
+  "x": "(-b+sqrt(b^2-4*a*c))/(2*a)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "(b+sqrt(b^2-4*a*c))/(2*a)",
+   "why": "The formula starts with minus b."
+  },
+  {
+   "e": "(-b+sqrt(b^2+4*a*c))/(2*a)",
+   "why": "Inside the root it is b² minus 4ac."
+  },
+  {
+   "e": "-b+sqrt(b^2-4*a*c)/(2*a)",
+   "why": "The whole top line is divided by 2a, including minus b."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Solve $x^2 + 3x - 10 = 0$. Here $a = 1$, $b = 3$ and $c = -10$. Give the larger solution.",
+   "given": {
+    "a": 1,
+    "b": 3,
+    "c": -10
+   },
+   "find": "x"
+  },
+  {
+   "q": "Solve $2x^2 - 7x + 3 = 0$, with $a = 2$, $b = -7$ and $c = 3$. Give the larger solution.",
+   "given": {
+    "a": 2,
+    "b": -7,
+    "c": 3
+   },
+   "find": "x"
+  }
+ ],
+ "worked": {
+  "q": "Solve $x^2 - 5x + 6 = 0$, with $a = 1$, $b = -5$ and $c = 6$. Give the larger solution.",
+  "steps": [
+   "Write down what you know: $a = 1$, $b = -5$ and $c = 6$.",
+   "Use $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
+   "Substitute the values: $x = \\frac{-(-5) + \\sqrt{(-5)^{2} - 4 \\times {1} \\times {6}}} \\times {2 \\times {1}}$."
+  ],
+  "answer": "$x = 3$"
+ },
+ "assume": [
+  "The equation is written as ax² + bx + c = 0.",
+  "a is not zero.",
+  "For real solutions, b² − 4ac is zero or more."
+ ],
+ "compare": {
+  "q": "What does it mean if b² − 4ac is negative?",
+  "options": [
+   "There are two real solutions",
+   "There is one real solution",
+   "There are no real solutions"
+  ],
+  "answer": 2,
+  "why": "You would need the square root of a negative number, which isn't real."
+ },
+ "sim": {
+  "inputs": {
+   "c": [
+    -12,
+    0,
+    1,
+    -2
+   ],
+   "b": [
+    -6,
+    6,
+    1,
+    2
+   ]
+  },
+  "fixed": {
+   "a": 1
+  },
+  "look": "Make c more negative. The larger solution moves to the right.",
+  "scene": "graph",
+  "out": "x",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 6
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.discriminant"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "2.5 Quadratic Equations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-5-quadratic-equations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c75b862c783f3206",
+    "note": "First draft"
+   }
+  ]
+ }
+}

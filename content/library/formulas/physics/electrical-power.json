@@ -1,0 +1,187 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.electrical-power",
+ "name": "Electrical power",
+ "category": "formula",
+ "cue": "the power used by an electrical component",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "V*I",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "power",
+   "unit": "W",
+   "about": "Energy transferred each second."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "voltage",
+   "unit": "V",
+   "about": "Energy given to each coulomb of charge."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "Charge flowing past each second."
+  }
+ ],
+ "what": "Power is voltage times current.",
+ "why": "It decides how bright, how hot and how costly a device is, and what fuse it needs.",
+ "where": [
+  "Fuse ratings",
+  "Electricity bills",
+  "Battery chargers"
+ ],
+ "solve": {
+  "P": "V*I",
+  "I": "P/V",
+  "V": "P/I"
+ },
+ "steps": {
+  "I": [
+   "Start with $P = VI$.",
+   "Divide both sides by $V$: $I = \\frac{P}{V}$."
+  ],
+  "V": [
+   "Start with $P = VI$.",
+   "Divide both sides by $I$: $V = \\frac{P}{I}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V/I",
+   "why": "That is the resistance."
+  },
+  {
+   "e": "V*I^2",
+   "why": "Neither one is squared here."
+  },
+  {
+   "e": "I/V",
+   "why": "Voltage and current are multiplied."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A kettle draws 10 A from a 230 V supply. Find its power.",
+   "given": {
+    "V": 230,
+    "I": 10
+   },
+   "find": "P"
+  },
+  {
+   "q": "A 60 W lamp runs on 12 V. Find the current.",
+   "given": {
+    "P": 60,
+    "V": 12
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "V": [
+   6,
+   48,
+   6
+  ],
+  "I": [
+   0.5,
+   10,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A phone charges at 5 V and 2 A. Find the power.",
+  "steps": [
+   "Write down what you know: $V = 5\\text{ V}$ and $I = 2\\text{ A}$.",
+   "Use $P = VI$.",
+   "Substitute the values: $P = {5} \\times {2}$."
+  ],
+  "answer": "$P = 10\\text{ W}$"
+ },
+ "assume": [
+  "Steady (DC) current, or an AC load that is purely resistive."
+ ],
+ "compare": {
+  "q": "A device needs 1000 W. On which supply does it draw less current?",
+  "options": [
+   "110 V",
+   "230 V",
+   "The same on both"
+  ],
+  "answer": 1,
+  "why": "I = P/V, so a higher voltage needs less current."
+ },
+ "sim": {
+  "scene": "circuit",
+  "map": {
+   "V": "V",
+   "I": "I",
+   "P": "P"
+  },
+  "inputs": {
+   "I": [
+    0.5,
+    5,
+    0.5,
+    1
+   ],
+   "V": [
+    2,
+    24,
+    2,
+    12
+   ]
+  },
+  "look": "The lamp glows brighter when either value goes up.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 20
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ohms-law",
+  "physics.vault.power"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "9.5 Electrical Energy and Power",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "514eb66aea6d3424",
+    "note": "First draft"
+   }
+  ]
+ }
+}

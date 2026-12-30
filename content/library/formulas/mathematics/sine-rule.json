@@ -1,0 +1,218 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sine-rule",
+ "name": "Sine rule",
+ "category": "law",
+ "cue": "a side of any triangle, from its opposite angle and another matching pair",
+ "target": "a",
+ "lhs": "a/sin(A)",
+ "rhs": "b/sin(B)",
+ "vars": [
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "side a",
+   "unit": "m",
+   "about": "The side opposite angle A."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "angle A",
+   "unit": "°",
+   "about": "The angle opposite side a.",
+   "deg": true
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "side b",
+   "unit": "m",
+   "about": "The side opposite angle B."
+  },
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "angle B",
+   "unit": "°",
+   "about": "The angle opposite side b.",
+   "deg": true
+  }
+ ],
+ "what": "In any triangle, each side divided by the sine of its opposite angle gives the same number.",
+ "why": "It works in triangles with no right angle, where sine, cosine and tangent alone don't.",
+ "where": [
+  "Surveying across a river",
+  "Navigation",
+  "Force triangles"
+ ],
+ "solve": {
+  "a": "b*sin(A)/sin(B)",
+  "A": "asin(a*sin(B)/b)"
+ },
+ "steps": {
+  "a": [
+   "Start with $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.",
+   "Multiply both sides by $\\sin A$: $a = \\frac{b\\,\\sin A}{\\sin B}$."
+  ],
+  "A": [
+   "Start with $\\frac{a}{\\sin A} = \\frac{b}{\\sin B}$.",
+   "Multiply both sides by $\\sin A$, then divide by $\\frac{b}{\\sin B}$: $\\frac{a\\,\\sin B}{b} = \\sin A$.",
+   "Take the inverse sine of both sides: $A = \\sin^{-1}\\left(\\frac{a\\,\\sin B}{b}\\right)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "b*sin(B)",
+   "why": "Each side is divided by the sine of its own angle."
+  },
+  {
+   "e": "b/sin(A)",
+   "why": "Pair each side with the angle opposite it."
+  },
+  {
+   "e": "b/B",
+   "why": "Divide by the sine of the angle, not the angle."
+  }
+ ],
+ "problems": [
+  {
+   "q": "In a triangle, side $b$ is 8 m, angle $B$ is 40° and angle $A$ is 75°. Find side $a$.",
+   "given": {
+    "b": 8,
+    "B": 40,
+    "A": 75
+   },
+   "find": "a"
+  },
+  {
+   "q": "Side $a$ is 5 m, side $b$ is 7 m and angle $B$ is 80°. Find angle $A$.",
+   "given": {
+    "a": 5,
+    "b": 7,
+    "B": 80
+   },
+   "find": "A"
+  }
+ ],
+ "uses": [
+  {
+   "path": "statics",
+   "q": "Two cables hold a load. In the triangle of forces, one side is 300 m long to scale, opposite 50°. Find the side opposite 60°, with $b = 300$, $B = 50$° and $A = 60$°.",
+   "given": {
+    "b": 300,
+    "B": 50,
+    "A": 60
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "b": [
+   4,
+   12,
+   1
+  ],
+  "B": [
+   30,
+   60,
+   5
+  ],
+  "A": [
+   35,
+   85,
+   5
+  ]
+ },
+ "worked": {
+  "q": "Side $b$ is 10 m, angle $B$ is 30° and angle $A$ is 45°. Find side $a$.",
+  "steps": [
+   "Write down what you know: $A = 45°$, $b = 10\\text{ m}$ and $B = 30°$.",
+   "Use $a = \\frac{b\\,\\sin A}{\\sin B}$.",
+   "Substitute the values: $a = \\frac{{10}\\,\\sin 45°}{\\sin 30°}$."
+  ],
+  "answer": "$a \\approx 14.14\\text{ m}$"
+ },
+ "assume": [
+  "It works in any triangle.",
+  "You need one complete side-and-angle pair.",
+  "When finding an angle, there can be a second possible answer: 180° minus the first."
+ ],
+ "compare": {
+  "q": "You know all three sides and no angles. Which rule do you need first?",
+  "options": [
+   "Sine rule",
+   "Cosine rule",
+   "Tangent ratio"
+  ],
+  "answer": 1,
+  "why": "The sine rule needs at least one known angle with its opposite side."
+ },
+ "sim": {
+  "inputs": {
+   "A": [
+    10,
+    120,
+    5,
+    30
+   ],
+   "b": [
+    2,
+    10,
+    1,
+    4
+   ],
+   "B": [
+    30,
+    60,
+    5,
+    40
+   ]
+  },
+  "look": "Side a is longest when angle A reaches 90°, if b and B stay the same.",
+  "scene": "graph",
+  "out": "a",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.cosine-rule",
+  "maths.vault.triangle-area-sine"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "10.1 Non-right Triangles: Law of Sines",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-1-non-right-triangles-law-of-sines"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "e902bfa73ae18227",
+    "note": "First draft"
+   }
+  ]
+ }
+}

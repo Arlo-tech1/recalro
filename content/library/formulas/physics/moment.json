@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.moment",
+ "name": "Moment of a force",
+ "category": "formula",
+ "cue": "the turning effect of a force",
+ "target": "M",
+ "lhs": "M",
+ "rhs": "F*d",
+ "vars": [
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "moment",
+   "unit": "N·m",
+   "about": "The turning effect, also called torque."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "The push or pull."
+  },
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "perpendicular distance",
+   "unit": "m",
+   "about": "From the pivot to the line of the force, at right angles."
+  }
+ ],
+ "what": "A moment is the force times its perpendicular distance from the pivot.",
+ "why": "A long spanner turns a tight nut with less effort.",
+ "where": [
+  "Spanners and levers",
+  "Balancing beams",
+  "Door handles"
+ ],
+ "solve": {
+  "M": "F*d",
+  "d": "M/F",
+  "F": "M/d"
+ },
+ "steps": {
+  "d": [
+   "Start with $M = Fd$.",
+   "Divide both sides by $F$: $d = \\frac{M}{F}$."
+  ],
+  "F": [
+   "Start with $M = Fd$.",
+   "Divide both sides by $d$: $F = \\frac{M}{d}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F/d",
+   "why": "A longer distance gives a bigger turning effect."
+  },
+  {
+   "e": "F*d^2",
+   "why": "The distance isn't squared."
+  },
+  {
+   "e": "F+d",
+   "why": "Force and distance are multiplied."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 40 N force acts 0.25 m from a nut, at right angles to the spanner. Find the moment.",
+   "given": {
+    "F": 40,
+    "d": 0.25
+   },
+   "find": "M"
+  },
+  {
+   "q": "A door needs a moment of 18 N·m to open. The handle is 0.9 m from the hinge. Find the force.",
+   "given": {
+    "M": 18,
+    "d": 0.9
+   },
+   "find": "F"
+  }
+ ],
+ "uses": [
+  {
+   "path": "statics",
+   "q": "A 2000 N load hangs 3 m from a wall support. Find its moment about the support.",
+   "given": {
+    "F": 2000,
+    "d": 3
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "F": [
+   10,
+   100,
+   5
+  ],
+  "d": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "A child who weighs 300 N sits 1.5 m from the pivot of a seesaw. Find the moment.",
+  "steps": [
+   "Write down what you know: $F = 300\\text{ N}$ and $d = 1.5\\text{ m}$.",
+   "Use $M = Fd$.",
+   "Substitute the values: $M = {300} \\times {1.5}$."
+  ],
+  "answer": "$M = 450\\text{ N·m}$"
+ },
+ "assume": [
+  "d is measured at right angles to the force."
+ ],
+ "compare": {
+  "q": "Where is it easiest to push a door open?",
+  "options": [
+   "Near the hinge",
+   "In the middle",
+   "At the edge furthest from the hinge"
+  ],
+  "answer": 2,
+  "why": "The distance is largest there, so you need the least force."
+ },
+ "sim": {
+  "inputs": {
+   "d": [
+    0,
+    2,
+    0.1,
+    0.5
+   ],
+   "F": [
+    10,
+    100,
+    10,
+    40
+   ]
+  },
+  "look": "Push right at the pivot. With d = 0 nothing turns, however hard you push.",
+  "scene": "graph",
+  "out": "M",
+  "tasks": [
+   {
+    "out": 40
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.work-done"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "10.6 Torque",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/10-6-torque"
+  },
+  {
+   "source": "openstax.university-physics-1",
+   "title": "12.1 Conditions for Static Equilibrium",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b0932a47584ead06",
+    "note": "First draft"
+   }
+  ]
+ }
+}

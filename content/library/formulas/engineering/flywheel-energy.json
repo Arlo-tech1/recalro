@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.flywheel-energy",
+ "name": "Rotational kinetic energy",
+ "category": "formula",
+ "cue": "the energy stored in a spinning object",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "1/2*I*w^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "kinetic energy",
+   "unit": "J",
+   "about": "Energy because it is spinning."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "moment of inertia",
+   "unit": "kg·m²",
+   "about": "Larger when mass is far from the axis."
+  },
+  {
+   "s": "w",
+   "tex": "\\omega",
+   "name": "angular speed",
+   "unit": "rad/s",
+   "about": "In radians per second."
+  }
+ ],
+ "what": "It is half the moment of inertia times the angular speed squared.",
+ "why": "It is ½mv² for spinning things. Flywheels use it to smooth out engines.",
+ "where": [
+  "Engine flywheels",
+  "Energy storage",
+  "Spinning tops"
+ ],
+ "solve": {
+  "E": "1/2*I*w^2",
+  "w": "sqrt(2*E/I)",
+  "I": "2*E/(w^2)"
+ },
+ "steps": {
+  "w": [
+   "Start with $E = \\frac{1}{2}I\\omega^{2}$.",
+   "Multiply both sides by $2$, then divide by $I$: $\\frac{2E}{I} = \\omega^{2}$.",
+   "Take the square root of both sides: $\\omega = \\sqrt{\\frac{2E}{I}}$."
+  ],
+  "I": [
+   "Start with $E = \\frac{1}{2}I\\omega^{2}$.",
+   "Multiply both sides by $2$, then divide by $\\omega^{2}$: $I = \\frac{2E}{\\omega^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I*w^2",
+   "why": "Don't lose the half."
+  },
+  {
+   "e": "1/2*I*w",
+   "why": "The speed must be squared."
+  },
+  {
+   "e": "1/2*I^2*w",
+   "why": "The square is on the speed."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A flywheel has a moment of inertia of 2 kg·m² and spins at 100 rad/s. Find its energy.",
+   "given": {
+    "I": 2,
+    "w": 100
+   },
+   "find": "E"
+  },
+  {
+   "q": "A flywheel with a moment of inertia of 5 kg·m² must store 25000 J. How fast must it spin?",
+   "given": {
+    "I": 5,
+    "E": 25000
+   },
+   "find": "w"
+  }
+ ],
+ "range": {
+  "I": [
+   0.5,
+   10,
+   0.5
+  ],
+  "w": [
+   10,
+   200,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A wheel with a moment of inertia of 0.4 kg·m² spins at 50 rad/s. Find its energy.",
+  "steps": [
+   "Write down what you know: $I = 0.4\\text{ kg·m²}$ and $\\omega = 50\\text{ rad/s}$.",
+   "Use $E = \\frac{1}{2}I\\omega^{2}$.",
+   "Substitute the values: $E = \\frac{1}{2} \\times {0.4} \\times {50}^{2}$."
+  ],
+  "answer": "$E = 500\\text{ J}$"
+ },
+ "assume": [
+  "It spins about a fixed axis.",
+  "The moment of inertia is taken about that axis."
+ ],
+ "compare": {
+  "q": "Two wheels have the same mass and size. A has a heavy rim, B is a solid disc. At the same speed, which stores more?",
+  "options": [
+   "A",
+   "B",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "Mass far from the axis gives a larger moment of inertia."
+ },
+ "sim": {
+  "inputs": {
+   "w": [
+    0,
+    200,
+    10,
+    50
+   ],
+   "I": [
+    0.5,
+    10,
+    0.5,
+    2
+   ]
+  },
+  "look": "Double the speed and the energy goes up four times.",
+  "scene": "graph",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 10000
+   },
+   {
+    "out": 300
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.shaft-power",
+  "physics.vault.kinetic-energy"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "10.4 Moment of Inertia and Rotational Kinetic Energy",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7b74dd6f2d749923",
+    "note": "First draft"
+   }
+  ]
+ }
+}

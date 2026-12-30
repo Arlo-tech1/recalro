@@ -1,0 +1,148 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.derivative-ln",
+ "name": "Derivative of ln x",
+ "category": "formula",
+ "cue": "the derivative of the natural log of x",
+ "op": "diff",
+ "lhsTex": "\\frac{d}{dx}\\left(\\ln x\\right)",
+ "rhs": "1/x",
+ "check": {
+  "f": "ln(x)",
+  "ans": "1/x"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are differentiating with respect to."
+  }
+ ],
+ "what": "The slope of ln x is one over x, so the curve keeps rising but gets flatter.",
+ "why": "It is the missing case in the power rule for integration, and it appears whenever you work with percentage changes.",
+ "where": [
+  "Percentage growth rates",
+  "Entropy",
+  "Information theory"
+ ],
+ "wrong": [
+  {
+   "e": "ln(x)/x",
+   "why": "The log disappears when you differentiate."
+  },
+  {
+   "e": "exp(x)",
+   "why": "e to the x is the inverse of ln x, not its derivative."
+  },
+  {
+   "e": "-1/x^2",
+   "why": "That is the derivative of 1/x."
+  }
+ ],
+ "problems": [
+  {
+   "f": "4*ln(x)",
+   "ans": "4/x",
+   "steps": [
+    "The 4 is a constant multiplier.",
+    "$\\ln x$ becomes $\\frac{1}{x}$, giving $\\frac{4}{x}$."
+   ]
+  },
+  {
+   "f": "ln(x)+x^3",
+   "ans": "1/x+3*x^2",
+   "steps": [
+    "Differentiate each term.",
+    "$\\ln x$ becomes $\\frac{1}{x}$ and $x^3$ becomes $3x^2$."
+   ]
+  },
+  {
+   "f": "ln(x^2+1)",
+   "ans": "2*x/(x^2+1)",
+   "steps": [
+    "The inside is $x^2 + 1$, and its derivative is $2x$.",
+    "Multiply one over the inside by the derivative of the inside."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = \\ln(5x)$.",
+  "steps": [
+   "The inside is $5x$, and its derivative is 5.",
+   "$\\frac{dy}{dx} = \\frac{1}{5x} \\times 5$."
+  ],
+  "answer": "$\\frac{dy}{dx} = \\frac{1}{x}$"
+ },
+ "assume": [
+  "x is positive.",
+  "The log is a natural log, base e."
+ ],
+ "compare": {
+  "q": "As x gets very large, the slope of ln x…",
+  "options": [
+   "Gets close to zero",
+   "Stays at 1",
+   "Grows without limit"
+  ],
+  "answer": 0,
+  "why": "1/x shrinks towards zero, though ln x itself never stops rising."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "ln(x)",
+  "df": "1/x",
+  "inputs": {
+   "x": [
+    0.2,
+    6,
+    0.2,
+    1
+   ]
+  },
+  "look": "Move right. The curve still climbs, but more and more gently.",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 0.2
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.derivative-exp",
+  "maths.vault.integral-reciprocal"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.9 Derivatives of Exponential and Logarithmic Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b656ce2f885f6d5e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

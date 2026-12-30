@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.geometric-term",
+ "name": "nth term of a geometric sequence",
+ "category": "formula",
+ "cue": "any term of a sequence that is multiplied by the same number each time",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "a*r^(n-1)",
+ "lhsTex": "T_n",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T_n",
+   "name": "nth term",
+   "unit": "",
+   "about": "The value of the term you want."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first term",
+   "unit": "",
+   "about": "Where the sequence starts."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "common ratio",
+   "unit": "",
+   "about": "What you multiply by each time."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "position",
+   "unit": "",
+   "about": "1 for the first term."
+  }
+ ],
+ "what": "Start at the first term and multiply by the ratio n − 1 times.",
+ "why": "It describes anything that changes by the same percentage each step.",
+ "where": [
+  "Compound interest",
+  "Bouncing balls",
+  "Doubling of cells"
+ ],
+ "solve": {
+  "T": "a*r^(n-1)",
+  "a": "T/(r^(n-1))",
+  "n": "ln(T/a)/ln(r)+1"
+ },
+ "steps": {
+  "a": [
+   "Start with $T_n = ar^{n - 1}$.",
+   "Divide both sides by $r^{n - 1}$: $a = \\frac{T_n}{r^{n - 1}}$."
+  ],
+  "n": [
+   "Start with $T_n = ar^{n - 1}$.",
+   "Divide both sides by $a$: $\\frac{T_n}{a} = r^{n - 1}$.",
+   "Take natural logs of both sides, then divide by $\\ln r$: $\\frac{\\ln\\left(\\frac{T_n}{a}\\right)}{\\ln r} = n - 1$.",
+   "Add $1$ to both sides: $n = \\frac{\\ln\\left(\\frac{T_n}{a}\\right)}{\\ln r} + 1$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*r^n",
+   "why": "The first term hasn't been multiplied yet, so the power is n − 1."
+  },
+  {
+   "e": "a+(n-1)*r",
+   "why": "That is an arithmetic sequence."
+  },
+  {
+   "e": "(a*r)^(n-1)",
+   "why": "Only the ratio is raised to the power."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sequence starts at 3 and doubles each time (ratio 2). Find the 8th term.",
+   "given": {
+    "a": 3,
+    "r": 2,
+    "n": 8
+   },
+   "find": "T"
+  },
+  {
+   "q": "A ball's bounce heights have a ratio of 0.8. The first is 2 m. Find the 5th.",
+   "given": {
+    "a": 2,
+    "r": 0.8,
+    "n": 5
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   6,
+   1
+  ],
+  "r": [
+   2,
+   3,
+   1
+  ],
+  "n": [
+   3,
+   6,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A sequence starts at 500 with a ratio of 0.5. Find the 6th term.",
+  "steps": [
+   "Write down what you know: $a = 500$, $r = 0.5$ and $n = 6$.",
+   "Use $T_n = ar^{n - 1}$.",
+   "Substitute the values: $T_n = {500} \\times {0.5}^{{6} - 1}$."
+  ],
+  "answer": "$T_n \\approx 15.63$"
+ },
+ "assume": [
+  "Each term is the one before times the same number."
+ ],
+ "compare": {
+  "q": "A quantity grows by 5% each year. The ratio is…",
+  "options": [
+   "0.05",
+   "1.05",
+   "5"
+  ],
+  "answer": 1,
+  "why": "You keep the original 100% and add 5%."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    1,
+    12,
+    1,
+    4
+   ],
+   "r": [
+    0.5,
+    1.5,
+    0.1,
+    1.2
+   ],
+   "a": [
+    1,
+    10,
+    1,
+    5
+   ]
+  },
+  "look": "Set the ratio below 1, then above 1. One fades away, the other runs off.",
+  "scene": "graph",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 10
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.geometric-sum",
+  "maths.vault.arithmetic-term"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.3 Geometric Sequences",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-3-geometric-sequences"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "a86deae8f6c15a81",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.impedance",
+ "name": "Impedance of a series circuit",
+ "category": "formula",
+ "cue": "the total opposition to AC in a series circuit",
+ "target": "Z",
+ "lhs": "Z",
+ "rhs": "sqrt(R^2+X^2)",
+ "vars": [
+  {
+   "s": "Z",
+   "tex": "Z",
+   "name": "impedance",
+   "unit": "Ω",
+   "about": "Voltage divided by current, for AC."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "resistance",
+   "unit": "Ω",
+   "about": "The part that turns energy into heat."
+  },
+  {
+   "s": "X",
+   "tex": "X",
+   "name": "net reactance",
+   "unit": "Ω",
+   "about": "Inductive reactance minus capacitive reactance."
+  }
+ ],
+ "what": "Square the resistance and the reactance, add them, and take the square root.",
+ "why": "It is Pythagoras' theorem again. Resistance and reactance act at right angles.",
+ "where": [
+  "Motors",
+  "Audio systems",
+  "Power lines"
+ ],
+ "solve": {
+  "Z": "sqrt(R^2+X^2)",
+  "R": "sqrt(Z^2-X^2)",
+  "X": "sqrt(Z^2-R^2)"
+ },
+ "steps": {
+  "R": [
+   "Start with $Z = \\sqrt{R^{2} + X^{2}}$.",
+   "Square both sides: $Z^{2} = R^{2} + X^{2}$.",
+   "Subtract $X^{2}$ from both sides: $Z^{2} - X^{2} = R^{2}$.",
+   "Take the square root of both sides: $R = \\sqrt{Z^{2} - X^{2}}$."
+  ],
+  "X": [
+   "Start with $Z = \\sqrt{R^{2} + X^{2}}$.",
+   "Square both sides: $Z^{2} = R^{2} + X^{2}$.",
+   "Subtract $R^{2}$ from both sides: $Z^{2} - R^{2} = X^{2}$.",
+   "Take the square root of both sides: $X = \\sqrt{Z^{2} - R^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "R+X",
+   "why": "They peak at different times, so you can't simply add them."
+  },
+  {
+   "e": "R^2+X^2",
+   "why": "Take the square root at the end."
+  },
+  {
+   "e": "sqrt(R^2-X^2)",
+   "why": "The squares are added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A coil has a resistance of 30 Ω and a reactance of 40 Ω. Find its impedance.",
+   "given": {
+    "R": 30,
+    "X": 40
+   },
+   "find": "Z"
+  },
+  {
+   "q": "A circuit has an impedance of 130 Ω and a resistance of 50 Ω. Find the size of its reactance.",
+   "given": {
+    "Z": 130,
+    "R": 50
+   },
+   "find": "X"
+  }
+ ],
+ "range": {
+  "R": [
+   10,
+   100,
+   10
+  ],
+  "X": [
+   10,
+   100,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Find the impedance with a resistance of 60 Ω and a reactance of 25 Ω.",
+  "steps": [
+   "Write down what you know: $R = 60\\text{ Ω}$ and $X = 25\\text{ Ω}$.",
+   "Use $Z = \\sqrt{R^{2} + X^{2}}$.",
+   "Substitute the values: $Z = \\sqrt{{60}^{2} + {25}^{2}}$."
+  ],
+  "answer": "$Z = 65\\text{ Ω}$"
+ },
+ "assume": [
+  "Everything is in series.",
+  "The supply is a sine wave of one frequency."
+ ],
+ "compare": {
+  "q": "The reactances of a coil and a capacitor cancel exactly. The impedance is…",
+  "options": [
+   "Zero",
+   "Just R",
+   "Infinite"
+  ],
+  "answer": 1,
+  "why": "X = 0, so Z = R. This is resonance."
+ },
+ "sim": {
+  "scene": "triangle",
+  "map": {
+   "a": "R",
+   "b": "X",
+   "c": "Z"
+  },
+  "inputs": {
+   "R": [
+    10,
+    100,
+    10,
+    30
+   ],
+   "X": [
+    0,
+    100,
+    10,
+    40
+   ]
+  },
+  "look": "Shrink the reactance to zero. The impedance becomes the resistance.",
+  "out": "Z",
+  "tasks": [
+   {
+    "out": 100
+   },
+   {
+    "out": 30
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.inductive-reactance",
+  "eng.vault.resonant-frequency",
+  "maths.vault.pythagoras"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "15.3 RLC Series Circuits with AC",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ff6ed8eeb539dbb7",
+    "note": "First draft"
+   }
+  ]
+ }
+}

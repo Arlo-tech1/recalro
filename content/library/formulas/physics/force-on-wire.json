@@ -1,0 +1,221 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.force-on-wire",
+ "name": "Force on a wire in a magnetic field",
+ "category": "formula",
+ "cue": "the force on a current-carrying wire at an angle to a magnetic field",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "B*I*L*sin(q)",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "At right angles to both the wire and the field."
+  },
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic flux density",
+   "unit": "T",
+   "about": "The strength of the field."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "Charge flowing past each second."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "length of wire in the field",
+   "unit": "m",
+   "about": "Only the part inside the field counts."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle between wire and field",
+   "unit": "°",
+   "about": "90° gives the largest force.",
+   "deg": true
+  }
+ ],
+ "what": "The force grows with the field, the current and the length of wire crossing the field.",
+ "why": "This is what makes every electric motor turn.",
+ "where": [
+  "Electric motors",
+  "Loudspeakers",
+  "Maglev trains"
+ ],
+ "solve": {
+  "F": "B*I*L*sin(q)",
+  "B": "F/(I*L*sin(q))",
+  "I": "F/(B*L*sin(q))"
+ },
+ "steps": {
+  "B": [
+   "Start with $F = BIL\\,\\sin \\theta$.",
+   "Divide both sides by $IL\\,\\sin \\theta$: $B = \\frac{F}{IL\\,\\sin \\theta}$."
+  ],
+  "I": [
+   "Start with $F = BIL\\,\\sin \\theta$.",
+   "Divide both sides by $BL\\,\\sin \\theta$: $I = \\frac{F}{BL\\,\\sin \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "B*I*L*cos(q)",
+   "why": "The force is largest when the wire crosses the field, so use sine."
+  },
+  {
+   "e": "B*I/L*sin(q)",
+   "why": "A longer wire feels more force, so multiply."
+  },
+  {
+   "e": "B*L*sin(q)",
+   "why": "With no current there is no force. Include I."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.2 m wire carries 5 A at 90° to a 0.4 T field. Find the force.",
+   "given": {
+    "B": 0.4,
+    "I": 5,
+    "L": 0.2,
+    "q": 90
+   },
+   "find": "F"
+  },
+  {
+   "q": "A 0.5 m wire at 30° to a 0.8 T field feels 1.2 N. Find the current.",
+   "given": {
+    "F": 1.2,
+    "B": 0.8,
+    "L": 0.5,
+    "q": 30
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "B": [
+   0.1,
+   1,
+   0.1
+  ],
+  "I": [
+   1,
+   10,
+   1
+  ],
+  "L": [
+   0.1,
+   0.5,
+   0.1
+  ],
+  "q": [
+   30,
+   90,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A 0.1 m wire carries 8 A at 90° to a 0.5 T field. Find the force.",
+  "steps": [
+   "Write down what you know: $B = 0.5\\text{ T}$, $I = 8\\text{ A}$, $L = 0.1\\text{ m}$ and $\\theta = 90°$.",
+   "Use $F = BIL\\,\\sin \\theta$.",
+   "Substitute the values: $F = {0.5} \\times {8} \\times {0.1}\\,\\sin 90°$."
+  ],
+  "answer": "$F = 0.4\\text{ N}$"
+ },
+ "assume": [
+  "The field is the same all along the wire.",
+  "The wire is straight."
+ ],
+ "compare": {
+  "q": "The wire lies along the field lines. The force is…",
+  "options": [
+   "Zero",
+   "At its largest",
+   "Half its largest"
+  ],
+  "answer": 0,
+  "why": "sin 0° = 0."
+ },
+ "sim": {
+  "inputs": {
+   "q": [
+    0,
+    90,
+    5,
+    30
+   ],
+   "I": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "B": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ]
+  },
+  "fixed": {
+   "L": 0.2
+  },
+  "look": "Turn the wire from along the field to across it.",
+  "scene": "graph",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 0.09
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.force-on-charge",
+  "physics.vault.faraday"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "11.4 Magnetic Force on a Current-Carrying Conductor",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "563daca74d4c6d6b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.capacitor-energy",
+ "name": "Energy in a capacitor",
+ "category": "formula",
+ "cue": "the energy stored in a capacitor",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "1/2*C*V^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "energy",
+   "unit": "J",
+   "about": "What it can release."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "capacitance",
+   "unit": "F",
+   "about": "Charge stored for each volt."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "voltage",
+   "unit": "V",
+   "about": "The voltage between the plates."
+  }
+ ],
+ "what": "The energy is half the capacitance times the voltage squared.",
+ "why": "Voltage matters most, which is why high-voltage capacitors are dangerous even when switched off.",
+ "where": [
+  "Heart defibrillators",
+  "Camera flashes",
+  "Regenerative braking"
+ ],
+ "solve": {
+  "E": "1/2*C*V^2",
+  "V": "sqrt(2*E/C)",
+  "C": "2*E/(V^2)"
+ },
+ "steps": {
+  "V": [
+   "Start with $E = \\frac{1}{2}CV^{2}$.",
+   "Multiply both sides by $2$, then divide by $C$: $\\frac{2E}{C} = V^{2}$.",
+   "Take the square root of both sides: $V = \\sqrt{\\frac{2E}{C}}$."
+  ],
+  "C": [
+   "Start with $E = \\frac{1}{2}CV^{2}$.",
+   "Multiply both sides by $2$, then divide by $V^{2}$: $C = \\frac{2E}{V^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "C*V^2",
+   "why": "Don't lose the half. The voltage builds up from zero as it charges."
+  },
+  {
+   "e": "1/2*C*V",
+   "why": "The voltage must be squared."
+  },
+  {
+   "e": "1/2*C^2*V",
+   "why": "The square is on the voltage."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.0002 F capacitor in a camera flash is charged to 300 V. Find the energy.",
+   "given": {
+    "C": 0.0002,
+    "V": 300
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 0.0001 F capacitor must store 200 J. Find the voltage needed.",
+   "given": {
+    "E": 200,
+    "C": 0.0001
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "C": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "V": [
+   10,
+   100,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A 0.01 F capacitor is charged to 20 V. Find the energy stored.",
+  "steps": [
+   "Write down what you know: $C = 0.01\\text{ F}$ and $V = 20\\text{ V}$.",
+   "Use $E = \\frac{1}{2}CV^{2}$.",
+   "Substitute the values: $E = \\frac{1}{2} \\times {0.01} \\times {20}^{2}$."
+  ],
+  "answer": "$E = 2\\text{ J}$"
+ },
+ "assume": [
+  "The capacitance is constant."
+ ],
+ "compare": {
+  "q": "The voltage falls to half. The energy left is…",
+  "options": [
+   "Half",
+   "A quarter",
+   "None"
+  ],
+  "answer": 1,
+  "why": "The voltage is squared."
+ },
+ "sim": {
+  "inputs": {
+   "V": [
+    0,
+    100,
+    5,
+    20
+   ],
+   "C": [
+    0.001,
+    0.01,
+    0.001,
+    0.002
+   ]
+  },
+  "look": "The curve bends upwards, like kinetic energy against speed.",
+  "scene": "graph",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 0.9
+   },
+   {
+    "out": 0.1
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.capacitor-charge"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "8.3 Energy Stored in a Capacitor",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "8d330be5a727681e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

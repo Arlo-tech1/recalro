@@ -1,0 +1,180 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.resistors-parallel",
+ "name": "Resistors in parallel",
+ "category": "formula",
+ "cue": "the total resistance of two resistors side by side",
+ "target": "R",
+ "lhs": "R",
+ "rhs": "R1*R2/(R1+R2)",
+ "vars": [
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "total resistance",
+   "unit": "Ω",
+   "about": "Always less than the smaller resistor."
+  },
+  {
+   "s": "R1",
+   "tex": "R_1",
+   "name": "first resistor",
+   "unit": "Ω",
+   "about": "One branch."
+  },
+  {
+   "s": "R2",
+   "tex": "R_2",
+   "name": "second resistor",
+   "unit": "Ω",
+   "about": "The other branch."
+  }
+ ],
+ "what": "For two in parallel, multiply them, then divide by their sum.",
+ "why": "A second path makes it easier for current to flow, so the total resistance drops.",
+ "where": [
+  "House wiring",
+  "Speakers",
+  "Making odd resistor values"
+ ],
+ "solve": {
+  "R": "R1*R2/(R1+R2)",
+  "R1": "R*R2/(R2-R)"
+ },
+ "steps": {
+  "R1": [
+   "Start with $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$, another way to write the formula.",
+   "Subtract $\\frac{1}{R_2}$ from both sides: $\\frac{1}{R_1} = \\frac{1}{R} - \\frac{1}{R_2}$.",
+   "Put the right side over one denominator: $\\frac{1}{R_1} = \\frac{R_2 - R}{RR_2}$.",
+   "Turn both sides upside down: $R_1 = \\frac{RR_2}{R_2 - R}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "R1+R2",
+   "why": "That is for resistors in series."
+  },
+  {
+   "e": "(R1+R2)/(R1*R2)",
+   "why": "It is upside down."
+  },
+  {
+   "e": "(R1+R2)/2",
+   "why": "It isn't the average. The total is less than either one."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 60 Ω and a 30 Ω resistor are in parallel. Find the total resistance.",
+   "given": {
+    "R1": 60,
+    "R2": 30
+   },
+   "find": "R"
+  },
+  {
+   "q": "You need 80 Ω and have a 400 Ω resistor. What should you put in parallel with it?",
+   "given": {
+    "R": 80,
+    "R2": 400
+   },
+   "find": "R1"
+  }
+ ],
+ "range": {
+  "R1": [
+   10,
+   100,
+   10
+  ],
+  "R2": [
+   20,
+   200,
+   20
+  ]
+ },
+ "worked": {
+  "q": "Find the total of 100 Ω and 100 Ω in parallel.",
+  "steps": [
+   "Write down what you know: $R_1 = 100\\text{ Ω}$ and $R_2 = 100\\text{ Ω}$.",
+   "Use $R = \\frac{R_1R_2}{R_1 + R_2}$.",
+   "Substitute the values: $R = \\frac{{100} \\times {100}}{{100} + {100}}$."
+  ],
+  "answer": "$R = 50\\text{ Ω}$"
+ },
+ "assume": [
+  "There are exactly two resistors. For more, add 1/R for each one.",
+  "Both have the same voltage across them."
+ ],
+ "compare": {
+  "q": "You add another resistor in parallel. The total resistance…",
+  "options": [
+   "Goes up",
+   "Goes down",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "You have given the current an extra path."
+ },
+ "sim": {
+  "inputs": {
+   "R1": [
+    10,
+    200,
+    10,
+    50
+   ],
+   "R2": [
+    10,
+    100,
+    10,
+    60
+   ]
+  },
+  "look": "Make R₁ huge. The total creeps up to R₂ but never passes it.",
+  "scene": "graph",
+  "out": "R",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 30
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.resistors-series",
+  "physics.vault.ohms-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "10.2 Resistors in Series and Parallel",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b6defab16e4e7a5a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

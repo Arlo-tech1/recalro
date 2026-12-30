@@ -1,0 +1,226 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.drag",
+ "name": "Drag equation",
+ "category": "formula",
+ "cue": "the drag force on an object moving through a fluid",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "1/2*p*v^2*C*A",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "drag force",
+   "unit": "N",
+   "about": "Points against the motion."
+  },
+  {
+   "s": "p",
+   "tex": "\\rho",
+   "name": "fluid density",
+   "unit": "kg/m³",
+   "about": "About 1.2 for air."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "Relative to the fluid."
+  },
+  {
+   "s": "C",
+   "tex": "C_d",
+   "name": "drag coefficient",
+   "unit": "",
+   "about": "Depends on shape. About 0.3 for a car."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "frontal area",
+   "unit": "m²",
+   "about": "The area seen from the front."
+  }
+ ],
+ "what": "Drag grows with fluid density, speed squared, shape and frontal area.",
+ "why": "At motorway speed, most of a car's fuel goes into beating drag.",
+ "where": [
+  "Car design",
+  "Parachutes",
+  "Cycling helmets"
+ ],
+ "solve": {
+  "F": "1/2*p*v^2*C*A",
+  "v": "sqrt(2*F/(p*C*A))",
+  "C": "2*F/(p*v^2*A)"
+ },
+ "steps": {
+  "v": [
+   "Start with $F = \\frac{1}{2}\\rho v^{2}C_dA$.",
+   "Multiply both sides by $2$, then divide by $\\rho C_dA$: $\\frac{2F}{\\rho C_dA} = v^{2}$.",
+   "Take the square root of both sides: $v = \\sqrt{\\frac{2F}{\\rho C_dA}}$."
+  ],
+  "C": [
+   "Start with $F = \\frac{1}{2}\\rho v^{2}C_dA$.",
+   "Multiply both sides by $2$, then divide by $\\rho v^{2}A$: $C_d = \\frac{2F}{\\rho v^{2}A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/2*p*v*C*A",
+   "why": "The speed must be squared."
+  },
+  {
+   "e": "p*v^2*C*A",
+   "why": "Don't lose the half."
+  },
+  {
+   "e": "1/2*p*v^2*A/C",
+   "why": "A higher drag coefficient means more drag, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A car travels at 30 m/s with a drag coefficient of 0.3 and a frontal area of 2.2 m². Air density is 1.2 kg/m³. Find the drag.",
+   "given": {
+    "v": 30,
+    "C": 0.3,
+    "A": 2.2,
+    "p": 1.2
+   },
+   "find": "F"
+  },
+  {
+   "q": "A wind tunnel model feels 9 N at 25 m/s. Its area is 0.1 m² and the air density is 1.2 kg/m³. Find its drag coefficient.",
+   "given": {
+    "F": 9,
+    "v": 25,
+    "A": 0.1,
+    "p": 1.2
+   },
+   "find": "C"
+  }
+ ],
+ "range": {
+  "p": [
+   1.2,
+   1.2,
+   1
+  ],
+  "v": [
+   5,
+   40,
+   5
+  ],
+  "C": [
+   0.2,
+   1.2,
+   0.1
+  ],
+  "A": [
+   0.5,
+   3,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A cyclist rides at 10 m/s with $C_d = 0.9$ and an area of 0.5 m². Air density is 1.2 kg/m³. Find the drag.",
+  "steps": [
+   "Write down what you know: $\\rho = 1.2\\text{ kg/m³}$, $v = 10\\text{ m/s}$, $C_d = 0.9$ and $A = 0.5\\text{ m²}$.",
+   "Use $F = \\frac{1}{2}\\rho v^{2}C_dA$.",
+   "Substitute the values: $F = \\frac{1}{2} \\times {1.2} \\times {10}^{2} \\times {0.9} \\times {0.5}$."
+  ],
+  "answer": "$F = 27\\text{ N}$"
+ },
+ "assume": [
+  "The flow is turbulent enough for the drag coefficient to be steady.",
+  "The speed is well below the speed of sound."
+ ],
+ "compare": {
+  "q": "A car goes from 60 to 120 km/h. The drag becomes…",
+  "options": [
+   "2 times",
+   "4 times",
+   "8 times"
+  ],
+  "answer": 1,
+  "why": "Drag depends on speed squared."
+ },
+ "sim": {
+  "inputs": {
+   "v": [
+    0,
+    40,
+    2,
+    10
+   ],
+   "C": [
+    0.1,
+    1.3,
+    0.1,
+    0.3
+   ],
+   "A": [
+    0.5,
+    5,
+    0.5,
+    2
+   ]
+  },
+  "fixed": {
+   "p": 1.2
+  },
+  "look": "Double the speed and watch the drag go up four times.",
+  "scene": "graph",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 30
+   },
+   {
+    "out": 700
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.density",
+  "eng.vault.reynolds"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Drag equation",
+   "url": "https://en.wikipedia.org/wiki/Drag_equation"
+  },
+  {
+   "source": "openstax.university-physics-1",
+   "title": "6.4 Drag Force and Terminal Speed",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4b1aa70e16ba868f",
+    "note": "First draft"
+   }
+  ]
+ }
+}

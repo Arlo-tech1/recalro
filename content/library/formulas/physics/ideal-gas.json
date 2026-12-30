@@ -1,0 +1,247 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.ideal-gas",
+ "name": "Ideal gas law",
+ "category": "law",
+ "cue": "pressure times volume for a gas",
+ "target": "P",
+ "lhs": "P*V",
+ "rhs": "n*R*T",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "pressure",
+   "unit": "Pa",
+   "about": "Absolute pressure, not gauge pressure."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume",
+   "unit": "m³",
+   "about": "One litre is 0.001 m³."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount of gas",
+   "unit": "mol",
+   "about": "The number of moles."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "gas constant",
+   "unit": "J/(mol·K)",
+   "about": "8.314 for every ideal gas.",
+   "const": 8.314
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  }
+ ],
+ "what": "It ties together the pressure, volume, amount and temperature of a gas.",
+ "why": "One equation covers tyres, balloons, engines and the air you breathe.",
+ "where": [
+  "Car tyres in summer",
+  "Gas cylinders",
+  "Weather balloons"
+ ],
+ "solve": {
+  "P": "n*R*T/V",
+  "T": "P*V/(n*R)",
+  "n": "P*V/(R*T)"
+ },
+ "steps": {
+  "P": [
+   "Start with $PV = nRT$.",
+   "Divide both sides by $V$: $P = \\frac{nRT}{V}$."
+  ],
+  "T": [
+   "Start with $PV = nRT$.",
+   "Divide both sides by $nR$: $T = \\frac{PV}{nR}$."
+  ],
+  "n": [
+   "Start with $PV = nRT$.",
+   "Divide both sides by $RT$: $n = \\frac{PV}{RT}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*R/T",
+   "why": "Hotter gas pushes harder, so the temperature multiplies."
+  },
+  {
+   "e": "n*T/R",
+   "why": "The gas constant multiplies."
+  },
+  {
+   "e": "R*T",
+   "why": "Include the amount of gas, n."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the pressure of 2 mol of gas in 0.05 m³ at 300 K. Use $R = 8.314$ J/(mol·K).",
+   "given": {
+    "n": 2,
+    "V": 0.05,
+    "T": 300
+   },
+   "find": "P"
+  },
+  {
+   "q": "A 0.02 m³ cylinder holds gas at 500000 Pa and 290 K. How many moles are in it?",
+   "given": {
+    "P": 500000,
+    "V": 0.02,
+    "T": 290
+   },
+   "find": "n"
+  }
+ ],
+ "uses": [
+  {
+   "path": "gas-laws",
+   "q": "A 0.01 m³ flask holds 0.4 mol of nitrogen at 298 K. Find the pressure.",
+   "given": {
+    "n": 0.4,
+    "V": 0.01,
+    "T": 298
+   },
+   "find": "P"
+  },
+  {
+   "path": "thermodynamics",
+   "q": "Air at 100000 Pa and 300 K fills a 0.5 m³ tank. How many moles are there?",
+   "given": {
+    "P": 100000,
+    "V": 0.5,
+    "T": 300
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "n": [
+   1,
+   5,
+   0.5
+  ],
+  "V": [
+   0.02,
+   0.1,
+   0.01
+  ],
+  "T": [
+   250,
+   400,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Find the pressure of 1 mol of gas in 0.0248 m³ at 298 K.",
+  "steps": [
+   "Write down what you know: $V = 0.0248\\text{ m³}$, $n = 1\\text{ mol}$, $R = 8.314\\text{ J/(mol·K)}$ and $T = 298\\text{ K}$.",
+   "Use $P = \\frac{nRT}{V}$.",
+   "Substitute the values: $P = \\frac{{1} \\times {8.314} \\times {298}}{{0.0248}}$."
+  ],
+  "answer": "$P \\approx 99\\,900\\text{ Pa}$"
+ },
+ "assume": [
+  "The temperature is in kelvin.",
+  "The gas isn't at very high pressure or close to condensing."
+ ],
+ "compare": {
+  "q": "A sealed can of gas is heated from 300 K to 600 K. The pressure…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "The volume and amount are fixed, so pressure follows the absolute temperature."
+ },
+ "sim": {
+  "scene": "gas",
+  "map": {
+   "V": "V",
+   "n": "n",
+   "T": "T",
+   "P": "P"
+  },
+  "inputs": {
+   "V": [
+    0.02,
+    0.1,
+    0.01,
+    0.05
+   ],
+   "T": [
+    200,
+    600,
+    50,
+    300
+   ],
+   "n": [
+    1,
+    5,
+    1,
+    2
+   ]
+  },
+  "look": "Heat the gas, then squeeze it. Both raise the pressure, for different reasons.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 200000
+   },
+   {
+    "out": 52000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.specific-heat"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "2.1 Molecular Model of an Ideal Gas",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas"
+  },
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+   "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "35ae4f120b321dd9",
+    "note": "First draft"
+   }
+  ]
+ }
+}

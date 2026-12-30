@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.gear-ratio",
+ "name": "Speed of a driven gear",
+ "category": "formula",
+ "cue": "how fast the second gear turns",
+ "target": "w2",
+ "lhs": "w2",
+ "rhs": "w1*N1/N2",
+ "vars": [
+  {
+   "s": "w2",
+   "tex": "\\omega_2",
+   "name": "speed of the driven gear",
+   "unit": "rad/s",
+   "about": "It turns the opposite way."
+  },
+  {
+   "s": "w1",
+   "tex": "\\omega_1",
+   "name": "speed of the driving gear",
+   "unit": "rad/s",
+   "about": "The gear connected to the motor."
+  },
+  {
+   "s": "N1",
+   "tex": "N_1",
+   "name": "teeth on the driving gear",
+   "unit": "",
+   "about": "A whole number."
+  },
+  {
+   "s": "N2",
+   "tex": "N_2",
+   "name": "teeth on the driven gear",
+   "unit": "",
+   "about": "A whole number."
+  }
+ ],
+ "what": "The driven speed is the driving speed times the ratio of teeth, driver over driven.",
+ "why": "Gears trade speed for turning force. A slower output gives more torque.",
+ "where": [
+  "Bicycle gears",
+  "Car gearboxes",
+  "Clocks"
+ ],
+ "solve": {
+  "w2": "w1*N1/N2",
+  "N2": "w1*N1/w2",
+  "w1": "w2*N2/N1"
+ },
+ "steps": {
+  "N2": [
+   "Start with $\\omega_2 = \\frac{\\omega_1N_1}{N_2}$.",
+   "Multiply both sides by $N_2$, then divide by $\\omega_2$: $N_2 = \\frac{\\omega_1N_1}{\\omega_2}$."
+  ],
+  "w1": [
+   "Start with $\\omega_2 = \\frac{\\omega_1N_1}{N_2}$.",
+   "Multiply both sides by $N_2$, then divide by $N_1$: $\\omega_1 = \\frac{\\omega_2N_2}{N_1}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "w1*N2/N1",
+   "why": "A bigger driven gear turns more slowly, so N₂ goes underneath."
+  },
+  {
+   "e": "w1*N1*N2",
+   "why": "It is the ratio of teeth that matters."
+  },
+  {
+   "e": "w1/(N1*N2)",
+   "why": "The driver's teeth go on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 20-tooth gear turning at 60 rad/s drives a 50-tooth gear. Find the speed of the driven gear.",
+   "given": {
+    "N1": 20,
+    "w1": 60,
+    "N2": 50
+   },
+   "find": "w2"
+  },
+  {
+   "q": "An 18-tooth gear at 100 rad/s must drive a gear at 25 rad/s. How many teeth should it have?",
+   "given": {
+    "N1": 18,
+    "w1": 100,
+    "w2": 25
+   },
+   "find": "N2"
+  }
+ ],
+ "range": {
+  "w1": [
+   20,
+   200,
+   10
+  ],
+  "N1": [
+   12,
+   40,
+   4
+  ],
+  "N2": [
+   20,
+   80,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A 30-tooth gear at 40 rad/s drives a 24-tooth gear. Find its speed.",
+  "steps": [
+   "Write down what you know: $\\omega_1 = 40\\text{ rad/s}$, $N_1 = 30$ and $N_2 = 24$.",
+   "Use $\\omega_2 = \\frac{\\omega_1N_1}{N_2}$.",
+   "Substitute the values: $\\omega_2 = \\frac{{40} \\times {30}}{{24}}$."
+  ],
+  "answer": "$\\omega_2 = 50\\text{ rad/s}$"
+ },
+ "assume": [
+  "The teeth mesh directly and don't slip.",
+  "It gives the size of the speed. Two meshing gears turn in opposite directions."
+ ],
+ "compare": {
+  "q": "A small gear drives a big one. The big gear turns…",
+  "options": [
+   "Faster with less torque",
+   "Slower with more torque",
+   "Slower with less torque"
+  ],
+  "answer": 1,
+  "why": "Power stays about the same, so less speed means more torque."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "w1": [
+    10,
+    100,
+    10,
+    60
+   ],
+   "N1": [
+    10,
+    40,
+    2,
+    20
+   ],
+   "N2": [
+    10,
+    80,
+    2,
+    40
+   ]
+  },
+  "look": "Give both gears the same number of teeth. The speed passes through unchanged.",
+  "out": "w2",
+  "tasks": [
+   {
+    "out": 9
+   },
+   {
+    "out": 50
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.shaft-power",
+  "physics.vault.angular-speed"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Gear train",
+   "url": "https://en.wikipedia.org/wiki/Gear_train"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "3104371891311953",
+    "note": "First draft"
+   }
+  ]
+ }
+}

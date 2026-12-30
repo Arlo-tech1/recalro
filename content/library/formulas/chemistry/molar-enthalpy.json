@@ -1,0 +1,185 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.molar-enthalpy",
+ "name": "Molar enthalpy change",
+ "category": "formula",
+ "cue": "the enthalpy change for each mole that reacts",
+ "target": "H",
+ "lhs": "H",
+ "rhs": "-Q/n",
+ "lhsTex": "\\Delta H",
+ "vars": [
+  {
+   "s": "H",
+   "tex": "\\Delta H",
+   "name": "molar enthalpy change",
+   "unit": "J/mol",
+   "about": "Negative for a reaction that gives out heat."
+  },
+  {
+   "s": "Q",
+   "tex": "q",
+   "name": "heat gained by the surroundings",
+   "unit": "J",
+   "about": "Often found from $mc\\Delta T$ for the water."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount reacted",
+   "unit": "mol",
+   "about": "Moles of the limiting reactant."
+  }
+ ],
+ "what": "Divide the heat by the moles that reacted. The minus sign is there because heat gained by the water was lost by the reaction.",
+ "why": "It lets you compare fuels and reactions fairly, mole for mole.",
+ "where": [
+  "Comparing fuels",
+  "Hand warmers",
+  "Food energy"
+ ],
+ "solve": {
+  "H": "-Q/n",
+  "Q": "-H*n",
+  "n": "(-Q)/H"
+ },
+ "steps": {
+  "Q": [
+   "Start with $\\Delta H = \\frac{-q}{n}$.",
+   "Multiply both sides by $n$, then divide by $-1$: $q = -\\Delta Hn$."
+  ],
+  "n": [
+   "Start with $\\Delta H = \\frac{-q}{n}$.",
+   "Multiply both sides by $n$, then divide by $\\Delta H$: $n = \\frac{-q}{\\Delta H}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "Q/n",
+   "why": "If the water warms, the reaction lost heat. The sign must be negative."
+  },
+  {
+   "e": "-Q*n",
+   "why": "It is heat for each mole, so divide."
+  },
+  {
+   "e": "-n/Q",
+   "why": "It is upside down."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Burning 0.05 mol of a fuel gives 40000 J to some water. Find the molar enthalpy change.",
+   "given": {
+    "n": 0.05,
+    "Q": 40000
+   },
+   "find": "H"
+  },
+  {
+   "q": "A reaction has a molar enthalpy change of -57000 J/mol. How much heat does 0.1 mol give to the water?",
+   "given": {
+    "H": -57000,
+    "n": 0.1
+   },
+   "find": "Q"
+  }
+ ],
+ "range": {
+  "Q": [
+   1000,
+   50000,
+   1000
+  ],
+  "n": [
+   0.05,
+   1,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "0.2 mol of acid is neutralised and the water gains 11400 J. Find the molar enthalpy change.",
+  "steps": [
+   "Write down what you know: $q = 11\\,400\\text{ J}$ and $n = 0.2\\text{ mol}$.",
+   "Use $\\Delta H = \\frac{-q}{n}$.",
+   "Substitute the values: $\\Delta H = \\frac{-{11\\,400}}{{0.2}}$."
+  ],
+  "answer": "$\\Delta H = -57\\,000\\text{ J/mol}$"
+ },
+ "assume": [
+  "The pressure is constant.",
+  "All the heat goes into the water you measured."
+ ],
+ "compare": {
+  "q": "A reaction makes its beaker colder. Its enthalpy change is…",
+  "options": [
+   "Positive",
+   "Negative",
+   "Zero"
+  ],
+  "answer": 0,
+  "why": "It takes heat in from the surroundings."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "Q": [
+    -20000,
+    50000,
+    2000,
+    10000
+   ],
+   "n": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ]
+  },
+  "look": "Make q negative, so the water cools. The sign of the enthalpy change flips.",
+  "out": "H",
+  "tasks": [
+   {
+    "out": 5000
+   },
+   {
+    "out": -80000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.specific-heat",
+  "chem.vault.gibbs-energy",
+  "chem.vault.moles"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "5.3 Enthalpy",
+   "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "077f94817ae85054",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.linear-expansion",
+ "name": "Linear expansion",
+ "category": "formula",
+ "cue": "how much longer something gets when it warms up",
+ "target": "e",
+ "lhs": "e",
+ "rhs": "a*L*T",
+ "lhsTex": "\\Delta L",
+ "vars": [
+  {
+   "s": "e",
+   "tex": "\\Delta L",
+   "name": "change in length",
+   "unit": "m",
+   "about": "Usually very small."
+  },
+  {
+   "s": "a",
+   "tex": "\\alpha",
+   "name": "expansion coefficient",
+   "unit": "K⁻¹",
+   "about": "About 1.2 × 10⁻⁵ for steel."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "original length",
+   "unit": "m",
+   "about": "Before heating."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "temperature change",
+   "unit": "K",
+   "about": "A change of 1 K is the same as a change of 1 °C.",
+   "diff": true
+  }
+ ],
+ "what": "The extra length is the coefficient times the original length times the temperature change.",
+ "why": "Bridges and rails need gaps, or they buckle on a hot day.",
+ "where": [
+  "Expansion joints in bridges",
+  "Fitting tight metal parts",
+  "Bimetal thermostats"
+ ],
+ "solve": {
+  "e": "a*L*T",
+  "T": "e/(a*L)",
+  "a": "e/(L*T)"
+ },
+ "steps": {
+  "T": [
+   "Start with $\\Delta L = \\alpha L\\Delta T$.",
+   "Divide both sides by $\\alpha L$: $\\Delta T = \\frac{\\Delta L}{\\alpha L}$."
+  ],
+  "a": [
+   "Start with $\\Delta L = \\alpha L\\Delta T$.",
+   "Divide both sides by $L\\Delta T$: $\\alpha = \\frac{\\Delta L}{L\\Delta T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*T",
+   "why": "Longer objects grow more. Include the original length."
+  },
+  {
+   "e": "L*(1+a*T)",
+   "why": "That is the new total length, not the change."
+  },
+  {
+   "e": "a*L/T",
+   "why": "A larger temperature change gives more expansion, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 50 m steel bridge warms by 40 K. Steel's coefficient is 1.2 × 10⁻⁵ K⁻¹. Find how much it grows.",
+   "given": {
+    "L": 50,
+    "T": 40,
+    "a": 0.000012
+   },
+   "find": "e"
+  },
+  {
+   "q": "A 2 m brass rod grows by 0.0019 m when heated by 50 K. Find the coefficient.",
+   "given": {
+    "e": 0.0019,
+    "L": 2,
+    "T": 50
+   },
+   "find": "a"
+  }
+ ],
+ "uses": [
+  {
+   "path": "strength-of-materials",
+   "q": "A 10 m aluminium rail has a coefficient of 2.3 × 10⁻⁵ K⁻¹ and warms by 30 K. Find the gap it needs.",
+   "given": {
+    "L": 10,
+    "a": 0.000023,
+    "T": 30
+   },
+   "find": "e"
+  }
+ ],
+ "worked": {
+  "q": "A 100 m steel cable cools by 25 K, so its change is -25 K. Use a coefficient of 1.2 × 10⁻⁵ K⁻¹ to find its change in length.",
+  "steps": [
+   "Write down what you know: $\\alpha = 1.2 \\times 10^{-5}\\text{ K⁻¹}$, $L = 100\\text{ m}$ and $\\Delta T = -25\\text{ K}$.",
+   "Use $\\Delta L = \\alpha L\\Delta T$.",
+   "Substitute the values: $\\Delta L = {1.2 \\times 10^{-5}} \\times {100} \\times (-25)$."
+  ],
+  "answer": "$\\Delta L = -0.03\\text{ m}$"
+ },
+ "assume": [
+  "The coefficient is constant over the temperature range.",
+  "The object is free to expand."
+ ],
+ "compare": {
+  "q": "A metal plate with a hole in it is heated. The hole…",
+  "options": [
+   "Gets smaller",
+   "Gets larger",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "Everything scales up together, including the hole."
+ },
+ "sim": {
+  "scene": "bar",
+  "map": {
+   "ext": "e",
+   "L": "L"
+  },
+  "inputs": {
+   "T": [
+    0,
+    100,
+    5,
+    20
+   ],
+   "L": [
+    1,
+    20,
+    1,
+    10
+   ]
+  },
+  "fixed": {
+   "a": 0.000012
+  },
+  "look": "Heat it by 50 K. Even 20 m of steel grows by only about a centimetre.",
+  "out": "e",
+  "tasks": [
+   {
+    "out": 0.00006
+   },
+   {
+    "out": 0.006
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.specific-heat"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "1.3 Thermal Expansion",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "16700f5b778e17d8",
+    "note": "First draft"
+   }
+  ]
+ }
+}

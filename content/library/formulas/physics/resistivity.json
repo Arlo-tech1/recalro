@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.resistivity",
+ "name": "Resistance of a wire",
+ "category": "formula",
+ "cue": "the resistance of a wire",
+ "target": "R",
+ "lhs": "R",
+ "rhs": "p*L/A",
+ "vars": [
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "resistance",
+   "unit": "Ω",
+   "about": "How hard it is for current to flow."
+  },
+  {
+   "s": "p",
+   "tex": "\\rho",
+   "name": "resistivity",
+   "unit": "Ω·m",
+   "about": "A property of the material. Copper's is tiny."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "length",
+   "unit": "m",
+   "about": "Length of the wire."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "cross-sectional area",
+   "unit": "m²",
+   "about": "Area of the cut end."
+  }
+ ],
+ "what": "Long, thin wires resist more. Short, thick ones resist less.",
+ "why": "It decides how thick a cable must be so it doesn't overheat.",
+ "where": [
+  "Power cables",
+  "Heating elements",
+  "Strain gauges"
+ ],
+ "solve": {
+  "R": "p*L/A",
+  "A": "p*L/R",
+  "p": "R*A/L"
+ },
+ "steps": {
+  "A": [
+   "Start with $R = \\frac{\\rho L}{A}$.",
+   "Multiply both sides by $A$, then divide by $R$: $A = \\frac{\\rho L}{R}$."
+  ],
+  "p": [
+   "Start with $R = \\frac{\\rho L}{A}$.",
+   "Multiply both sides by $A$, then divide by $L$: $\\rho = \\frac{RA}{L}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "p*A/L",
+   "why": "Length goes on top: a longer wire resists more."
+  },
+  {
+   "e": "p*L*A",
+   "why": "A thicker wire resists less, so divide by the area."
+  },
+  {
+   "e": "L/(p*A)",
+   "why": "A higher resistivity means more resistance, so it goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Copper has a resistivity of 1.7 × 10⁻⁸ Ω·m. Find the resistance of 100 m of wire with an area of 1 × 10⁻⁶ m².",
+   "given": {
+    "p": 1.7e-8,
+    "L": 100,
+    "A": 0.000001
+   },
+   "find": "R"
+  },
+  {
+   "q": "A 2 m wire with an area of 1 × 10⁻⁷ m² has a resistance of 22 Ω. Find its resistivity.",
+   "given": {
+    "L": 2,
+    "A": 1e-7,
+    "R": 22
+   },
+   "find": "p"
+  }
+ ],
+ "worked": {
+  "q": "A nichrome wire has a resistivity of 1.1 × 10⁻⁶ Ω·m. It is 5 m long with an area of 5 × 10⁻⁷ m². Find its resistance.",
+  "steps": [
+   "Write down what you know: $\\rho = 1.1 \\times 10^{-6}\\text{ Ω·m}$, $L = 5\\text{ m}$ and $A = 5 \\times 10^{-7}\\text{ m²}$.",
+   "Use $R = \\frac{\\rho L}{A}$.",
+   "Substitute the values: $R = \\frac{{1.1 \\times 10^{-6}} \\times {5}}{{5 \\times 10^{-7}}}$."
+  ],
+  "answer": "$R = 11\\text{ Ω}$"
+ },
+ "assume": [
+  "The wire has the same thickness all along.",
+  "The temperature is steady."
+ ],
+ "compare": {
+  "q": "You double the diameter of a wire. Its resistance becomes…",
+  "options": [
+   "Half",
+   "A quarter",
+   "Double"
+  ],
+  "answer": 1,
+  "why": "Twice the diameter gives four times the area."
+ },
+ "sim": {
+  "inputs": {
+   "A": [
+    5e-7,
+    0.000005,
+    5e-7,
+    0.000001
+   ],
+   "L": [
+    10,
+    100,
+    10,
+    40
+   ]
+  },
+  "fixed": {
+   "p": 1.7e-8
+  },
+  "look": "Thicken the wire. The first increase helps the most.",
+  "scene": "graph",
+  "out": "R",
+  "tasks": [
+   {
+    "out": 0.34
+   },
+   {
+    "out": 0.85
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ohms-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "9.3 Resistivity and Resistance",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "cbad36d6f5b9d62a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.period-frequency",
+ "name": "Period and frequency",
+ "category": "formula",
+ "cue": "the time for one full cycle",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "1/f",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "period",
+   "unit": "s",
+   "about": "The time for one complete cycle."
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency",
+   "unit": "Hz",
+   "about": "Cycles each second."
+  }
+ ],
+ "what": "Period and frequency are one over each other.",
+ "why": "You time one and get the other for free.",
+ "where": [
+  "Mains electricity",
+  "Heart rate monitors",
+  "Clock speeds in computers"
+ ],
+ "solve": {
+  "T": "1/f",
+  "f": "1/T"
+ },
+ "steps": {
+  "f": [
+   "Start with $T = \\frac{1}{f}$.",
+   "Multiply both sides by $f$, then divide by $T$: $f = \\frac{1}{T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "f",
+   "why": "They are not equal. One is the inverse of the other."
+  },
+  {
+   "e": "2*pi/f",
+   "why": "The 2π belongs with angular frequency."
+  },
+  {
+   "e": "f/2",
+   "why": "Divide 1 by the frequency."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Mains electricity has a frequency of 50 Hz. Find its period.",
+   "given": {
+    "f": 50
+   },
+   "find": "T"
+  },
+  {
+   "q": "A pendulum takes 1.6 s for each swing. Find its frequency.",
+   "given": {
+    "T": 1.6
+   },
+   "find": "f"
+  }
+ ],
+ "range": {
+  "f": [
+   2,
+   100,
+   2
+  ]
+ },
+ "worked": {
+  "q": "A drum beats at 4 Hz. Find the time between beats.",
+  "steps": [
+   "Write down what you know: $f = 4\\text{ Hz}$.",
+   "Use $T = \\frac{1}{f}$.",
+   "Substitute the values: $T = \\frac{1}{{4}}$."
+  ],
+  "answer": "$T = 0.25\\text{ s}$"
+ },
+ "assume": [
+  "The motion repeats regularly."
+ ],
+ "compare": {
+  "q": "The frequency of a sound rises. Its period…",
+  "options": [
+   "Rises",
+   "Falls",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "More cycles in a second means less time for each."
+ },
+ "sim": {
+  "scene": "wave",
+  "map": {
+   "freq": "f",
+   "speed": "f"
+  },
+  "inputs": {
+   "f": [
+    1,
+    20,
+    1,
+    4
+   ]
+  },
+  "look": "Double the frequency and the period halves.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 0.05
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.wave-speed",
+  "physics.vault.pendulum-period"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "15.1 Simple Harmonic Motion",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7e2babb269de86b9",
+    "note": "First draft"
+   }
+  ]
+ }
+}

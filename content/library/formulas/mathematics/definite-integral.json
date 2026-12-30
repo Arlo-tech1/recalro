@@ -1,0 +1,185 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.definite-integral",
+ "name": "Evaluating a definite integral",
+ "category": "law",
+ "cue": "a definite integral, once you know an antiderivative F",
+ "target": "I",
+ "lhs": "I",
+ "rhs": "Fb-Fa",
+ "lhsTex": "\\int_a^b f(x)\\,dx",
+ "vars": [
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "integral from a to b",
+   "unit": "",
+   "about": "The signed area between the curve and the x-axis."
+  },
+  {
+   "s": "Fb",
+   "tex": "F(b)",
+   "name": "antiderivative at the upper limit",
+   "unit": "",
+   "about": "Put the top limit into F."
+  },
+  {
+   "s": "Fa",
+   "tex": "F(a)",
+   "name": "antiderivative at the lower limit",
+   "unit": "",
+   "about": "Put the bottom limit into F."
+  }
+ ],
+ "what": "Work out the antiderivative at the top limit, then subtract its value at the bottom limit.",
+ "why": "It links slopes and areas. You get an exact area without adding up thin strips.",
+ "where": [
+  "Distance travelled between two times",
+  "Work done between two positions",
+  "Probability between two values"
+ ],
+ "solve": {
+  "I": "Fb-Fa",
+  "Fb": "I+Fa",
+  "Fa": "Fb-I"
+ },
+ "steps": {
+  "Fb": [
+   "Start with $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+   "Add $F(a)$ to both sides: $F(b) = I + F(a)$."
+  ],
+  "Fa": [
+   "Start with $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+   "Add $F(a)$ to both sides and subtract the left side: $F(a) = F(b) - I$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "Fa-Fb",
+   "why": "The upper limit comes first."
+  },
+  {
+   "e": "Fb+Fa",
+   "why": "The lower value is subtracted."
+  },
+  {
+   "e": "Fb",
+   "why": "Don't forget the lower limit, even when it is zero. F(0) isn't always 0."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An antiderivative of $3x^2$ is $F(x) = x^3$, so $F(4) = 64$ and $F(1) = 1$. Find the integral of $3x^2$ from 1 to 4.",
+   "given": {
+    "Fb": 64,
+    "Fa": 1
+   },
+   "find": "I"
+  },
+  {
+   "q": "For $2x$, $F(x) = x^2$. With limits 3 and 5, $F(5) = 25$ and $F(3) = 9$. Find the integral.",
+   "given": {
+    "Fb": 25,
+    "Fa": 9
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "Fb": [
+   10,
+   40,
+   2
+  ],
+  "Fa": [
+   1,
+   9,
+   1
+  ]
+ },
+ "worked": {
+  "q": "For $\\cos x$, $F(x) = \\sin x$. From 0 to $\\pi/2$, $F(b) = 1$ and $F(a) = 0$. Find the integral.",
+  "steps": [
+   "Write down what you know: $F(b) = 1$ and $F(a) = 0$.",
+   "Use $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
+   "Substitute the values: $I = {1} - {0}$."
+  ],
+  "answer": "$I = 1$"
+ },
+ "assume": [
+  "The function has no breaks between a and b.",
+  "F differentiates to give f."
+ ],
+ "compare": {
+  "q": "You swap the limits a and b. The integral…",
+  "options": [
+   "Stays the same",
+   "Changes sign",
+   "Doubles"
+  ],
+  "answer": 1,
+  "why": "F(a) − F(b) is minus F(b) − F(a)."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "k*x",
+  "df": "k*x^2/2",
+  "inputs": {
+   "x": [
+    0,
+    5,
+    0.5,
+    1
+   ],
+   "k": [
+    1,
+    3,
+    1,
+    1
+   ]
+  },
+  "look": "This is F(x) − F(0) for a straight line. Check it with the area of a triangle.",
+  "out": "I",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 0.25
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.integral-power"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.3 The Fundamental Theorem of Calculus",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6eda1e3fe915781d",
+    "note": "First draft"
+   }
+  ]
+ }
+}

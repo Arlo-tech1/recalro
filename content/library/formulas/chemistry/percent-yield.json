@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.percent-yield",
+ "name": "Percentage yield",
+ "category": "formula",
+ "cue": "how much of the possible product you really made",
+ "target": "Y",
+ "lhs": "Y",
+ "rhs": "100*a/t",
+ "vars": [
+  {
+   "s": "Y",
+   "tex": "\\text{yield}",
+   "name": "percentage yield",
+   "unit": "",
+   "about": "Out of 100."
+  },
+  {
+   "s": "a",
+   "tex": "m_{\\text{actual}}",
+   "name": "actual yield",
+   "unit": "g",
+   "about": "What you collected."
+  },
+  {
+   "s": "t",
+   "tex": "m_{\\text{theory}}",
+   "name": "theoretical yield",
+   "unit": "g",
+   "about": "What the equation says is possible."
+  }
+ ],
+ "what": "Divide what you made by what was possible, then multiply by 100.",
+ "why": "It shows how well a method works, and how much starting material to buy.",
+ "where": [
+  "Drug manufacture",
+  "Lab reports",
+  "Process costing"
+ ],
+ "solve": {
+  "Y": "100*a/t",
+  "a": "Y*t/100",
+  "t": "100*a/Y"
+ },
+ "steps": {
+  "a": [
+   "Start with $\\text{yield} = \\frac{100m_{\\text{actual}}}{m_{\\text{theory}}}$.",
+   "Multiply both sides by $m_{\\text{theory}}$, then divide by $100$: $m_{\\text{actual}} = \\frac{\\text{yield}m_{\\text{theory}}}{100}$."
+  ],
+  "t": [
+   "Start with $\\text{yield} = \\frac{100m_{\\text{actual}}}{m_{\\text{theory}}}$.",
+   "Multiply both sides by $m_{\\text{theory}}$, then divide by $\\text{yield}$: $m_{\\text{theory}} = \\frac{100m_{\\text{actual}}}{\\text{yield}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "100*t/a",
+   "why": "It is upside down. The yield should be below 100."
+  },
+  {
+   "e": "a/t",
+   "why": "That is the fraction. Multiply by 100 for a percentage."
+  },
+  {
+   "e": "100*(t-a)/t",
+   "why": "That is the percentage lost."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction could make 25 g but gives 20 g. Find the percentage yield.",
+   "given": {
+    "t": 25,
+    "a": 20
+   },
+   "find": "Y"
+  },
+  {
+   "q": "A method has a 60% yield. The theoretical yield is 45 g. How much will you collect?",
+   "given": {
+    "Y": 60,
+    "t": 45
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "a": [
+   5,
+   50,
+   5
+  ],
+  "t": [
+   50,
+   100,
+   5
+  ]
+ },
+ "worked": {
+  "q": "The theoretical yield is 8 g and you collect 6 g. Find the percentage yield.",
+  "steps": [
+   "Write down what you know: $m_{\\text{actual}} = 6\\text{ g}$ and $m_{\\text{theory}} = 8\\text{ g}$.",
+   "Use $\\text{yield} = \\frac{100m_{\\text{actual}}}{m_{\\text{theory}}}$.",
+   "Substitute the values: $\\text{yield} = \\frac{100 \\times {6}}{{8}}$."
+  ],
+  "answer": "$\\text{yield} = 75$"
+ },
+ "assume": [
+  "Both yields are in the same unit.",
+  "The theoretical yield comes from the limiting reactant."
+ ],
+ "compare": {
+  "q": "A student reports a yield of 112%. The likely reason is…",
+  "options": [
+   "A very good method",
+   "The product is wet or impure",
+   "Too little reactant"
+  ],
+  "answer": 1,
+  "why": "You can't make more than the equation allows, so something else is being weighed."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "a": [
+    0,
+    50,
+    2,
+    20
+   ],
+   "t": [
+    50,
+    100,
+    5,
+    50
+   ]
+  },
+  "look": "Set both to 50 g. That would be a perfect yield.",
+  "out": "Y",
+  "tasks": [
+   {
+    "out": 20
+   },
+   {
+    "out": 70
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles",
+  "physics.vault.efficiency"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Yield (chemistry)",
+   "url": "https://en.wikipedia.org/wiki/Yield_(chemistry)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "dee6e85c9afd822b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

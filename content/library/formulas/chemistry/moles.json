@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.moles",
+ "name": "Moles from mass",
+ "category": "formula",
+ "cue": "the amount of a substance from its mass",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "m/M",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount",
+   "unit": "mol",
+   "about": "The number of moles."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "g",
+   "about": "Weighed on a balance."
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "molar mass",
+   "unit": "g/mol",
+   "about": "Add up the relative atomic masses in the formula."
+  }
+ ],
+ "what": "The number of moles is the mass divided by the molar mass.",
+ "why": "Equations count particles but balances weigh grams. Moles connect the two.",
+ "where": [
+  "Every reaction calculation",
+  "Making up solutions",
+  "Medicine doses"
+ ],
+ "solve": {
+  "n": "m/M",
+  "m": "n*M",
+  "M": "m/n"
+ },
+ "steps": {
+  "m": [
+   "Start with $n = \\frac{m}{M}$.",
+   "Multiply both sides by $M$: $m = nM$."
+  ],
+  "M": [
+   "Start with $n = \\frac{m}{M}$.",
+   "Multiply both sides by $M$, then divide by $n$: $M = \\frac{m}{n}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*M",
+   "why": "A heavier molecule means fewer moles in the same mass, so divide."
+  },
+  {
+   "e": "M/m",
+   "why": "It is upside down."
+  },
+  {
+   "e": "m/M^2",
+   "why": "The molar mass isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the amount in 36 g of water. Its molar mass is 18 g/mol.",
+   "given": {
+    "m": 36,
+    "M": 18
+   },
+   "find": "n"
+  },
+  {
+   "q": "What mass of sodium chloride is 0.25 mol? Its molar mass is 58.5 g/mol.",
+   "given": {
+    "n": 0.25,
+    "M": 58.5
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   5,
+   200,
+   5
+  ],
+  "M": [
+   18,
+   180,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find the amount in 11 g of carbon dioxide, with a molar mass of 44 g/mol.",
+  "steps": [
+   "Write down what you know: $m = 11\\text{ g}$ and $M = 44\\text{ g/mol}$.",
+   "Use $n = \\frac{m}{M}$.",
+   "Substitute the values: $n = \\frac{{11}}{{44}}$."
+  ],
+  "answer": "$n = 0.25\\text{ mol}$"
+ },
+ "assume": [
+  "The substance is pure.",
+  "Mass is in grams and molar mass in grams per mole."
+ ],
+ "compare": {
+  "q": "Which contains more molecules?",
+  "options": [
+   "10 g of water (18 g/mol)",
+   "10 g of carbon dioxide (44 g/mol)",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The lighter molecule gives more moles in 10 g."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "m": [
+    0,
+    200,
+    10,
+    50
+   ],
+   "M": [
+    10,
+    200,
+    10,
+    40
+   ]
+  },
+  "look": "Keep the mass the same and make each molecule heavier. The number of moles falls.",
+  "out": "n",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 0.05
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.particles",
+  "chem.vault.concentration",
+  "chem.vault.percent-yield"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "3.1 Formula Mass and the Mole Concept",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "87dda2e23a9931f3",
+    "note": "First draft"
+   }
+  ]
+ }
+}

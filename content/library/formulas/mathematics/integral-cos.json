@@ -1,0 +1,154 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integral-cos",
+ "name": "Integral of cos x",
+ "category": "formula",
+ "cue": "the integral of cos x",
+ "op": "int",
+ "lhsTex": "\\int \\cos x\\,dx",
+ "rhs": "sin(x)+C",
+ "check": {
+  "f": "cos(x)",
+  "ans": "sin(x)+C"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are integrating with respect to."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "constant",
+   "unit": "",
+   "about": "Any fixed number. It disappears when you differentiate, so it has to be put back."
+  }
+ ],
+ "what": "The integral of cosine is sine.",
+ "why": "Sine is the function whose slope is cosine, so integrating takes you back.",
+ "where": [
+  "Position from velocity in vibrations",
+  "AC charge from current",
+  "Signal analysis"
+ ],
+ "wrong": [
+  {
+   "e": "-sin(x)+C",
+   "why": "That is the derivative of cosine. No minus sign here."
+  },
+  {
+   "e": "cos(x)+C",
+   "why": "Integrating changes cosine into sine."
+  },
+  {
+   "e": "-cos(x)+C",
+   "why": "That is the integral of sine."
+  }
+ ],
+ "problems": [
+  {
+   "f": "4*cos(x)",
+   "ans": "4*sin(x)",
+   "steps": [
+    "The 4 stays in front.",
+    "$\\cos x$ becomes $\\sin x$."
+   ]
+  },
+  {
+   "f": "cos(2*x)",
+   "ans": "sin(2*x)/2",
+   "steps": [
+    "$\\cos$ becomes $\\sin$.",
+    "Divide by 2, because the inside is $2x$."
+   ]
+  },
+  {
+   "f": "cos(x)+3*x^2",
+   "ans": "sin(x)+x^3",
+   "steps": [
+    "Integrate each term.",
+    "$\\cos x$ becomes $\\sin x$ and $3x^2$ becomes $x^3$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int 6\\cos 3x\\,dx$.",
+  "steps": [
+   "$\\cos$ becomes $\\sin$.",
+   "Divide by 3, because the inside is $3x$: $\\frac{6}{3} = 2$."
+  ],
+  "answer": "$2\\sin 3x + C$"
+ },
+ "assume": [
+  "x is in radians."
+ ],
+ "compare": {
+  "q": "The area under cos x from 0 to π/2 is…",
+  "options": [
+   "0",
+   "1",
+   "π/2"
+  ],
+  "answer": 1,
+  "why": "sin(π/2) − sin 0 = 1."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "cos(x)",
+  "df": "sin(x)",
+  "inputs": {
+   "x": [
+    0,
+    6.25,
+    0.25,
+    0.5
+   ]
+  },
+  "look": "Past π/2 the curve goes below the axis, and the area starts to cancel.",
+  "tasks": [
+   {
+    "out": 0.949
+   },
+   {
+    "out": -0.706
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.integral-sin",
+  "maths.vault.derivative-sin"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.4 Integration Formulas and the Net Change Theorem",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ec53783f5b736f97",
+    "note": "First draft"
+   }
+  ]
+ }
+}

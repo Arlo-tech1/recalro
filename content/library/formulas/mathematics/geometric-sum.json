@@ -1,0 +1,198 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.geometric-sum",
+ "name": "Sum of a geometric series",
+ "category": "formula",
+ "cue": "the total of the first n terms of a geometric series",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "a*(1-r^n)/(1-r)",
+ "lhsTex": "S_n",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "S_n",
+   "name": "sum of n terms",
+   "unit": "",
+   "about": "The total."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first term",
+   "unit": "",
+   "about": "Where the series starts."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "common ratio",
+   "unit": "",
+   "about": "Not equal to 1."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of terms",
+   "unit": "",
+   "about": "How many you are adding."
+  }
+ ],
+ "what": "It adds up n terms that are each r times the one before.",
+ "why": "Loans, savings plans and repeated doses are all geometric series.",
+ "where": [
+  "Loan repayments",
+  "Total distance of a bouncing ball",
+  "Repeated drug doses"
+ ],
+ "solve": {
+  "S": "a*(1-r^n)/(1-r)",
+  "a": "S*(1-r)/(1-r^n)"
+ },
+ "steps": {
+  "a": [
+   "Start with $S_n = \\frac{a\\left(1 - r^{n}\\right)}{1 - r}$.",
+   "Multiply both sides by $1 - r$, then divide by $1 - r^{n}$: $a = \\frac{S_n\\left(1 - r\\right)}{1 - r^{n}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*(1-r^(n-1))/(1-r)",
+   "why": "The power in the sum is n, not n − 1."
+  },
+  {
+   "e": "a*r^n/(1-r)",
+   "why": "The top is 1 minus r to the n."
+  },
+  {
+   "e": "a*(1-r^n)",
+   "why": "You still divide by 1 − r."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Add the first 6 terms of a series with first term 5 and ratio 2.",
+   "given": {
+    "a": 5,
+    "r": 2,
+    "n": 6
+   },
+   "find": "S"
+  },
+  {
+   "q": "Add the first 8 terms of a series with first term 100 and ratio 0.5.",
+   "given": {
+    "a": 100,
+    "r": 0.5,
+    "n": 8
+   },
+   "find": "S"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   9,
+   1
+  ],
+  "r": [
+   2,
+   3,
+   1
+  ],
+  "n": [
+   3,
+   6,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Add the first 4 terms of a series with first term 2 and ratio 3.",
+  "steps": [
+   "Write down what you know: $a = 2$, $r = 3$ and $n = 4$.",
+   "Use $S_n = \\frac{a\\left(1 - r^{n}\\right)}{1 - r}$.",
+   "Substitute the values: $S_n = \\frac{{2}\\left(1 - {3}^{{4}}\\right)} \\times {1 - {3}}$."
+  ],
+  "answer": "$S_n = 80$"
+ },
+ "assume": [
+  "r is not 1. If it is, the sum is simply n times a."
+ ],
+ "compare": {
+  "q": "You save 1, then 2, then 4, doubling daily. After 10 days you have…",
+  "options": [
+   "512",
+   "1023",
+   "1024"
+  ],
+  "answer": 1,
+  "why": "(1 − 2¹⁰) ÷ (1 − 2) = 1023."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    1,
+    15,
+    1,
+    3
+   ],
+   "r": [
+    0.2,
+    0.9,
+    0.1,
+    0.5
+   ],
+   "a": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "With a ratio below 1 the total levels off. Later terms hardly count.",
+  "scene": "graph",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 9
+   },
+   {
+    "out": 6
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.geometric-term",
+  "maths.vault.sum-to-infinity"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.4 Series and Their Notations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-4-series-and-their-notations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ce0ba0b47febd606",
+    "note": "First draft"
+   }
+  ]
+ }
+}

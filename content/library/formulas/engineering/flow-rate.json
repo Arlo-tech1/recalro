@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.flow-rate",
+ "name": "Volume flow rate",
+ "category": "formula",
+ "cue": "the volume of fluid passing each second",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "A*v",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "flow rate",
+   "unit": "m³/s",
+   "about": "Volume passing a point each second."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "cross-sectional area",
+   "unit": "m²",
+   "about": "The inside area of the pipe."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "average speed",
+   "unit": "m/s",
+   "about": "The average across the whole pipe."
+  }
+ ],
+ "what": "Flow rate is the pipe's area times the average speed of the fluid.",
+ "why": "It sizes pipes, pumps and tanks.",
+ "where": [
+  "Water supply",
+  "Air ducts",
+  "Filling times"
+ ],
+ "solve": {
+  "Q": "A*v",
+  "v": "Q/A",
+  "A": "Q/v"
+ },
+ "steps": {
+  "v": [
+   "Start with $Q = Av$.",
+   "Divide both sides by $A$: $v = \\frac{Q}{A}$."
+  ],
+  "A": [
+   "Start with $Q = Av$.",
+   "Divide both sides by $v$: $A = \\frac{Q}{v}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A/v",
+   "why": "Faster flow delivers more, so multiply."
+  },
+  {
+   "e": "v/A",
+   "why": "A wider pipe delivers more, so multiply."
+  },
+  {
+   "e": "A*v^2",
+   "why": "The speed isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Water moves at 1.5 m/s through a pipe with an area of 0.02 m². Find the flow rate.",
+   "given": {
+    "v": 1.5,
+    "A": 0.02
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 0.05 m² duct must carry 0.4 m³/s of air. Find the average speed.",
+   "given": {
+    "A": 0.05,
+    "Q": 0.4
+   },
+   "find": "v"
+  }
+ ],
+ "range": {
+  "A": [
+   0.01,
+   0.1,
+   0.01
+  ],
+  "v": [
+   0.5,
+   5,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "Oil flows at 0.8 m/s in a pipe with an area of 0.03 m². Find the flow rate.",
+  "steps": [
+   "Write down what you know: $A = 0.03\\text{ m²}$ and $v = 0.8\\text{ m/s}$.",
+   "Use $Q = Av$.",
+   "Substitute the values: $Q = {0.03} \\times {0.8}$."
+  ],
+  "answer": "$Q = 0.024\\text{ m³/s}$"
+ },
+ "assume": [
+  "v is the average speed. Real flow is slower near the walls."
+ ],
+ "compare": {
+  "q": "You double the diameter of a pipe and keep the same speed. The flow rate becomes…",
+  "options": [
+   "2 times",
+   "4 times",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "Twice the diameter is four times the area."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "v": [
+    0,
+    5,
+    0.5,
+    1
+   ],
+   "A": [
+    0.01,
+    0.1,
+    0.01,
+    0.03
+   ]
+  },
+  "look": "Halve the area. You need twice the speed for the same flow.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 0.02
+   },
+   {
+    "out": 0.07
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.continuity",
+  "eng.vault.reynolds"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.5 Fluid Dynamics",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "db59318a0c02da4d",
+    "note": "First draft"
+   }
+  ]
+ }
+}

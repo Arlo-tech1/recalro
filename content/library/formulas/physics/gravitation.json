@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.gravitation",
+ "name": "Newton's law of gravitation",
+ "category": "law",
+ "cue": "the pull of gravity between two masses",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "G*M*m/r^2",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "Each mass pulls the other this hard."
+  },
+  {
+   "s": "G",
+   "tex": "G",
+   "name": "gravitational constant",
+   "unit": "N·m²/kg²",
+   "about": "The same everywhere: 6.67 × 10⁻¹¹.",
+   "const": 6.67e-11
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "first mass",
+   "unit": "kg",
+   "about": "Often the planet or star."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "second mass",
+   "unit": "kg",
+   "about": "Often the smaller object."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance between centres",
+   "unit": "m",
+   "about": "Measure from centre to centre."
+  }
+ ],
+ "what": "Gravity grows with both masses and falls with the square of the distance.",
+ "why": "The same rule explains a falling apple and the Moon's orbit.",
+ "where": [
+  "Satellite orbits",
+  "Tides",
+  "Weighing planets"
+ ],
+ "solve": {
+  "F": "G*M*m/r^2",
+  "r": "sqrt(G*M*m/F)",
+  "M": "F*r^2/(G*m)"
+ },
+ "steps": {
+  "r": [
+   "Start with $F = \\frac{GMm}{r^{2}}$.",
+   "Multiply both sides by $r^{2}$, then divide by $F$: $\\frac{GMm}{F} = r^{2}$.",
+   "Take the square root of both sides: $r = \\sqrt{\\frac{GMm}{F}}$."
+  ],
+  "M": [
+   "Start with $F = \\frac{GMm}{r^{2}}$.",
+   "Multiply both sides by $r^{2}$, then divide by $Gm$: $M = \\frac{Fr^{2}}{Gm}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "G*M*m/r",
+   "why": "The distance must be squared."
+  },
+  {
+   "e": "G*(M+m)/r^2",
+   "why": "The masses are multiplied."
+  },
+  {
+   "e": "M*m/r^2",
+   "why": "The constant G is missing. It gives the force its size."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the pull between Earth (6 × 10²⁴ kg) and a 1000 kg satellite 7 × 10⁶ m from its centre.",
+   "given": {
+    "M": 6e+24,
+    "m": 1000,
+    "r": 7000000
+   },
+   "find": "F"
+  },
+  {
+   "q": "Two 1000 kg masses are 2 m apart. Find the pull between them.",
+   "given": {
+    "M": 1000,
+    "m": 1000,
+    "r": 2
+   },
+   "find": "F"
+  }
+ ],
+ "worked": {
+  "q": "Find the pull between two 50 kg people whose centres are 1 m apart.",
+  "steps": [
+   "Write down what you know: $G = 6.67 \\times 10^{-11}\\text{ N·m²/kg²}$, $M = 50\\text{ kg}$, $m = 50\\text{ kg}$ and $r = 1\\text{ m}$.",
+   "Use $F = \\frac{GMm}{r^{2}}$.",
+   "Substitute the values: $F = \\frac{{6.67 \\times 10^{-11}} \\times {50} \\times {50}}{{1}^{2}}$."
+  ],
+  "answer": "$F \\approx 1.668 \\times 10^{-7}\\text{ N}$"
+ },
+ "assume": [
+  "The masses are spheres, or small compared with their distance apart.",
+  "r is measured between centres, not surfaces."
+ ],
+ "compare": {
+  "q": "A satellite moves to twice its distance from Earth's centre. The pull becomes…",
+  "options": [
+   "Half",
+   "A quarter",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The distance is squared, and ½² = ¼."
+ },
+ "sim": {
+  "scene": "orbit",
+  "map": {
+   "r": "r",
+   "M": "M",
+   "force": "F"
+  },
+  "inputs": {
+   "r": [
+    7000000,
+    40000000,
+    1000000,
+    10000000
+   ],
+   "m": [
+    100,
+    1000,
+    100,
+    500
+   ]
+  },
+  "fixed": {
+   "M": 6e+24
+  },
+  "look": "Double the distance. The force drops to a quarter.",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 100
+   },
+   {
+    "out": 5000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.weight",
+  "physics.vault.orbital-speed"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "13.1 Newton's Law of Universal Gravitation",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/13-1-newtons-law-of-universal-gravitation"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "37e763b1fc731285",
+    "note": "First draft"
+   }
+  ]
+ }
+}

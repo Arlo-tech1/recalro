@@ -1,0 +1,194 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.bayes",
+ "name": "Bayes' theorem",
+ "category": "law",
+ "cue": "the probability of a cause, once you have seen its effect",
+ "target": "G",
+ "lhs": "G",
+ "rhs": "L*A/E",
+ "lhsTex": "P(A \\mid B)",
+ "vars": [
+  {
+   "s": "G",
+   "tex": "P(A \\mid B)",
+   "name": "probability of A given B",
+   "unit": "",
+   "about": "What you want: the updated chance of A."
+  },
+  {
+   "s": "L",
+   "tex": "P(B \\mid A)",
+   "name": "probability of B given A",
+   "unit": "",
+   "about": "How likely the evidence is if A is true."
+  },
+  {
+   "s": "A",
+   "tex": "P(A)",
+   "name": "probability of A before",
+   "unit": "",
+   "about": "What you believed before the evidence."
+  },
+  {
+   "s": "E",
+   "tex": "P(B)",
+   "name": "probability of B",
+   "unit": "",
+   "about": "How common the evidence is overall."
+  }
+ ],
+ "what": "It turns the chance of seeing the evidence into the chance of the cause.",
+ "why": "A positive test for a rare illness often means less than people think. This shows why.",
+ "where": [
+  "Medical screening",
+  "Spam filters",
+  "Fault diagnosis"
+ ],
+ "solve": {
+  "G": "L*A/E",
+  "L": "G*E/A"
+ },
+ "steps": {
+  "L": [
+   "Start with $P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}$.",
+   "Multiply both sides by $P(B)$, then divide by $P(A)$: $P(B \\mid A) = \\frac{P(A \\mid B)P(B)}{P(A)}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "L",
+   "why": "The chance of B given A isn't the chance of A given B."
+  },
+  {
+   "e": "L*E/A",
+   "why": "The starting probability of A goes on top."
+  },
+  {
+   "e": "L*A",
+   "why": "That is the chance of both. Divide by the chance of B."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An illness affects 0.01 of people. The test is positive for 0.9 of those who have it, and for 0.05 of everyone. You test positive. Find the probability you have it.",
+   "given": {
+    "A": 0.01,
+    "L": 0.9,
+    "E": 0.05
+   },
+   "find": "G"
+  },
+  {
+   "q": "0.2 of emails are spam. The word “prize” is in 0.3 of spam and in 0.08 of all emails. An email has the word. Find the probability it is spam.",
+   "given": {
+    "A": 0.2,
+    "L": 0.3,
+    "E": 0.08
+   },
+   "find": "G"
+  }
+ ],
+ "range": {
+  "L": [
+   0.5,
+   0.9,
+   0.1
+  ],
+  "A": [
+   0.05,
+   0.2,
+   0.05
+  ],
+  "E": [
+   0.2,
+   0.5,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "0.02 of parts are faulty. An alarm sounds for 0.95 of faulty parts and for 0.1 of all parts. It sounds. Find the probability the part is faulty.",
+  "steps": [
+   "Write down what you know: $P(B \\mid A) = 0.95$, $P(A) = 0.02$ and $P(B) = 0.1$.",
+   "Use $P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}$.",
+   "Substitute the values: $P(A \\mid B) = \\frac{{0.95} \\times {0.02}}{{0.1}}$."
+  ],
+  "answer": "$P(A \\mid B) = 0.19$"
+ },
+ "assume": [
+  "P(B) is the overall chance of the evidence, from every cause."
+ ],
+ "compare": {
+  "q": "A very accurate test is used for a very rare illness. Most positive results are…",
+  "options": [
+   "Always correct",
+   "Often false alarms",
+   "Impossible"
+  ],
+  "answer": 1,
+  "why": "So few people have it that errors among healthy people can outnumber real cases."
+ },
+ "sim": {
+  "scene": "chance",
+  "inputs": {
+   "A": [
+    0.01,
+    0.2,
+    0.01,
+    0.05
+   ],
+   "L": [
+    0.5,
+    0.95,
+    0.05,
+    0.8
+   ]
+  },
+  "fixed": {
+   "E": 0.2
+  },
+  "look": "Make A rare. Even with a good test, the updated chance stays small.",
+  "out": "G",
+  "tasks": [
+   {
+    "out": 0.6
+   },
+   {
+    "out": 0.09
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.conditional-probability"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Bayes' theorem",
+   "url": "https://en.wikipedia.org/wiki/Bayes'_theorem"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b7d62672feab2020",
+    "note": "First draft"
+   }
+  ]
+ }
+}

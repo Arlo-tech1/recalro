@@ -1,0 +1,237 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.combined-gas-law",
+ "name": "Combined gas law",
+ "category": "law",
+ "cue": "the new pressure when both volume and temperature change",
+ "target": "P2",
+ "lhs": "P2",
+ "rhs": "P1*V1*T2/(T1*V2)",
+ "vars": [
+  {
+   "s": "P1",
+   "tex": "P_1",
+   "name": "starting pressure",
+   "unit": "Pa",
+   "about": "Absolute pressure, before the change."
+  },
+  {
+   "s": "V1",
+   "tex": "V_1",
+   "name": "starting volume",
+   "unit": "m³",
+   "about": "Before the change. Any volume unit works if both match."
+  },
+  {
+   "s": "T1",
+   "tex": "T_1",
+   "name": "starting temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  },
+  {
+   "s": "P2",
+   "tex": "P_2",
+   "name": "final pressure",
+   "unit": "Pa",
+   "about": "In the same unit as the first pressure."
+  },
+  {
+   "s": "V2",
+   "tex": "V_2",
+   "name": "final volume",
+   "unit": "m³",
+   "about": "After the change."
+  },
+  {
+   "s": "T2",
+   "tex": "T_2",
+   "name": "final temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  }
+ ],
+ "what": "For a fixed amount of gas, $\\frac{PV}{T}$ doesn't change.",
+ "why": "It joins Boyle's and Charles's laws, so you only need to remember one.",
+ "where": [
+  "Weather balloons",
+  "Engine cylinders",
+  "Gas storage"
+ ],
+ "solve": {
+  "P2": "P1*V1*T2/(T1*V2)",
+  "V2": "P1*V1*T2/(T1*P2)",
+  "T2": "P2*T1*V2/(P1*V1)"
+ },
+ "steps": {
+  "V2": [
+   "Start with $P_2 = \\frac{P_1V_1T_2}{T_1V_2}$.",
+   "Multiply both sides by $V_2$, then divide by $P_2$ and $T_1$: $V_2 = \\frac{P_1V_1T_2}{T_1P_2}$."
+  ],
+  "T2": [
+   "Start with $P_2 = \\frac{P_1V_1T_2}{T_1V_2}$.",
+   "Multiply both sides by $T_1V_2$, then divide by $P_1V_1$: $T_2 = \\frac{P_2T_1V_2}{P_1V_1}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P1*V1*T1/(T2*V2)",
+   "why": "Heating raises the pressure, so T₂ goes on top."
+  },
+  {
+   "e": "P1*V2*T2/(T1*V1)",
+   "why": "Squeezing raises the pressure, so V₂ goes underneath."
+  },
+  {
+   "e": "P1*V1/V2",
+   "why": "That leaves out the temperature change."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A gas at 100000 Pa, 0.004 m³ and 300 K is squeezed to 0.001 m³ and warms to 450 K. Find the new pressure.",
+   "given": {
+    "P1": 100000,
+    "V1": 0.004,
+    "T1": 300,
+    "V2": 0.001,
+    "T2": 450
+   },
+   "find": "P2"
+  },
+  {
+   "q": "A 2 m³ balloon at 100000 Pa and 290 K rises to where the pressure is 25000 Pa and the temperature is 232 K. Find its new volume.",
+   "given": {
+    "V1": 2,
+    "P1": 100000,
+    "T1": 290,
+    "P2": 25000,
+    "T2": 232
+   },
+   "find": "V2"
+  }
+ ],
+ "range": {
+  "P1": [
+   50000,
+   300000,
+   50000
+  ],
+  "V1": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "T1": [
+   250,
+   350,
+   10
+  ],
+  "V2": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "T2": [
+   250,
+   600,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A gas at 150000 Pa, 0.02 m³ and 300 K goes to 0.03 m³ and 400 K. Find the new pressure.",
+  "steps": [
+   "Write down what you know: $P_1 = 150\\,000\\text{ Pa}$, $V_1 = 0.02\\text{ m³}$, $T_1 = 300\\text{ K}$, $V_2 = 0.03\\text{ m³}$ and $T_2 = 400\\text{ K}$.",
+   "Use $P_2 = \\frac{P_1V_1T_2}{T_1V_2}$.",
+   "Substitute the values: $P_2 = \\frac{{150\\,000} \\times {0.02} \\times {400}}{{300} \\times {0.03}}$."
+  ],
+  "answer": "$P_2 \\approx 133\\,300\\text{ Pa}$"
+ },
+ "assume": [
+  "Temperatures are in kelvin.",
+  "The amount of gas stays the same.",
+  "The gas behaves ideally."
+ ],
+ "compare": {
+  "q": "A gas's volume and kelvin temperature both double. Its pressure…",
+  "options": [
+   "Doubles",
+   "Stays the same",
+   "Goes up four times"
+  ],
+  "answer": 1,
+  "why": "The two changes cancel."
+ },
+ "sim": {
+  "scene": "gas",
+  "map": {
+   "V": "V2",
+   "T": "T2",
+   "P": "P2"
+  },
+  "inputs": {
+   "V2": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ],
+   "T2": [
+    200,
+    600,
+    50,
+    300
+   ]
+  },
+  "fixed": {
+   "P1": 100000,
+   "V1": 0.004,
+   "T1": 300
+  },
+  "look": "Heat the gas, then give it enough room to bring the pressure back down.",
+  "out": "P2",
+  "tasks": [
+   {
+    "out": 800000
+   },
+   {
+    "out": 50000
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.boyles-law",
+  "chem.vault.charles-law",
+  "physics.vault.ideal-gas"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+   "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "cc8f8ab351a37dde",
+    "note": "First draft"
+   }
+  ]
+ }
+}

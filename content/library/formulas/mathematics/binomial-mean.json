@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.binomial-mean",
+ "name": "Mean of a binomial distribution",
+ "category": "formula",
+ "cue": "the number of successes you expect in n tries",
+ "target": "u",
+ "lhs": "u",
+ "rhs": "n*p",
+ "vars": [
+  {
+   "s": "u",
+   "tex": "\\mu",
+   "name": "mean number of successes",
+   "unit": "",
+   "about": "The long-run average."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of tries",
+   "unit": "",
+   "about": "Fixed in advance."
+  },
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "probability of success",
+   "unit": "",
+   "about": "The same on every try."
+  }
+ ],
+ "what": "On average, the number of successes is the number of tries times the chance of success.",
+ "why": "It tells you what to expect, so you can spot results that are unusual.",
+ "where": [
+  "Defects in a batch",
+  "Correct guesses in a quiz",
+  "Seeds that sprout"
+ ],
+ "solve": {
+  "u": "n*p",
+  "n": "u/p",
+  "p": "u/n"
+ },
+ "steps": {
+  "n": [
+   "Start with $\\mu = np$.",
+   "Divide both sides by $p$: $n = \\frac{\\mu}{p}$."
+  ],
+  "p": [
+   "Start with $\\mu = np$.",
+   "Divide both sides by $n$: $p = \\frac{\\mu}{n}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*p*(1-p)",
+   "why": "That is the variance."
+  },
+  {
+   "e": "n/p",
+   "why": "Multiply by the probability."
+  },
+  {
+   "e": "n*(1-p)",
+   "why": "That is the expected number of failures."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A quiz has 40 questions with 4 choices each, so a guess is right with probability 0.25. Find the mean number right by guessing.",
+   "given": {
+    "n": 40,
+    "p": 0.25
+   },
+   "find": "u"
+  },
+  {
+   "q": "A machine makes 6 faulty parts on average in a batch of 300. Find the probability that a part is faulty.",
+   "given": {
+    "u": 6,
+    "n": 300
+   },
+   "find": "p"
+  }
+ ],
+ "range": {
+  "n": [
+   20,
+   200,
+   20
+  ],
+  "p": [
+   0.1,
+   0.9,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "80 seeds are planted. Each sprouts with probability 0.9. Find the mean number that sprout.",
+  "steps": [
+   "Write down what you know: $n = 80$ and $p = 0.9$.",
+   "Use $\\mu = np$.",
+   "Substitute the values: $\\mu = {80} \\times {0.9}$."
+  ],
+  "answer": "$\\mu = 72$"
+ },
+ "assume": [
+  "The number of tries is fixed.",
+  "Each try has the same chance of success.",
+  "One try doesn't affect the next."
+ ],
+ "compare": {
+  "q": "The mean is 2.4 successes. What does that mean?",
+  "options": [
+   "You will get exactly 2.4",
+   "Over many repeats the average is 2.4",
+   "2.4 is impossible, so it is wrong"
+  ],
+  "answer": 1,
+  "why": "A mean needn't be a possible result."
+ },
+ "sim": {
+  "inputs": {
+   "p": [
+    0.05,
+    0.95,
+    0.05,
+    0.2
+   ],
+   "n": [
+    10,
+    100,
+    10,
+    50
+   ]
+  },
+  "look": "The graph is a straight line. Doubling either value doubles the mean.",
+  "scene": "graph",
+  "out": "u",
+  "tasks": [
+   {
+    "out": 7
+   },
+   {
+    "out": 80
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.binomial-sd"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "4.3 Binomial Distribution",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c68e3a12a7bb6f29",
+    "note": "First draft"
+   }
+  ]
+ }
+}

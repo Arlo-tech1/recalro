@@ -1,0 +1,158 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sphere-volume",
+ "name": "Volume of a sphere",
+ "category": "formula",
+ "cue": "the space inside a ball",
+ "target": "V",
+ "lhs": "V",
+ "rhs": "4/3*pi*r^3",
+ "vars": [
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume",
+   "unit": "m³",
+   "about": "The space inside."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Centre to surface."
+  }
+ ],
+ "what": "The volume of a sphere is four thirds of pi times the radius cubed.",
+ "why": "Because of the cube, a slightly bigger ball holds a lot more.",
+ "where": [
+  "Pressure vessels",
+  "Droplets and bubbles",
+  "Planets"
+ ],
+ "solve": {
+  "V": "4/3*pi*r^3",
+  "r": "(3*V/(4*pi))^(1/3)"
+ },
+ "steps": {
+  "r": [
+   "Start with $V = \\frac{4}{3}\\pi r^{3}$.",
+   "Multiply both sides by $3$, then divide by $4\\pi$: $\\frac{3V}{4\\pi} = r^{3}$.",
+   "Take the cube root of both sides: $r = \\left(\\frac{3V}{4\\pi}\\right)^{\\frac{1}{3}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "4*pi*r^2",
+   "why": "That is the surface area."
+  },
+  {
+   "e": "4/3*pi*r^2",
+   "why": "Volume needs the radius cubed."
+  },
+  {
+   "e": "3/4*pi*r^3",
+   "why": "The fraction is four thirds, not three quarters."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the volume of a ball of radius 0.3 m.",
+   "given": {
+    "r": 0.3
+   },
+   "find": "V"
+  },
+  {
+   "q": "A spherical tank holds 10 m³. Find its radius.",
+   "given": {
+    "V": 10
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "r": [
+   0.2,
+   3,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Find the volume of a sphere of radius 2 m.",
+  "steps": [
+   "Write down what you know: $r = 2\\text{ m}$.",
+   "Use $V = \\frac{4}{3}\\pi r^{3}$.",
+   "Substitute the values: $V = \\frac{4}{3}\\pi {2}^{3}$."
+  ],
+  "answer": "$V \\approx 33.51\\text{ m³}$"
+ },
+ "assume": [
+  "The shape is a full sphere. Halve the answer for a hemisphere."
+ ],
+ "compare": {
+  "q": "You double the radius of a ball. Its volume becomes…",
+  "options": [
+   "2 times",
+   "4 times",
+   "8 times"
+  ],
+  "answer": 2,
+  "why": "2³ = 8."
+ },
+ "sim": {
+  "inputs": {
+   "r": [
+    0.5,
+    5,
+    0.25,
+    1
+   ]
+  },
+  "look": "Watch how slowly the volume starts, and how quickly it climbs.",
+  "scene": "graph",
+  "out": "V",
+  "tasks": [
+   {
+    "out": 180
+   },
+   {
+    "out": 449
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.cylinder-volume",
+  "maths.vault.circle-area"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Sphere",
+   "url": "https://en.wikipedia.org/wiki/Sphere"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "22c74785542922bf",
+    "note": "First draft"
+   }
+  ]
+ }
+}

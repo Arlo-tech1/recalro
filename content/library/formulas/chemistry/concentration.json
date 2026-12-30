@@ -1,0 +1,189 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.concentration",
+ "name": "Concentration",
+ "category": "formula",
+ "cue": "the concentration of a solution",
+ "target": "c",
+ "lhs": "c",
+ "rhs": "n/V",
+ "vars": [
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "concentration",
+   "unit": "mol/L",
+   "about": "Also called molarity."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount",
+   "unit": "mol",
+   "about": "The number of moles."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume of solution",
+   "unit": "L",
+   "about": "The whole solution, not just the water added."
+  }
+ ],
+ "what": "Concentration is the moles dissolved divided by the volume of the solution.",
+ "why": "It lets you measure out moles by measuring volume.",
+ "where": [
+  "Titrations",
+  "Hospital drips",
+  "Pool chemicals"
+ ],
+ "solve": {
+  "c": "n/V",
+  "n": "c*V",
+  "V": "n/c"
+ },
+ "steps": {
+  "n": [
+   "Start with $c = \\frac{n}{V}$.",
+   "Multiply both sides by $V$: $n = cV$."
+  ],
+  "V": [
+   "Start with $c = \\frac{n}{V}$.",
+   "Multiply both sides by $V$, then divide by $c$: $V = \\frac{n}{c}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*V",
+   "why": "The same amount in more solution is weaker, so divide."
+  },
+  {
+   "e": "V/n",
+   "why": "It is upside down."
+  },
+  {
+   "e": "n/V^2",
+   "why": "The volume isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "0.5 mol of salt makes 2 L of solution. Find the concentration.",
+   "given": {
+    "n": 0.5,
+    "V": 2
+   },
+   "find": "c"
+  },
+  {
+   "q": "How many moles are in 0.25 L of a 0.4 mol/L solution?",
+   "given": {
+    "V": 0.25,
+    "c": 0.4
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "n": [
+   0.1,
+   5,
+   0.1
+  ],
+  "V": [
+   0.25,
+   5,
+   0.25
+  ]
+ },
+ "worked": {
+  "q": "0.3 mol of sugar makes 0.6 L of solution. Find the concentration.",
+  "steps": [
+   "Write down what you know: $n = 0.3\\text{ mol}$ and $V = 0.6\\text{ L}$.",
+   "Use $c = \\frac{n}{V}$.",
+   "Substitute the values: $c = \\frac{{0.3}}{{0.6}}$."
+  ],
+  "answer": "$c = 0.5\\text{ mol/L}$"
+ },
+ "assume": [
+  "Everything has dissolved.",
+  "The volume is in litres. Divide millilitres by 1000."
+ ],
+ "compare": {
+  "q": "You pour half of a solution away. The concentration of the rest…",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "You removed solute and solution in the same proportion."
+ },
+ "sim": {
+  "scene": "beaker",
+  "map": {
+   "V": "V",
+   "n": "n",
+   "c": "c"
+  },
+  "inputs": {
+   "n": [
+    0.1,
+    5,
+    0.1,
+    1
+   ],
+   "V": [
+    0.5,
+    5,
+    0.5,
+    1
+   ]
+  },
+  "look": "Add water without adding solute. The colour fades.",
+  "out": "c",
+  "tasks": [
+   {
+    "out": 0.6
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles",
+  "chem.vault.dilution",
+  "chem.vault.ph"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "3.3 Molarity",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7baf34c7230785e6",
+    "note": "First draft"
+   }
+  ]
+ }
+}

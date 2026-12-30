@@ -1,0 +1,215 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.dot-product",
+ "name": "Dot product",
+ "category": "formula",
+ "cue": "how strongly two vectors point the same way",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "a*b*cos(q)",
+ "lhsTex": "\\mathbf{a}\\cdot\\mathbf{b}",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "dot product",
+   "unit": "",
+   "about": "A single number, not a vector."
+  },
+  {
+   "s": "a",
+   "tex": "|\\mathbf{a}|",
+   "name": "length of the first vector",
+   "unit": "",
+   "about": "Always positive."
+  },
+  {
+   "s": "b",
+   "tex": "|\\mathbf{b}|",
+   "name": "length of the second vector",
+   "unit": "",
+   "about": "Always positive."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle between them",
+   "unit": "°",
+   "about": "Measured with the vectors tail to tail.",
+   "deg": true
+  }
+ ],
+ "what": "It multiplies one vector's length by the part of the other that lies along it.",
+ "why": "It picks out the useful part, like the part of a force that actually moves something forward.",
+ "where": [
+  "Work done by a force",
+  "Lighting in 3D graphics",
+  "Finding the angle between two lines"
+ ],
+ "solve": {
+  "P": "a*b*cos(q)",
+  "q": "acos(P/(a*b))",
+  "a": "P/(b*cos(q))"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\,\\cos \\theta$.",
+   "Divide both sides by $|\\mathbf{a}||\\mathbf{b}|$: $\\frac{P}{|\\mathbf{a}||\\mathbf{b}|} = \\cos \\theta$.",
+   "Take the inverse cosine of both sides: $\\theta = \\cos^{-1}\\left(\\frac{P}{|\\mathbf{a}||\\mathbf{b}|}\\right)$."
+  ],
+  "a": [
+   "Start with $\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\,\\cos \\theta$.",
+   "Divide both sides by $|\\mathbf{b}|\\,\\cos \\theta$: $|\\mathbf{a}| = \\frac{P}{|\\mathbf{b}|\\,\\cos \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*b*sin(q)",
+   "why": "Sine gives the size of the cross product."
+  },
+  {
+   "e": "a+b*cos(q)",
+   "why": "The lengths are multiplied."
+  },
+  {
+   "e": "a*b",
+   "why": "Only true when the vectors point the same way."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Two vectors have lengths 6 and 5, with 60° between them. Find their dot product.",
+   "given": {
+    "a": 6,
+    "b": 5,
+    "q": 60
+   },
+   "find": "P"
+  },
+  {
+   "q": "Two vectors of lengths 4 and 10 have a dot product of 20. Find the angle between them.",
+   "given": {
+    "P": 20,
+    "a": 4,
+    "b": 10
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   9,
+   1
+  ],
+  "b": [
+   3,
+   10,
+   1
+  ],
+  "q": [
+   20,
+   80,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Two vectors have lengths 8 and 3, with 120° between them. Find their dot product.",
+  "steps": [
+   "Write down what you know: $|\\mathbf{a}| = 8$, $|\\mathbf{b}| = 3$ and $\\theta = 120°$.",
+   "Use $\\mathbf{a}\\cdot\\mathbf{b} = |\\mathbf{a}||\\mathbf{b}|\\,\\cos \\theta$.",
+   "Substitute the values: $P = {8} \\times {3} \\times \\cos 120°$."
+  ],
+  "answer": "$P = -12$"
+ },
+ "assume": [
+  "The angle is measured between the directions the vectors point in."
+ ],
+ "compare": {
+  "q": "The dot product of two non-zero vectors is zero. They are…",
+  "options": [
+   "Parallel",
+   "At right angles",
+   "Equal"
+  ],
+  "answer": 1,
+  "why": "cos 90° = 0."
+ },
+ "sim": {
+  "scene": "triangle",
+  "map": {
+   "a": "a",
+   "b": "b",
+   "q": "q"
+  },
+  "inputs": {
+   "q": [
+    10,
+    170,
+    10,
+    40
+   ],
+   "a": [
+    1,
+    8,
+    1,
+    4
+   ],
+   "b": [
+    1,
+    8,
+    1,
+    4
+   ]
+  },
+  "look": "Go past 90°. The dot product turns negative.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 20
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.cosine-ratio",
+  "physics.vault.work-done"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "2.4 Products of Vectors",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/2-4-products-of-vectors"
+  },
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "10.8 Vectors",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7da4113f10c04480",
+    "note": "First draft"
+   }
+  ]
+ }
+}

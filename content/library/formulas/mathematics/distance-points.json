@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.distance-points",
+ "name": "Distance between two points",
+ "category": "formula",
+ "cue": "the straight-line distance between two points on a graph",
+ "target": "d",
+ "lhs": "d",
+ "rhs": "sqrt((x2-x1)^2+(y2-y1)^2)",
+ "vars": [
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "distance",
+   "unit": "",
+   "about": "The straight-line gap between the points."
+  },
+  {
+   "s": "x2",
+   "tex": "x_2",
+   "name": "x at the second point",
+   "unit": "",
+   "about": "Horizontal position."
+  },
+  {
+   "s": "x1",
+   "tex": "x_1",
+   "name": "x at the first point",
+   "unit": "",
+   "about": "Horizontal position."
+  },
+  {
+   "s": "y2",
+   "tex": "y_2",
+   "name": "y at the second point",
+   "unit": "",
+   "about": "Vertical position."
+  },
+  {
+   "s": "y1",
+   "tex": "y_1",
+   "name": "y at the first point",
+   "unit": "",
+   "about": "Vertical position."
+  }
+ ],
+ "what": "It is Pythagoras' theorem, using the horizontal and vertical gaps as the short sides.",
+ "why": "Any two points make a right-angled triangle with the axes.",
+ "where": [
+  "Maps and GPS",
+  "Computer graphics",
+  "Finding a circle's radius"
+ ],
+ "solve": {
+  "d": "sqrt((x2-x1)^2+(y2-y1)^2)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "(x2-x1)+(y2-y1)",
+   "why": "That is the distance along the grid, not straight across."
+  },
+  {
+   "e": "sqrt((x2-x1)+(y2-y1))",
+   "why": "Each gap must be squared first."
+  },
+  {
+   "e": "sqrt((x2-x1)^2-(y2-y1)^2)",
+   "why": "The squares are added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the distance between (1, 2) and (4, 6).",
+   "given": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 4,
+    "y2": 6
+   },
+   "find": "d"
+  },
+  {
+   "q": "Find the distance between (-2, 5) and (3, -7).",
+   "given": {
+    "x1": -2,
+    "y1": 5,
+    "x2": 3,
+    "y2": -7
+   },
+   "find": "d"
+  }
+ ],
+ "range": {
+  "x1": [
+   0,
+   3,
+   1
+  ],
+  "y1": [
+   0,
+   3,
+   1
+  ],
+  "x2": [
+   5,
+   12,
+   1
+  ],
+  "y2": [
+   5,
+   12,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the distance between (2, 3) and (10, 18).",
+  "steps": [
+   "Write down what you know: $x_2 = 10$, $x_1 = 2$, $y_2 = 18$ and $y_1 = 3$.",
+   "Use $d = \\sqrt{\\left(x_2 - x_1\\right)^{2} + \\left(y_2 - y_1\\right)^{2}}$.",
+   "Substitute the values: $d = \\sqrt{\\left({10} - {2}\\right)^{2} + \\left({18} - {3}\\right)^{2}}$."
+  ],
+  "answer": "$d = 17$"
+ },
+ "assume": [
+  "The axes are at right angles and use the same scale."
+ ],
+ "compare": {
+  "q": "You swap the two points. The distance…",
+  "options": [
+   "Changes sign",
+   "Stays the same",
+   "Doubles"
+  ],
+  "answer": 1,
+  "why": "The gaps are squared, so their signs don't matter."
+ },
+ "sim": {
+  "inputs": {
+   "x2": [
+    -6,
+    6,
+    1,
+    2
+   ],
+   "y2": [
+    0,
+    8,
+    1,
+    2
+   ]
+  },
+  "fixed": {
+   "x1": 0,
+   "y1": 0
+  },
+  "look": "Move x₂ either way from zero. The distance grows equally on both sides.",
+  "scene": "graph",
+  "out": "d",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.pythagoras",
+  "maths.vault.gradient"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "2.1 The Rectangular Coordinate Systems and Graphs",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c5838e90907b463d",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.weight",
+ "name": "Weight",
+ "category": "formula",
+ "cue": "the pull of gravity on an object",
+ "target": "W",
+ "lhs": "W",
+ "rhs": "m*g",
+ "vars": [
+  {
+   "s": "W",
+   "tex": "W",
+   "name": "weight",
+   "unit": "N",
+   "about": "The force of gravity. It points straight down."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much matter there is."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "About 9.8 m/s² near Earth's surface.",
+   "const": 9.8
+  }
+ ],
+ "what": "Weight is mass times gravitational field strength.",
+ "why": "Mass stays the same everywhere. Weight depends on where you are.",
+ "where": [
+  "Loads on beams and floors",
+  "Lifts and cranes",
+  "Astronauts on the Moon"
+ ],
+ "solve": {
+  "W": "m*g",
+  "m": "W/g"
+ },
+ "steps": {
+  "m": [
+   "Start with $W = mg$.",
+   "Divide both sides by $g$: $m = \\frac{W}{g}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m/g",
+   "why": "Mass and g are multiplied."
+  },
+  {
+   "e": "m",
+   "why": "Mass is in kilograms. Weight is a force, in newtons."
+  },
+  {
+   "e": "1/2*m*g",
+   "why": "There is no half in weight."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the weight of a 12 kg box. Use $g = 9.8$ m/s².",
+   "given": {
+    "m": 12
+   },
+   "find": "W"
+  },
+  {
+   "q": "A crate weighs 490 N. Find its mass, using $g = 9.8$ m/s².",
+   "given": {
+    "W": 490
+   },
+   "find": "m"
+  }
+ ],
+ "uses": [
+  {
+   "path": "statics",
+   "q": "A steel beam has a mass of 250 kg. Find its weight.",
+   "given": {
+    "m": 250
+   },
+   "find": "W"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   80,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find the weight of a 65 kg student.",
+  "steps": [
+   "Write down what you know: $m = 65\\text{ kg}$ and $g = 9.8\\text{ m/s²}$.",
+   "Use $W = mg$.",
+   "Substitute the values: $W = {65} \\times {9.8}$."
+  ],
+  "answer": "$W = 637\\text{ N}$"
+ },
+ "assume": [
+  "Gravity is about the same all over the object.",
+  "Near Earth's surface, g is about 9.8 m/s²."
+ ],
+ "compare": {
+  "q": "You take a 5 kg bag to the Moon, where g is smaller. What changes?",
+  "options": [
+   "Its mass",
+   "Its weight",
+   "Both"
+  ],
+  "answer": 1,
+  "why": "The amount of matter is the same, but it is pulled less strongly."
+ },
+ "sim": {
+  "scene": "push",
+  "inputs": {
+   "m": [
+    1,
+    20,
+    1,
+    5
+   ]
+  },
+  "look": "Double the mass and the weight doubles.",
+  "out": "W",
+  "tasks": [
+   {
+    "out": 9.8
+   },
+   {
+    "out": 98
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.newton2",
+  "physics.vault.friction"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "5.4 Mass and Weight",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0e4c38ae90f2e826",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.stress",
+ "name": "Normal stress",
+ "category": "formula",
+ "cue": "how hard a pulled or pushed bar is loaded",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "F/A",
+ "lhsTex": "\\sigma",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "normal stress",
+   "unit": "Pa",
+   "about": "Engineers often use MPa, which is N/mm²."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "axial force",
+   "unit": "N",
+   "about": "Along the length of the bar."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "cross-sectional area",
+   "unit": "m²",
+   "about": "The area at right angles to the force."
+  }
+ ],
+ "what": "Stress is the force divided by the area carrying it.",
+ "why": "Materials fail at a certain stress, not a certain force.",
+ "where": [
+  "Bolts and cables",
+  "Bridge members",
+  "Columns"
+ ],
+ "solve": {
+  "s": "F/A",
+  "A": "F/s",
+  "F": "s*A"
+ },
+ "steps": {
+  "A": [
+   "Start with $\\sigma = \\frac{F}{A}$.",
+   "Multiply both sides by $A$, then divide by $\\sigma$: $A = \\frac{F}{\\sigma}$."
+  ],
+  "F": [
+   "Start with $\\sigma = \\frac{F}{A}$.",
+   "Multiply both sides by $A$: $F = \\sigma A$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*A",
+   "why": "A larger area shares the load, so divide."
+  },
+  {
+   "e": "A/F",
+   "why": "It is upside down."
+  },
+  {
+   "e": "F/A^2",
+   "why": "The area isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 20000 N load pulls on a rod with an area of 0.0001 m². Find the stress.",
+   "given": {
+    "F": 20000,
+    "A": 0.0001
+   },
+   "find": "s"
+  },
+  {
+   "q": "A cable must carry 60000 N with a stress of no more than 1.5 × 10⁸ Pa. Find the smallest area.",
+   "given": {
+    "F": 60000,
+    "s": 150000000
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "F": [
+   1000,
+   50000,
+   1000
+  ],
+  "A": [
+   0.0001,
+   0.002,
+   0.0001
+  ]
+ },
+ "worked": {
+  "q": "A 5000 N load hangs from a bar with an area of 0.00025 m². Find the stress.",
+  "steps": [
+   "Write down what you know: $F = 5000\\text{ N}$ and $A = 2.5 \\times 10^{-4}\\text{ m²}$.",
+   "Use $\\sigma = \\frac{F}{A}$.",
+   "Substitute the values: $\\sigma = \\frac{{5000}}{{2.5 \\times 10^{-4}}}$."
+  ],
+  "answer": "$\\sigma = 2 \\times 10^{7}\\text{ Pa}$"
+ },
+ "assume": [
+  "The force acts through the centre of the section.",
+  "The point you care about is away from holes and sharp corners."
+ ],
+ "compare": {
+  "q": "Two bars carry the same load. Bar B has twice the diameter. Its stress is…",
+  "options": [
+   "Half",
+   "A quarter",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "Twice the diameter gives four times the area."
+ },
+ "sim": {
+  "inputs": {
+   "A": [
+    0.0001,
+    0.002,
+    0.0001,
+    0.0005
+   ],
+   "F": [
+    1000,
+    50000,
+    1000,
+    10000
+   ]
+  },
+  "look": "Thin the bar down. The stress climbs faster and faster.",
+  "scene": "graph",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 10000000
+   },
+   {
+    "out": 60000000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.strain",
+  "eng.vault.axial-extension",
+  "eng.vault.pressure"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "12.3 Stress, Strain, and Elastic Modulus",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0a6e68211a60677b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

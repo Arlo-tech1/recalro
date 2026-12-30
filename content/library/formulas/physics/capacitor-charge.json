@@ -1,0 +1,182 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.capacitor-charge",
+ "name": "Charge on a capacitor",
+ "category": "formula",
+ "cue": "the charge stored on a capacitor",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "C*V",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "charge",
+   "unit": "C",
+   "about": "The charge on one plate. The other has the opposite charge."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "capacitance",
+   "unit": "F",
+   "about": "Charge stored for each volt. Usually tiny: μF or nF."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "voltage",
+   "unit": "V",
+   "about": "The voltage between the plates."
+  }
+ ],
+ "what": "The charge stored is the capacitance times the voltage.",
+ "why": "Capacitors store charge and let it go quickly, which batteries can't.",
+ "where": [
+  "Camera flashes",
+  "Smoothing power supplies",
+  "Touch screens"
+ ],
+ "solve": {
+  "Q": "C*V",
+  "C": "Q/V",
+  "V": "Q/C"
+ },
+ "steps": {
+  "C": [
+   "Start with $Q = CV$.",
+   "Divide both sides by $V$: $C = \\frac{Q}{V}$."
+  ],
+  "V": [
+   "Start with $Q = CV$.",
+   "Divide both sides by $C$: $V = \\frac{Q}{C}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "C/V",
+   "why": "A higher voltage stores more charge, so multiply."
+  },
+  {
+   "e": "1/2*C*V^2",
+   "why": "That is the energy stored."
+  },
+  {
+   "e": "V/C",
+   "why": "A bigger capacitor stores more, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.00047 F (470 μF) capacitor is charged to 12 V. Find the charge.",
+   "given": {
+    "C": 0.00047,
+    "V": 12
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A capacitor holds 0.003 C at 6 V. Find its capacitance.",
+   "given": {
+    "Q": 0.003,
+    "V": 6
+   },
+   "find": "C"
+  }
+ ],
+ "range": {
+  "C": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "V": [
+   3,
+   24,
+   3
+  ]
+ },
+ "worked": {
+  "q": "A 0.0001 F capacitor is charged to 50 V. Find the charge.",
+  "steps": [
+   "Write down what you know: $C = 1 \\times 10^{-4}\\text{ F}$ and $V = 50\\text{ V}$.",
+   "Use $Q = CV$.",
+   "Substitute the values: $Q = {1 \\times 10^{-4}} \\times {50}$."
+  ],
+  "answer": "$Q = 0.005\\text{ C}$"
+ },
+ "assume": [
+  "The voltage is below the capacitor's rated limit."
+ ],
+ "compare": {
+  "q": "You double the voltage across a capacitor. Its capacitance…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "Capacitance depends on how it is built. The charge is what doubles."
+ },
+ "sim": {
+  "inputs": {
+   "V": [
+    0,
+    24,
+    1,
+    6
+   ],
+   "C": [
+    0.001,
+    0.01,
+    0.001,
+    0.002
+   ]
+  },
+  "look": "The slope of this line is the capacitance.",
+  "scene": "graph",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 0.09
+   },
+   {
+    "out": 0.008
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.capacitor-energy",
+  "physics.vault.charge"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "8.1 Capacitors and Capacitance",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "8d22a604ce131dff",
+    "note": "First draft"
+   }
+  ]
+ }
+}

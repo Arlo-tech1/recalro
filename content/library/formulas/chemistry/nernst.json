@@ -1,0 +1,233 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.nernst",
+ "name": "Nernst equation",
+ "category": "formula",
+ "cue": "a cell's voltage when conditions aren't standard",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "U-R*T/(z*F)*ln(Q)",
+ "lhsTex": "E",
+ "rhsTex": "E^\\circ - \\frac{RT}{zF}\\ln Q",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "cell potential",
+   "unit": "V",
+   "about": "At the actual concentrations."
+  },
+  {
+   "s": "U",
+   "tex": "E^\\circ",
+   "name": "standard cell potential",
+   "unit": "V",
+   "about": "From the table of electrode potentials."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "gas constant",
+   "unit": "J/(mol·K)",
+   "about": "8.314.",
+   "const": 8.314
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  },
+  {
+   "s": "z",
+   "tex": "z",
+   "name": "electrons transferred",
+   "unit": "",
+   "about": "From the balanced equation."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "Faraday constant",
+   "unit": "C/mol",
+   "about": "The charge on one mole of electrons, 96 485.",
+   "const": 96485
+  },
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "reaction quotient",
+   "unit": "",
+   "about": "Products over reactants, as they are now."
+  }
+ ],
+ "what": "Start from the standard voltage and take away a correction that depends on the concentrations.",
+ "why": "It explains why a battery's voltage drops as it runs down.",
+ "where": [
+  "pH meters",
+  "Nerve cells",
+  "Battery gauges"
+ ],
+ "solve": {
+  "E": "U-R*T/(z*F)*ln(Q)",
+  "U": "E+R*T/(z*F)*ln(Q)"
+ },
+ "steps": {
+  "U": [
+   "Start with $E = E^\\circ - \\frac{RT}{zF}\\,\\ln Q$.",
+   "Add $\\frac{RT}{zF}\\,\\ln Q$ to both sides: $E^\\circ = E + \\frac{RT}{zF}\\,\\ln Q$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "U+R*T/(z*F)*ln(Q)",
+   "why": "More product lowers the voltage, so subtract."
+  },
+  {
+   "e": "U-R*T*ln(Q)",
+   "why": "Divide by zF to turn energy into volts."
+  },
+  {
+   "e": "U-z*F/(R*T)*ln(Q)",
+   "why": "The fraction is upside down."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A cell has a standard potential of 1.1 V, $z = 2$ and $Q = 100$ at 298 K. Find its potential. Use $R = 8.314$ J/(mol·K) and $F = 96485$ C/mol.",
+   "given": {
+    "U": 1.1,
+    "z": 2,
+    "Q": 100,
+    "T": 298
+   },
+   "find": "E"
+  },
+  {
+   "q": "A cell reads 0.5 V with $z = 1$ and $Q = 20$ at 298 K. Find its standard potential.",
+   "given": {
+    "E": 0.5,
+    "z": 1,
+    "Q": 20,
+    "T": 298
+   },
+   "find": "U"
+  }
+ ],
+ "range": {
+  "U": [
+   0.5,
+   2,
+   0.1
+  ],
+  "T": [
+   290,
+   350,
+   10
+  ],
+  "z": [
+   1,
+   3,
+   1
+  ],
+  "Q": [
+   2,
+   100,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find the potential of a cell with a standard potential of 1.5 V, $z = 2$ and $Q = 0.01$ at 298 K.",
+  "steps": [
+   "Write down what you know: $E^\\circ = 1.5\\text{ V}$, $R = 8.314\\text{ J/(mol·K)}$, $T = 298\\text{ K}$, $z = 2$, $F = 96\\,490\\text{ C/mol}$ and $Q = 0.01$.",
+   "Use $E = E^\\circ - \\frac{RT}{zF}\\ln Q$.",
+   "Substitute the values: $E = {1.5} - \\frac{{8.314} \\times {298}}{{2} \\times {96\\,490}}\\,\\ln {0.01}$."
+  ],
+  "answer": "$E \\approx 1.559\\text{ V}$"
+ },
+ "assume": [
+  "Temperature is in kelvin.",
+  "Solids and pure liquids don't appear in Q."
+ ],
+ "compare": {
+  "q": "A battery reaches equilibrium. Its voltage is…",
+  "options": [
+   "Zero",
+   "Its standard value",
+   "At its highest"
+  ],
+  "answer": 0,
+  "why": "At equilibrium nothing pushes the reaction either way. The battery is flat."
+ },
+ "sim": {
+  "inputs": {
+   "Q": [
+    0.1,
+    100,
+    0.1,
+    1
+   ],
+   "z": [
+    1,
+    3,
+    1,
+    2
+   ],
+   "U": [
+    0.5,
+    2,
+    0.1,
+    1.1
+   ]
+  },
+  "fixed": {
+   "T": 298
+  },
+  "look": "Set Q to 1. The correction disappears.",
+  "scene": "graph",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 0.97
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.cell-potential",
+  "chem.vault.gibbs-equilibrium"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "17.4 Potential, Free Energy, and Equilibrium",
+   "url": "https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ed7df25d3d9dd62b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

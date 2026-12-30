@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.efficiency",
+ "name": "Efficiency",
+ "category": "formula",
+ "cue": "the percentage of energy that does something useful",
+ "target": "e",
+ "lhs": "e",
+ "rhs": "100*U/T",
+ "vars": [
+  {
+   "s": "e",
+   "tex": "\\eta",
+   "name": "efficiency",
+   "unit": "%",
+   "about": "Never more than 100%."
+  },
+  {
+   "s": "U",
+   "tex": "E_{out}",
+   "name": "useful energy out",
+   "unit": "J",
+   "about": "The part that does the job you want."
+  },
+  {
+   "s": "T",
+   "tex": "E_{in}",
+   "name": "total energy in",
+   "unit": "J",
+   "about": "Everything you supply."
+  }
+ ],
+ "what": "Efficiency is the useful energy out as a percentage of the total energy in.",
+ "why": "It shows how much you waste, usually as heat.",
+ "where": [
+  "Motors and engines",
+  "Light bulbs",
+  "Power stations"
+ ],
+ "solve": {
+  "e": "100*U/T",
+  "U": "e*T/100",
+  "T": "100*U/e"
+ },
+ "steps": {
+  "U": [
+   "Start with $\\eta = \\frac{100E_{out}}{E_{in}}$.",
+   "Multiply both sides by $E_{in}$, then divide by $100$: $E_{out} = \\frac{\\eta E_{in}}{100}$."
+  ],
+  "T": [
+   "Start with $\\eta = \\frac{100E_{out}}{E_{in}}$.",
+   "Multiply both sides by $E_{in}$, then divide by $\\eta$: $E_{in} = \\frac{100E_{out}}{\\eta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "100*T/U",
+   "why": "It is upside down. The useful part goes on top."
+  },
+  {
+   "e": "100*(T-U)/T",
+   "why": "That is the percentage wasted."
+  },
+  {
+   "e": "U*T/100",
+   "why": "Efficiency compares the two, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A motor takes in 500 J and does 380 J of useful work. Find its efficiency.",
+   "given": {
+    "T": 500,
+    "U": 380
+   },
+   "find": "e"
+  },
+  {
+   "q": "A lamp is 40% efficient and is given 250 J. Find the useful light energy.",
+   "given": {
+    "e": 40,
+    "T": 250
+   },
+   "find": "U"
+  }
+ ],
+ "range": {
+  "U": [
+   100,
+   400,
+   20
+  ],
+  "T": [
+   450,
+   900,
+   50
+  ]
+ },
+ "worked": {
+  "q": "A kettle takes 180000 J and passes 162000 J to the water. Find its efficiency.",
+  "steps": [
+   "Write down what you know: $E_{out} = 162\\,000\\text{ J}$ and $E_{in} = 180\\,000\\text{ J}$.",
+   "Use $\\eta = \\frac{100E_{out}}{E_{in}}$.",
+   "Substitute the values: $\\eta = \\frac{100 \\times {162\\,000}}{{180\\,000}}$."
+  ],
+  "answer": "$\\eta = 90\\text{ %}$"
+ },
+ "assume": [
+  "Both energies are for the same time.",
+  "It works for power too, since the time cancels."
+ ],
+ "compare": {
+  "q": "An advert says a machine is 110% efficient. That is…",
+  "options": [
+   "Very good",
+   "Impossible",
+   "Normal for motors"
+  ],
+  "answer": 1,
+  "why": "You can't get out more energy than you put in."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "U": [
+    0,
+    400,
+    20,
+    120
+   ],
+   "T": [
+    400,
+    1000,
+    50,
+    600
+   ]
+  },
+  "look": "Keep the useful energy the same and lower the input. Less waste, higher efficiency.",
+  "out": "e",
+  "tasks": [
+   {
+    "out": 30
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.power",
+  "physics.vault.work-done"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Energy conversion efficiency",
+   "url": "https://en.wikipedia.org/wiki/Energy_conversion_efficiency"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "85e1c0eb427258ed",
+    "note": "First draft"
+   }
+  ]
+ }
+}

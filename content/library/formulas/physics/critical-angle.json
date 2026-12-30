@@ -1,0 +1,181 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.critical-angle",
+ "name": "Critical angle",
+ "category": "formula",
+ "cue": "the angle beyond which light can't escape a material",
+ "target": "q",
+ "lhs": "sin(q)",
+ "rhs": "n2/n1",
+ "vars": [
+  {
+   "s": "q",
+   "tex": "\\theta_c",
+   "name": "critical angle",
+   "unit": "°",
+   "about": "Beyond this, all the light reflects.",
+   "deg": true
+  },
+  {
+   "s": "n2",
+   "tex": "n_2",
+   "name": "outer refractive index",
+   "unit": "",
+   "about": "The smaller one, often air at 1."
+  },
+  {
+   "s": "n1",
+   "tex": "n_1",
+   "name": "inner refractive index",
+   "unit": "",
+   "about": "The larger one, where the light starts."
+  }
+ ],
+ "what": "The sine of the critical angle is the smaller index divided by the larger one.",
+ "why": "Light that hits at a steeper angle than this stays trapped. That is how optical fibres carry the internet.",
+ "where": [
+  "Optical fibres",
+  "Sparkling diamonds",
+  "Endoscopes"
+ ],
+ "solve": {
+  "q": "asin(n2/n1)",
+  "n1": "n2/sin(q)"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\sin \\theta_c = \\frac{n_2}{n_1}$.",
+   "Take the inverse sine of both sides: $\\theta_c = \\sin^{-1}\\left(\\frac{n_2}{n_1}\\right)$."
+  ],
+  "n1": [
+   "Start with $\\sin \\theta_c = \\frac{n_2}{n_1}$.",
+   "Multiply both sides by $n_1$, then divide by $\\sin \\theta_c$: $n_1 = \\frac{n_2}{\\sin \\theta_c}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n1/n2",
+   "why": "That is more than 1, and a sine can't be."
+  },
+  {
+   "e": "n1*n2",
+   "why": "It is a ratio, so divide."
+  },
+  {
+   "e": "1/(n1*n2)",
+   "why": "Only the larger index goes underneath."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the critical angle for glass (index 1.5) in air (index 1).",
+   "given": {
+    "n1": 1.5,
+    "n2": 1
+   },
+   "find": "q"
+  },
+  {
+   "q": "A plastic in air (index 1) has a critical angle of 42°. Find its refractive index.",
+   "given": {
+    "q": 42,
+    "n2": 1
+   },
+   "find": "n1"
+  }
+ ],
+ "range": {
+  "n1": [
+   1.4,
+   2.4,
+   0.1
+  ],
+  "n2": [
+   1,
+   1.3,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Find the critical angle for diamond (index 2.42) in air (index 1).",
+  "steps": [
+   "Write down what you know: $n_2 = 1$ and $n_1 = 2.42$.",
+   "Use $\\theta_c = \\sin^{-1}\\left(\\frac{n_2}{n_1}\\right)$.",
+   "Substitute the values: $\\theta_c = \\sin^{-1}\\left(\\frac{{1}}{{2.42}}\\right)$."
+  ],
+  "answer": "$\\theta_c \\approx 24.41°$"
+ },
+ "assume": [
+  "Light is going from the larger index to the smaller one."
+ ],
+ "compare": {
+  "q": "Can light going from air into glass be totally reflected?",
+  "options": [
+   "Yes, at a large angle",
+   "No",
+   "Only red light"
+  ],
+  "answer": 1,
+  "why": "It only happens when light tries to leave the material with the larger index."
+ },
+ "sim": {
+  "inputs": {
+   "n1": [
+    1.4,
+    2.5,
+    0.1,
+    1.5
+   ],
+   "n2": [
+    1,
+    1.35,
+    0.05,
+    1
+   ]
+  },
+  "look": "Raise the inner index. Light is trapped more easily.",
+  "scene": "graph",
+  "out": "q",
+  "tasks": [
+   {
+    "out": 30
+   },
+   {
+    "out": 46
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.snells-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-3",
+   "title": "1.4 Total Internal Reflection",
+   "url": "https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0e658ba8adf6c936",
+    "note": "First draft"
+   }
+  ]
+ }
+}

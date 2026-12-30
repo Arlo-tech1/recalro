@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.arithmetic-sum",
+ "name": "Sum of an arithmetic series",
+ "category": "formula",
+ "cue": "the total of the first n terms that go up by the same amount",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "n/2*(2*a+(n-1)*d)",
+ "lhsTex": "S_n",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "S_n",
+   "name": "sum of n terms",
+   "unit": "",
+   "about": "The total."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of terms",
+   "unit": "",
+   "about": "How many you are adding."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first term",
+   "unit": "",
+   "about": "Where the series starts."
+  },
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "common difference",
+   "unit": "",
+   "about": "What is added each time."
+  }
+ ],
+ "what": "The total is the number of terms times the average of the first and last.",
+ "why": "Pair the first with the last, the second with the second-to-last, and every pair has the same total.",
+ "where": [
+  "Total saved with rising deposits",
+  "Stacked pipes",
+  "Distance under steady acceleration"
+ ],
+ "solve": {
+  "S": "n/2*(2*a+(n-1)*d)",
+  "a": "(2*S/n-(n-1)*d)/2",
+  "d": "(2*S/n-2*a)/(n-1)"
+ },
+ "steps": {
+  "a": [
+   "Start with $S_n = \\frac{n}{2}\\left(2a + \\left(n - 1\\right)d\\right)$.",
+   "Multiply both sides by $2$, then divide by $n$: $\\frac{2S_n}{n} = 2a + \\left(n - 1\\right)d$.",
+   "Subtract $\\left(n - 1\\right)d$ from both sides: $\\frac{2S_n}{n} - \\left(n - 1\\right)d = 2a$.",
+   "Divide both sides by $2$: $a = \\frac{\\frac{2S_n}{n} - \\left(n - 1\\right)d}{2}$."
+  ],
+  "d": [
+   "Start with $S_n = \\frac{n}{2}\\left(2a + \\left(n - 1\\right)d\\right)$.",
+   "Multiply both sides by $2$, then divide by $n$: $\\frac{2S_n}{n} = 2a + \\left(n - 1\\right)d$.",
+   "Subtract $2a$ from both sides: $\\frac{2S_n}{n} - 2a = \\left(n - 1\\right)d$.",
+   "Divide both sides by $n - 1$: $d = \\frac{\\frac{2S_n}{n} - 2a}{n - 1}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*(2*a+(n-1)*d)",
+   "why": "Halve it. 2a + (n − 1)d is the first and last term together."
+  },
+  {
+   "e": "n/2*(a+(n-1)*d)",
+   "why": "The first term appears twice: 2a."
+  },
+  {
+   "e": "n/2*(2*a+n*d)",
+   "why": "There are n − 1 steps, not n."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Add the first 20 terms of a series that starts at 3 and goes up by 4.",
+   "given": {
+    "n": 20,
+    "a": 3,
+    "d": 4
+   },
+   "find": "S"
+  },
+  {
+   "q": "The first 10 terms add up to 200, and the difference is 2. Find the first term.",
+   "given": {
+    "S": 200,
+    "n": 10,
+    "d": 2
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "n": [
+   6,
+   20,
+   2
+  ],
+  "a": [
+   1,
+   9,
+   1
+  ],
+  "d": [
+   1,
+   6,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Add the whole numbers from 1 to 100. The first term is 1, the difference is 1 and there are 100 terms.",
+  "steps": [
+   "Write down what you know: $n = 100$, $a = 1$ and $d = 1$.",
+   "Use $S_n = \\frac{n}{2}\\left(2a + \\left(n - 1\\right)d\\right)$.",
+   "Substitute the values: $S_n = \\frac{{100}}{2}\\left(2 \\times {1} + \\left({100} - 1\\right) \\times {1}\\right)$."
+  ],
+  "answer": "$S_n = 5050$"
+ },
+ "assume": [
+  "The difference between terms is constant."
+ ],
+ "compare": {
+  "q": "The first term is 2 and the last is 20, with 10 terms. The sum is…",
+  "options": [
+   "110",
+   "220",
+   "200"
+  ],
+  "answer": 0,
+  "why": "The average is 11, and 10 × 11 = 110."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    1,
+    20,
+    1,
+    4
+   ],
+   "a": [
+    0,
+    10,
+    1,
+    2
+   ],
+   "d": [
+    0,
+    5,
+    1,
+    1
+   ]
+  },
+  "look": "Set d to 0. Every term is the same, so the sum is just n times a.",
+  "scene": "graph",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 200
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.arithmetic-term"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.4 Series and Their Notations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-4-series-and-their-notations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "1a67cc43e1a040ae",
+    "note": "First draft"
+   }
+  ]
+ }
+}

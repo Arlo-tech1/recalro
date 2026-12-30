@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.cop",
+ "name": "Coefficient of performance",
+ "category": "formula",
+ "cue": "how well a refrigerator uses its energy",
+ "target": "K",
+ "lhs": "K",
+ "rhs": "Q/W",
+ "lhsTex": "\\text{COP}",
+ "vars": [
+  {
+   "s": "K",
+   "tex": "\\text{COP}",
+   "name": "coefficient of performance",
+   "unit": "",
+   "about": "Often 2 to 5. It can be more than 1."
+  },
+  {
+   "s": "Q",
+   "tex": "Q_c",
+   "name": "heat removed from the cold space",
+   "unit": "J",
+   "about": "What you want."
+  },
+  {
+   "s": "W",
+   "tex": "W",
+   "name": "work put in",
+   "unit": "J",
+   "about": "What you pay for."
+  }
+ ],
+ "what": "It is the heat removed divided by the work put in.",
+ "why": "It lets you compare fridges and air conditioners fairly.",
+ "where": [
+  "Fridge ratings",
+  "Air conditioners",
+  "Cold stores"
+ ],
+ "solve": {
+  "K": "Q/W",
+  "Q": "K*W",
+  "W": "Q/K"
+ },
+ "steps": {
+  "Q": [
+   "Start with $\\text{COP} = \\frac{Q_c}{W}$.",
+   "Multiply both sides by $W$: $Q_c = \\text{COP}W$."
+  ],
+  "W": [
+   "Start with $\\text{COP} = \\frac{Q_c}{W}$.",
+   "Multiply both sides by $W$, then divide by $\\text{COP}$: $W = \\frac{Q_c}{\\text{COP}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "W/Q",
+   "why": "It is upside down. What you get goes on top."
+  },
+  {
+   "e": "Q-W",
+   "why": "That is a difference in joules. A rating compares the two by dividing."
+  },
+  {
+   "e": "Q*W",
+   "why": "Using more work should lower the rating, so W goes underneath."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A fridge removes 900 J of heat using 300 J of work. Find its COP.",
+   "given": {
+    "Q": 900,
+    "W": 300
+   },
+   "find": "K"
+  },
+  {
+   "q": "An air conditioner has a COP of 4. How much work does it need to remove 10000 J of heat?",
+   "given": {
+    "K": 4,
+    "Q": 10000
+   },
+   "find": "W"
+  }
+ ],
+ "range": {
+  "Q": [
+   500,
+   5000,
+   500
+  ],
+  "W": [
+   100,
+   1000,
+   100
+  ]
+ },
+ "worked": {
+  "q": "A freezer uses 500 J to remove 1250 J. Find its COP.",
+  "steps": [
+   "Write down what you know: $Q_c = 1250\\text{ J}$ and $W = 500\\text{ J}$.",
+   "Use $\\text{COP} = \\frac{Q_c}{W}$.",
+   "Substitute the values: $\\text{COP} = \\frac{{1250}}{{500}}$."
+  ],
+  "answer": "$\\text{COP} = 2.5$"
+ },
+ "assume": [
+  "This is for cooling. A heat pump counts the heat delivered instead."
+ ],
+ "compare": {
+  "q": "A fridge has a COP of 3. Does it break conservation of energy?",
+  "options": [
+   "Yes",
+   "No",
+   "Only when it is cold outside"
+  ],
+  "answer": 1,
+  "why": "It moves heat that already exists. It doesn't make energy."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "Q": [
+    500,
+    5000,
+    500,
+    1500
+   ],
+   "W": [
+    100,
+    2000,
+    100,
+    500
+   ]
+  },
+  "look": "Remove the same heat with less work. The COP climbs.",
+  "out": "K",
+  "tasks": [
+   {
+    "out": 6
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.carnot-efficiency",
+  "eng.vault.first-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "4.3 Refrigerators and Heat Pumps",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7094e786b06476f1",
+    "note": "First draft"
+   }
+  ]
+ }
+}

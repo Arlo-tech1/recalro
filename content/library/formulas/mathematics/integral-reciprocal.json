@@ -1,0 +1,154 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integral-reciprocal",
+ "name": "Integral of 1/x",
+ "category": "formula",
+ "cue": "the integral of one over x, for positive x",
+ "op": "int",
+ "lhsTex": "\\int \\frac{1}{x}\\,dx",
+ "rhs": "ln(x)+C",
+ "check": {
+  "f": "1/x",
+  "ans": "ln(x)+C"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are integrating with respect to."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "constant",
+   "unit": "",
+   "about": "Any fixed number. It disappears when you differentiate, so it has to be put back."
+  }
+ ],
+ "what": "The integral of 1/x is the natural log of x.",
+ "why": "The power rule fails here, because it would mean dividing by zero. The log fills the gap.",
+ "where": [
+  "Work done by an expanding gas",
+  "Cooling and decay equations",
+  "Rocket speed"
+ ],
+ "wrong": [
+  {
+   "e": "x^0/1+C",
+   "why": "The power rule doesn't work when the power is −1."
+  },
+  {
+   "e": "-1/x^2+C",
+   "why": "That is the derivative of 1/x."
+  },
+  {
+   "e": "exp(x)+C",
+   "why": "e to the x is the inverse of ln x."
+  }
+ ],
+ "problems": [
+  {
+   "f": "5/x",
+   "ans": "5*ln(x)",
+   "steps": [
+    "Take the 5 outside.",
+    "$\\frac{1}{x}$ integrates to $\\ln x$."
+   ]
+  },
+  {
+   "f": "1/x+x",
+   "ans": "ln(x)+x^2/2",
+   "steps": [
+    "Integrate each term.",
+    "$\\frac{1}{x}$ becomes $\\ln x$ and $x$ becomes $\\frac{x^2}{2}$."
+   ]
+  },
+  {
+   "f": "2*x/(x^2+1)",
+   "ans": "ln(x^2+1)",
+   "steps": [
+    "The top is the derivative of the bottom.",
+    "So the integral is the log of the bottom."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int \\frac{3}{x}\\,dx$ for $x > 0$.",
+  "steps": [
+   "Take the 3 outside: $3\\int \\frac{1}{x}\\,dx$.",
+   "Use the rule, then add the constant."
+  ],
+  "answer": "$3\\ln x + C$"
+ },
+ "assume": [
+  "x is positive. For negative x, use ln |x|."
+ ],
+ "compare": {
+  "q": "Why can't you use the power rule on 1/x?",
+  "options": [
+   "1/x isn't a power of x",
+   "You would have to divide by zero",
+   "The answer would be negative"
+  ],
+  "answer": 1,
+  "why": "1/x is x⁻¹, and adding 1 to the power gives 0."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "1/(x+1)",
+  "df": "ln(x+1)",
+  "inputs": {
+   "x": [
+    0,
+    8,
+    0.25,
+    1
+   ]
+  },
+  "look": "This is 1/(x + 1), so it can start at zero. The area keeps growing, but more and more slowly.",
+  "tasks": [
+   {
+    "out": 1.1
+   },
+   {
+    "out": 0.56
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.integral-power",
+  "maths.vault.derivative-ln"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.6 Integrals Involving Exponential and Logarithmic Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "d5f8f88f9c3d38db",
+    "note": "First draft"
+   }
+  ]
+ }
+}

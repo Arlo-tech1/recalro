@@ -1,0 +1,187 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.resonant-frequency",
+ "name": "Resonant frequency",
+ "category": "formula",
+ "cue": "the natural frequency of a coil and capacitor together",
+ "target": "f",
+ "lhs": "f",
+ "rhs": "1/(2*pi*sqrt(L*C))",
+ "lhsTex": "f_0",
+ "vars": [
+  {
+   "s": "f",
+   "tex": "f_0",
+   "name": "resonant frequency",
+   "unit": "Hz",
+   "about": "Where the two reactances cancel."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "inductance",
+   "unit": "H",
+   "about": "Of the coil."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "capacitance",
+   "unit": "F",
+   "about": "Of the capacitor. Usually tiny."
+  }
+ ],
+ "what": "It is 1 divided by 2π times the square root of inductance times capacitance.",
+ "why": "It is how a radio picks one station out of hundreds.",
+ "where": [
+  "Radio tuning",
+  "Wireless charging",
+  "Metal detectors"
+ ],
+ "solve": {
+  "f": "1/(2*pi*sqrt(L*C))",
+  "C": "(1/(2*pi*f))^2/L",
+  "L": "(1/(2*pi*f))^2/C"
+ },
+ "steps": {
+  "C": [
+   "Start with $f_0 = \\frac{1}{2\\pi \\,\\sqrt{LC}}$.",
+   "Multiply both sides by $\\sqrt{LC}$, then divide by $f_0$ and $2\\pi$: $\\frac{1}{2\\pi f_0} = \\sqrt{LC}$.",
+   "Square both sides: $\\left(\\frac{1}{2\\pi f_0}\\right)^{2} = LC$.",
+   "Divide both sides by $L$: $C = \\frac{\\left(\\frac{1}{2\\pi f_0}\\right)^{2}}{L}$."
+  ],
+  "L": [
+   "Start with $f_0 = \\frac{1}{2\\pi \\,\\sqrt{LC}}$.",
+   "Multiply both sides by $\\sqrt{LC}$, then divide by $f_0$ and $2\\pi$: $\\frac{1}{2\\pi f_0} = \\sqrt{LC}$.",
+   "Square both sides: $\\left(\\frac{1}{2\\pi f_0}\\right)^{2} = LC$.",
+   "Divide both sides by $C$: $L = \\frac{\\left(\\frac{1}{2\\pi f_0}\\right)^{2}}{C}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/sqrt(L*C)",
+   "why": "That is the angular frequency. Divide by 2π for hertz."
+  },
+  {
+   "e": "2*pi*sqrt(L*C)",
+   "why": "That is the period, which is upside down."
+  },
+  {
+   "e": "1/(2*pi*L*C)",
+   "why": "Take the square root of LC."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the resonant frequency of a 0.1 H coil with a 1 × 10⁻⁵ F capacitor.",
+   "given": {
+    "L": 0.1,
+    "C": 0.00001
+   },
+   "find": "f"
+  },
+  {
+   "q": "A 0.002 H coil must resonate at 5000 Hz. Find the capacitance.",
+   "given": {
+    "L": 0.002,
+    "f": 5000
+   },
+   "find": "C"
+  }
+ ],
+ "range": {
+  "L": [
+   0.01,
+   0.5,
+   0.01
+  ],
+  "C": [
+   0.000001,
+   0.00001,
+   0.000001
+  ]
+ },
+ "worked": {
+  "q": "Find the resonant frequency of a 0.5 H coil with a 2 × 10⁻⁵ F capacitor.",
+  "steps": [
+   "Write down what you know: $L = 0.5\\text{ H}$ and $C = 2 \\times 10^{-5}\\text{ F}$.",
+   "Use $f_0 = \\frac{1}{2\\pi \\,\\sqrt{LC}}$.",
+   "Substitute the values: $f_0 = \\frac{1}{2\\pi \\,\\sqrt{{0.5} \\times {2 \\times 10^{-5}}}}$."
+  ],
+  "answer": "$f_0 \\approx 50.33\\text{ Hz}$"
+ },
+ "assume": [
+  "The resistance is small, or the parts are in series."
+ ],
+ "compare": {
+  "q": "To tune a radio to a higher frequency, you make the capacitance…",
+  "options": [
+   "Larger",
+   "Smaller",
+   "It makes no difference"
+  ],
+  "answer": 1,
+  "why": "C is underneath."
+ },
+ "sim": {
+  "inputs": {
+   "C": [
+    0.000001,
+    0.00002,
+    0.000001,
+    0.000005
+   ],
+   "L": [
+    0.01,
+    0.5,
+    0.01,
+    0.1
+   ]
+  },
+  "look": "Make the capacitor four times bigger. The frequency halves.",
+  "scene": "graph",
+  "out": "f",
+  "tasks": [
+   {
+    "out": 60
+   },
+   {
+    "out": 480
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.inductive-reactance",
+  "eng.vault.impedance"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "15.5 Resonance in an AC Circuit",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/15-5-resonance-in-an-ac-circuit"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "d554da06665022bb",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.radiation",
+ "name": "Stefan–Boltzmann law",
+ "category": "law",
+ "cue": "the heat a hot surface radiates each second",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "e*s*A*T^4",
+ "lhsTex": "\\dot Q",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "\\dot Q",
+   "name": "radiated power",
+   "unit": "W",
+   "about": "Energy given out as radiation each second."
+  },
+  {
+   "s": "e",
+   "tex": "\\varepsilon",
+   "name": "emissivity",
+   "unit": "",
+   "about": "1 for a perfect black surface, near 0 for a mirror."
+  },
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "Stefan–Boltzmann constant",
+   "unit": "W/(m²·K⁴)",
+   "about": "5.67 × 10⁻⁸.",
+   "const": 5.67e-8
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "surface area",
+   "unit": "m²",
+   "about": "The area giving out radiation."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "surface temperature",
+   "unit": "K",
+   "about": "In kelvin, always."
+  }
+ ],
+ "what": "Radiated power depends on the fourth power of the absolute temperature.",
+ "why": "It is how the Sun's heat reaches us, and how engineers measure temperature from a distance.",
+ "where": [
+  "Infrared thermometers",
+  "Satellites",
+  "Furnaces"
+ ],
+ "solve": {
+  "Q": "e*s*A*T^4",
+  "T": "(Q/(e*s*A))^(1/4)",
+  "A": "Q/(e*s*T^4)"
+ },
+ "steps": {
+  "T": [
+   "Start with $\\dot Q = \\varepsilon \\sigma AT^{4}$.",
+   "Divide both sides by $\\varepsilon \\sigma A$: $\\frac{\\dot Q}{\\varepsilon \\sigma A} = T^{4}$.",
+   "Raise both sides to the power $1/4$: $T = \\left(\\frac{\\dot Q}{\\varepsilon \\sigma A}\\right)^{\\frac{1}{4}}$."
+  ],
+  "A": [
+   "Start with $\\dot Q = \\varepsilon \\sigma AT^{4}$.",
+   "Divide both sides by $\\varepsilon \\sigma T^{4}$: $A = \\frac{\\dot Q}{\\varepsilon \\sigma T^{4}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "e*s*A*T^2",
+   "why": "The temperature is raised to the fourth power."
+  },
+  {
+   "e": "e*s*T^4",
+   "why": "Include the area."
+  },
+  {
+   "e": "s*A*T^4/e",
+   "why": "A better emitter gives out more, so multiply by the emissivity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.1 m² plate at 500 K has an emissivity of 0.8. Find the power it radiates. Use $\\sigma = 5.67 \\times 10^{-8}$ W/(m²·K⁴).",
+   "given": {
+    "A": 0.1,
+    "T": 500,
+    "e": 0.8
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 0.001 m² filament with an emissivity of 0.4 radiates 60 W. Find its temperature.",
+   "given": {
+    "A": 0.001,
+    "e": 0.4,
+    "Q": 60
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "e": [
+   0.1,
+   1,
+   0.1
+  ],
+  "A": [
+   0.1,
+   2,
+   0.1
+  ],
+  "T": [
+   300,
+   1000,
+   50
+  ]
+ },
+ "worked": {
+  "q": "A 2 m² surface at 300 K has an emissivity of 0.9. Find the power it radiates.",
+  "steps": [
+   "Write down what you know: $\\varepsilon = 0.9$, $\\sigma = 5.67 \\times 10^{-8}\\text{ W/(m²·K⁴)}$, $A = 2\\text{ m²}$ and $T = 300\\text{ K}$.",
+   "Use $\\dot Q = \\varepsilon \\sigma AT^{4}$.",
+   "Substitute the values: $\\dot Q = {0.9} \\times {5.67 \\times 10^{-8}} \\times {2} \\times {300}^{4}$."
+  ],
+  "answer": "$\\dot Q \\approx 826.7\\text{ W}$"
+ },
+ "assume": [
+  "The temperature is in kelvin.",
+  "This is the heat given out. The surface also absorbs some from its surroundings."
+ ],
+ "compare": {
+  "q": "A surface goes from 300 K to 600 K. It radiates…",
+  "options": [
+   "2 times as much",
+   "8 times as much",
+   "16 times as much"
+  ],
+  "answer": 2,
+  "why": "2⁴ = 16."
+ },
+ "sim": {
+  "inputs": {
+   "T": [
+    200,
+    1200,
+    50,
+    400
+   ],
+   "e": [
+    0.1,
+    1,
+    0.1,
+    0.8
+   ],
+   "A": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ]
+  },
+  "look": "The curve is almost flat, then climbs like a cliff.",
+  "scene": "graph",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 110
+   },
+   {
+    "out": 17000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.conduction",
+  "eng.vault.convection"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "1.6 Mechanisms of Heat Transfer",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "8c1604a02d2592c1",
+    "note": "First draft"
+   }
+  ]
+ }
+}

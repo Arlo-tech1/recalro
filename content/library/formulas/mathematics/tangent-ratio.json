@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.tangent-ratio",
+ "name": "Tangent ratio",
+ "category": "formula",
+ "cue": "the tangent of an angle in a right-angled triangle",
+ "target": "q",
+ "lhs": "tan(q)",
+ "rhs": "O/A",
+ "vars": [
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "One of the two smaller angles.",
+   "deg": true
+  },
+  {
+   "s": "O",
+   "tex": "\\text{opp}",
+   "name": "opposite",
+   "unit": "m",
+   "about": "The side opposite the angle."
+  },
+  {
+   "s": "A",
+   "tex": "\\text{adj}",
+   "name": "adjacent",
+   "unit": "m",
+   "about": "The side next to the angle that isn't the hypotenuse."
+  }
+ ],
+ "what": "The tangent of an angle is the opposite side divided by the adjacent side.",
+ "why": "You can find a height without climbing: stand back, measure the distance and the angle.",
+ "where": [
+  "Heights of buildings",
+  "Gradients of roads",
+  "Angle of friction"
+ ],
+ "solve": {
+  "q": "atan(O/A)",
+  "O": "tan(q)*A",
+  "A": "O/tan(q)"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\tan \\theta = \\frac{\\text{opp}}{\\text{adj}}$.",
+   "Take the inverse tangent of both sides: $\\theta = \\tan^{-1}\\left(\\frac{\\text{opp}}{\\text{adj}}\\right)$."
+  ],
+  "O": [
+   "Start with $\\tan \\theta = \\frac{\\text{opp}}{\\text{adj}}$.",
+   "Multiply both sides by $\\text{adj}$: $\\text{opp} = \\tan \\theta \\text{adj}$."
+  ],
+  "A": [
+   "Start with $\\tan \\theta = \\frac{\\text{opp}}{\\text{adj}}$.",
+   "Multiply both sides by $\\text{adj}$, then divide by $\\tan \\theta$: $\\text{adj} = \\frac{\\text{opp}}{\\tan \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A/O",
+   "why": "It is upside down. The opposite side goes on top."
+  },
+  {
+   "e": "O/sqrt(O^2+A^2)",
+   "why": "That is the sine. Tangent doesn't use the hypotenuse."
+  },
+  {
+   "e": "O*A",
+   "why": "It is a ratio, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "You stand 20 m from a tower and look up at 40° to its top. How high is the top above your eye? The adjacent side is 20 m.",
+   "given": {
+    "A": 20,
+    "q": 40
+   },
+   "find": "O"
+  },
+  {
+   "q": "A road climbs 12 m over 150 m along the flat. Find its angle in degrees.",
+   "given": {
+    "O": 12,
+    "A": 150
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "O": [
+   1,
+   8,
+   0.5
+  ],
+  "A": [
+   2,
+   9,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "The adjacent side is 7 m and the angle is 35°. Find the opposite side.",
+  "steps": [
+   "Write down what you know: $\\theta = 35°$ and $\\text{adj} = 7\\text{ m}$.",
+   "Rearrange for $\\text{opp}$: $\\text{opp} = \\tan \\theta \\text{adj}$.",
+   "Substitute the values: $\\text{opp} = \\tan 35° \\times {7}$."
+  ],
+  "answer": "$\\text{opp} \\approx 4.901\\text{ m}$"
+ },
+ "assume": [
+  "The triangle has a right angle.",
+  "The angle is less than 90°."
+ ],
+ "compare": {
+  "q": "The tangent of 45° is…",
+  "options": [
+   "0.5",
+   "1",
+   "45"
+  ],
+  "answer": 1,
+  "why": "At 45° the two short sides are equal."
+ },
+ "sim": {
+  "out": "O",
+  "inputs": {
+   "q": [
+    5,
+    75,
+    5,
+    20
+   ],
+   "A": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Near 90° the opposite side shoots up. The tangent has no upper limit.",
+  "scene": "graph",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sine-ratio",
+  "maths.vault.cosine-ratio"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "7.2 Right Triangle Trigonometry",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ed3eeadc40a930f5",
+    "note": "First draft"
+   }
+  ]
+ }
+}

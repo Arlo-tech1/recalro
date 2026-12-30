@@ -1,0 +1,193 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.index-product",
+ "name": "Multiplying powers",
+ "category": "law",
+ "cue": "multiplying two powers of the same base",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "a^(m+n)",
+ "lhsTex": "a^m \\times a^n",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "product",
+   "unit": "",
+   "about": "The result of the multiplication."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "base",
+   "unit": "",
+   "about": "The number being multiplied by itself. It must be the same in both powers."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "first power",
+   "unit": "",
+   "about": "How many times the base appears in the first part."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "second power",
+   "unit": "",
+   "about": "How many times it appears in the second part."
+  }
+ ],
+ "what": "To multiply powers of the same base, keep the base and add the powers.",
+ "why": "a² × a³ is just five a's multiplied together. Counting them is adding.",
+ "where": [
+  "Scientific notation",
+  "Simplifying algebra",
+  "Computer memory sizes"
+ ],
+ "solve": {
+  "P": "a^(m+n)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "a^(m*n)",
+   "why": "Multiplying the powers is for a power of a power."
+  },
+  {
+   "e": "(2*a)^(m+n)",
+   "why": "The base stays the same. It isn't added or doubled."
+  },
+  {
+   "e": "a^(m-n)",
+   "why": "Subtracting the powers is for division."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Work out $2^3 \\times 2^4$ (base 2, powers 3 and 4).",
+   "given": {
+    "a": 2,
+    "m": 3,
+    "n": 4
+   },
+   "find": "P"
+  },
+  {
+   "q": "Work out $10^5 \\times 10^{-2}$ (base 10, powers 5 and -2).",
+   "given": {
+    "a": 10,
+    "m": 5,
+    "n": -2
+   },
+   "find": "P"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   5,
+   1
+  ],
+  "m": [
+   1,
+   3,
+   1
+  ],
+  "n": [
+   2,
+   4,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Work out $3^2 \\times 3^2$ (base 3, powers 2 and 2).",
+  "steps": [
+   "Write down what you know: $a = 3$, $m = 2$ and $n = 2$.",
+   "Use $a^m \\times a^n = a^{m + n}$.",
+   "Substitute the values: $P = {3}^{{2} + {2}}$."
+  ],
+  "answer": "$P = 81$"
+ },
+ "assume": [
+  "Both powers have the same base.",
+  "If the base is negative or zero, take care with fractional or negative powers."
+ ],
+ "compare": {
+  "q": "Which of these can be simplified by adding the powers?",
+  "options": [
+   "2³ + 2⁴",
+   "2³ × 2⁴",
+   "2³ × 5⁴"
+  ],
+  "answer": 1,
+  "why": "The rule needs a multiplication and the same base."
+ },
+ "sim": {
+  "inputs": {
+   "n": [
+    -2,
+    6,
+    1,
+    1
+   ],
+   "m": [
+    0,
+    4,
+    1,
+    1
+   ],
+   "a": [
+    2,
+    4,
+    1,
+    2
+   ]
+  },
+  "look": "Each step in n multiplies the result by the base again.",
+  "scene": "graph",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.power-of-power",
+  "maths.vault.log-product"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "1.2 Exponents and Scientific Notation",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/1-2-exponents-and-scientific-notation"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "e680ea8a6293ad06",
+    "note": "First draft"
+   }
+  ]
+ }
+}

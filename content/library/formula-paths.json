@@ -1,131 +1,1593 @@
 {
- "schema": "recalro.formula-paths/1",
- "note": "Order of formulas in each path. Every unit adds its own simulation, timed, review and mastery steps.",
- "paths": [
-  {
-   "id": "mechanics",
-   "subject": "physics",
-   "subjectTitle": "Physics",
-   "section": "Mechanics",
-   "icon": "bolt",
-   "tone": "orange",
-   "description": "Describe motion, explain what changes it, and follow the energy.",
-   "units": [
+  "schema": "recalro.formula-paths/1",
+  "note": "Order of formulas in each path. A formula may appear in several paths and keeps one shared progress record. level: 1 foundation, 2 intermediate, 3 advanced. for: words matched against a student's course and interests, to suggest paths, never to hide them.",
+  "paths": [
     {
-     "id": "mechanics.motion",
-     "title": "Motion in a straight line",
-     "goal": "Describe how fast something moves and how that changes.",
-     "formulas": [
-      "physics.vault.speed",
-      "physics.vault.acceleration",
-      "physics.vault.suvat-v",
-      "physics.vault.suvat-s",
-      "physics.vault.suvat-v2"
-     ],
-     "sim": "physics.vault.suvat-s"
+      "id": "mechanics",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Mechanics",
+      "icon": "bolt",
+      "tone": "orange",
+      "description": "Describe motion, explain what changes it, and follow the energy.",
+      "level": 1,
+      "for": [
+        "physics",
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "architecture",
+        "sport",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "mechanics.motion",
+          "title": "Motion in a straight line",
+          "goal": "Describe how fast something moves and how that changes.",
+          "formulas": [
+            "physics.vault.speed",
+            "physics.vault.acceleration",
+            "physics.vault.suvat-v",
+            "physics.vault.suvat-s",
+            "physics.vault.suvat-v2"
+          ],
+          "sim": "physics.vault.suvat-s"
+        },
+        {
+          "id": "mechanics.forces",
+          "title": "Force and momentum",
+          "goal": "Explain what makes motion change.",
+          "formulas": [
+            "physics.vault.newton2",
+            "physics.vault.momentum",
+            "physics.vault.impulse",
+            "physics.vault.inelastic-collision"
+          ],
+          "sim": "physics.vault.newton2"
+        },
+        {
+          "id": "mechanics.contact",
+          "title": "Everyday forces",
+          "goal": "Work with weight, friction, turning and springs.",
+          "formulas": [
+            "physics.vault.weight",
+            "physics.vault.friction",
+            "physics.vault.moment",
+            "physics.vault.hookes-law"
+          ],
+          "sim": "physics.vault.hookes-law"
+        },
+        {
+          "id": "mechanics.energy",
+          "title": "Work, energy and power",
+          "goal": "Follow energy as it moves from place to place.",
+          "formulas": [
+            "physics.vault.work-done",
+            "physics.vault.power",
+            "physics.vault.kinetic-energy",
+            "physics.vault.gravitational-pe"
+          ],
+          "sim": "physics.vault.kinetic-energy"
+        },
+        {
+          "id": "mechanics.stored",
+          "title": "Stored and wasted energy",
+          "goal": "Find what a spring holds and what a machine loses.",
+          "formulas": [
+            "physics.vault.spring-energy",
+            "physics.vault.efficiency"
+          ],
+          "sim": "physics.vault.spring-energy"
+        }
+      ]
     },
     {
-     "id": "mechanics.forces",
-     "title": "Force and momentum",
-     "goal": "Explain what makes motion change.",
-     "formulas": [
-      "physics.vault.newton2",
-      "physics.vault.momentum",
-      "physics.vault.impulse"
-     ],
-     "sim": "physics.vault.newton2"
+      "id": "circular-gravitation",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Circles and gravity",
+      "icon": "globe",
+      "tone": "orange",
+      "description": "Follow things that turn, from bends in the road to satellites.",
+      "level": 2,
+      "for": [
+        "physics",
+        "mechanical",
+        "aerospace",
+        "astronomy",
+        "geology"
+      ],
+      "units": [
+        {
+          "id": "circular-gravitation.circles",
+          "title": "Moving in a circle",
+          "goal": "Explain what keeps something turning.",
+          "formulas": [
+            "physics.vault.angular-speed",
+            "physics.vault.centripetal-acceleration",
+            "physics.vault.centripetal-force"
+          ],
+          "sim": "physics.vault.centripetal-force"
+        },
+        {
+          "id": "circular-gravitation.gravity",
+          "title": "Gravity and orbits",
+          "goal": "Work out how planets and satellites pull and move.",
+          "formulas": [
+            "physics.vault.gravitation",
+            "physics.vault.orbital-speed"
+          ],
+          "sim": "physics.vault.orbital-speed"
+        }
+      ]
     },
     {
-     "id": "mechanics.energy",
-     "title": "Work, energy and power",
-     "goal": "Follow energy as it moves from place to place.",
-     "formulas": [
-      "physics.vault.work-done",
-      "physics.vault.power",
-      "physics.vault.kinetic-energy",
-      "physics.vault.gravitational-pe"
-     ],
-     "sim": "physics.vault.kinetic-energy"
+      "id": "waves",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Waves and oscillations",
+      "icon": "trend",
+      "tone": "orange",
+      "description": "Time a swing, a spring or a ripple.",
+      "level": 2,
+      "for": [
+        "physics",
+        "electrical",
+        "telecommunication",
+        "music",
+        "acoustics",
+        "geology"
+      ],
+      "units": [
+        {
+          "id": "waves.waves",
+          "title": "Waves",
+          "goal": "Link speed, frequency and wavelength.",
+          "formulas": [
+            "physics.vault.wave-speed",
+            "physics.vault.period-frequency"
+          ],
+          "sim": "physics.vault.wave-speed"
+        },
+        {
+          "id": "waves.oscillations",
+          "title": "Swings and springs",
+          "goal": "Predict how long one full swing takes.",
+          "formulas": [
+            "physics.vault.pendulum-period",
+            "physics.vault.spring-period"
+          ],
+          "sim": "physics.vault.pendulum-period"
+        }
+      ]
+    },
+    {
+      "id": "electricity",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Electricity",
+      "icon": "bolt",
+      "tone": "orange",
+      "description": "Follow charge around a circuit, then store it.",
+      "level": 1,
+      "for": [
+        "physics",
+        "electrical",
+        "electronic",
+        "computer engineering",
+        "mechatronic",
+        "telecommunication"
+      ],
+      "units": [
+        {
+          "id": "electricity.current",
+          "title": "Current and power",
+          "goal": "Find the current, voltage and power in a circuit.",
+          "formulas": [
+            "physics.vault.charge",
+            "physics.vault.ohms-law",
+            "physics.vault.electrical-power"
+          ],
+          "sim": "physics.vault.ohms-law"
+        },
+        {
+          "id": "electricity.circuits",
+          "title": "Resistors",
+          "goal": "Combine resistors and choose the right wire.",
+          "formulas": [
+            "physics.vault.resistors-series",
+            "physics.vault.resistors-parallel",
+            "physics.vault.resistivity"
+          ],
+          "sim": "physics.vault.resistors-parallel"
+        },
+        {
+          "id": "electricity.charge",
+          "title": "Charge and capacitors",
+          "goal": "Store charge and find the force between charges.",
+          "formulas": [
+            "physics.vault.capacitor-charge",
+            "physics.vault.capacitor-energy",
+            "physics.vault.coulombs-law"
+          ],
+          "sim": "physics.vault.coulombs-law"
+        }
+      ]
+    },
+    {
+      "id": "magnetism",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Magnetism",
+      "icon": "refresh",
+      "tone": "orange",
+      "description": "See how fields push, and how motion makes electricity.",
+      "level": 3,
+      "for": [
+        "physics",
+        "electrical",
+        "electronic",
+        "radiography",
+        "imaging"
+      ],
+      "units": [
+        {
+          "id": "magnetism.forces",
+          "title": "Magnetic forces",
+          "goal": "Find the push on wires and moving charges.",
+          "formulas": [
+            "physics.vault.force-on-wire",
+            "physics.vault.force-on-charge"
+          ],
+          "sim": "physics.vault.force-on-wire"
+        },
+        {
+          "id": "magnetism.induction",
+          "title": "Making electricity",
+          "goal": "Turn changing magnetic fields into voltage.",
+          "formulas": [
+            "physics.vault.magnetic-flux",
+            "physics.vault.faraday"
+          ],
+          "sim": "physics.vault.faraday"
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Optics",
+      "icon": "eye",
+      "tone": "orange",
+      "description": "Bend light, trap it, and focus it.",
+      "level": 2,
+      "for": [
+        "physics",
+        "optometry",
+        "medicine",
+        "photography",
+        "biology",
+        "telecommunication"
+      ],
+      "units": [
+        {
+          "id": "optics.refraction",
+          "title": "Bending light",
+          "goal": "Predict where a ray goes when it enters glass or water.",
+          "formulas": [
+            "physics.vault.refractive-index",
+            "physics.vault.snells-law",
+            "physics.vault.critical-angle"
+          ],
+          "sim": "physics.vault.snells-law"
+        },
+        {
+          "id": "optics.lenses",
+          "title": "Lenses",
+          "goal": "Find where an image forms and how big it is.",
+          "formulas": [
+            "physics.vault.thin-lens",
+            "physics.vault.magnification"
+          ],
+          "sim": "physics.vault.thin-lens"
+        }
+      ]
+    },
+    {
+      "id": "thermal",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Heat and gases",
+      "icon": "flame",
+      "tone": "orange",
+      "description": "Work out what heat does to solids, liquids and gases.",
+      "level": 1,
+      "for": [
+        "physics",
+        "chemistry",
+        "mechanical",
+        "chemical",
+        "petroleum",
+        "food",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "thermal.heat",
+          "title": "Heating and melting",
+          "goal": "Find the heat needed to warm, melt or boil something.",
+          "formulas": [
+            "physics.vault.specific-heat",
+            "physics.vault.latent-heat"
+          ],
+          "sim": "physics.vault.specific-heat"
+        },
+        {
+          "id": "thermal.expansion",
+          "title": "Expansion and gases",
+          "goal": "Predict what warming does to a solid and to a gas.",
+          "formulas": [
+            "physics.vault.linear-expansion",
+            "physics.vault.ideal-gas"
+          ],
+          "sim": "physics.vault.ideal-gas"
+        }
+      ]
+    },
+    {
+      "id": "algebra",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Algebra",
+      "icon": "scale",
+      "tone": "teal",
+      "description": "Solve quadratics, tame powers and describe lines.",
+      "level": 1,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "accounting",
+        "business",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "algebra.quadratics",
+          "title": "Quadratics",
+          "goal": "Solve any quadratic equation.",
+          "formulas": [
+            "maths.vault.discriminant",
+            "maths.vault.quadratic-formula"
+          ],
+          "sim": "maths.vault.discriminant"
+        },
+        {
+          "id": "algebra.powers",
+          "title": "Powers and logs",
+          "goal": "Combine powers and undo them with logs.",
+          "formulas": [
+            "maths.vault.index-product",
+            "maths.vault.power-of-power",
+            "maths.vault.log-product",
+            "maths.vault.log-power",
+            "maths.vault.change-of-base"
+          ],
+          "sim": "maths.vault.log-product"
+        },
+        {
+          "id": "algebra.lines",
+          "title": "Straight lines",
+          "goal": "Describe a line with its gradient and intercept.",
+          "formulas": [
+            "maths.vault.gradient",
+            "maths.vault.line-equation"
+          ],
+          "sim": "maths.vault.line-equation"
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Geometry",
+      "icon": "layers",
+      "tone": "teal",
+      "description": "Measure lengths, areas and volumes.",
+      "level": 1,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "architecture",
+        "surveying",
+        "design",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "geometry.distance",
+          "title": "Right angles",
+          "goal": "Find missing lengths and distances.",
+          "formulas": [
+            "maths.vault.pythagoras",
+            "maths.vault.distance-points"
+          ],
+          "sim": "maths.vault.pythagoras"
+        },
+        {
+          "id": "geometry.circles",
+          "title": "Circles",
+          "goal": "Measure around and inside a circle.",
+          "formulas": [
+            "maths.vault.circumference",
+            "maths.vault.circle-area",
+            "maths.vault.arc-length"
+          ],
+          "sim": "maths.vault.circle-area"
+        },
+        {
+          "id": "geometry.solids",
+          "title": "Solids",
+          "goal": "Find how much a shape holds.",
+          "formulas": [
+            "maths.vault.cylinder-volume",
+            "maths.vault.sphere-volume"
+          ],
+          "sim": "maths.vault.cylinder-volume"
+        }
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Trigonometry",
+      "icon": "target",
+      "tone": "teal",
+      "description": "Find any side or angle of a triangle.",
+      "level": 1,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "architecture",
+        "surveying",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "trigonometry.ratios",
+          "title": "Right-angled triangles",
+          "goal": "Use sine, cosine and tangent.",
+          "formulas": [
+            "maths.vault.sine-ratio",
+            "maths.vault.cosine-ratio",
+            "maths.vault.tangent-ratio"
+          ],
+          "sim": "maths.vault.sine-ratio"
+        },
+        {
+          "id": "trigonometry.triangles",
+          "title": "Any triangle",
+          "goal": "Solve triangles without a right angle.",
+          "formulas": [
+            "maths.vault.sine-rule",
+            "maths.vault.cosine-rule",
+            "maths.vault.triangle-area-sine"
+          ],
+          "sim": "maths.vault.cosine-rule"
+        },
+        {
+          "id": "trigonometry.identities",
+          "title": "Identities",
+          "goal": "Rewrite expressions in a more useful form.",
+          "formulas": [
+            "maths.vault.pythagorean-identity",
+            "maths.vault.double-angle-sine"
+          ],
+          "sim": "maths.vault.double-angle-sine"
+        }
+      ]
+    },
+    {
+      "id": "differentiation",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Differentiation",
+      "icon": "sigma",
+      "tone": "teal",
+      "description": "Find rates of change, from single terms to nested functions.",
+      "level": 2,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics"
+      ],
+      "units": [
+        {
+          "id": "differentiation.basics",
+          "title": "First rules",
+          "goal": "Differentiate any polynomial.",
+          "formulas": [
+            "maths.vault.constant-rule",
+            "maths.vault.power-rule",
+            "maths.vault.sum-rule"
+          ],
+          "sim": "maths.vault.power-rule"
+        },
+        {
+          "id": "differentiation.combine",
+          "title": "Combining functions",
+          "goal": "Handle products, quotients and nested functions.",
+          "formulas": [
+            "maths.vault.product-rule",
+            "maths.vault.quotient-rule",
+            "maths.vault.chain-rule"
+          ],
+          "sim": "maths.vault.chain-rule"
+        },
+        {
+          "id": "differentiation.trig",
+          "title": "Trigonometric derivatives",
+          "goal": "Differentiate sine, cosine and tangent.",
+          "formulas": [
+            "maths.vault.derivative-sin",
+            "maths.vault.derivative-cos",
+            "maths.vault.derivative-tan"
+          ],
+          "sim": "maths.vault.derivative-sin"
+        },
+        {
+          "id": "differentiation.exp",
+          "title": "Exponentials and logs",
+          "goal": "Differentiate the functions behind growth and decay.",
+          "formulas": [
+            "maths.vault.derivative-exp",
+            "maths.vault.derivative-ln"
+          ],
+          "sim": "maths.vault.derivative-exp"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Integration",
+      "icon": "chart",
+      "tone": "teal",
+      "description": "Undo differentiation and measure the area under a curve.",
+      "level": 2,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics"
+      ],
+      "units": [
+        {
+          "id": "integration.basics",
+          "title": "First integrals",
+          "goal": "Integrate powers, 1/x and exponentials.",
+          "formulas": [
+            "maths.vault.integral-power",
+            "maths.vault.integral-reciprocal",
+            "maths.vault.integral-exp"
+          ],
+          "sim": "maths.vault.integral-power"
+        },
+        {
+          "id": "integration.trig",
+          "title": "Sine and cosine",
+          "goal": "Integrate waves without losing a sign.",
+          "formulas": [
+            "maths.vault.integral-cos",
+            "maths.vault.integral-sin"
+          ],
+          "sim": "maths.vault.integral-cos"
+        },
+        {
+          "id": "integration.using",
+          "title": "Using integrals",
+          "goal": "Find an exact area and integrate a product.",
+          "formulas": [
+            "maths.vault.definite-integral",
+            "maths.vault.integration-by-parts"
+          ],
+          "sim": "maths.vault.definite-integral"
+        }
+      ]
+    },
+    {
+      "id": "matrices",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Matrices and vectors",
+      "icon": "grid",
+      "tone": "teal",
+      "description": "Solve equations side by side and multiply vectors.",
+      "level": 2,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics"
+      ],
+      "units": [
+        {
+          "id": "matrices.systems",
+          "title": "Determinants",
+          "goal": "Use one number to solve two equations.",
+          "formulas": [
+            "maths.vault.determinant-2x2",
+            "maths.vault.cramers-rule",
+            "maths.vault.dot-product"
+          ],
+          "sim": "maths.vault.determinant-2x2"
+        }
+      ]
+    },
+    {
+      "id": "sequences",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Sequences and series",
+      "icon": "list",
+      "tone": "teal",
+      "description": "Find any term, and add up as many as you like.",
+      "level": 2,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "accounting",
+        "finance",
+        "banking",
+        "business"
+      ],
+      "units": [
+        {
+          "id": "sequences.arithmetic",
+          "title": "Adding the same amount",
+          "goal": "Find terms and totals when the step is constant.",
+          "formulas": [
+            "maths.vault.arithmetic-term",
+            "maths.vault.arithmetic-sum"
+          ],
+          "sim": "maths.vault.arithmetic-sum"
+        },
+        {
+          "id": "sequences.geometric",
+          "title": "Multiplying each time",
+          "goal": "Find terms and totals when the ratio is constant.",
+          "formulas": [
+            "maths.vault.geometric-term",
+            "maths.vault.geometric-sum",
+            "maths.vault.sum-to-infinity"
+          ],
+          "sim": "maths.vault.geometric-term"
+        }
+      ]
+    },
+    {
+      "id": "probability",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Probability",
+      "icon": "sparkles",
+      "tone": "teal",
+      "description": "Put numbers on uncertainty and update them.",
+      "level": 2,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "psychology",
+        "medicine",
+        "nursing",
+        "public health",
+        "biology",
+        "finance",
+        "insurance",
+        "actuarial",
+        "business"
+      ],
+      "units": [
+        {
+          "id": "probability.rules",
+          "title": "Combining chances",
+          "goal": "Work out \"or\", \"given\" and what a test result means.",
+          "formulas": [
+            "maths.vault.probability-or",
+            "maths.vault.conditional-probability",
+            "maths.vault.bayes"
+          ],
+          "sim": "maths.vault.bayes"
+        },
+        {
+          "id": "probability.binomial",
+          "title": "Repeated trials",
+          "goal": "Predict how many successes to expect.",
+          "formulas": [
+            "maths.vault.binomial-mean",
+            "maths.vault.binomial-sd"
+          ],
+          "sim": "maths.vault.binomial-mean"
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Statistics",
+      "icon": "chart",
+      "tone": "teal",
+      "description": "Summarise data and judge how far to trust it.",
+      "level": 1,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "psychology",
+        "sociology",
+        "political",
+        "geography",
+        "medicine",
+        "nursing",
+        "public health",
+        "biology",
+        "education",
+        "finance",
+        "marketing",
+        "business",
+        "agriculture"
+      ],
+      "units": [
+        {
+          "id": "statistics.describe",
+          "title": "Describing data",
+          "goal": "Find the centre and spread of a set of numbers.",
+          "formulas": [
+            "maths.vault.mean-value",
+            "maths.vault.variance",
+            "maths.vault.z-score"
+          ],
+          "sim": "maths.vault.z-score"
+        },
+        {
+          "id": "statistics.samples",
+          "title": "Using samples",
+          "goal": "Say how close a sample is likely to be.",
+          "formulas": [
+            "maths.vault.standard-error",
+            "maths.vault.margin-of-error"
+          ],
+          "sim": "maths.vault.margin-of-error"
+        }
+      ]
+    },
+    {
+      "id": "differential-equations",
+      "subject": "mathematics",
+      "subjectTitle": "Mathematics",
+      "section": "Differential equations",
+      "icon": "trend",
+      "tone": "teal",
+      "description": "Predict how things grow, decay and settle.",
+      "level": 3,
+      "for": [
+        "mathematics",
+        "maths",
+        "math",
+        "statistics",
+        "physics",
+        "computer",
+        "computing",
+        "data",
+        "engineering",
+        "economics",
+        "biology",
+        "pharmacy",
+        "medicine"
+      ],
+      "units": [
+        {
+          "id": "differential-equations.growth",
+          "title": "Growth and decay",
+          "goal": "Follow anything that changes in proportion to itself.",
+          "formulas": [
+            "maths.vault.exponential-growth",
+            "maths.vault.half-life"
+          ],
+          "sim": "maths.vault.exponential-growth"
+        },
+        {
+          "id": "differential-equations.limits",
+          "title": "Settling down",
+          "goal": "Follow something as it approaches a final value.",
+          "formulas": [
+            "maths.vault.newton-cooling",
+            "maths.vault.first-order-response"
+          ],
+          "sim": "maths.vault.first-order-response"
+        }
+      ]
+    },
+    {
+      "id": "engineering-mathematics",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Engineering mathematics",
+      "icon": "sigma",
+      "tone": "blue",
+      "description": "The maths engineers reach for most, with engineering examples.",
+      "level": 2,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural"
+      ],
+      "units": [
+        {
+          "id": "engineering-mathematics.systems",
+          "title": "Solving systems",
+          "goal": "Solve two equations together, as in a truss or a circuit.",
+          "formulas": [
+            "maths.vault.determinant-2x2",
+            "maths.vault.cramers-rule"
+          ],
+          "sim": "maths.vault.determinant-2x2"
+        },
+        {
+          "id": "engineering-mathematics.change",
+          "title": "Direction and change",
+          "goal": "Combine directions and add up a changing amount.",
+          "formulas": [
+            "maths.vault.dot-product",
+            "maths.vault.definite-integral"
+          ],
+          "sim": "maths.vault.definite-integral"
+        }
+      ]
+    },
+    {
+      "id": "statics",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Engineering mechanics",
+      "icon": "scale",
+      "tone": "blue",
+      "description": "Keep structures still by balancing forces and moments.",
+      "level": 2,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "architecture",
+        "building"
+      ],
+      "units": [
+        {
+          "id": "statics.forces",
+          "title": "Forces and moments",
+          "goal": "Find what loads do to a structure at rest.",
+          "formulas": [
+            "physics.vault.weight",
+            "physics.vault.moment",
+            "physics.vault.friction"
+          ],
+          "sim": "physics.vault.moment"
+        },
+        {
+          "id": "statics.triangles",
+          "title": "Triangles of force",
+          "goal": "Split and combine forces with geometry.",
+          "formulas": [
+            "maths.vault.pythagoras",
+            "maths.vault.sine-rule"
+          ],
+          "sim": "maths.vault.pythagoras"
+        }
+      ]
+    },
+    {
+      "id": "fluid-mechanics",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Fluid mechanics",
+      "icon": "globe",
+      "tone": "blue",
+      "description": "Work out how liquids press, and how they flow.",
+      "level": 2,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "chemical",
+        "physics",
+        "geology",
+        "water"
+      ],
+      "units": [
+        {
+          "id": "fluid-mechanics.statics",
+          "title": "Fluids at rest",
+          "goal": "Find the pressure anywhere in a still liquid.",
+          "formulas": [
+            "eng.vault.density",
+            "eng.vault.specific-weight",
+            "eng.vault.pressure",
+            "eng.vault.hydrostatic-pressure",
+            "eng.vault.buoyancy"
+          ],
+          "sim": "eng.vault.hydrostatic-pressure"
+        },
+        {
+          "id": "fluid-mechanics.flow",
+          "title": "Fluids in motion",
+          "goal": "Predict speed, pressure and flow type in a pipe.",
+          "formulas": [
+            "maths.vault.circle-area",
+            "eng.vault.flow-rate",
+            "eng.vault.continuity",
+            "eng.vault.bernoulli",
+            "eng.vault.reynolds"
+          ],
+          "sim": "eng.vault.continuity"
+        },
+        {
+          "id": "fluid-mechanics.losses",
+          "title": "Friction and drag",
+          "goal": "Find what it costs to push fluid down a pipe, or push through it.",
+          "formulas": [
+            "eng.vault.darcy-weisbach",
+            "eng.vault.drag"
+          ],
+          "sim": "eng.vault.darcy-weisbach"
+        }
+      ]
+    },
+    {
+      "id": "strength-of-materials",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Strength of materials",
+      "icon": "layers",
+      "tone": "blue",
+      "description": "Find out if a part will hold, stretch, bend or twist.",
+      "level": 3,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "architecture",
+        "building",
+        "materials"
+      ],
+      "units": [
+        {
+          "id": "strength-of-materials.axial",
+          "title": "Pulling and stretching",
+          "goal": "Find the stress and stretch in a loaded bar.",
+          "formulas": [
+            "maths.vault.circle-area",
+            "eng.vault.stress",
+            "eng.vault.strain",
+            "eng.vault.axial-extension"
+          ],
+          "sim": "eng.vault.axial-extension"
+        },
+        {
+          "id": "strength-of-materials.bending",
+          "title": "Bending",
+          "goal": "Choose a beam that holds and doesn't sag.",
+          "formulas": [
+            "eng.vault.second-moment-rectangle",
+            "eng.vault.bending-stress",
+            "eng.vault.cantilever-deflection"
+          ],
+          "sim": "eng.vault.cantilever-deflection"
+        },
+        {
+          "id": "strength-of-materials.twist",
+          "title": "Twisting and heating",
+          "goal": "Check a shaft and allow for expansion.",
+          "formulas": [
+            "eng.vault.torsion",
+            "physics.vault.linear-expansion"
+          ],
+          "sim": "eng.vault.torsion"
+        }
+      ]
+    },
+    {
+      "id": "thermodynamics",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Thermodynamics",
+      "icon": "flame",
+      "tone": "blue",
+      "description": "Turn heat into work, and work into cooling.",
+      "level": 3,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "chemical",
+        "physics",
+        "chemistry"
+      ],
+      "units": [
+        {
+          "id": "thermodynamics.energy",
+          "title": "Gases and energy",
+          "goal": "Track heat, work and internal energy.",
+          "formulas": [
+            "physics.vault.ideal-gas",
+            "eng.vault.expansion-work",
+            "eng.vault.first-law"
+          ],
+          "sim": "eng.vault.first-law"
+        },
+        {
+          "id": "thermodynamics.engines",
+          "title": "Engines and fridges",
+          "goal": "Find the best an engine can do and rate a fridge.",
+          "formulas": [
+            "eng.vault.carnot-efficiency",
+            "eng.vault.cop"
+          ],
+          "sim": "eng.vault.carnot-efficiency"
+        }
+      ]
+    },
+    {
+      "id": "heat-transfer",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Heat transfer",
+      "icon": "sun",
+      "tone": "blue",
+      "description": "Move heat where you want it, and keep it where you don't.",
+      "level": 3,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "chemical",
+        "physics",
+        "architecture",
+        "building"
+      ],
+      "units": [
+        {
+          "id": "heat-transfer.modes",
+          "title": "Three ways heat moves",
+          "goal": "Find heat flow by conduction, convection and radiation.",
+          "formulas": [
+            "eng.vault.conduction",
+            "eng.vault.convection",
+            "eng.vault.radiation"
+          ],
+          "sim": "eng.vault.conduction"
+        },
+        {
+          "id": "heat-transfer.time",
+          "title": "Heating and cooling",
+          "goal": "Find how much heat a body holds and how fast it cools.",
+          "formulas": [
+            "physics.vault.specific-heat",
+            "maths.vault.newton-cooling"
+          ],
+          "sim": "maths.vault.newton-cooling"
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Mechanics of machines",
+      "icon": "settings",
+      "tone": "blue",
+      "description": "Follow speed, torque and energy through moving parts.",
+      "level": 3,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural"
+      ],
+      "units": [
+        {
+          "id": "machines.rotation",
+          "title": "Turning parts",
+          "goal": "Link speed, torque and power through gears and shafts.",
+          "formulas": [
+            "physics.vault.angular-speed",
+            "eng.vault.shaft-power",
+            "eng.vault.gear-ratio"
+          ],
+          "sim": "eng.vault.gear-ratio"
+        },
+        {
+          "id": "machines.motion",
+          "title": "Flywheels and vibration",
+          "goal": "Store energy in a wheel and find a natural period.",
+          "formulas": [
+            "eng.vault.flywheel-energy",
+            "physics.vault.spring-period"
+          ],
+          "sim": "eng.vault.flywheel-energy"
+        }
+      ]
+    },
+    {
+      "id": "engineering-circuits",
+      "subject": "engineering",
+      "subjectTitle": "Engineering",
+      "section": "Electrical fundamentals",
+      "icon": "bolt",
+      "tone": "blue",
+      "description": "Design with DC, then handle AC.",
+      "level": 2,
+      "for": [
+        "engineering",
+        "mechanical",
+        "civil",
+        "electrical",
+        "mechatronic",
+        "aerospace",
+        "petroleum",
+        "marine",
+        "agricultural engineering",
+        "production",
+        "structural",
+        "electronic",
+        "computer engineering",
+        "telecommunication",
+        "physics"
+      ],
+      "units": [
+        {
+          "id": "engineering-circuits.dc",
+          "title": "DC circuits",
+          "goal": "Choose a resistor and time a charging circuit.",
+          "formulas": [
+            "physics.vault.ohms-law",
+            "maths.vault.first-order-response"
+          ],
+          "sim": "physics.vault.ohms-law"
+        },
+        {
+          "id": "engineering-circuits.ac",
+          "title": "AC circuits",
+          "goal": "Find what coils and resistors do to alternating current.",
+          "formulas": [
+            "eng.vault.rms-voltage",
+            "eng.vault.inductive-reactance",
+            "eng.vault.impedance"
+          ],
+          "sim": "eng.vault.impedance"
+        },
+        {
+          "id": "engineering-circuits.tuned",
+          "title": "Tuning and transforming",
+          "goal": "Pick a frequency and change a voltage.",
+          "formulas": [
+            "eng.vault.resonant-frequency",
+            "eng.vault.transformer"
+          ],
+          "sim": "eng.vault.transformer"
+        }
+      ]
+    },
+    {
+      "id": "moles",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Moles and solutions",
+      "icon": "book",
+      "tone": "plum",
+      "description": "Count particles by weighing, then make up solutions.",
+      "level": 1,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "moles.amounts",
+          "title": "Counting with moles",
+          "goal": "Turn a mass into a number of particles.",
+          "formulas": [
+            "chem.vault.moles",
+            "chem.vault.particles",
+            "chem.vault.percent-yield"
+          ],
+          "sim": "chem.vault.moles"
+        },
+        {
+          "id": "moles.solutions",
+          "title": "Solutions",
+          "goal": "Make a solution of exactly the right strength.",
+          "formulas": [
+            "chem.vault.concentration",
+            "chem.vault.dilution"
+          ],
+          "sim": "chem.vault.concentration"
+        }
+      ]
+    },
+    {
+      "id": "gas-laws",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Gas laws",
+      "icon": "globe",
+      "tone": "plum",
+      "description": "Predict what a gas does when you squeeze or heat it.",
+      "level": 1,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science",
+        "mechanical",
+        "petroleum"
+      ],
+      "units": [
+        {
+          "id": "gas-laws.two",
+          "title": "Changing one thing",
+          "goal": "Squeeze it or heat it, and find what happens.",
+          "formulas": [
+            "chem.vault.boyles-law",
+            "chem.vault.charles-law"
+          ],
+          "sim": "chem.vault.boyles-law"
+        },
+        {
+          "id": "gas-laws.all",
+          "title": "Changing everything",
+          "goal": "Handle pressure, volume, temperature and amount together.",
+          "formulas": [
+            "chem.vault.combined-gas-law",
+            "physics.vault.ideal-gas"
+          ],
+          "sim": "chem.vault.combined-gas-law"
+        }
+      ]
+    },
+    {
+      "id": "thermochemistry",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Thermochemistry",
+      "icon": "flame",
+      "tone": "plum",
+      "description": "Measure the heat of a reaction and predict if it will go.",
+      "level": 2,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "thermochemistry.heat",
+          "title": "Heat and direction",
+          "goal": "Go from a thermometer reading to whether a reaction can happen.",
+          "formulas": [
+            "physics.vault.specific-heat",
+            "chem.vault.molar-enthalpy",
+            "chem.vault.gibbs-energy"
+          ],
+          "sim": "chem.vault.gibbs-energy"
+        }
+      ]
+    },
+    {
+      "id": "equilibrium",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Equilibrium and acids",
+      "icon": "scale",
+      "tone": "plum",
+      "description": "Find where a reaction settles, and how acidic it is.",
+      "level": 3,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "equilibrium.balance",
+          "title": "Where reactions settle",
+          "goal": "Measure how far a reaction goes.",
+          "formulas": [
+            "chem.vault.equilibrium-constant",
+            "chem.vault.gibbs-equilibrium"
+          ],
+          "sim": "chem.vault.equilibrium-constant"
+        },
+        {
+          "id": "equilibrium.acids",
+          "title": "pH and buffers",
+          "goal": "Measure acidity and hold it steady.",
+          "formulas": [
+            "chem.vault.ph",
+            "chem.vault.buffer-ph"
+          ],
+          "sim": "chem.vault.ph"
+        }
+      ]
+    },
+    {
+      "id": "chemistry-rates",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Reaction rates",
+      "icon": "clock",
+      "tone": "plum",
+      "description": "Find how fast a reaction runs, and what speeds it up.",
+      "level": 2,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science"
+      ],
+      "units": [
+        {
+          "id": "chemistry-rates.rate",
+          "title": "What sets the rate",
+          "goal": "Use concentration and temperature to predict the rate.",
+          "formulas": [
+            "chem.vault.rate-law",
+            "chem.vault.arrhenius"
+          ],
+          "sim": "chem.vault.arrhenius"
+        },
+        {
+          "id": "chemistry-rates.decay",
+          "title": "First-order decay",
+          "goal": "Follow a reactant as it runs out.",
+          "formulas": [
+            "maths.vault.exponential-growth",
+            "maths.vault.half-life"
+          ],
+          "sim": "maths.vault.exponential-growth"
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry",
+      "subject": "chemistry",
+      "subjectTitle": "Chemistry",
+      "section": "Electrochemistry",
+      "icon": "bolt",
+      "tone": "plum",
+      "description": "Get voltage from a reaction, or drive one with a current.",
+      "level": 3,
+      "for": [
+        "chemistry",
+        "chemical",
+        "biochemistry",
+        "biology",
+        "microbiology",
+        "pharmacy",
+        "medicine",
+        "nursing",
+        "medical laboratory",
+        "agriculture",
+        "food",
+        "geology",
+        "science",
+        "electrical",
+        "materials"
+      ],
+      "units": [
+        {
+          "id": "electrochemistry.electrolysis",
+          "title": "Electrolysis",
+          "goal": "Find how much metal a current deposits.",
+          "formulas": [
+            "physics.vault.charge",
+            "chem.vault.electrolysis-mass"
+          ],
+          "sim": "chem.vault.electrolysis-mass"
+        },
+        {
+          "id": "electrochemistry.cells",
+          "title": "Cells and batteries",
+          "goal": "Predict the voltage of a cell, fresh or running down.",
+          "formulas": [
+            "chem.vault.cell-potential",
+            "chem.vault.nernst"
+          ],
+          "sim": "chem.vault.nernst"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "differentiation",
-   "subject": "mathematics",
-   "subjectTitle": "Mathematics",
-   "section": "Differentiation",
-   "icon": "sigma",
-   "tone": "teal",
-   "description": "Find rates of change, from single terms to nested functions.",
-   "units": [
-    {
-     "id": "differentiation.basics",
-     "title": "First rules",
-     "goal": "Differentiate any polynomial.",
-     "formulas": [
-      "maths.vault.constant-rule",
-      "maths.vault.power-rule",
-      "maths.vault.sum-rule"
-     ],
-     "sim": "maths.vault.power-rule"
-    },
-    {
-     "id": "differentiation.combine",
-     "title": "Combining functions",
-     "goal": "Handle products, quotients and nested functions.",
-     "formulas": [
-      "maths.vault.product-rule",
-      "maths.vault.quotient-rule",
-      "maths.vault.chain-rule"
-     ],
-     "sim": "maths.vault.chain-rule"
-    },
-    {
-     "id": "differentiation.trig",
-     "title": "Trigonometric derivatives",
-     "goal": "Differentiate sine, cosine and tangent.",
-     "formulas": [
-      "maths.vault.derivative-sin",
-      "maths.vault.derivative-cos",
-      "maths.vault.derivative-tan"
-     ],
-     "sim": "maths.vault.derivative-sin"
-    }
-   ]
-  },
-  {
-   "id": "fluid-mechanics",
-   "subject": "engineering",
-   "subjectTitle": "Engineering",
-   "section": "Fluid mechanics",
-   "icon": "globe",
-   "tone": "blue",
-   "description": "Work out how liquids press, and how they flow.",
-   "units": [
-    {
-     "id": "fluid-mechanics.statics",
-     "title": "Fluids at rest",
-     "goal": "Find the pressure anywhere in a still liquid.",
-     "formulas": [
-      "eng.vault.density",
-      "eng.vault.specific-weight",
-      "eng.vault.pressure",
-      "eng.vault.hydrostatic-pressure"
-     ],
-     "sim": "eng.vault.hydrostatic-pressure"
-    },
-    {
-     "id": "fluid-mechanics.flow",
-     "title": "Fluids in motion",
-     "goal": "Predict speed, pressure and flow type in a pipe.",
-     "formulas": [
-      "eng.vault.continuity",
-      "eng.vault.bernoulli",
-      "eng.vault.reynolds"
-     ],
-     "sim": "eng.vault.continuity"
-    }
-   ]
-  }
- ]
+  ]
 }

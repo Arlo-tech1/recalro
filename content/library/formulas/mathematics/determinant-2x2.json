@@ -1,0 +1,221 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.determinant-2x2",
+ "name": "Determinant of a 2 × 2 matrix",
+ "category": "formula",
+ "cue": "the determinant of a two-by-two matrix",
+ "target": "D",
+ "lhs": "D",
+ "rhs": "a*d-b*c",
+ "lhsTex": "\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+ "vars": [
+  {
+   "s": "D",
+   "tex": "D",
+   "name": "determinant",
+   "unit": "",
+   "about": "How much the matrix stretches areas. Zero means it has no inverse."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "top left",
+   "unit": "",
+   "about": "First row, first column."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "top right",
+   "unit": "",
+   "about": "First row, second column."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "bottom left",
+   "unit": "",
+   "about": "Second row, first column."
+  },
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "bottom right",
+   "unit": "",
+   "about": "Second row, second column."
+  }
+ ],
+ "what": "Multiply down the main diagonal, then subtract the product of the other diagonal.",
+ "why": "It tells you at once whether two equations have a single solution.",
+ "where": [
+  "Solving simultaneous equations",
+  "Area scaling in graphics",
+  "Finding inverses and eigenvalues"
+ ],
+ "solve": {
+  "D": "a*d-b*c",
+  "a": "(D+b*c)/d",
+  "d": "(D+b*c)/a"
+ },
+ "steps": {
+  "a": [
+   "Start with $\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$.",
+   "Add $bc$ to both sides: $D + bc = ad$.",
+   "Divide both sides by $d$: $a = \\frac{D + bc}{d}$."
+  ],
+  "d": [
+   "Start with $\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$.",
+   "Add $bc$ to both sides: $D + bc = ad$.",
+   "Divide both sides by $a$: $d = \\frac{D + bc}{a}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*d+b*c",
+   "why": "The second product is subtracted."
+  },
+  {
+   "e": "a*b-c*d",
+   "why": "Multiply along the diagonals, not along the rows."
+  },
+  {
+   "e": "b*c-a*d",
+   "why": "The main diagonal comes first."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the determinant of the matrix with top row 3, 2 and bottom row 1, 4.",
+   "given": {
+    "a": 3,
+    "b": 2,
+    "c": 1,
+    "d": 4
+   },
+   "find": "D"
+  },
+  {
+   "q": "A matrix has top row $a$, 6 and bottom row 2, 3. Its determinant is 0. Find $a$.",
+   "given": {
+    "D": 0,
+    "b": 6,
+    "c": 2,
+    "d": 3
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   7,
+   1
+  ],
+  "b": [
+   1,
+   5,
+   1
+  ],
+  "c": [
+   -4,
+   -1,
+   1
+  ],
+  "d": [
+   2,
+   6,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the determinant of the matrix with top row 5, -1 and bottom row 2, 3.",
+  "steps": [
+   "Write down what you know: $a = 5$, $b = -1$, $c = 2$ and $d = 3$.",
+   "Use $\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$.",
+   "Substitute the values: $D = {5} \\times {3} - (-1) \\times {2}$."
+  ],
+  "answer": "$D = 17$"
+ },
+ "assume": [
+  "The matrix has exactly two rows and two columns."
+ ],
+ "compare": {
+  "q": "A 2 × 2 matrix has a determinant of zero. What does that mean?",
+  "options": [
+   "Every entry is zero",
+   "It has no inverse",
+   "It is the identity"
+  ],
+  "answer": 1,
+  "why": "The rows point along the same line, so the matrix squashes everything flat and can't be undone."
+ },
+ "sim": {
+  "inputs": {
+   "a": [
+    -4,
+    6,
+    1,
+    1
+   ],
+   "d": [
+    -4,
+    6,
+    1,
+    2
+   ],
+   "b": [
+    -3,
+    3,
+    1,
+    1
+   ]
+  },
+  "fixed": {
+   "c": 2
+  },
+  "look": "Find settings that make the determinant exactly zero. There are several.",
+  "scene": "graph",
+  "out": "D",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": -8
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.cramers-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "11.8 Solving Systems with Cramer's Rule",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-8-solving-systems-with-cramers-rule"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2c915869feb835a6",
+    "note": "First draft"
+   }
+  ]
+ }
+}

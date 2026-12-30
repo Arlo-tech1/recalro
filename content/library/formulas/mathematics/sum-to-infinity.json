@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sum-to-infinity",
+ "name": "Sum to infinity",
+ "category": "formula",
+ "cue": "the total of a geometric series that never ends",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "a/(1-r)",
+ "lhsTex": "S_\\infty",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "S_\\infty",
+   "name": "sum to infinity",
+   "unit": "",
+   "about": "The value the total settles at."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first term",
+   "unit": "",
+   "about": "Where the series starts."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "common ratio",
+   "unit": "",
+   "about": "Between −1 and 1."
+  }
+ ],
+ "what": "If each term is a fixed fraction of the one before, the endless total settles at a ÷ (1 − r).",
+ "why": "Adding forever can give a finite answer, as long as the terms shrink fast enough.",
+ "where": [
+  "Recurring decimals",
+  "Money multiplier in banking",
+  "Total distance of a bouncing ball"
+ ],
+ "solve": {
+  "S": "a/(1-r)",
+  "r": "1-a/S",
+  "a": "S*(1-r)"
+ },
+ "steps": {
+  "r": [
+   "Start with $S_\\infty = \\frac{a}{1 - r}$.",
+   "Multiply both sides by $1 - r$, then divide by $S_\\infty$: $\\frac{a}{S_\\infty} = 1 - r$.",
+   "Add $r$ to both sides and subtract the left side: $r = 1 - \\frac{a}{S_\\infty}$."
+  ],
+  "a": [
+   "Start with $S_\\infty = \\frac{a}{1 - r}$.",
+   "Multiply both sides by $1 - r$: $a = S_\\infty \\left(1 - r\\right)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a/(1+r)",
+   "why": "The ratio is subtracted from 1."
+  },
+  {
+   "e": "a*(1-r)",
+   "why": "Divide by 1 − r."
+  },
+  {
+   "e": "a/(r-1)",
+   "why": "That gives the wrong sign."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A series starts at 8 with ratio 0.5. Find its sum to infinity.",
+   "given": {
+    "a": 8,
+    "r": 0.5
+   },
+   "find": "S"
+  },
+  {
+   "q": "A series starts at 6 and its sum to infinity is 24. Find the ratio.",
+   "given": {
+    "S": 24,
+    "a": 6
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   20,
+   2
+  ],
+  "r": [
+   0.1,
+   0.9,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "The decimal 0.777… starts with 0.7 and has ratio 0.1. Write it as a single value.",
+  "steps": [
+   "Write down what you know: $a = 0.7$ and $r = 0.1$.",
+   "Use $S_\\infty = \\frac{a}{1 - r}$.",
+   "Substitute the values: $S_\\infty = \\frac{{0.7}}{1 - {0.1}}$."
+  ],
+  "answer": "$S_\\infty \\approx 0.7778$"
+ },
+ "assume": [
+  "r is between −1 and 1. Otherwise the total never settles."
+ ],
+ "compare": {
+  "q": "Which series has a sum to infinity?",
+  "options": [
+   "3 + 6 + 12 + …",
+   "3 + 3 + 3 + …",
+   "3 + 1 + ⅓ + …"
+  ],
+  "answer": 2,
+  "why": "Its ratio is one third, so the terms shrink."
+ },
+ "sim": {
+  "inputs": {
+   "r": [
+    -0.8,
+    0.9,
+    0.1,
+    0.2
+   ],
+   "a": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Push the ratio towards 1. The total grows without limit.",
+  "scene": "graph",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.geometric-sum"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "13.4 Series and Their Notations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/13-4-series-and-their-notations"
+  },
+  {
+   "source": "openstax.calculus-2",
+   "title": "5.2 Infinite Series",
+   "url": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "36adfaa26299a87c",
+    "note": "First draft"
+   }
+  ]
+ }
+}

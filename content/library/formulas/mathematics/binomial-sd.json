@@ -1,0 +1,179 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.binomial-sd",
+ "name": "Standard deviation of a binomial",
+ "category": "formula",
+ "cue": "how much the number of successes usually varies",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "sqrt(n*p*(1-p))",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "standard deviation",
+   "unit": "",
+   "about": "The typical distance from the mean."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of tries",
+   "unit": "",
+   "about": "Fixed in advance."
+  },
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "probability of success",
+   "unit": "",
+   "about": "The same on every try."
+  }
+ ],
+ "what": "It says how far from the mean the number of successes usually lands.",
+ "why": "Results within about two of these are ordinary. Results much further away need explaining.",
+ "where": [
+  "Quality control limits",
+  "Checking if a coin is fair",
+  "Opinion polls"
+ ],
+ "solve": {
+  "s": "sqrt(n*p*(1-p))",
+  "n": "s^2/(p*(1-p))"
+ },
+ "steps": {
+  "n": [
+   "Start with $\\sigma = \\sqrt{np\\left(1 - p\\right)}$.",
+   "Square both sides: $\\sigma^{2} = np\\left(1 - p\\right)$.",
+   "Divide both sides by $p\\left(1 - p\\right)$: $n = \\frac{\\sigma^{2}}{p\\left(1 - p\\right)}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*p*(1-p)",
+   "why": "That is the variance. Take the square root."
+  },
+  {
+   "e": "sqrt(n*p)",
+   "why": "Include the chance of failure, 1 − p."
+  },
+  {
+   "e": "n*sqrt(p*(1-p))",
+   "why": "The n goes inside the root."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A fair coin (probability 0.5) is tossed 100 times. Find the standard deviation of the number of heads.",
+   "given": {
+    "n": 100,
+    "p": 0.5
+   },
+   "find": "s"
+  },
+  {
+   "q": "A part is faulty with probability 0.1. Find the standard deviation for a batch of 400.",
+   "given": {
+    "n": 400,
+    "p": 0.1
+   },
+   "find": "s"
+  }
+ ],
+ "range": {
+  "n": [
+   50,
+   500,
+   50
+  ],
+  "p": [
+   0.1,
+   0.9,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "A die is rolled 180 times. The chance of a six is about 0.1667. Find the standard deviation of the number of sixes.",
+  "steps": [
+   "Write down what you know: $n = 180$ and $p = 0.1667$.",
+   "Use $\\sigma = \\sqrt{np\\left(1 - p\\right)}$.",
+   "Substitute the values: $\\sigma = \\sqrt{{180} \\times {0.1667}\\left(1 - {0.1667}\\right)}$."
+  ],
+  "answer": "$\\sigma \\approx 5$"
+ },
+ "assume": [
+  "The number of tries is fixed.",
+  "Each try has the same chance and doesn't affect the others."
+ ],
+ "compare": {
+  "q": "You make 4 times as many tries. The standard deviation becomes…",
+  "options": [
+   "4 times as big",
+   "Twice as big",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "n is inside a square root, and √4 = 2."
+ },
+ "sim": {
+  "inputs": {
+   "p": [
+    0,
+    1,
+    0.05,
+    0.1
+   ],
+   "n": [
+    20,
+    200,
+    20,
+    60
+   ]
+  },
+  "look": "The spread is widest at p = 0.5, and zero when the result is certain.",
+  "scene": "graph",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 1.9
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.binomial-mean",
+  "maths.vault.z-score"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "4.3 Binomial Distribution",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b59a93fcaba12813",
+    "note": "First draft"
+   }
+  ]
+ }
+}

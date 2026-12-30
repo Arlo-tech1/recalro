@@ -1,0 +1,218 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.first-order-response",
+ "name": "First-order approach to a limit",
+ "category": "formula",
+ "cue": "a quantity that rises towards a final value, quickly then slowly",
+ "target": "y",
+ "lhs": "y",
+ "rhs": "L*(1-exp(-t/w))",
+ "vars": [
+  {
+   "s": "y",
+   "tex": "y",
+   "name": "value at time t",
+   "unit": "",
+   "about": "Starts from zero."
+  },
+  {
+   "s": "L",
+   "tex": "y_\\infty",
+   "name": "final value",
+   "unit": "",
+   "about": "The level it settles at."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "Time since the change."
+  },
+  {
+   "s": "w",
+   "tex": "\\tau",
+   "name": "time constant",
+   "unit": "s",
+   "about": "The time to cover about 63% of the change."
+  }
+ ],
+ "what": "It solves a first-order linear equation: the closer you get to the final value, the slower you move.",
+ "why": "Thermometers, motors, tanks and circuits all respond this way to a sudden change.",
+ "where": [
+  "Charging a capacitor",
+  "A thermometer settling",
+  "Motor speed after switch-on"
+ ],
+ "solve": {
+  "y": "L*(1-exp(-t/w))",
+  "t": "-ln(1-y/L)*w",
+  "L": "y/(1-exp((-t)/w))"
+ },
+ "steps": {
+  "t": [
+   "Start with $y = y_\\infty \\left(1 - e^{\\frac{-t}{\\tau}}\\right)$.",
+   "Divide both sides by $y_\\infty$: $\\frac{y}{y_\\infty} = 1 - e^{\\frac{-t}{\\tau}}$.",
+   "Add $e^{\\frac{-t}{\\tau}}$ to both sides and subtract the left side: $1 - \\frac{y}{y_\\infty} = e^{\\frac{-t}{\\tau}}$.",
+   "Take natural logs of both sides: $\\ln\\left(1 - \\frac{y}{y_\\infty}\\right) = \\frac{-t}{\\tau}$.",
+   "Multiply both sides by $\\tau$, then divide by $-1$: $t = -\\ln\\left(1 - \\frac{y}{y_\\infty}\\right)\\tau$."
+  ],
+  "L": [
+   "Start with $y = y_\\infty \\left(1 - e^{\\frac{-t}{\\tau}}\\right)$.",
+   "Divide both sides by $1 - e^{\\frac{-t}{\\tau}}$: $y_\\infty = \\frac{y}{1 - e^{\\frac{-t}{\\tau}}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "L*exp(-t/w)",
+   "why": "That starts at the final value and falls. This one starts at zero."
+  },
+  {
+   "e": "L*(1-exp(t/w))",
+   "why": "The power must be negative, or it runs away."
+  },
+  {
+   "e": "L*(1-t/w)",
+   "why": "The approach is exponential, not a straight line."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sensor settles at 50 with a time constant of 4 s. Find its value after 6 s.",
+   "given": {
+    "L": 50,
+    "w": 4,
+    "t": 6
+   },
+   "find": "y"
+  },
+  {
+   "q": "A motor's final speed is 1200 with a time constant of 0.5 s. How long to reach 900?",
+   "given": {
+    "L": 1200,
+    "w": 0.5,
+    "y": 900
+   },
+   "find": "t"
+  }
+ ],
+ "uses": [
+  {
+   "path": "engineering-circuits",
+   "q": "A capacitor charges towards 12 volts with a time constant of 0.2 s. Find its voltage after 0.3 s.",
+   "given": {
+    "L": 12,
+    "w": 0.2,
+    "t": 0.3
+   },
+   "find": "y"
+  }
+ ],
+ "range": {
+  "L": [
+   10,
+   100,
+   10
+  ],
+  "w": [
+   2,
+   10,
+   1
+  ],
+  "t": [
+   1,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A tank level settles at 2 with a time constant of 10 s. Find the level after 10 s.",
+  "steps": [
+   "Write down what you know: $y_\\infty = 2$, $t = 10\\text{ s}$ and $\\tau = 10\\text{ s}$.",
+   "Use $y = y_\\infty \\left(1 - e^{\\frac{-t}{\\tau}}\\right)$.",
+   "Substitute the values: $y = {2}\\left(1 - e^{\\frac{-{10}}{{10}}}\\right)$."
+  ],
+  "answer": "$y \\approx 1.264$"
+ },
+ "assume": [
+  "The rate of change is proportional to the distance left to go.",
+  "It starts from zero at t = 0."
+ ],
+ "compare": {
+  "q": "After one time constant, the value has covered about…",
+  "options": [
+   "50% of the change",
+   "63% of the change",
+   "99% of the change"
+  ],
+  "answer": 1,
+  "why": "1 − e⁻¹ is about 0.63."
+ },
+ "sim": {
+  "inputs": {
+   "t": [
+    0,
+    30,
+    1,
+    3
+   ],
+   "w": [
+    1,
+    10,
+    1,
+    5
+   ],
+   "L": [
+    2,
+    10,
+    1,
+    8
+   ]
+  },
+  "look": "Set t to five time constants. It is as good as settled.",
+  "scene": "graph",
+  "out": "y",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.exponential-growth",
+  "maths.vault.newton-cooling"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-2",
+   "title": "4.5 First-Order Linear Equations",
+   "url": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "78069ad24472c539",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.dilution",
+ "name": "Dilution",
+ "category": "formula",
+ "cue": "the concentration after adding more solvent",
+ "target": "c2",
+ "lhs": "c2",
+ "rhs": "c1*V1/V2",
+ "vars": [
+  {
+   "s": "c2",
+   "tex": "c_2",
+   "name": "final concentration",
+   "unit": "mol/L",
+   "about": "Always lower than the start."
+  },
+  {
+   "s": "c1",
+   "tex": "c_1",
+   "name": "starting concentration",
+   "unit": "mol/L",
+   "about": "The strong solution, often called the stock."
+  },
+  {
+   "s": "V1",
+   "tex": "V_1",
+   "name": "volume of stock used",
+   "unit": "L",
+   "about": "How much you measure out."
+  },
+  {
+   "s": "V2",
+   "tex": "V_2",
+   "name": "final volume",
+   "unit": "L",
+   "about": "Stock and added solvent together."
+  }
+ ],
+ "what": "Adding solvent doesn't change the number of moles, so $c_1V_1 = c_2V_2$.",
+ "why": "Labs keep strong stock solutions and dilute them as needed.",
+ "where": [
+  "Preparing lab solutions",
+  "Medicines",
+  "Cleaning products"
+ ],
+ "solve": {
+  "c2": "c1*V1/V2",
+  "V1": "c2*V2/c1",
+  "V2": "c1*V1/c2"
+ },
+ "steps": {
+  "V1": [
+   "Start with $c_2 = \\frac{c_1V_1}{V_2}$.",
+   "Multiply both sides by $V_2$, then divide by $c_1$: $V_1 = \\frac{c_2V_2}{c_1}$."
+  ],
+  "V2": [
+   "Start with $c_2 = \\frac{c_1V_1}{V_2}$.",
+   "Multiply both sides by $V_2$, then divide by $c_2$: $V_2 = \\frac{c_1V_1}{c_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "c1*V2/V1",
+   "why": "The final volume is larger and must make the answer smaller, so it goes underneath."
+  },
+  {
+   "e": "c1*V1*V2",
+   "why": "Divide by the final volume."
+  },
+  {
+   "e": "c1/(V1*V2)",
+   "why": "More stock gives a stronger solution, so V₁ goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "0.05 L of a 2 mol/L acid is made up to 0.5 L. Find the new concentration.",
+   "given": {
+    "V1": 0.05,
+    "c1": 2,
+    "V2": 0.5
+   },
+   "find": "c2"
+  },
+  {
+   "q": "How much 12 mol/L acid do you need to make 0.6 L at 0.5 mol/L?",
+   "given": {
+    "c1": 12,
+    "V2": 0.6,
+    "c2": 0.5
+   },
+   "find": "V1"
+  }
+ ],
+ "range": {
+  "c1": [
+   1,
+   12,
+   1
+  ],
+  "V1": [
+   0.01,
+   0.1,
+   0.01
+  ],
+  "V2": [
+   0.2,
+   2,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "0.1 L of a 3 mol/L solution is made up to 1.5 L. Find the new concentration.",
+  "steps": [
+   "Write down what you know: $c_1 = 3\\text{ mol/L}$, $V_1 = 0.1\\text{ L}$ and $V_2 = 1.5\\text{ L}$.",
+   "Use $c_2 = \\frac{c_1V_1}{V_2}$.",
+   "Substitute the values: $c_2 = \\frac{{3} \\times {0.1}}{{1.5}}$."
+  ],
+  "answer": "$c_2 = 0.2\\text{ mol/L}$"
+ },
+ "assume": [
+  "No solute is added, lost or used up.",
+  "V₂ is the total volume, not the water added.",
+  "For strong acids, add the acid to the water, never the reverse."
+ ],
+ "compare": {
+  "q": "To dilute a solution ten times, take 10 mL and…",
+  "options": [
+   "Add 100 mL of water",
+   "Make it up to 100 mL",
+   "Add 10 mL of water"
+  ],
+  "answer": 1,
+  "why": "The final volume must be ten times the starting volume."
+ },
+ "sim": {
+  "scene": "beaker",
+  "map": {
+   "V": "V2",
+   "c": "c2"
+  },
+  "inputs": {
+   "V2": [
+    0.5,
+    5,
+    0.5,
+    1
+   ],
+   "c1": [
+    1,
+    12,
+    1,
+    4
+   ],
+   "V1": [
+    0.1,
+    0.5,
+    0.1,
+    0.2
+   ]
+  },
+  "look": "Keep adding water. It gets weaker but never reaches zero.",
+  "out": "c2",
+  "tasks": [
+   {
+    "out": 0.1
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.concentration"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "3.3 Molarity",
+   "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6193b1e26836e535",
+    "note": "First draft"
+   }
+  ]
+ }
+}

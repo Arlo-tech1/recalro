@@ -1,0 +1,153 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.double-angle-sine",
+ "name": "Double angle for sine",
+ "category": "law",
+ "cue": "the sine of twice an angle",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "2*sin(q)*cos(q)",
+ "lhsTex": "\\sin 2\\theta",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "S",
+   "name": "sine of twice the angle",
+   "unit": "",
+   "about": "The sine of 2θ."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "The original angle, before doubling.",
+   "deg": true
+  }
+ ],
+ "what": "The sine of a doubled angle is twice the sine times the cosine of the original.",
+ "why": "Doubling an angle doesn't double its sine. This gives the true value, and simplifies many integrals.",
+ "where": [
+  "Range of a projectile",
+  "Integrating sin θ cos θ",
+  "Power in AC circuits"
+ ],
+ "solve": {
+  "S": "2*sin(q)*cos(q)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "2*sin(q)",
+   "why": "Doubling the angle isn't the same as doubling the sine."
+  },
+  {
+   "e": "sin(q)*cos(q)",
+   "why": "Don't lose the 2."
+  },
+  {
+   "e": "2*sin(q)^2",
+   "why": "One sine and one cosine, not two sines."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Use an angle of 25° to work out the sine of 50°.",
+   "given": {
+    "q": 25
+   },
+   "find": "S"
+  },
+  {
+   "q": "An angle is 40°. Find the sine of twice that angle.",
+   "given": {
+    "q": 40
+   },
+   "find": "S"
+  }
+ ],
+ "range": {
+  "q": [
+   10,
+   80,
+   5
+  ]
+ },
+ "worked": {
+  "q": "Use an angle of 15° to find the sine of 30°.",
+  "steps": [
+   "Write down what you know: $\\theta = 15°$.",
+   "Use $\\sin 2\\theta = 2\\,\\sin \\theta \\,\\cos \\theta$.",
+   "Substitute the values: $S = 2\\,\\sin 15° \\times \\cos 15°$."
+  ],
+  "answer": "$S = 0.5$"
+ },
+ "assume": [
+  "It holds for every angle."
+ ],
+ "compare": {
+  "q": "At what angle θ is sin 2θ largest?",
+  "options": [
+   "30°",
+   "45°",
+   "90°"
+  ],
+  "answer": 1,
+  "why": "sin 2θ peaks when 2θ is 90°. That is why 45° gives the longest throw."
+ },
+ "sim": {
+  "inputs": {
+   "q": [
+    0,
+    90,
+    5,
+    10
+   ]
+  },
+  "look": "The curve peaks at 45°, then falls back to zero at 90°.",
+  "scene": "graph",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sine-ratio",
+  "maths.vault.pythagorean-identity"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "9.3 Double-Angle, Half-Angle, and Reduction Formulas",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-3-double-angle-half-angle-and-reduction-formulas"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "3f0abfb2916f2afd",
+    "note": "First draft"
+   }
+  ]
+ }
+}

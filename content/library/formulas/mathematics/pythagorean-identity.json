@@ -1,0 +1,167 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.pythagorean-identity",
+ "name": "Pythagorean identity",
+ "category": "law",
+ "cue": "one, using the sine and cosine of the same angle",
+ "target": "O",
+ "lhs": "O",
+ "rhs": "sin(q)^2+cos(q)^2",
+ "lhsTex": "1",
+ "vars": [
+  {
+   "s": "O",
+   "tex": "1",
+   "name": "total",
+   "unit": "",
+   "about": "Always exactly 1, whatever the angle."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "Any angle. It must be the same in both terms.",
+   "deg": true
+  }
+ ],
+ "what": "For any angle, the square of the sine plus the square of the cosine is 1.",
+ "why": "It is Pythagoras' theorem in a triangle whose longest side is 1. If you know the sine, you know the cosine.",
+ "where": [
+  "Simplifying trigonometry",
+  "Integrating sin² and cos²",
+  "Circular motion"
+ ],
+ "solve": {
+  "O": "sin(q)^2+cos(q)^2"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "sin(q)+cos(q)",
+   "why": "Each term must be squared."
+  },
+  {
+   "e": "sin(q)^2-cos(q)^2",
+   "why": "The squares are added."
+  },
+  {
+   "e": "(sin(q)+cos(q))^2",
+   "why": "Square each one separately, then add."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Check the identity for an angle of 30°: work out sin² + cos².",
+   "given": {
+    "q": 30
+   },
+   "find": "O"
+  },
+  {
+   "q": "Work out sin² + cos² for an angle of 72°.",
+   "given": {
+    "q": 72
+   },
+   "find": "O"
+  }
+ ],
+ "worked": {
+  "q": "The sine of an acute angle is 0.6. Find its cosine.",
+  "steps": [
+   "Start with $\\sin^2\\theta + \\cos^2\\theta = 1$.",
+   "$\\cos^2\\theta = 1 - 0.6^2 = 0.64$.",
+   "Take the square root. The angle is acute, so the cosine is positive."
+  ],
+  "answer": "$\\cos\\theta = 0.8$"
+ },
+ "assume": [
+  "It holds for every angle, in degrees or radians.",
+  "Both terms use the same angle."
+ ],
+ "compare": {
+  "q": "sin θ = 1 for some angle. What is cos θ?",
+  "options": [
+   "1",
+   "0",
+   "−1"
+  ],
+  "answer": 1,
+  "why": "1² + cos² θ = 1, so cos θ = 0."
+ },
+ "sim": {
+  "scene": "triangle",
+  "map": {
+   "q": "q"
+  },
+  "inputs": {
+   "q": [
+    10,
+    80,
+    5,
+    30
+   ]
+  },
+  "look": "Change the angle as much as you like. The total never moves from 1.",
+  "tasks": [
+   {
+    "label": "Set the angle to 60° and check that the total is still 1",
+    "need": {
+     "q": [
+      60,
+      60
+     ]
+    }
+   },
+   {
+    "label": "Set the angle to 10° and check again",
+    "need": {
+     "q": [
+      10,
+      10
+     ]
+    }
+   }
+  ],
+  "out": "O"
+ },
+ "related": [
+  "maths.vault.sine-ratio",
+  "maths.vault.pythagoras"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "7.4 The Other Trigonometric Functions",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-4-the-other-trigonometric-functions"
+  },
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "9.1 Verifying Trigonometric Identities and Using Trigonometric Identities to Simplify Trigonometric Expressions",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-1-verifying-trigonometric-identities-and-using-trigonometric-identities-to-simplify-trigonometric-expressions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "77a7c0f53bfafc46",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.newton-cooling",
+ "name": "Newton's law of cooling",
+ "category": "law",
+ "cue": "the temperature of something cooling towards its surroundings",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "E+(H-E)*exp(-k*t)",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature at time t",
+   "unit": "°C",
+   "about": "What a thermometer would read."
+  },
+  {
+   "s": "E",
+   "tex": "T_s",
+   "name": "surrounding temperature",
+   "unit": "°C",
+   "about": "What it is cooling towards."
+  },
+  {
+   "s": "H",
+   "tex": "T_0",
+   "name": "starting temperature",
+   "unit": "°C",
+   "about": "The temperature when t = 0."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "cooling constant",
+   "unit": "s⁻¹",
+   "about": "Bigger for thin or poorly insulated things."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "Time since cooling started."
+  }
+ ],
+ "what": "The gap between an object and its surroundings shrinks exponentially.",
+ "why": "Hot things cool quickly at first and slowly near the end, because the gap drives the cooling.",
+ "where": [
+  "Cooling food safely",
+  "Estimating time of death",
+  "Electronics after switch-off"
+ ],
+ "solve": {
+  "T": "E+(H-E)*exp(-k*t)",
+  "t": "ln((H-E)/(T-E))/k",
+  "k": "ln((H-E)/(T-E))/t"
+ },
+ "steps": {
+  "t": [
+   "Start with $T = T_s + (T_0 - T_s)e^{-kt}$.",
+   "Subtract $T_s$ from both sides: $T - T_s = (T_0 - T_s)e^{-kt}$.",
+   "Divide by $T_0 - T_s$ and turn both sides upside down: $\\frac{T_0 - T_s}{T - T_s} = e^{kt}$.",
+   "Take natural logs, then divide by $k$: $t = \\frac{1}{k}\\ln\\left(\\frac{T_0 - T_s}{T - T_s}\\right)$."
+  ],
+  "k": [
+   "Start with $T = T_s + (T_0 - T_s)e^{-kt}$.",
+   "Subtract $T_s$, then divide by $T_0 - T_s$: $\\frac{T - T_s}{T_0 - T_s} = e^{-kt}$.",
+   "Turn both sides upside down: $\\frac{T_0 - T_s}{T - T_s} = e^{kt}$.",
+   "Take natural logs, then divide by $t$: $k = \\frac{1}{t}\\ln\\left(\\frac{T_0 - T_s}{T - T_s}\\right)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "H*exp(-k*t)",
+   "why": "It cools towards the surroundings, not towards zero."
+  },
+  {
+   "e": "E+(H-E)*exp(k*t)",
+   "why": "Without the minus sign it would heat up without limit."
+  },
+  {
+   "e": "H-(H-E)*k*t",
+   "why": "The cooling slows down. It isn't a straight line."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Tea at 90 °C cools in a room at 20 °C with $k = 0.002$ s⁻¹. Find its temperature after 300 s.",
+   "given": {
+    "H": 90,
+    "E": 20,
+    "k": 0.002,
+    "t": 300
+   },
+   "find": "T"
+  },
+  {
+   "q": "Metal at 200 °C cools in air at 25 °C with $k = 0.004$ s⁻¹. How long until it reaches 60 °C?",
+   "given": {
+    "H": 200,
+    "E": 25,
+    "k": 0.004,
+    "T": 60
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "H": [
+   70,
+   100,
+   5
+  ],
+  "E": [
+   15,
+   30,
+   5
+  ],
+  "k": [
+   0.001,
+   0.004,
+   0.001
+  ],
+  "t": [
+   100,
+   600,
+   50
+  ]
+ },
+ "worked": {
+  "q": "Soup at 80 °C cools in a 20 °C room with $k = 0.001$ s⁻¹. Find its temperature after 1000 s.",
+  "steps": [
+   "Write down what you know: $T_s = 20\\text{ °C}$, $T_0 = 80\\text{ °C}$, $k = 0.001\\text{ s⁻¹}$ and $t = 1000\\text{ s}$.",
+   "Use $T = T_s + \\left(T_0 - T_s\\right)\\,e^{-kt}$.",
+   "Substitute the values: $T = {20} + \\left({80} - {20}\\right)\\,e^{-{0.001} \\times {1000}}$."
+  ],
+  "answer": "$T \\approx 42.07\\text{ °C}$"
+ },
+ "assume": [
+  "The surroundings stay at one temperature.",
+  "The object is at the same temperature all the way through."
+ ],
+ "compare": {
+  "q": "When does the tea cool fastest?",
+  "options": [
+   "At the start",
+   "Halfway",
+   "Near room temperature"
+  ],
+  "answer": 0,
+  "why": "The temperature gap is largest at the start."
+ },
+ "sim": {
+  "inputs": {
+   "t": [
+    0,
+    1500,
+    50,
+    200
+   ],
+   "k": [
+    0.001,
+    0.005,
+    0.001,
+    0.002
+   ],
+   "H": [
+    40,
+    100,
+    10,
+    90
+   ]
+  },
+  "fixed": {
+   "E": 20
+  },
+  "look": "Wait as long as you like. It never drops below the room temperature, 20 °C.",
+  "scene": "graph",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 50
+   },
+   {
+    "out": 80
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.exponential-growth"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Newton's law of cooling",
+   "url": "https://en.wikipedia.org/wiki/Newton's_law_of_cooling"
+  },
+  {
+   "source": "openstax.calculus-1",
+   "title": "6.8 Exponential Growth and Decay",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4c88c7058b3b0e2d",
+    "note": "First draft"
+   }
+  ]
+ }
+}

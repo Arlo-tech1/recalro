@@ -1,0 +1,181 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.latent-heat",
+ "name": "Latent heat",
+ "category": "formula",
+ "cue": "the heat needed to melt or boil something",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "m*L",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "heat",
+   "unit": "J",
+   "about": "Energy that changes the state, not the temperature."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much changes state."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "specific latent heat",
+   "unit": "J/kg",
+   "about": "For ice melting, 334 000. For water boiling, 2 260 000."
+  }
+ ],
+ "what": "The heat is the mass times the specific latent heat.",
+ "why": "While something melts or boils, its temperature stays still. The energy goes into breaking bonds.",
+ "where": [
+  "Cooling by sweating",
+  "Refrigerators",
+  "Steam burns"
+ ],
+ "solve": {
+  "Q": "m*L",
+  "m": "Q/L",
+  "L": "Q/m"
+ },
+ "steps": {
+  "m": [
+   "Start with $Q = mL$.",
+   "Divide both sides by $L$: $m = \\frac{Q}{L}$."
+  ],
+  "L": [
+   "Start with $Q = mL$.",
+   "Divide both sides by $m$: $L = \\frac{Q}{m}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m/L",
+   "why": "More latent heat needs more energy, so multiply."
+  },
+  {
+   "e": "L/m",
+   "why": "A larger mass needs more heat, so multiply."
+  },
+  {
+   "e": "1/2*m*L",
+   "why": "There is no half here."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the heat needed to melt 0.5 kg of ice. The latent heat is 334000 J/kg.",
+   "given": {
+    "m": 0.5,
+    "L": 334000
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A kettle gives 452000 J to water already at 100 °C. How much boils away? Use a latent heat of 2.26 × 10⁶ J/kg.",
+   "given": {
+    "Q": 452000,
+    "L": 2260000
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   0.1,
+   2,
+   0.1
+  ],
+  "L": [
+   200000,
+   2000000,
+   100000
+  ]
+ },
+ "worked": {
+  "q": "Find the heat needed to boil away 0.2 kg of water at its boiling point, with $L$ = 2.26 × 10⁶ J/kg.",
+  "steps": [
+   "Write down what you know: $m = 0.2\\text{ kg}$ and $L = 2.26 \\times 10^{6}\\text{ J/kg}$.",
+   "Use $Q = mL$.",
+   "Substitute the values: $Q = {0.2} \\times {2.26 \\times 10^{6}}$."
+  ],
+  "answer": "$Q = 452\\,000\\text{ J}$"
+ },
+ "assume": [
+  "The material is already at its melting or boiling point."
+ ],
+ "compare": {
+  "q": "Ice at 0 °C is heated gently until it has just melted. Its temperature is…",
+  "options": [
+   "0 °C",
+   "Above 0 °C",
+   "Below 0 °C"
+  ],
+  "answer": 0,
+  "why": "All the heat went into melting."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "m": [
+    0.1,
+    2,
+    0.1,
+    0.5
+   ],
+   "L": [
+    300000,
+    2300000,
+    100000,
+    500000
+   ]
+  },
+  "look": "Compare melting (about 300 000) with boiling (about 2 300 000) for the same mass.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 1000000
+   },
+   {
+    "out": 80000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.specific-heat"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "1.5 Phase Changes",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "a8225f832d0688c7",
+    "note": "First draft"
+   }
+  ]
+ }
+}

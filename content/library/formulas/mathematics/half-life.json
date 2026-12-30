@@ -1,0 +1,172 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.half-life",
+ "name": "Half-life",
+ "category": "formula",
+ "cue": "the time for an exponentially decaying amount to halve",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "ln(2)/k",
+ "lhsTex": "t_{1/2}",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "t_{1/2}",
+   "name": "half-life",
+   "unit": "s",
+   "about": "The time to fall to half. It is the same however much you start with."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "decay constant",
+   "unit": "s⁻¹",
+   "about": "The size of the rate constant, written as a positive number."
+  }
+ ],
+ "what": "Half-life is 0.693 divided by the decay constant.",
+ "why": "It is the easiest way to describe a decay: count the halvings.",
+ "where": [
+  "Carbon dating",
+  "How long medicine lasts in the body",
+  "First-order reactions"
+ ],
+ "solve": {
+  "T": "ln(2)/k",
+  "k": "ln(2)/T"
+ },
+ "steps": {
+  "k": [
+   "Start with $t_{1/2} = \\frac{\\ln 2}{k}$.",
+   "Multiply both sides by $k$, then divide by $t_{1/2}$: $k = \\frac{\\ln 2}{t_{1/2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k/ln(2)",
+   "why": "It is upside down. Faster decay means a shorter half-life."
+  },
+  {
+   "e": "ln(2)*k",
+   "why": "Divide by k."
+  },
+  {
+   "e": "1/k",
+   "why": "That is the time to fall to about 37%, not 50%."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction has a decay constant of 0.035 s⁻¹. Find its half-life.",
+   "given": {
+    "k": 0.035
+   },
+   "find": "T"
+  },
+  {
+   "q": "An isotope has a half-life of 120 s. Find its decay constant.",
+   "given": {
+    "T": 120
+   },
+   "find": "k"
+  }
+ ],
+ "uses": [
+  {
+   "path": "chemistry-rates",
+   "q": "A first-order reaction has $k = 0.0025$ s⁻¹. Find its half-life.",
+   "given": {
+    "k": 0.0025
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "k": [
+   0.01,
+   0.2,
+   0.01
+  ]
+ },
+ "worked": {
+  "q": "A decay constant is 0.1 s⁻¹. Find the half-life.",
+  "steps": [
+   "Write down what you know: $k = 0.1\\text{ s⁻¹}$.",
+   "Use $t_{1/2} = \\frac{\\ln 2}{k}$.",
+   "Substitute the values: $t_{1/2} = \\frac{\\ln 2}{{0.1}}$."
+  ],
+  "answer": "$t_{1/2} \\approx 6.931\\text{ s}$"
+ },
+ "assume": [
+  "The decay is exponential (first order)."
+ ],
+ "compare": {
+  "q": "After three half-lives, how much is left?",
+  "options": [
+   "One third",
+   "One sixth",
+   "One eighth"
+  ],
+  "answer": 2,
+  "why": "½ × ½ × ½ = ⅛."
+ },
+ "sim": {
+  "inputs": {
+   "k": [
+    0.01,
+    0.3,
+    0.01,
+    0.05
+   ]
+  },
+  "look": "Double k and the half-life halves.",
+  "scene": "graph",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 7.7
+   },
+   {
+    "out": 3.3
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.exponential-growth"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "12.4 Integrated Rate Laws",
+   "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+  },
+  {
+   "source": "openstax.university-physics-3",
+   "title": "10.3 Radioactive Decay",
+   "url": "https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "5933b2ebc6e0e293",
+    "note": "First draft"
+   }
+  ]
+ }
+}

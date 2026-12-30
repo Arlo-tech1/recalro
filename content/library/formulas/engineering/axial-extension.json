@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.axial-extension",
+ "name": "Extension of a loaded bar",
+ "category": "formula",
+ "cue": "how far a bar stretches under a load",
+ "target": "d",
+ "lhs": "d",
+ "rhs": "F*L/(A*E)",
+ "lhsTex": "\\delta",
+ "vars": [
+  {
+   "s": "d",
+   "tex": "\\delta",
+   "name": "extension",
+   "unit": "m",
+   "about": "Usually a millimetre or so."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "axial force",
+   "unit": "N",
+   "about": "Along the length of the bar."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "original length",
+   "unit": "m",
+   "about": "Before loading."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "cross-sectional area",
+   "unit": "m²",
+   "about": "The area at right angles to the force."
+  },
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "Young's modulus",
+   "unit": "Pa",
+   "about": "Stiffness of the material. About 200 × 10⁹ Pa for steel."
+  }
+ ],
+ "what": "The stretch grows with force and length, and falls with area and stiffness.",
+ "why": "It joins stress, strain and Young's modulus in one line, so you can find a stiffness from a simple test.",
+ "where": [
+  "Tensile testing",
+  "Lift cables",
+  "Bolted joints"
+ ],
+ "solve": {
+  "d": "F*L/(A*E)",
+  "E": "F*L/(A*d)",
+  "A": "F*L/(E*d)"
+ },
+ "steps": {
+  "E": [
+   "Start with $\\delta = \\frac{FL}{AE}$.",
+   "Multiply both sides by $E$, then divide by $\\delta$ and $A$: $E = \\frac{FL}{A\\delta}$."
+  ],
+  "A": [
+   "Start with $\\delta = \\frac{FL}{AE}$.",
+   "Multiply both sides by $A$, then divide by $\\delta$ and $E$: $A = \\frac{FL}{E\\delta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*A/(L*E)",
+   "why": "Length goes on top and area underneath."
+  },
+  {
+   "e": "F*L*E/A",
+   "why": "A stiffer material stretches less, so E goes underneath."
+  },
+  {
+   "e": "F/(A*E)",
+   "why": "That is the strain. Multiply by the length."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 3 m steel rod with an area of 0.0002 m² carries 20000 N. Take $E$ = 2 × 10¹¹ Pa. Find the extension.",
+   "given": {
+    "L": 3,
+    "A": 0.0002,
+    "F": 20000,
+    "E": 200000000000
+   },
+   "find": "d"
+  },
+  {
+   "q": "A 2 m wire with an area of 1 × 10⁻⁶ m² stretches by 0.002 m under 120 N. Find Young's modulus.",
+   "given": {
+    "L": 2,
+    "A": 0.000001,
+    "d": 0.002,
+    "F": 120
+   },
+   "find": "E"
+  }
+ ],
+ "worked": {
+  "q": "A 1.5 m aluminium bar ($E$ = 7 × 10¹⁰ Pa) has an area of 0.0003 m² and carries 14000 N. Find the extension.",
+  "steps": [
+   "Write down what you know: $F = 14\\,000\\text{ N}$, $L = 1.5\\text{ m}$, $A = 3 \\times 10^{-4}\\text{ m²}$ and $E = 7 \\times 10^{10}\\text{ Pa}$.",
+   "Use $\\delta = \\frac{FL}{AE}$.",
+   "Substitute the values: $\\delta = \\frac{{14\\,000} \\times {1.5}}{{3 \\times 10^{-4}} \\times {7 \\times 10^{10}}}$."
+  ],
+  "answer": "$\\delta = 0.001\\text{ m}$"
+ },
+ "assume": [
+  "The bar springs back when unloaded, so it is still elastic.",
+  "The area and material are the same all along."
+ ],
+ "compare": {
+  "q": "Steel is about three times as stiff as aluminium. Under the same load, an identical aluminium bar stretches…",
+  "options": [
+   "Three times as much",
+   "A third as much",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "E is underneath, so less stiffness means more stretch."
+ },
+ "sim": {
+  "scene": "bar",
+  "map": {
+   "F": "F",
+   "ext": "d",
+   "L": "L"
+  },
+  "inputs": {
+   "F": [
+    0,
+    50000,
+    5000,
+    20000
+   ],
+   "L": [
+    1,
+    5,
+    0.5,
+    2
+   ],
+   "A": [
+    0.0001,
+    0.001,
+    0.0001,
+    0.0002
+   ]
+  },
+  "fixed": {
+   "E": 200000000000
+  },
+  "look": "Double the area, then halve the length. Both cut the stretch in half.",
+  "out": "d",
+  "tasks": [
+   {
+    "out": 0.0005
+   },
+   {
+    "out": 0.007
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.stress",
+  "eng.vault.strain",
+  "physics.vault.hookes-law"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "12.3 Stress, Strain, and Elastic Modulus",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c9ca9c414c805807",
+    "note": "First draft"
+   }
+  ]
+ }
+}

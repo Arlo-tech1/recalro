@@ -52,7 +52,7 @@ test('every generated question has one right answer and marks it right', async (
   const { drafts } = await all; let n = 0;
   for (const b of drafts.bundles.values()) {
     const map = new Map(b.formulas.map((f) => [f.id, f]));
-    for (const f of b.formulas) for (const kind of ['learn', 'recall', 'apply', 'focus']) for (const seed of [1, 2, 3]) for (const spec of Z.plan(kind, [f], seed)) {
+    for (const f of b.formulas) for (const kind of ['learn', 'recall', 'apply', 'focus', 'mastery', 'calcs', 'practice', 'exam']) for (const seed of [1, 2, 3]) for (const spec of Z.plan(kind, [f], seed)) {
       const s = Z.build(spec, map); n++;
       const right = s.kind === 'options' ? s.options.findIndex((o) => o.ok) : s.kind === 'match' ? Object.fromEntries(s.left.map((l) => [l.id, l.id])) : s.kind === 'order' ? s.order : s.kind === 'number' ? `${s.answer}${s.unit && s.unit !== '°' ? ` ${s.unit}` : ''}` : s.target;
       assert.equal(Z.grade(s, right).ok, true, `${f.id} ${spec.type}`);
@@ -67,6 +67,20 @@ const skills = ['recall', 'variables', 'apply'], DAY = 864e5, T = Date.parse('20
 const ev = (list) => list.map(([day, skill, correct = true, assisted = false]) => ({ at: new Date(T + day * DAY).toISOString(), skill, correct, assisted }));
 const good = [[0, 'recall'], [0, 'variables'], [0, 'variables'], [0, 'apply'], [0, 'apply'], [0, 'recall']];
 const state = (list, extra) => X.mastery({ evidence: ev(list), skills, learned: true, now: T + 5 * DAY, ...extra });
+test('the formula builder always offers every tile the answer needs', async () => {
+  const { drafts } = await all;
+  for (const b of drafts.bundles.values()) {
+    const map = new Map(b.formulas.map((f) => [f.id, f]));
+    for (const f of b.formulas) for (const kind of ['learn', 'recall', 'mastery', 'practice']) for (const spec of Z.plan(kind, [f], 3)) {
+      const q = Z.build(spec, map); if (q.kind !== 'build') continue;
+      const need = { n: new Set(), v: new Set(), fn: new Set() };
+      (function walk(e) { if (!e) return; if (e.n != null) need.n.add(String(e.n)); if (e.v) need.v.add(e.v); if (e.fn && e.fn !== 'sqrt') need.fn.add(e.fn); if (e.fn === 'sqrt') assert.ok(q.keys.root, f.id); [e.a, e.b, e.neg].forEach(walk); })(M.parse(q.target, [...(f.vars || []).map((v) => v.s), 'x']));
+      for (const v of need.v) assert.ok(q.keys.symbols.some((s) => s.s === v), `${f.id} ${q.type}: no tile for ${v}`);
+      for (const v of need.fn) assert.ok(q.keys.fns.includes(v), `${f.id} ${q.type}: no tile for ${v}`);
+      if (!q.keys.digits) for (const v of need.n) assert.ok(q.keys.nums.includes(v), `${f.id} ${q.type}: no tile for ${v}`);
+    }
+  }
+});
 test('mastery is earned: opening, reading and one-day practice are not enough', () => {
   assert.equal(X.mastery({ evidence: [], skills }).state, 'new');
   assert.equal(X.mastery({ evidence: [], skills, opened: true }).state, 'discovered');

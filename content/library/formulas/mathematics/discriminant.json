@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.discriminant",
+ "name": "Discriminant",
+ "category": "formula",
+ "cue": "the number that tells you how many real solutions a quadratic has",
+ "target": "D",
+ "lhs": "D",
+ "rhs": "b^2-4*a*c",
+ "vars": [
+  {
+   "s": "D",
+   "tex": "\\Delta",
+   "name": "discriminant",
+   "unit": "",
+   "about": "Positive: two real solutions. Zero: one. Negative: none."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "number in front of x",
+   "unit": "",
+   "about": "Squaring it removes its sign."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "number in front of x²",
+   "unit": "",
+   "about": "Not zero."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "constant term",
+   "unit": "",
+   "about": "Include its sign."
+  }
+ ],
+ "what": "It is the part under the square root in the quadratic formula, and its sign tells you how many real solutions there are.",
+ "why": "You can tell what kind of answers to expect before solving anything.",
+ "where": [
+  "Checking if a line meets a curve",
+  "Tangency problems",
+  "Damping of a vibrating system"
+ ],
+ "solve": {
+  "D": "b^2-4*a*c",
+  "c": "(b^2-D)/(4*a)",
+  "a": "(b^2-D)/(4*c)"
+ },
+ "steps": {
+  "c": [
+   "Start with $\\Delta = b^{2} - 4ac$.",
+   "Add $4ac$ to both sides and subtract the left side: $b^{2} - \\Delta = 4ac$.",
+   "Divide both sides by $4a$: $c = \\frac{b^{2} - \\Delta}{4a}$."
+  ],
+  "a": [
+   "Start with $\\Delta = b^{2} - 4ac$.",
+   "Add $4ac$ to both sides and subtract the left side: $b^{2} - \\Delta = 4ac$.",
+   "Divide both sides by $4c$: $a = \\frac{b^{2} - \\Delta}{4c}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "b^2+4*a*c",
+   "why": "It is minus 4ac, not plus."
+  },
+  {
+   "e": "b-4*a*c",
+   "why": "The b must be squared."
+  },
+  {
+   "e": "sqrt(b^2-4*a*c)",
+   "why": "The discriminant is what sits inside the root, not the root itself."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the discriminant of $x^2 + 6x + 5 = 0$, where $a = 1$, $b = 6$ and $c = 5$.",
+   "given": {
+    "a": 1,
+    "b": 6,
+    "c": 5
+   },
+   "find": "D"
+  },
+  {
+   "q": "A quadratic with $a = 2$ and $b = 8$ has exactly one real solution, so $\\Delta = 0$. Find $c$.",
+   "given": {
+    "D": 0,
+    "a": 2,
+    "b": 8
+   },
+   "find": "c"
+  }
+ ],
+ "range": {
+  "a": [
+   1,
+   4,
+   1
+  ],
+  "b": [
+   2,
+   9,
+   1
+  ],
+  "c": [
+   -6,
+   -1,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the discriminant of $3x^2 - 2x - 4 = 0$, where $a = 3$, $b = -2$ and $c = -4$.",
+  "steps": [
+   "Write down what you know: $b = -2$, $a = 3$ and $c = -4$.",
+   "Use $\\Delta = b^{2} - 4ac$.",
+   "Substitute the values: $\\Delta = (-2)^{2} - 4 \\times {3} \\times (-4)$."
+  ],
+  "answer": "$\\Delta = 52$"
+ },
+ "assume": [
+  "The equation is in the form ax² + bx + c = 0.",
+  "a, b and c are real numbers."
+ ],
+ "compare": {
+  "q": "The discriminant of a quadratic is zero. Its graph…",
+  "options": [
+   "Misses the x-axis",
+   "Touches the x-axis once",
+   "Crosses the x-axis twice"
+  ],
+  "answer": 1,
+  "why": "One repeated solution means the curve only touches the axis."
+ },
+ "sim": {
+  "inputs": {
+   "b": [
+    -8,
+    8,
+    1,
+    2
+   ],
+   "c": [
+    -4,
+    8,
+    1,
+    4
+   ],
+   "a": [
+    1,
+    3,
+    1,
+    1
+   ]
+  },
+  "look": "Slide b through zero. The discriminant is the same for b and −b.",
+  "scene": "graph",
+  "out": "D",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": -20
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.quadratic-formula"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "2.5 Quadratic Equations",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-5-quadratic-equations"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "755573ae1327803c",
+    "note": "First draft"
+   }
+  ]
+ }
+}

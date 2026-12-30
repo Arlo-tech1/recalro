@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sine-ratio",
+ "name": "Sine ratio",
+ "category": "formula",
+ "cue": "the sine of an angle in a right-angled triangle",
+ "target": "q",
+ "lhs": "sin(q)",
+ "rhs": "O/H",
+ "vars": [
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "One of the two smaller angles in the triangle.",
+   "deg": true
+  },
+  {
+   "s": "O",
+   "tex": "\\text{opp}",
+   "name": "opposite",
+   "unit": "m",
+   "about": "The side opposite the angle."
+  },
+  {
+   "s": "H",
+   "tex": "\\text{hyp}",
+   "name": "hypotenuse",
+   "unit": "m",
+   "about": "The longest side, opposite the right angle."
+  }
+ ],
+ "what": "The sine of an angle is the opposite side divided by the hypotenuse.",
+ "why": "It links a slope's angle to how high it climbs.",
+ "where": [
+  "Height gained on a ramp",
+  "Vertical part of a force",
+  "Refraction of light"
+ ],
+ "solve": {
+  "q": "asin(O/H)",
+  "O": "sin(q)*H",
+  "H": "O/sin(q)"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\sin \\theta = \\frac{\\text{opp}}{\\text{hyp}}$.",
+   "Take the inverse sine of both sides: $\\theta = \\sin^{-1}\\left(\\frac{\\text{opp}}{\\text{hyp}}\\right)$."
+  ],
+  "O": [
+   "Start with $\\sin \\theta = \\frac{\\text{opp}}{\\text{hyp}}$.",
+   "Multiply both sides by $\\text{hyp}$: $\\text{opp} = \\sin \\theta \\text{hyp}$."
+  ],
+  "H": [
+   "Start with $\\sin \\theta = \\frac{\\text{opp}}{\\text{hyp}}$.",
+   "Multiply both sides by $\\text{hyp}$, then divide by $\\sin \\theta$: $\\text{hyp} = \\frac{\\text{opp}}{\\sin \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "H/O",
+   "why": "It is upside down. The hypotenuse goes underneath."
+  },
+  {
+   "e": "O/sqrt(H^2-O^2)",
+   "why": "Divide by the hypotenuse, not by the other short side."
+  },
+  {
+   "e": "O*H",
+   "why": "It is a ratio, so the sides are divided."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 6 m ramp rises at 20° to the ground. How high is its top end? The ramp is the 6 m hypotenuse.",
+   "given": {
+    "H": 6,
+    "q": 20
+   },
+   "find": "O"
+  },
+  {
+   "q": "The opposite side is 3 m and the hypotenuse is 5 m. Find the angle in degrees.",
+   "given": {
+    "O": 3,
+    "H": 5
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "O": [
+   1,
+   4,
+   0.5
+  ],
+  "H": [
+   5,
+   9,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "The hypotenuse is 10 m and the angle is 30°. Find the opposite side.",
+  "steps": [
+   "Write down what you know: $\\theta = 30°$ and $\\text{hyp} = 10\\text{ m}$.",
+   "Rearrange for $\\text{opp}$: $\\text{opp} = \\sin \\theta \\text{hyp}$.",
+   "Substitute the values: $\\text{opp} = \\sin 30° \\times {10}$."
+  ],
+  "answer": "$\\text{opp} = 5\\text{ m}$"
+ },
+ "assume": [
+  "The triangle has a right angle.",
+  "Your calculator is set to degrees if the angle is in degrees."
+ ],
+ "compare": {
+  "q": "The angle grows towards 90°. The sine…",
+  "options": [
+   "Grows towards 1",
+   "Grows without limit",
+   "Falls towards 0"
+  ],
+  "answer": 0,
+  "why": "The opposite side becomes almost as long as the hypotenuse, but never longer."
+ },
+ "sim": {
+  "out": "O",
+  "inputs": {
+   "q": [
+    5,
+    85,
+    5,
+    30
+   ],
+   "H": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Keep the hypotenuse the same and raise the angle. Watch the opposite side.",
+  "scene": "graph",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.tangent-ratio",
+  "maths.vault.cosine-ratio"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "7.2 Right Triangle Trigonometry",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "190bac24fa6bb931",
+    "note": "First draft"
+   }
+  ]
+ }
+}

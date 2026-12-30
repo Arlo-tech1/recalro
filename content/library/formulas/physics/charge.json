@@ -1,0 +1,196 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.charge",
+ "name": "Electric charge and current",
+ "category": "formula",
+ "cue": "the charge that flows in a given time",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "I*t",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "charge",
+   "unit": "C",
+   "about": "One coulomb is about 6 × 10¹⁸ electrons."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "Charge flowing past each second."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "In seconds, not minutes or hours."
+  }
+ ],
+ "what": "Charge is the current times the time it flows.",
+ "why": "It is how batteries are rated, and the starting point for electroplating.",
+ "where": [
+  "Phone battery capacity",
+  "Electroplating",
+  "Lightning strikes"
+ ],
+ "solve": {
+  "Q": "I*t",
+  "I": "Q/t",
+  "t": "Q/I"
+ },
+ "steps": {
+  "I": [
+   "Start with $Q = It$.",
+   "Divide both sides by $t$: $I = \\frac{Q}{t}$."
+  ],
+  "t": [
+   "Start with $Q = It$.",
+   "Divide both sides by $I$: $t = \\frac{Q}{I}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I/t",
+   "why": "A longer time lets more charge through, so multiply."
+  },
+  {
+   "e": "t/I",
+   "why": "Charge grows with the current."
+  },
+  {
+   "e": "I*t^2",
+   "why": "The time isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A current of 0.5 A flows for 120 s. Find the charge that passes.",
+   "given": {
+    "I": 0.5,
+    "t": 120
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A battery delivers 7200 C at a steady 2 A. How long does it last, in seconds?",
+   "given": {
+    "Q": 7200,
+    "I": 2
+   },
+   "find": "t"
+  }
+ ],
+ "uses": [
+  {
+   "path": "electrochemistry",
+   "q": "A plating cell runs at 3 A for 1800 s. Find the charge that passes.",
+   "given": {
+    "I": 3,
+    "t": 1800
+   },
+   "find": "Q"
+  }
+ ],
+ "range": {
+  "I": [
+   0.5,
+   5,
+   0.5
+  ],
+  "t": [
+   10,
+   300,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A lamp draws 0.25 A for 60 s. Find the charge.",
+  "steps": [
+   "Write down what you know: $I = 0.25\\text{ A}$ and $t = 60\\text{ s}$.",
+   "Use $Q = It$.",
+   "Substitute the values: $Q = {0.25} \\times {60}$."
+  ],
+  "answer": "$Q = 15\\text{ C}$"
+ },
+ "assume": [
+  "The current is steady."
+ ],
+ "compare": {
+  "q": "Two wires carry the same charge. In A it takes 1 s, in B 10 s. Which has the larger current?",
+  "options": [
+   "A",
+   "B",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The same charge in less time is a larger current."
+ },
+ "sim": {
+  "scene": "circuit",
+  "map": {
+   "I": "I"
+  },
+  "inputs": {
+   "I": [
+    0.5,
+    5,
+    0.5,
+    1
+   ],
+   "t": [
+    10,
+    100,
+    10,
+    30
+   ]
+  },
+  "look": "Raise the current. More charge passes each point every second.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 200
+   },
+   {
+    "out": 10
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ohms-law",
+  "physics.vault.electrical-power"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "9.1 Electrical Current",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "f3acb5aa24fc0479",
+    "note": "First draft"
+   }
+  ]
+ }
+}

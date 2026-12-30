@@ -1,0 +1,230 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.exponential-growth",
+ "name": "Exponential growth and decay",
+ "category": "formula",
+ "cue": "an amount that changes at a rate proportional to its size",
+ "target": "N",
+ "lhs": "N",
+ "rhs": "A*exp(k*t)",
+ "lhsTex": "N",
+ "vars": [
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "amount at time t",
+   "unit": "",
+   "about": "How much there is now."
+  },
+  {
+   "s": "A",
+   "tex": "N_0",
+   "name": "starting amount",
+   "unit": "",
+   "about": "The amount when t = 0."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "rate constant",
+   "unit": "s⁻¹",
+   "about": "Positive for growth, negative for decay."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "In units that match k."
+  }
+ ],
+ "what": "It solves dN/dt = kN: the more there is, the faster it changes.",
+ "why": "One equation covers bacteria, interest, radioactive atoms and cooling coffee.",
+ "where": [
+  "Bacterial growth",
+  "Radioactive decay",
+  "Capacitor discharge"
+ ],
+ "solve": {
+  "N": "A*exp(k*t)",
+  "A": "N/exp(k*t)",
+  "t": "ln(N/A)/k",
+  "k": "ln(N/A)/t"
+ },
+ "steps": {
+  "A": [
+   "Start with $N = N_0\\,e^{kt}$.",
+   "Divide both sides by $e^{kt}$: $N_0 = \\frac{N}{e^{kt}}$."
+  ],
+  "t": [
+   "Start with $N = N_0\\,e^{kt}$.",
+   "Divide both sides by $N_0$: $\\frac{N}{N_0} = e^{kt}$.",
+   "Take natural logs of both sides: $\\ln\\left(\\frac{N}{N_0}\\right) = kt$.",
+   "Divide both sides by $k$: $t = \\frac{\\ln\\left(\\frac{N}{N_0}\\right)}{k}$."
+  ],
+  "k": [
+   "Start with $N = N_0\\,e^{kt}$.",
+   "Divide both sides by $N_0$: $\\frac{N}{N_0} = e^{kt}$.",
+   "Take natural logs of both sides: $\\ln\\left(\\frac{N}{N_0}\\right) = kt$.",
+   "Divide both sides by $t$: $k = \\frac{\\ln\\left(\\frac{N}{N_0}\\right)}{t}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A*k*t",
+   "why": "Growth is exponential, not a straight line."
+  },
+  {
+   "e": "A+exp(k*t)",
+   "why": "The starting amount multiplies the exponential."
+  },
+  {
+   "e": "A*exp(t/k)",
+   "why": "The rate and time are multiplied."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A culture starts with 500 cells and grows with $k = 0.02$ s⁻¹. How many are there after 60 s?",
+   "given": {
+    "A": 500,
+    "k": 0.02,
+    "t": 60
+   },
+   "find": "N"
+  },
+  {
+   "q": "A sample falls from 80 to 20 units with $k = -0.05$ s⁻¹. How long does it take?",
+   "given": {
+    "A": 80,
+    "N": 20,
+    "k": -0.05
+   },
+   "find": "t"
+  }
+ ],
+ "uses": [
+  {
+   "path": "chemistry-rates",
+   "q": "A reactant starts at 200 units and decays with $k = -0.01$ s⁻¹. How much is left after 100 s?",
+   "given": {
+    "A": 200,
+    "k": -0.01,
+    "t": 100
+   },
+   "find": "N"
+  }
+ ],
+ "range": {
+  "A": [
+   100,
+   900,
+   100
+  ],
+  "k": [
+   0.01,
+   0.05,
+   0.01
+  ],
+  "t": [
+   10,
+   50,
+   5
+  ]
+ },
+ "worked": {
+  "q": "An amount starts at 1000 and decays with $k = -0.1$ s⁻¹. Find what is left after 10 s.",
+  "steps": [
+   "Write down what you know: $N_0 = 1000$, $k = -0.1\\text{ s⁻¹}$ and $t = 10\\text{ s}$.",
+   "Use $N = N_0\\,e^{kt}$.",
+   "Substitute the values: $N = {1000}\\,e^{(-0.1) \\times {10}}$."
+  ],
+  "answer": "$N \\approx 367.9$"
+ },
+ "assume": [
+  "The rate of change is proportional to the amount present.",
+  "k stays constant."
+ ],
+ "compare": {
+  "q": "A quantity decays exponentially. In each equal time step it loses…",
+  "options": [
+   "The same amount",
+   "The same fraction",
+   "More than before"
+  ],
+  "answer": 1,
+  "why": "The rate depends on how much is left, so the fraction is what stays constant."
+ },
+ "sim": {
+  "inputs": {
+   "t": [
+    0,
+    60,
+    2,
+    20
+   ],
+   "k": [
+    -0.05,
+    0.04,
+    0.01,
+    0.02
+   ],
+   "A": [
+    50,
+    200,
+    50,
+    100
+   ]
+  },
+  "look": "Take k through zero. Growth turns into decay.",
+  "scene": "graph",
+  "out": "N",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 200
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.half-life",
+  "maths.vault.newton-cooling"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-2",
+   "title": "4.3 Separable Equations",
+   "url": "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations"
+  },
+  {
+   "source": "openstax.calculus-1",
+   "title": "6.8 Exponential Growth and Decay",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7b8047b705424027",
+    "note": "First draft"
+   }
+  ]
+ }
+}

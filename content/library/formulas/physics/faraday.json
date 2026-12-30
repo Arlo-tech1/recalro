@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.faraday",
+ "name": "Faraday's law",
+ "category": "law",
+ "cue": "the size of the voltage made by a changing magnetic flux",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "N*P/t",
+ "lhsTex": "\\varepsilon",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "\\varepsilon",
+   "name": "induced voltage",
+   "unit": "V",
+   "about": "Also called the EMF."
+  },
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "number of turns",
+   "unit": "",
+   "about": "Every turn of the coil adds its own share."
+  },
+  {
+   "s": "P",
+   "tex": "\\Delta\\Phi",
+   "name": "change in flux through each turn",
+   "unit": "Wb",
+   "about": "Final flux minus starting flux."
+  },
+  {
+   "s": "t",
+   "tex": "\\Delta t",
+   "name": "time taken",
+   "unit": "s",
+   "about": "How long the change takes."
+  }
+ ],
+ "what": "The voltage is the number of turns times how fast the flux changes.",
+ "why": "It is how nearly all the world's electricity is made.",
+ "where": [
+  "Power station generators",
+  "Wireless charging",
+  "Microphones"
+ ],
+ "solve": {
+  "E": "N*P/t",
+  "t": "N*P/E",
+  "N": "E*t/P"
+ },
+ "steps": {
+  "t": [
+   "Start with $\\varepsilon = \\frac{N\\Delta\\Phi}{\\Delta t}$.",
+   "Multiply both sides by $\\Delta t$, then divide by $\\varepsilon$: $\\Delta t = \\frac{N\\Delta\\Phi}{\\varepsilon}$."
+  ],
+  "N": [
+   "Start with $\\varepsilon = \\frac{N\\Delta\\Phi}{\\Delta t}$.",
+   "Multiply both sides by $\\Delta t$, then divide by $\\Delta\\Phi$: $N = \\frac{\\varepsilon \\Delta t}{\\Delta\\Phi}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "N*P*t",
+   "why": "A quicker change gives a bigger voltage, so divide by the time."
+  },
+  {
+   "e": "P/t",
+   "why": "Every turn of the coil adds to the voltage. Include N."
+  },
+  {
+   "e": "N*t/P",
+   "why": "The flux change goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "The flux through a 200-turn coil changes by 0.03 Wb in 0.5 s. Find the induced voltage.",
+   "given": {
+    "N": 200,
+    "P": 0.03,
+    "t": 0.5
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 500-turn coil must give 10 V when the flux changes by 0.004 Wb. How quickly must it change?",
+   "given": {
+    "N": 500,
+    "P": 0.004,
+    "E": 10
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "N": [
+   50,
+   500,
+   50
+  ],
+  "P": [
+   0.01,
+   0.1,
+   0.01
+  ],
+  "t": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "A magnet changes the flux through a 100-turn coil by 0.002 Wb in 0.1 s. Find the voltage.",
+  "steps": [
+   "Write down what you know: $N = 100$, $\\Delta\\Phi = 0.002\\text{ Wb}$ and $\\Delta t = 0.1\\text{ s}$.",
+   "Use $\\varepsilon = \\frac{N\\Delta\\Phi}{\\Delta t}$.",
+   "Substitute the values: $\\varepsilon = \\frac{{100} \\times {0.002}}{{0.1}}$."
+  ],
+  "answer": "$\\varepsilon = 2\\text{ V}$"
+ },
+ "assume": [
+  "It gives the average voltage over the time taken.",
+  "The direction opposes the change (Lenz's law)."
+ ],
+ "compare": {
+  "q": "A strong magnet sits still inside a coil. The voltage is…",
+  "options": [
+   "Large",
+   "Zero",
+   "Small but steady"
+  ],
+  "answer": 1,
+  "why": "Only a change in flux makes a voltage."
+ },
+ "sim": {
+  "inputs": {
+   "t": [
+    0.1,
+    2,
+    0.1,
+    0.5
+   ],
+   "N": [
+    50,
+    500,
+    50,
+    200
+   ],
+   "P": [
+    0.01,
+    0.05,
+    0.01,
+    0.02
+   ]
+  },
+  "look": "Make the same change faster. The voltage shoots up.",
+  "scene": "graph",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.magnetic-flux",
+  "physics.vault.force-on-wire"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "13.1 Faraday’s Law",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "dca0fd80e69e5c46",
+    "note": "First draft"
+   }
+  ]
+ }
+}

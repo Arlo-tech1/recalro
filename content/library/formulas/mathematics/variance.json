@@ -1,0 +1,194 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.variance",
+ "name": "Variance from sums",
+ "category": "formula",
+ "cue": "the variance, from the mean of the squares and the mean",
+ "target": "s",
+ "lhs": "s^2",
+ "rhs": "Q/n-m^2",
+ "lhsTex": "\\sigma^2",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "standard deviation",
+   "unit": "",
+   "about": "The typical distance from the mean. Its square is the variance."
+  },
+  {
+   "s": "Q",
+   "tex": "\\sum x^2",
+   "name": "sum of the squares",
+   "unit": "",
+   "about": "Square each value, then add."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of values",
+   "unit": "",
+   "about": "The whole population."
+  },
+  {
+   "s": "m",
+   "tex": "\\bar{x}",
+   "name": "mean",
+   "unit": "",
+   "about": "The average of the values."
+  }
+ ],
+ "what": "Variance is the mean of the squares minus the square of the mean.",
+ "why": "Two sets can share a mean but look nothing alike. This measures the spread.",
+ "where": [
+  "Consistency of a process",
+  "Risk in finance",
+  "Uncertainty in measurements"
+ ],
+ "solve": {
+  "s": "sqrt(Q/n-m^2)"
+ },
+ "steps": {
+  "s": [
+   "Start with $\\sigma^2 = \\frac{\\sum x^2}{n} - \\bar{x}^{2}$.",
+   "Take the square root of both sides: $\\sigma = \\sqrt{\\frac{\\sum x^2}{n} - \\bar{x}^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m^2-Q/n",
+   "why": "The mean of the squares comes first. It is never the smaller one."
+  },
+  {
+   "e": "Q/n-m",
+   "why": "The mean must be squared."
+  },
+  {
+   "e": "(Q-m)/n",
+   "why": "Divide the sum of squares by n, then subtract the mean squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Five values have a sum of squares of 330 and a mean of 8. Find the standard deviation, with $n = 5$.",
+   "given": {
+    "Q": 330,
+    "n": 5,
+    "m": 8
+   },
+   "find": "s"
+  },
+  {
+   "q": "Ten values have a mean of 6 and a sum of squares of 400. Find the standard deviation, with $n = 10$.",
+   "given": {
+    "Q": 400,
+    "n": 10,
+    "m": 6
+   },
+   "find": "s"
+  }
+ ],
+ "range": {
+  "Q": [
+   300,
+   400,
+   10
+  ],
+  "n": [
+   4,
+   5,
+   1
+  ],
+  "m": [
+   4,
+   7,
+   1
+  ]
+ },
+ "worked": {
+  "q": "The 4 values 2, 4, 4 and 6 have squares that add up to 72 and a mean of 4. Find the standard deviation.",
+  "steps": [
+   "Write down what you know: $\\sum x^2 = 72$, $n = 4$ and $\\bar{x} = 4$.",
+   "Use $\\sigma = \\sqrt{\\frac{\\sum x^2}{n} - \\bar{x}^{2}}$.",
+   "Substitute the values: $\\sigma = \\sqrt{\\frac{{72}}{{4}} - {4}^{2}}$."
+  ],
+  "answer": "$\\sigma \\approx 1.414$"
+ },
+ "assume": [
+  "The data is the whole population. For a sample, divide by n − 1 instead (after subtracting n times the mean squared)."
+ ],
+ "compare": {
+  "q": "Every value in a set is the same. The variance is…",
+  "options": [
+   "1",
+   "0",
+   "Equal to the mean"
+  ],
+  "answer": 1,
+  "why": "Nothing is any distance from the mean."
+ },
+ "sim": {
+  "inputs": {
+   "Q": [
+    180,
+    400,
+    20,
+    200
+   ],
+   "m": [
+    2,
+    6,
+    1,
+    4
+   ]
+  },
+  "fixed": {
+   "n": 5
+  },
+  "look": "Keep the mean fixed and raise the sum of squares. The data must be more spread out.",
+  "scene": "graph",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.mean-value",
+  "maths.vault.z-score"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "2.7 Measures of the Spread of the Data",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "a573a826d76a9ddf",
+    "note": "First draft"
+   }
+  ]
+ }
+}

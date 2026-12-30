@@ -1,0 +1,181 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.arc-length",
+ "name": "Arc length",
+ "category": "formula",
+ "cue": "the length of part of a circle's edge",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "r*q",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "arc length",
+   "unit": "m",
+   "about": "The curved distance along the edge."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Centre to edge."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle in radians",
+   "unit": "rad",
+   "about": "The angle at the centre. A full turn is 2π radians."
+  }
+ ],
+ "what": "Arc length is the radius times the angle, as long as the angle is in radians.",
+ "why": "This is what a radian means: the angle whose arc is as long as the radius.",
+ "where": [
+  "Belts round pulleys",
+  "Curved roads",
+  "Swinging arms on robots"
+ ],
+ "solve": {
+  "s": "r*q",
+  "q": "s/r",
+  "r": "s/q"
+ },
+ "steps": {
+  "q": [
+   "Start with $s = r\\theta$.",
+   "Divide both sides by $r$: $\\theta = \\frac{s}{r}$."
+  ],
+  "r": [
+   "Start with $s = r\\theta$.",
+   "Divide both sides by $\\theta$: $r = \\frac{s}{\\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "r^2*q",
+   "why": "The radius isn't squared. That is closer to a sector's area."
+  },
+  {
+   "e": "r/q",
+   "why": "A bigger angle gives a longer arc, so multiply."
+  },
+  {
+   "e": "2*pi*r*q",
+   "why": "The 2π is already inside the radian measure."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the length of an arc of radius 4 m with an angle of 1.5 rad.",
+   "given": {
+    "r": 4,
+    "q": 1.5
+   },
+   "find": "s"
+  },
+  {
+   "q": "An arc 6 m long has a radius of 2.5 m. Find its angle in radians.",
+   "given": {
+    "s": 6,
+    "r": 2.5
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "r": [
+   1,
+   8,
+   0.5
+  ],
+  "q": [
+   0.5,
+   3,
+   0.25
+  ]
+ },
+ "worked": {
+  "q": "A belt touches a pulley of radius 0.2 m over an angle of 3 rad. Find the length of belt touching it.",
+  "steps": [
+   "Write down what you know: $r = 0.2\\text{ m}$ and $\\theta = 3\\text{ rad}$.",
+   "Use $s = r\\theta$.",
+   "Substitute the values: $s = {0.2} \\times {3}$."
+  ],
+  "answer": "$s = 0.6\\text{ m}$"
+ },
+ "assume": [
+  "The angle is in radians. Multiply degrees by π/180 first."
+ ],
+ "compare": {
+  "q": "An angle is given as 90°. What should you use in s = rθ?",
+  "options": [
+   "90",
+   "π/2",
+   "1/4"
+  ],
+  "answer": 1,
+  "why": "The formula only works in radians."
+ },
+ "sim": {
+  "inputs": {
+   "q": [
+    0,
+    6,
+    0.25,
+    1
+   ],
+   "r": [
+    1,
+    5,
+    0.5,
+    2
+   ]
+  },
+  "look": "Set the angle to 1 rad. The arc is exactly as long as the radius.",
+  "scene": "graph",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 9
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.circumference"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "7.1 Angles",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "36bb92d4bf52e80e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

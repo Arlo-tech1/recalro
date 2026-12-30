@@ -1,0 +1,157 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.circumference",
+ "name": "Circumference of a circle",
+ "category": "formula",
+ "cue": "the distance round a circle",
+ "target": "C",
+ "lhs": "C",
+ "rhs": "2*pi*r",
+ "vars": [
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "circumference",
+   "unit": "m",
+   "about": "Once round the edge."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Centre to edge."
+  }
+ ],
+ "what": "The distance round a circle is 2 pi times its radius.",
+ "why": "One turn of a wheel moves it forward by exactly this much.",
+ "where": [
+  "Wheel and gear travel",
+  "Running tracks",
+  "Belt lengths"
+ ],
+ "solve": {
+  "C": "2*pi*r",
+  "r": "C/(2*pi)"
+ },
+ "steps": {
+  "r": [
+   "Start with $C = 2\\pi r$.",
+   "Divide both sides by $2\\pi$: $r = \\frac{C}{2\\pi}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "pi*r^2",
+   "why": "That is the area."
+  },
+  {
+   "e": "pi*r",
+   "why": "Pi times the diameter, so 2 times the radius."
+  },
+  {
+   "e": "2*pi*r^2",
+   "why": "The radius isn't squared. A distance can't be in square metres."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A bicycle wheel has a radius of 0.35 m. How far does it travel in one turn?",
+   "given": {
+    "r": 0.35
+   },
+   "find": "C"
+  },
+  {
+   "q": "A circular track is 400 m round. Find its radius.",
+   "given": {
+    "C": 400
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "r": [
+   0.2,
+   5,
+   0.2
+  ]
+ },
+ "worked": {
+  "q": "Find the circumference of a circle of radius 5 m.",
+  "steps": [
+   "Write down what you know: $r = 5\\text{ m}$.",
+   "Use $C = 2\\pi r$.",
+   "Substitute the values: $C = 2\\pi {5}$."
+  ],
+  "answer": "$C \\approx 31.42\\text{ m}$"
+ },
+ "assume": [
+  "The shape is a full circle."
+ ],
+ "compare": {
+  "q": "You double the radius. The circumference becomes…",
+  "options": [
+   "Twice as long",
+   "Four times as long",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The radius isn't squared here, so it scales directly."
+ },
+ "sim": {
+  "inputs": {
+   "r": [
+    0.5,
+    10,
+    0.5,
+    2
+   ]
+  },
+  "look": "The graph is a straight line through zero. Its slope is 2π.",
+  "scene": "graph",
+  "out": "C",
+  "tasks": [
+   {
+    "out": 44
+   },
+   {
+    "out": 22
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.circle-area",
+  "maths.vault.arc-length"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Circumference",
+   "url": "https://en.wikipedia.org/wiki/Circumference"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "a1052624a3e64839",
+    "note": "First draft"
+   }
+  ]
+ }
+}

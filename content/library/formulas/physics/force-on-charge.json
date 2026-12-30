@@ -1,0 +1,199 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.force-on-charge",
+ "name": "Force on a moving charge",
+ "category": "formula",
+ "cue": "the force on a charge moving at an angle to a magnetic field",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "q*v*B*sin(w)",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "At right angles to the motion, so it bends the path."
+  },
+  {
+   "s": "q",
+   "tex": "q",
+   "name": "charge",
+   "unit": "C",
+   "about": "An electron or proton has 1.6 × 10⁻¹⁹ C."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "A charge at rest feels nothing."
+  },
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic flux density",
+   "unit": "T",
+   "about": "The strength of the field."
+  },
+  {
+   "s": "w",
+   "tex": "\\theta",
+   "name": "angle between motion and field",
+   "unit": "°",
+   "about": "90° gives the largest force.",
+   "deg": true
+  }
+ ],
+ "what": "The force is the charge times its speed times the field, times the sine of the angle.",
+ "why": "The force never speeds the charge up. It only turns it, so charges circle in a field.",
+ "where": [
+  "Particle accelerators",
+  "Mass spectrometers",
+  "Northern lights"
+ ],
+ "solve": {
+  "F": "q*v*B*sin(w)",
+  "v": "F/(q*B*sin(w))",
+  "B": "F/(q*v*sin(w))"
+ },
+ "steps": {
+  "v": [
+   "Start with $F = qvB\\,\\sin \\theta$.",
+   "Divide both sides by $qB\\,\\sin \\theta$: $v = \\frac{F}{qB\\,\\sin \\theta}$."
+  ],
+  "B": [
+   "Start with $F = qvB\\,\\sin \\theta$.",
+   "Divide both sides by $qv\\,\\sin \\theta$: $B = \\frac{F}{qv\\,\\sin \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "q*v*B*cos(w)",
+   "why": "The force is largest when the charge crosses the field, so use sine."
+  },
+  {
+   "e": "q*B*sin(w)",
+   "why": "A charge that isn't moving feels no force. Include v."
+  },
+  {
+   "e": "q*v/B*sin(w)",
+   "why": "A stronger field gives more force, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A proton (1.6 × 10⁻¹⁹ C) moves at 2 × 10⁶ m/s at 90° to a 0.5 T field. Find the force.",
+   "given": {
+    "q": 1.6e-19,
+    "v": 2000000,
+    "B": 0.5,
+    "w": 90
+   },
+   "find": "F"
+  },
+  {
+   "q": "A 0.002 C charge at 90° to a 0.4 T field feels 0.08 N. Find its speed.",
+   "given": {
+    "q": 0.002,
+    "B": 0.4,
+    "F": 0.08,
+    "w": 90
+   },
+   "find": "v"
+  }
+ ],
+ "worked": {
+  "q": "A 0.001 C charge moves at 300 m/s at 90° to a 0.2 T field. Find the force.",
+  "steps": [
+   "Write down what you know: $q = 0.001\\text{ C}$, $v = 300\\text{ m/s}$, $B = 0.2\\text{ T}$ and $\\theta = 90°$.",
+   "Use $F = qvB\\,\\sin \\theta$.",
+   "Substitute the values: $F = {0.001} \\times {300} \\times {0.2}\\,\\sin 90°$."
+  ],
+  "answer": "$F = 0.06\\text{ N}$"
+ },
+ "assume": [
+  "The field is uniform where the charge is.",
+  "The speed is far below the speed of light."
+ ],
+ "compare": {
+  "q": "A magnetic field acts on a moving electron. Its speed…",
+  "options": [
+   "Goes up",
+   "Goes down",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "The force is always at right angles to the motion, so it does no work."
+ },
+ "sim": {
+  "inputs": {
+   "v": [
+    0,
+    1000,
+    50,
+    200
+   ],
+   "B": [
+    0.1,
+    2,
+    0.1,
+    0.5
+   ],
+   "w": [
+    10,
+    90,
+    10,
+    90
+   ]
+  },
+  "fixed": {
+   "q": 0.001
+  },
+  "look": "Set the speed to zero. A magnetic field ignores a charge at rest.",
+  "scene": "graph",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 0.03
+   },
+   {
+    "out": 0.2
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.force-on-wire",
+  "physics.vault.centripetal-force"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "11.3 Motion of a Charged Particle in a Magnetic Field",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "30b95b125e4cedc2",
+    "note": "First draft"
+   }
+  ]
+ }
+}

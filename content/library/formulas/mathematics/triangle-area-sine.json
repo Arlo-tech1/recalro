@@ -1,0 +1,208 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.triangle-area-sine",
+ "name": "Area of a triangle from an angle",
+ "category": "formula",
+ "cue": "the area of a triangle, from two sides and the angle between them",
+ "target": "K",
+ "lhs": "K",
+ "rhs": "1/2*a*b*sin(C)",
+ "vars": [
+  {
+   "s": "K",
+   "tex": "K",
+   "name": "area",
+   "unit": "m²",
+   "about": "The space inside the triangle."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "side a",
+   "unit": "m",
+   "about": "One side next to the angle."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "side b",
+   "unit": "m",
+   "about": "The other side next to the angle."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "angle between them",
+   "unit": "°",
+   "about": "The angle where the two sides meet.",
+   "deg": true
+  }
+ ],
+ "what": "The area is half the product of two sides, times the sine of the angle between them.",
+ "why": "You don't need the height, which is often hard to measure.",
+ "where": [
+  "Land surveying",
+  "Sheet metal shapes",
+  "Area swept by two vectors"
+ ],
+ "solve": {
+  "K": "1/2*a*b*sin(C)",
+  "a": "2*K/(b*sin(C))",
+  "C": "asin(2*K/(a*b))"
+ },
+ "steps": {
+  "a": [
+   "Start with $K = \\frac{1}{2}ab\\,\\sin C$.",
+   "Multiply both sides by $2$, then divide by $b\\,\\sin C$: $a = \\frac{2K}{b\\,\\sin C}$."
+  ],
+  "C": [
+   "Start with $K = \\frac{1}{2}ab\\,\\sin C$.",
+   "Multiply both sides by $2$, then divide by $ab$: $\\frac{2K}{ab} = \\sin C$.",
+   "Take the inverse sine of both sides: $C = \\sin^{-1}\\left(\\frac{2K}{ab}\\right)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*b*sin(C)",
+   "why": "That is the area of the whole parallelogram. Halve it."
+  },
+  {
+   "e": "1/2*a*b*cos(C)",
+   "why": "The height comes from the sine."
+  },
+  {
+   "e": "1/2*a*b",
+   "why": "That only works for a right angle."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Two sides of a plot are 30 m and 45 m, with 70° between them. Find its area.",
+   "given": {
+    "a": 30,
+    "b": 45,
+    "C": 70
+   },
+   "find": "K"
+  },
+  {
+   "q": "A triangle has an area of 12 m². Two sides are 6 m and 5 m. Find the acute angle between them.",
+   "given": {
+    "K": 12,
+    "a": 6,
+    "b": 5
+   },
+   "find": "C"
+  }
+ ],
+ "range": {
+  "a": [
+   3,
+   12,
+   1
+  ],
+  "b": [
+   4,
+   14,
+   1
+  ],
+  "C": [
+   30,
+   85,
+   5
+  ]
+ },
+ "worked": {
+  "q": "Two sides are 8 m and 5 m, with 30° between them. Find the area.",
+  "steps": [
+   "Write down what you know: $a = 8\\text{ m}$, $b = 5\\text{ m}$ and $C = 30°$.",
+   "Use $K = \\frac{1}{2}ab\\,\\sin C$.",
+   "Substitute the values: $K = \\frac{1}{2} \\times {8} \\times {5}\\,\\sin 30°$."
+  ],
+  "answer": "$K = 10\\text{ m²}$"
+ },
+ "assume": [
+  "The angle is the one between the two sides you use."
+ ],
+ "compare": {
+  "q": "Two sides are fixed. Which angle between them gives the largest area?",
+  "options": [
+   "45°",
+   "90°",
+   "120°"
+  ],
+  "answer": 1,
+  "why": "The sine is largest at 90°."
+ },
+ "sim": {
+  "scene": "triangle",
+  "map": {
+   "a": "a",
+   "b": "b",
+   "q": "C"
+  },
+  "inputs": {
+   "C": [
+    10,
+    170,
+    5,
+    30
+   ],
+   "a": [
+    2,
+    10,
+    1,
+    4
+   ],
+   "b": [
+    2,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Open the angle past 90°. The area starts to fall again.",
+  "out": "K",
+  "tasks": [
+   {
+    "out": 9
+   },
+   {
+    "out": 3
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sine-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "10.1 Non-right Triangles: Law of Sines",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-1-non-right-triangles-law-of-sines"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "48970ebe82d8419e",
+    "note": "First draft"
+   }
+  ]
+ }
+}

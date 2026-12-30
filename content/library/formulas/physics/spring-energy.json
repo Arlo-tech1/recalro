@@ -1,0 +1,194 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.spring-energy",
+ "name": "Energy in a spring",
+ "category": "formula",
+ "cue": "the energy stored in a stretched spring",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "1/2*k*x^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "elastic energy",
+   "unit": "J",
+   "about": "What you get back when it springs back."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "spring constant",
+   "unit": "N/m",
+   "about": "How stiff the spring is."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "extension",
+   "unit": "m",
+   "about": "The stretch or squash from its natural length."
+  }
+ ],
+ "what": "The energy is half the spring constant times the extension squared.",
+ "why": "The force grows as you stretch, so the last bit of stretch stores the most energy.",
+ "where": [
+  "Bows and catapults",
+  "Clockwork",
+  "Crash barriers"
+ ],
+ "solve": {
+  "E": "1/2*k*x^2",
+  "x": "sqrt(2*E/k)",
+  "k": "2*E/(x^2)"
+ },
+ "steps": {
+  "x": [
+   "Start with $E = \\frac{1}{2}kx^{2}$.",
+   "Multiply both sides by $2$, then divide by $k$: $\\frac{2E}{k} = x^{2}$.",
+   "Take the square root of both sides: $x = \\sqrt{\\frac{2E}{k}}$."
+  ],
+  "k": [
+   "Start with $E = \\frac{1}{2}kx^{2}$.",
+   "Multiply both sides by $2$, then divide by $x^{2}$: $k = \\frac{2E}{x^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*x^2",
+   "why": "Don't lose the half. The force starts at zero and builds up."
+  },
+  {
+   "e": "1/2*k*x",
+   "why": "The extension must be squared."
+  },
+  {
+   "e": "1/2*k^2*x",
+   "why": "The square is on the extension, not on k."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 300 N/m spring is stretched by 0.2 m. Find the energy stored.",
+   "given": {
+    "k": 300,
+    "x": 0.2
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 500 N/m spring stores 10 J. Find its extension.",
+   "given": {
+    "E": 10,
+    "k": 500
+   },
+   "find": "x"
+  }
+ ],
+ "range": {
+  "k": [
+   100,
+   800,
+   100
+  ],
+  "x": [
+   0.05,
+   0.4,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "A toy launcher has a 400 N/m spring squashed by 0.05 m. Find the energy stored.",
+  "steps": [
+   "Write down what you know: $k = 400\\text{ N/m}$ and $x = 0.05\\text{ m}$.",
+   "Use $E = \\frac{1}{2}kx^{2}$.",
+   "Substitute the values: $E = \\frac{1}{2} \\times {400} \\times {0.05}^{2}$."
+  ],
+  "answer": "$E = 0.5\\text{ J}$"
+ },
+ "assume": [
+  "The spring obeys Hooke's law.",
+  "No energy is lost as heat."
+ ],
+ "compare": {
+  "q": "You stretch a spring twice as far. The energy stored is…",
+  "options": [
+   "Twice as much",
+   "Four times as much",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The extension is squared."
+ },
+ "sim": {
+  "scene": "spring",
+  "map": {
+   "ext": "x",
+   "load": "E",
+   "stiff": "k"
+  },
+  "inputs": {
+   "x": [
+    0,
+    0.5,
+    0.05,
+    0.1
+   ],
+   "k": [
+    100,
+    600,
+    100,
+    200
+   ]
+  },
+  "look": "Go from 0.1 to 0.2 m, then from 0.4 to 0.5 m. The second step stores far more.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 50
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.hookes-law",
+  "physics.vault.kinetic-energy"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "8.1 Potential Energy of a System",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system"
+  },
+  {
+   "source": "openstax.university-physics-1",
+   "title": "15.2 Energy in Simple Harmonic Motion",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "aa677ea770293816",
+    "note": "First draft"
+   }
+  ]
+ }
+}

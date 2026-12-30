@@ -1,0 +1,177 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.circle-area",
+ "name": "Area of a circle",
+ "category": "formula",
+ "cue": "the space inside a circle",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "pi*r^2",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The space inside the circle."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Centre to edge. Half the diameter."
+  }
+ ],
+ "what": "The area of a circle is pi times the radius squared.",
+ "why": "Pipes, wires and pistons are round, so this turns a measured width into the area you need.",
+ "where": [
+  "Pipe and wire cross-sections",
+  "Piston area",
+  "Land under a sprinkler"
+ ],
+ "solve": {
+  "A": "pi*r^2",
+  "r": "sqrt(A/pi)"
+ },
+ "steps": {
+  "r": [
+   "Start with $A = \\pi r^{2}$.",
+   "Divide both sides by $\\pi$: $\\frac{A}{\\pi} = r^{2}$.",
+   "Take the square root of both sides: $r = \\sqrt{\\frac{A}{\\pi}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*pi*r",
+   "why": "That is the distance round the circle."
+  },
+  {
+   "e": "pi*2*r^2",
+   "why": "There is no 2 in the area formula."
+  },
+  {
+   "e": "pi*r",
+   "why": "The radius must be squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the area of a circle of radius 3 m.",
+   "given": {
+    "r": 3
+   },
+   "find": "A"
+  },
+  {
+   "q": "A circular pond covers 50 m². Find its radius.",
+   "given": {
+    "A": 50
+   },
+   "find": "r"
+  }
+ ],
+ "uses": [
+  {
+   "path": "fluid-mechanics",
+   "q": "A pipe has an inner radius of 0.05 m. Find its cross-sectional area.",
+   "given": {
+    "r": 0.05
+   },
+   "find": "A"
+  },
+  {
+   "path": "strength-of-materials",
+   "q": "A round steel rod has a radius of 0.01 m. Find its cross-sectional area.",
+   "given": {
+    "r": 0.01
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "r": [
+   0.5,
+   6,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A round table is 1.6 m across, so its radius is 0.8 m. Find its area.",
+  "steps": [
+   "Write down what you know: $r = 0.8\\text{ m}$.",
+   "Use $A = \\pi r^{2}$.",
+   "Substitute the values: $A = \\pi {0.8}^{2}$."
+  ],
+  "answer": "$A \\approx 2.011\\text{ m²}$"
+ },
+ "assume": [
+  "The shape is a full circle.",
+  "Use the radius, not the diameter."
+ ],
+ "compare": {
+  "q": "You double the radius of a circle. Its area becomes…",
+  "options": [
+   "Twice as big",
+   "Four times as big",
+   "Eight times as big"
+  ],
+  "answer": 1,
+  "why": "The radius is squared, and 2² = 4."
+ },
+ "sim": {
+  "inputs": {
+   "r": [
+    0.5,
+    8,
+    0.5,
+    2
+   ]
+  },
+  "look": "The curve gets steeper. Each extra metre of radius adds more area than the last.",
+  "scene": "graph",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 95
+   },
+   {
+    "out": 7.07
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.circumference",
+  "maths.vault.cylinder-volume"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Area of a circle",
+   "url": "https://en.wikipedia.org/wiki/Area_of_a_circle"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ec6fe9d1157cc0c5",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.mean-value",
+ "name": "Mean",
+ "category": "formula",
+ "cue": "the average of a set of values",
+ "target": "m",
+ "lhs": "m",
+ "rhs": "S/n",
+ "lhsTex": "\\bar{x}",
+ "vars": [
+  {
+   "s": "m",
+   "tex": "\\bar{x}",
+   "name": "mean",
+   "unit": "",
+   "about": "The balance point of the data."
+  },
+  {
+   "s": "S",
+   "tex": "\\sum x",
+   "name": "sum of the values",
+   "unit": "",
+   "about": "Add every value."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of values",
+   "unit": "",
+   "about": "Count every value, including zeros."
+  }
+ ],
+ "what": "Add up all the values, then divide by how many there are.",
+ "why": "It gives one number to stand for the whole set.",
+ "where": [
+  "Test scores",
+  "Repeated lab measurements",
+  "Daily rainfall"
+ ],
+ "solve": {
+  "m": "S/n",
+  "S": "m*n",
+  "n": "S/m"
+ },
+ "steps": {
+  "S": [
+   "Start with $\\bar{x} = \\frac{\\sum x}{n}$.",
+   "Multiply both sides by $n$: $\\sum x = \\bar{x}n$."
+  ],
+  "n": [
+   "Start with $\\bar{x} = \\frac{\\sum x}{n}$.",
+   "Multiply both sides by $n$, then divide by $\\bar{x}$: $n = \\frac{\\sum x}{\\bar{x}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "S*n",
+   "why": "Divide by the number of values."
+  },
+  {
+   "e": "n/S",
+   "why": "It is upside down."
+  },
+  {
+   "e": "S/(n-1)",
+   "why": "n − 1 is used for a sample's variance, not for its mean."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Eight readings add up to 100. Find their mean, with $n = 8$ and a sum of 100.",
+   "given": {
+    "S": 100,
+    "n": 8
+   },
+   "find": "m"
+  },
+  {
+   "q": "The mean of 5 scores is 72. Find the sum of the scores.",
+   "given": {
+    "m": 72,
+    "n": 5
+   },
+   "find": "S"
+  }
+ ],
+ "range": {
+  "S": [
+   40,
+   200,
+   10
+  ],
+  "n": [
+   4,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "The values 4, 7, 9 and 12 add up to 32. Find the mean of these 4 values.",
+  "steps": [
+   "Write down what you know: $\\sum x = 32$ and $n = 4$.",
+   "Use $\\bar{x} = \\frac{\\sum x}{n}$.",
+   "Substitute the values: $\\bar{x} = \\frac{{32}}{{4}}$."
+  ],
+  "answer": "$\\bar{x} = 8$"
+ },
+ "assume": [
+  "Every value has equal weight."
+ ],
+ "compare": {
+  "q": "One very large value is added to a small data set. The mean…",
+  "options": [
+   "Hardly changes",
+   "Is pulled towards it",
+   "Becomes the median"
+  ],
+  "answer": 1,
+  "why": "Every value is in the sum, so an extreme one moves the mean a lot."
+ },
+ "sim": {
+  "inputs": {
+   "S": [
+    10,
+    100,
+    5,
+    40
+   ],
+   "n": [
+    2,
+    10,
+    1,
+    5
+   ]
+  },
+  "look": "Add more to the total without adding values. The mean rises steadily.",
+  "scene": "graph",
+  "out": "m",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.variance",
+  "maths.vault.standard-error"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "2.5 Measures of the Center of the Data",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-5-measures-of-the-center-of-the-data"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b6a57158ed3f00f8",
+    "note": "First draft"
+   }
+  ]
+ }
+}

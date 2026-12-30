@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.magnetic-flux",
+ "name": "Magnetic flux",
+ "category": "formula",
+ "cue": "how much magnetic field passes through a loop",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "B*A*cos(q)",
+ "lhsTex": "\\Phi",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "\\Phi",
+   "name": "magnetic flux",
+   "unit": "Wb",
+   "about": "The amount of field through the loop."
+  },
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic flux density",
+   "unit": "T",
+   "about": "The strength of the field."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area of the loop",
+   "unit": "m²",
+   "about": "The area the field passes through."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle to the normal",
+   "unit": "°",
+   "about": "Between the field and a line straight out of the loop.",
+   "deg": true
+  }
+ ],
+ "what": "Flux is the field times the area, times the cosine of the angle to the loop's normal.",
+ "why": "A changing flux makes a voltage, so this comes first in every generator calculation.",
+ "where": [
+  "Generators",
+  "Transformers",
+  "Metal detectors"
+ ],
+ "solve": {
+  "P": "B*A*cos(q)",
+  "B": "P/(A*cos(q))",
+  "A": "P/(B*cos(q))"
+ },
+ "steps": {
+  "B": [
+   "Start with $\\Phi = BA\\,\\cos \\theta$.",
+   "Divide both sides by $A\\,\\cos \\theta$: $B = \\frac{\\Phi}{A\\,\\cos \\theta}$."
+  ],
+  "A": [
+   "Start with $\\Phi = BA\\,\\cos \\theta$.",
+   "Divide both sides by $B\\,\\cos \\theta$: $A = \\frac{\\Phi}{B\\,\\cos \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "B*A*sin(q)",
+   "why": "The angle is measured from the normal, so use cosine."
+  },
+  {
+   "e": "B/A",
+   "why": "A larger loop catches more field, so multiply."
+  },
+  {
+   "e": "B*A^2*cos(q)",
+   "why": "The area isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.05 m² loop faces a 0.3 T field directly, at 0° to the normal. Find the flux.",
+   "given": {
+    "B": 0.3,
+    "A": 0.05,
+    "q": 0
+   },
+   "find": "P"
+  },
+  {
+   "q": "A 0.1 m² loop at 60° to the normal has a flux of 0.02 Wb. Find the field.",
+   "given": {
+    "P": 0.02,
+    "A": 0.1,
+    "q": 60
+   },
+   "find": "B"
+  }
+ ],
+ "range": {
+  "B": [
+   0.1,
+   1,
+   0.1
+  ],
+  "A": [
+   0.01,
+   0.1,
+   0.01
+  ],
+  "q": [
+   0,
+   60,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A 0.2 m² loop is at 45° to the normal in a 0.5 T field. Find the flux.",
+  "steps": [
+   "Write down what you know: $B = 0.5\\text{ T}$, $A = 0.2\\text{ m²}$ and $\\theta = 45°$.",
+   "Use $\\Phi = BA\\,\\cos \\theta$.",
+   "Substitute the values: $\\Phi = {0.5} \\times {0.2} \\times \\cos 45°$."
+  ],
+  "answer": "$\\Phi \\approx 0.07\\,071\\text{ Wb}$"
+ },
+ "assume": [
+  "The field is the same all over the loop.",
+  "The loop is flat."
+ ],
+ "compare": {
+  "q": "The loop is turned edge-on to the field. The flux is…",
+  "options": [
+   "Zero",
+   "At its largest",
+   "Negative"
+  ],
+  "answer": 0,
+  "why": "The normal is at 90° to the field, and cos 90° = 0."
+ },
+ "sim": {
+  "inputs": {
+   "q": [
+    0,
+    180,
+    10,
+    30
+   ],
+   "B": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ],
+   "A": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "Turn the loop right round. The flux falls to zero, then reverses.",
+  "scene": "graph",
+  "out": "P",
+  "tasks": [
+   {
+    "out": -0.06
+   },
+   {
+    "out": 0.9
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.faraday"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "13.1 Faraday’s Law",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c5907d660d2cd9ce",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,200 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.z-score",
+ "name": "z-score",
+ "category": "formula",
+ "cue": "how many standard deviations a value is from the mean",
+ "target": "z",
+ "lhs": "z",
+ "rhs": "(x-u)/s",
+ "vars": [
+  {
+   "s": "z",
+   "tex": "z",
+   "name": "z-score",
+   "unit": "",
+   "about": "Positive above the mean, negative below it."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "value",
+   "unit": "",
+   "about": "The result you are looking at."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu",
+   "name": "mean",
+   "unit": "",
+   "about": "The average of the whole group."
+  },
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "standard deviation",
+   "unit": "",
+   "about": "The typical distance from the mean."
+  }
+ ],
+ "what": "It measures how far a value is from the mean, counted in standard deviations.",
+ "why": "You can compare results from different scales, like two different exams.",
+ "where": [
+  "Comparing exam scores",
+  "Growth charts",
+  "Control limits in factories"
+ ],
+ "solve": {
+  "z": "(x-u)/s",
+  "x": "z*s+u",
+  "s": "(x-u)/z"
+ },
+ "steps": {
+  "x": [
+   "Start with $z = \\frac{x - \\mu}{\\sigma}$.",
+   "Multiply both sides by $\\sigma$: $z\\sigma = x - \\mu$.",
+   "Add $\\mu$ to both sides: $x = z\\sigma + \\mu$."
+  ],
+  "s": [
+   "Start with $z = \\frac{x - \\mu}{\\sigma}$.",
+   "Multiply both sides by $\\sigma$, then divide by $z$: $\\sigma = \\frac{x - \\mu}{z}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(u-x)/s",
+   "why": "Take the mean away from the value, so results above the mean are positive."
+  },
+  {
+   "e": "x-u/s",
+   "why": "Subtract first, then divide the whole difference."
+  },
+  {
+   "e": "(x-u)*s",
+   "why": "Divide by the standard deviation."
+  }
+ ],
+ "problems": [
+  {
+   "q": "You score 74 in an exam with a mean of 62 and a standard deviation of 8. Find your z-score.",
+   "given": {
+    "x": 74,
+    "u": 62,
+    "s": 8
+   },
+   "find": "z"
+  },
+  {
+   "q": "A value has a z-score of -1.5. The mean is 50 and the standard deviation is 4. Find the value.",
+   "given": {
+    "z": -1.5,
+    "u": 50,
+    "s": 4
+   },
+   "find": "x"
+  }
+ ],
+ "range": {
+  "x": [
+   70,
+   95,
+   5
+  ],
+  "u": [
+   50,
+   65,
+   5
+  ],
+  "s": [
+   4,
+   12,
+   2
+  ]
+ },
+ "worked": {
+  "q": "A bolt is 10.3 mm long. The mean is 10 mm and the standard deviation is 0.2 mm. Find the z-score.",
+  "steps": [
+   "Write down what you know: $x = 10.3$, $\\mu = 10$ and $\\sigma = 0.2$.",
+   "Use $z = \\frac{x - \\mu}{\\sigma}$.",
+   "Substitute the values: $z = \\frac{{10.3} - {10}}{{0.2}}$."
+  ],
+  "answer": "$z = 1.5$"
+ },
+ "assume": [
+  "You know the mean and standard deviation of the group.",
+  "To turn it into a probability, the data should be roughly normal."
+ ],
+ "compare": {
+  "q": "Biology: z = 1.2. Physics: z = 0.4. In which exam did you do better compared with the class?",
+  "options": [
+   "Biology",
+   "Physics",
+   "You can't tell"
+  ],
+  "answer": 0,
+  "why": "You are further above the class average in Biology."
+ },
+ "sim": {
+  "inputs": {
+   "x": [
+    30,
+    90,
+    5,
+    65
+   ],
+   "s": [
+    2,
+    20,
+    2,
+    10
+   ]
+  },
+  "fixed": {
+   "u": 60
+  },
+  "look": "Shrink the standard deviation. The same distance from the mean becomes more unusual.",
+  "scene": "graph",
+  "out": "z",
+  "tasks": [
+   {
+    "out": -1
+   },
+   {
+    "out": 3
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.standard-error"
+ ],
+ "further": [
+  {
+   "source": "openstax.intro-statistics-2e",
+   "title": "6.1 The Standard Normal Distribution",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/6-1-the-standard-normal-distribution"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "fc77867fd05429d9",
+    "note": "First draft"
+   }
+  ]
+ }
+}

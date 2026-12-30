@@ -1,0 +1,161 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.ph",
+ "name": "pH",
+ "category": "formula",
+ "cue": "how acidic a solution is",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "-log(H)",
+ "lhsTex": "\\text{pH}",
+ "rhsTex": "-\\log_{10}[\\text{H}^+]",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "\\text{pH}",
+   "name": "pH",
+   "unit": "",
+   "about": "Below 7 is acidic at 25 °C. Above 7 is alkaline."
+  },
+  {
+   "s": "H",
+   "tex": "[\\text{H}^+]",
+   "name": "hydrogen ion concentration",
+   "unit": "",
+   "about": "As a number of mol/L."
+  }
+ ],
+ "what": "pH is minus the base-10 log of the hydrogen ion concentration.",
+ "why": "It turns awkward tiny numbers into a simple scale.",
+ "where": [
+  "Soil testing",
+  "Swimming pools",
+  "Blood tests"
+ ],
+ "solve": {
+  "p": "-log(H)",
+  "H": "10^(-p)"
+ },
+ "steps": {
+  "H": [
+   "Start with $\\text{pH} = -\\log [\\text{H}^+]$.",
+   "Change the sign of both sides: $-\\text{pH} = \\log [\\text{H}^+]$.",
+   "Raise 10 to the power of each side: $[\\text{H}^+] = 10^{-\\text{pH}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "log(H)",
+   "why": "Concentrations below 1 have negative logs. The minus sign makes pH positive."
+  },
+  {
+   "e": "-ln(H)",
+   "why": "Use the base-10 log, not the natural log."
+  },
+  {
+   "e": "1/H",
+   "why": "Take a log."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A solution has a hydrogen ion concentration of 0.001 mol/L. Find its pH.",
+   "given": {
+    "H": 0.001
+   },
+   "find": "p"
+  },
+  {
+   "q": "Lemon juice has a pH of 2.4. Find its hydrogen ion concentration in mol/L.",
+   "given": {
+    "p": 2.4
+   },
+   "find": "H"
+  }
+ ],
+ "range": {
+  "H": [
+   0.0001,
+   0.01,
+   0.0001
+  ]
+ },
+ "worked": {
+  "q": "Find the pH of 0.02 mol/L hydrochloric acid, which splits up completely.",
+  "steps": [
+   "Write down what you know: $[\\text{H}^+] = 0.02$.",
+   "Use $\\text{pH} = -\\log_{10}[\\text{H}^+]$.",
+   "Substitute the values: $\\text{pH} = -\\log {0.02}$."
+  ],
+  "answer": "$\\text{pH} \\approx 1.699$"
+ },
+ "assume": [
+  "H⁺ is the concentration of ions. A weak acid releases only some of its hydrogen."
+ ],
+ "compare": {
+  "q": "Solution A has pH 3 and B has pH 5. A has…",
+  "options": [
+   "2 times as many H⁺ ions",
+   "100 times as many H⁺ ions",
+   "Fewer H⁺ ions"
+  ],
+  "answer": 1,
+  "why": "Each step of 1 is a factor of ten."
+ },
+ "sim": {
+  "inputs": {
+   "H": [
+    0.0005,
+    0.05,
+    0.0005,
+    0.01
+   ]
+  },
+  "look": "Make the concentration ten times bigger. The pH falls by exactly 1.",
+  "scene": "graph",
+  "out": "p",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 1.4
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.buffer-ph",
+  "chem.vault.concentration",
+  "maths.vault.log-power"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "14.2 pH and pOH",
+   "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "038500a8f0d51001",
+    "note": "First draft"
+   }
+  ]
+ }
+}

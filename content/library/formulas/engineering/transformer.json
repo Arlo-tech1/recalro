@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.transformer",
+ "name": "Transformer equation",
+ "category": "formula",
+ "cue": "the output voltage of a transformer",
+ "target": "V2",
+ "lhs": "V2",
+ "rhs": "V1*N2/N1",
+ "vars": [
+  {
+   "s": "V2",
+   "tex": "V_2",
+   "name": "secondary voltage",
+   "unit": "V",
+   "about": "The output."
+  },
+  {
+   "s": "V1",
+   "tex": "V_1",
+   "name": "primary voltage",
+   "unit": "V",
+   "about": "The input."
+  },
+  {
+   "s": "N1",
+   "tex": "N_1",
+   "name": "primary turns",
+   "unit": "",
+   "about": "Turns on the input coil."
+  },
+  {
+   "s": "N2",
+   "tex": "N_2",
+   "name": "secondary turns",
+   "unit": "",
+   "about": "Turns on the output coil."
+  }
+ ],
+ "what": "The voltages are in the same ratio as the number of turns.",
+ "why": "High voltage wastes less power in long cables, so the grid steps it up, then back down.",
+ "where": [
+  "The power grid",
+  "Phone chargers",
+  "Welding machines"
+ ],
+ "solve": {
+  "V2": "V1*N2/N1",
+  "N2": "V2*N1/V1",
+  "V1": "V2*N1/N2"
+ },
+ "steps": {
+  "N2": [
+   "Start with $V_2 = \\frac{V_1N_2}{N_1}$.",
+   "Multiply both sides by $N_1$, then divide by $V_1$: $N_2 = \\frac{V_2N_1}{V_1}$."
+  ],
+  "V1": [
+   "Start with $V_2 = \\frac{V_1N_2}{N_1}$.",
+   "Multiply both sides by $N_1$, then divide by $N_2$: $V_1 = \\frac{V_2N_1}{N_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V1*N1/N2",
+   "why": "More secondary turns give a higher output, so N₂ goes on top."
+  },
+  {
+   "e": "V1*N1*N2",
+   "why": "It is the ratio of turns that matters."
+  },
+  {
+   "e": "V1/(N1*N2)",
+   "why": "The secondary turns go on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A transformer has 1000 primary turns and 50 secondary turns on a 240 V supply. Find the output voltage.",
+   "given": {
+    "N1": 1000,
+    "N2": 50,
+    "V1": 240
+   },
+   "find": "V2"
+  },
+  {
+   "q": "A 230 V supply feeds 920 primary turns. How many secondary turns give 12 V?",
+   "given": {
+    "V1": 230,
+    "N1": 920,
+    "V2": 12
+   },
+   "find": "N2"
+  }
+ ],
+ "range": {
+  "V1": [
+   100,
+   240,
+   20
+  ],
+  "N1": [
+   200,
+   1000,
+   100
+  ],
+  "N2": [
+   50,
+   500,
+   50
+  ]
+ },
+ "worked": {
+  "q": "A 120 V supply feeds 300 turns. The secondary has 900 turns. Find the output voltage.",
+  "steps": [
+   "Write down what you know: $V_1 = 120\\text{ V}$, $N_1 = 300$ and $N_2 = 900$.",
+   "Use $V_2 = \\frac{V_1N_2}{N_1}$.",
+   "Substitute the values: $V_2 = \\frac{{120} \\times {900}}{{300}}$."
+  ],
+  "answer": "$V_2 = 360\\text{ V}$"
+ },
+ "assume": [
+  "The supply is AC. A transformer does nothing with steady DC.",
+  "Losses are ignored."
+ ],
+ "compare": {
+  "q": "A transformer doubles the voltage. The current it can supply…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "Power in equals power out, so more voltage means less current."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "N2": [
+    50,
+    1000,
+    50,
+    200
+   ],
+   "N1": [
+    100,
+    1000,
+    100,
+    500
+   ],
+   "V1": [
+    20,
+    240,
+    20,
+    120
+   ]
+  },
+  "look": "Give both coils the same number of turns. The voltage passes through unchanged.",
+  "out": "V2",
+  "tasks": [
+   {
+    "out": 40
+   },
+   {
+    "out": 80
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.rms-voltage",
+  "physics.vault.faraday"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-2",
+   "title": "15.6 Transformers",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "453a3e2ffd0aa13a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

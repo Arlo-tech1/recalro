@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.cantilever-deflection",
+ "name": "Deflection of a cantilever",
+ "category": "formula",
+ "cue": "how far the free end of a cantilever sags under an end load",
+ "target": "d",
+ "lhs": "d",
+ "rhs": "F*L^3/(3*E*I)",
+ "lhsTex": "\\delta",
+ "vars": [
+  {
+   "s": "d",
+   "tex": "\\delta",
+   "name": "deflection at the free end",
+   "unit": "m",
+   "about": "How far the tip drops."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "load at the free end",
+   "unit": "N",
+   "about": "At right angles to the beam."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "length",
+   "unit": "m",
+   "about": "From the wall to the load."
+  },
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "Young's modulus",
+   "unit": "Pa",
+   "about": "Stiffness of the material."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "second moment of area",
+   "unit": "m⁴",
+   "about": "From the shape of the section."
+  }
+ ],
+ "what": "The sag grows with the load and the length cubed, and falls with stiffness.",
+ "why": "Beams often fail by sagging too much long before they break.",
+ "where": [
+  "Balconies",
+  "Diving boards",
+  "Aircraft wings"
+ ],
+ "solve": {
+  "d": "F*L^3/(3*E*I)",
+  "F": "3*d*E*I/(L^3)",
+  "I": "F*L^3/(3*E*d)"
+ },
+ "steps": {
+  "F": [
+   "Start with $\\delta = \\frac{FL^{3}}{3EI}$.",
+   "Multiply both sides by $3EI$, then divide by $L^{3}$: $F = \\frac{3\\delta EI}{L^{3}}$."
+  ],
+  "I": [
+   "Start with $\\delta = \\frac{FL^{3}}{3EI}$.",
+   "Multiply both sides by $I$, then divide by $\\delta$ and $3E$: $I = \\frac{FL^{3}}{3E\\delta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*L^2/(3*E*I)",
+   "why": "The length is cubed."
+  },
+  {
+   "e": "F*L^3/(48*E*I)",
+   "why": "That is for a beam held at both ends and loaded in the middle."
+  },
+  {
+   "e": "F*L^3/(8*E*I)",
+   "why": "The 8 belongs to a load spread along the beam."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 2 m cantilever carries 1500 N at its end. $E$ = 2 × 10¹¹ Pa and $I$ = 5 × 10⁻⁶ m⁴. Find the deflection.",
+   "given": {
+    "L": 2,
+    "F": 1500,
+    "E": 200000000000,
+    "I": 0.000005
+   },
+   "find": "d"
+  },
+  {
+   "q": "A 1 m cantilever must sag no more than 0.002 m. $E$ = 2 × 10¹¹ Pa and $I$ = 1 × 10⁻⁶ m⁴. Find the largest end load.",
+   "given": {
+    "L": 1,
+    "d": 0.002,
+    "E": 200000000000,
+    "I": 0.000001
+   },
+   "find": "F"
+  }
+ ],
+ "worked": {
+  "q": "A 3 m cantilever carries 1000 N at its end. $E$ = 2 × 10¹¹ Pa and $I$ = 1 × 10⁻⁵ m⁴. Find the deflection.",
+  "steps": [
+   "Write down what you know: $F = 1000\\text{ N}$, $L = 3\\text{ m}$, $E = 2 \\times 10^{11}\\text{ Pa}$ and $I = 1 \\times 10^{-5}\\text{ m⁴}$.",
+   "Use $\\delta = \\frac{FL^{3}}{3EI}$.",
+   "Substitute the values: $\\delta = \\frac{{1000} \\times {3}^{3}}{3 \\times {2 \\times 10^{11}} \\times {1 \\times 10^{-5}}}$."
+  ],
+  "answer": "$\\delta = 0.0045\\text{ m}$"
+ },
+ "assume": [
+  "One end is held rigidly and the load is at the other.",
+  "The sag is small and the beam stays elastic."
+ ],
+ "compare": {
+  "q": "You double the length of a cantilever. The sag becomes…",
+  "options": [
+   "2 times",
+   "4 times",
+   "8 times"
+  ],
+  "answer": 2,
+  "why": "The length is cubed."
+ },
+ "sim": {
+  "scene": "bar",
+  "shape": "bend",
+  "map": {
+   "F": "F",
+   "ext": "d",
+   "L": "L"
+  },
+  "inputs": {
+   "L": [
+    0.5,
+    4,
+    0.5,
+    2
+   ],
+   "F": [
+    0,
+    5000,
+    250,
+    1000
+   ],
+   "I": [
+    0.000001,
+    0.00001,
+    0.000001,
+    0.000005
+   ]
+  },
+  "fixed": {
+   "E": 200000000000
+  },
+  "look": "Halve the length. The sag almost vanishes.",
+  "out": "d",
+  "tasks": [
+   {
+    "out": 0.04
+   },
+   {
+    "out": 0.001
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.second-moment-rectangle",
+  "eng.vault.bending-stress"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Deflection (engineering)",
+   "url": "https://en.wikipedia.org/wiki/Deflection_(engineering)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "1e20b1f18f689685",
+    "note": "First draft"
+   }
+  ]
+ }
+}

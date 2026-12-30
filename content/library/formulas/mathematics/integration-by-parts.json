@@ -1,0 +1,164 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integration-by-parts",
+ "name": "Integration by parts",
+ "category": "formula",
+ "cue": "the integral of a product, using parts",
+ "op": "int",
+ "lhsTex": "\\int u\\,dv",
+ "rhs": "u*v-W",
+ "check": {
+  "parts": true
+ },
+ "vars": [
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "part you differentiate",
+   "unit": "",
+   "about": "Choose the part that gets simpler when you differentiate it."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "integral of the other part",
+   "unit": "",
+   "about": "Integrate dv to get this."
+  },
+  {
+   "s": "W",
+   "tex": "\\int v\\,du",
+   "name": "remaining integral",
+   "unit": "",
+   "about": "It should be easier than the one you started with."
+  }
+ ],
+ "what": "It swaps a hard integral of a product for an easier one.",
+ "why": "It is the product rule for derivatives, run backwards.",
+ "where": [
+  "Integrals like x eˣ and x sin x",
+  "Fourier series",
+  "Average lifetimes in decay"
+ ],
+ "wrong": [
+  {
+   "e": "u*v+W",
+   "why": "The remaining integral is subtracted."
+  },
+  {
+   "e": "u*W-v",
+   "why": "The product u v comes first, then the remaining integral."
+  },
+  {
+   "e": "u*v",
+   "why": "Don't forget the remaining integral."
+  }
+ ],
+ "problems": [
+  {
+   "f": "x*exp(x)",
+   "ans": "x*exp(x)-exp(x)",
+   "steps": [
+    "Let $u = x$ and $dv = e^x\\,dx$, so $du = dx$ and $v = e^x$.",
+    "$uv - \\int v\\,du = xe^x - \\int e^x\\,dx$.",
+    "The last integral is $e^x$."
+   ]
+  },
+  {
+   "f": "x*cos(x)",
+   "ans": "x*sin(x)+cos(x)",
+   "steps": [
+    "Let $u = x$ and $dv = \\cos x\\,dx$, so $v = \\sin x$.",
+    "$x\\sin x - \\int \\sin x\\,dx$.",
+    "The last integral is $-\\cos x$, and subtracting it adds $\\cos x$."
+   ]
+  },
+  {
+   "f": "ln(x)",
+   "ans": "x*ln(x)-x",
+   "steps": [
+    "Let $u = \\ln x$ and $dv = dx$, so $du = \\frac{1}{x}\\,dx$ and $v = x$.",
+    "$x\\ln x - \\int 1\\,dx = x\\ln x - x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int x e^{2x}\\,dx$.",
+  "steps": [
+   "Let $u = x$ and $dv = e^{2x}\\,dx$, so $du = dx$ and $v = \\frac{1}{2}e^{2x}$.",
+   "$uv - \\int v\\,du = \\frac{1}{2}xe^{2x} - \\int \\frac{1}{2}e^{2x}\\,dx$.",
+   "Integrate the last part."
+  ],
+  "answer": "$\\frac{1}{2}xe^{2x} - \\frac{1}{4}e^{2x} + C$"
+ },
+ "assume": [
+  "The function is a product you can split into u and dv.",
+  "You can integrate dv."
+ ],
+ "compare": {
+  "q": "For ∫ x sin x dx, which choice of u works best?",
+  "options": [
+   "u = x",
+   "u = sin x",
+   "u = x sin x"
+  ],
+  "answer": 0,
+  "why": "x becomes 1 when you differentiate it, so the next integral is simpler."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "x*exp(-x)",
+  "df": "1-(x+1)*exp(-x)",
+  "inputs": {
+   "x": [
+    0,
+    8,
+    0.25,
+    1
+   ]
+  },
+  "look": "This area was found by parts. As x grows it settles at exactly 1.",
+  "tasks": [
+   {
+    "out": 0.76
+   },
+   {
+    "out": 0.0902
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.product-rule",
+  "maths.vault.integral-exp"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-2",
+   "title": "3.1 Integration by Parts",
+   "url": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "ff707bff743ee956",
+    "note": "First draft"
+   }
+  ]
+ }
+}

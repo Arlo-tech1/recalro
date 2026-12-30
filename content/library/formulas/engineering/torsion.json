@@ -1,0 +1,209 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.torsion",
+ "name": "Torsional shear stress",
+ "category": "formula",
+ "cue": "the shear stress in a twisted shaft",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "T*r/J",
+ "lhsTex": "\\tau",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\tau",
+   "name": "shear stress",
+   "unit": "Pa",
+   "about": "Largest at the surface of the shaft."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "torque",
+   "unit": "N·m",
+   "about": "The twist on the shaft."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance from the centre",
+   "unit": "m",
+   "about": "Use the outside radius for the largest stress."
+  },
+  {
+   "s": "J",
+   "tex": "J",
+   "name": "polar second moment of area",
+   "unit": "m⁴",
+   "about": "From the shape of the section."
+  }
+ ],
+ "what": "The stress is the torque times the distance from the centre, divided by J.",
+ "why": "It sizes drive shafts so they don't shear.",
+ "where": [
+  "Car drive shafts",
+  "Drill bits",
+  "Wind turbine shafts"
+ ],
+ "solve": {
+  "s": "T*r/J",
+  "T": "s*J/r",
+  "J": "T*r/s"
+ },
+ "steps": {
+  "T": [
+   "Start with $\\tau = \\frac{Tr}{J}$.",
+   "Multiply both sides by $J$, then divide by $r$: $T = \\frac{\\tau J}{r}$."
+  ],
+  "J": [
+   "Start with $\\tau = \\frac{Tr}{J}$.",
+   "Multiply both sides by $J$, then divide by $\\tau$: $J = \\frac{Tr}{\\tau}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "T*J/r",
+   "why": "A larger J spreads the load, so it goes underneath."
+  },
+  {
+   "e": "T/(r*J)",
+   "why": "Stress grows towards the surface, so r goes on top."
+  },
+  {
+   "e": "T/J",
+   "why": "Include the distance from the centre."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A shaft carries 500 N·m with a radius of 0.02 m and $J$ = 2.5 × 10⁻⁷ m⁴. Find the largest shear stress.",
+   "given": {
+    "T": 500,
+    "r": 0.02,
+    "J": 2.5e-7
+   },
+   "find": "s"
+  },
+  {
+   "q": "A shaft with a radius of 0.03 m and $J$ = 1 × 10⁻⁶ m⁴ can take 6 × 10⁷ Pa. Find the largest torque.",
+   "given": {
+    "r": 0.03,
+    "J": 0.000001,
+    "s": 60000000
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "T": [
+   100,
+   2000,
+   100
+  ],
+  "r": [
+   0.01,
+   0.05,
+   0.01
+  ],
+  "J": [
+   0.000001,
+   0.00001,
+   0.000001
+  ]
+ },
+ "worked": {
+  "q": "Find the shear stress with a torque of 800 N·m, $r = 0.025$ m and $J$ = 5 × 10⁻⁷ m⁴.",
+  "steps": [
+   "Write down what you know: $T = 800\\text{ N·m}$, $r = 0.025\\text{ m}$ and $J = 5 \\times 10^{-7}\\text{ m⁴}$.",
+   "Use $\\tau = \\frac{Tr}{J}$.",
+   "Substitute the values: $\\tau = \\frac{{800} \\times {0.025}}{{5 \\times 10^{-7}}}$."
+  ],
+  "answer": "$\\tau = 4 \\times 10^{7}\\text{ Pa}$"
+ },
+ "assume": [
+  "The shaft is round and the same all along.",
+  "The material is still elastic."
+ ],
+ "compare": {
+  "q": "Why are many drive shafts hollow?",
+  "options": [
+   "The centre carries little stress",
+   "Air cools them",
+   "They are stiffer than solid ones of the same size"
+  ],
+  "answer": 0,
+  "why": "Stress is small near the centre, so removing it saves weight."
+ },
+ "sim": {
+  "scene": "bar",
+  "shape": "twist",
+  "map": {
+   "F": "T"
+  },
+  "inputs": {
+   "T": [
+    0,
+    2000,
+    100,
+    500
+   ],
+   "r": [
+    0,
+    0.05,
+    0.005,
+    0.02
+   ],
+   "J": [
+    0.000001,
+    0.00001,
+    0.000001,
+    0.000002
+   ]
+  },
+  "look": "Move from the surface to the centre. The stress falls to zero.",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 8000000
+   },
+   {
+    "out": 3000000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.bending-stress",
+  "eng.vault.shaft-power",
+  "physics.vault.moment"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Torsion (mechanics)",
+   "url": "https://en.wikipedia.org/wiki/Torsion_(mechanics)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "32f35afc3db74254",
+    "note": "First draft"
+   }
+  ]
+ }
+}

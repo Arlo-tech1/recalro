@@ -1,0 +1,168 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.integral-exp",
+ "name": "Integral of e to the kx",
+ "category": "formula",
+ "cue": "the integral of e to the power kx",
+ "op": "int",
+ "lhsTex": "\\int e^{kx}\\,dx",
+ "rhs": "exp(k*x)/k+C",
+ "check": {
+  "f": "exp(k*x)",
+  "ans": "exp(k*x)/k+C"
+ },
+ "vars": [
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "rate",
+   "unit": "",
+   "about": "The number multiplying x. It can't be zero."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are integrating with respect to."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "constant",
+   "unit": "",
+   "about": "Any fixed number. It disappears when you differentiate, so it has to be put back."
+  }
+ ],
+ "what": "Keep the exponential and divide by the number multiplying x.",
+ "why": "Differentiating brings the k down in front, so integrating has to divide it out again.",
+ "where": [
+  "Charge that has flowed into a capacitor",
+  "Total drug absorbed",
+  "Discounted future payments"
+ ],
+ "wrong": [
+  {
+   "e": "k*exp(k*x)+C",
+   "why": "That is differentiating. Integrating divides by k."
+  },
+  {
+   "e": "exp(k*x)+C",
+   "why": "Divide by k to undo the chain rule."
+  },
+  {
+   "e": "exp(k*x+1)/(k*x+1)+C",
+   "why": "The power rule doesn't apply. x is in the power."
+  }
+ ],
+ "problems": [
+  {
+   "f": "exp(3*x)",
+   "ans": "exp(3*x)/3",
+   "steps": [
+    "The exponential stays the same.",
+    "Divide by 3."
+   ]
+  },
+  {
+   "f": "6*exp(2*x)",
+   "ans": "3*exp(2*x)",
+   "steps": [
+    "The exponential stays the same.",
+    "$\\frac{6}{2} = 3$."
+   ]
+  },
+  {
+   "f": "exp(x)+1",
+   "ans": "exp(x)+x",
+   "steps": [
+    "$e^x$ integrates to itself.",
+    "The 1 integrates to $x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Find $\\int 10e^{5x}\\,dx$.",
+  "steps": [
+   "The exponential stays as $e^{5x}$.",
+   "Divide by 5: $\\frac{10}{5} = 2$.",
+   "Add the constant."
+  ],
+  "answer": "$2e^{5x} + C$"
+ },
+ "assume": [
+  "k is a constant and isn't zero."
+ ],
+ "compare": {
+  "q": "Which function is its own integral, apart from the constant?",
+  "options": [
+   "x²",
+   "eˣ",
+   "1/x"
+  ],
+  "answer": 1,
+  "why": "With k = 1 nothing changes."
+ },
+ "sim": {
+  "scene": "area",
+  "f": "exp(-k*x)",
+  "df": "(1-exp(-k*x))/k",
+  "inputs": {
+   "x": [
+    0,
+    6,
+    0.25,
+    1
+   ],
+   "k": [
+    0.5,
+    2,
+    0.5,
+    1
+   ]
+  },
+  "look": "This one decays. However far right you go, the area never passes 1/k.",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": 0.95
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.derivative-exp",
+  "maths.vault.integral-power"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "5.6 Integrals Involving Exponential and Logarithmic Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0f8b1ec29f8e1921",
+    "note": "First draft"
+   }
+  ]
+ }
+}

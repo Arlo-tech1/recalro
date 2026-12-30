@@ -1,0 +1,193 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.hookes-law",
+ "name": "Hooke's law",
+ "category": "law",
+ "cue": "the force needed to stretch a spring",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "k*x",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "The stretching force, equal to the spring's pull back."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "spring constant",
+   "unit": "N/m",
+   "about": "How stiff the spring is."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "extension",
+   "unit": "m",
+   "about": "The stretch beyond its natural length."
+  }
+ ],
+ "what": "The stretch of a spring is proportional to the force on it.",
+ "why": "It makes a spring into a measuring tool, and describes any small elastic movement.",
+ "where": [
+  "Spring balances",
+  "Car suspension",
+  "Atomic force microscopes"
+ ],
+ "solve": {
+  "F": "k*x",
+  "k": "F/x",
+  "x": "F/k"
+ },
+ "steps": {
+  "k": [
+   "Start with $F = kx$.",
+   "Divide both sides by $x$: $k = \\frac{F}{x}$."
+  ],
+  "x": [
+   "Start with $F = kx$.",
+   "Divide both sides by $k$: $x = \\frac{F}{k}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k/x",
+   "why": "The force grows with the extension, so multiply."
+  },
+  {
+   "e": "k*x^2",
+   "why": "The extension isn't squared. That belongs to the energy."
+  },
+  {
+   "e": "1/2*k*x",
+   "why": "There is no half in the force."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A spring has a constant of 200 N/m. Find the force that stretches it by 0.15 m.",
+   "given": {
+    "k": 200,
+    "x": 0.15
+   },
+   "find": "F"
+  },
+  {
+   "q": "A 12 N force stretches a spring by 0.04 m. Find the spring constant.",
+   "given": {
+    "F": 12,
+    "x": 0.04
+   },
+   "find": "k"
+  }
+ ],
+ "range": {
+  "k": [
+   50,
+   500,
+   50
+  ],
+  "x": [
+   0.02,
+   0.2,
+   0.02
+  ]
+ },
+ "worked": {
+  "q": "A spring of constant 80 N/m carries a 20 N load. Find its extension.",
+  "steps": [
+   "Write down what you know: $F = 20\\text{ N}$ and $k = 80\\text{ N/m}$.",
+   "Rearrange for $x$: $x = \\frac{F}{k}$.",
+   "Substitute the values: $x = \\frac{{20}}{{80}}$."
+  ],
+  "answer": "$x = 0.25\\text{ m}$"
+ },
+ "assume": [
+  "The spring isn't stretched past its elastic limit.",
+  "x is the change in length, not the total length."
+ ],
+ "compare": {
+  "q": "A stiffer spring holds the same load. It stretches…",
+  "options": [
+   "More",
+   "Less",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "x = F/k, so a bigger k gives a smaller extension."
+ },
+ "sim": {
+  "scene": "spring",
+  "map": {
+   "ext": "x",
+   "load": "F",
+   "stiff": "k"
+  },
+  "inputs": {
+   "x": [
+    0,
+    0.5,
+    0.05,
+    0.1
+   ],
+   "k": [
+    50,
+    400,
+    50,
+    100
+   ]
+  },
+  "look": "Each extra bit of stretch needs the same extra force.",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 100
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.spring-energy",
+  "physics.vault.spring-period"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "15.1 Simple Harmonic Motion",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion"
+  },
+  {
+   "source": "openstax.university-physics-1",
+   "title": "12.3 Stress, Strain, and Elastic Modulus",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "9f6b28422d35d5cd",
+    "note": "First draft"
+   }
+  ]
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.gibbs-energy",
+ "name": "Gibbs free energy",
+ "category": "formula",
+ "cue": "whether a reaction can happen by itself",
+ "target": "G",
+ "lhs": "G",
+ "rhs": "H-T*S",
+ "lhsTex": "\\Delta G",
+ "rhsTex": "\\Delta H - T\\,\\Delta S",
+ "vars": [
+  {
+   "s": "G",
+   "tex": "\\Delta G",
+   "name": "Gibbs energy change",
+   "unit": "J/mol",
+   "about": "Negative means it can happen by itself."
+  },
+  {
+   "s": "H",
+   "tex": "\\Delta H",
+   "name": "enthalpy change",
+   "unit": "J/mol",
+   "about": "Watch the unit. Tables often use kJ/mol."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  },
+  {
+   "s": "S",
+   "tex": "\\Delta S",
+   "name": "entropy change",
+   "unit": "J/(mol·K)",
+   "about": "Positive when things become more spread out."
+  }
+ ],
+ "what": "It is the enthalpy change minus temperature times the entropy change.",
+ "why": "It settles the contest between giving out heat and spreading out.",
+ "where": [
+  "Extracting metals",
+  "Batteries",
+  "Protein folding"
+ ],
+ "solve": {
+  "G": "H-T*S",
+  "T": "(H-G)/S",
+  "S": "(H-G)/T"
+ },
+ "steps": {
+  "T": [
+   "Start with $\\Delta G = \\Delta H - T\\Delta S$.",
+   "Add $T\\Delta S$ to both sides and subtract the left side: $\\Delta H - \\Delta G = T\\Delta S$.",
+   "Divide both sides by $\\Delta S$: $T = \\frac{\\Delta H - \\Delta G}{\\Delta S}$."
+  ],
+  "S": [
+   "Start with $\\Delta G = \\Delta H - T\\Delta S$.",
+   "Add $T\\Delta S$ to both sides and subtract the left side: $\\Delta H - \\Delta G = T\\Delta S$.",
+   "Divide both sides by $T$: $\\Delta S = \\frac{\\Delta H - \\Delta G}{T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "H+T*S",
+   "why": "More entropy helps the reaction, so it must lower ΔG."
+  },
+  {
+   "e": "H-S",
+   "why": "The entropy change must be multiplied by the temperature."
+  },
+  {
+   "e": "T*S-H",
+   "why": "The signs are the wrong way round."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction has ΔH = -90000 J/mol and ΔS = -200 J/(mol·K). Find ΔG at 300 K.",
+   "given": {
+    "H": -90000,
+    "S": -200,
+    "T": 300
+   },
+   "find": "G"
+  },
+  {
+   "q": "A reaction has ΔH = 178000 J/mol and ΔS = 160 J/(mol·K). At what temperature is ΔG = 0 J/mol?",
+   "given": {
+    "H": 178000,
+    "S": 160,
+    "G": 0
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "H": [
+   -100000,
+   100000,
+   10000
+  ],
+  "T": [
+   300,
+   1000,
+   50
+  ],
+  "S": [
+   50,
+   300,
+   10
+  ]
+ },
+ "worked": {
+  "q": "A reaction has ΔH = 50000 J/mol and ΔS = 120 J/(mol·K). Find ΔG at 500 K.",
+  "steps": [
+   "Write down what you know: $\\Delta H = 50\\,000\\text{ J/mol}$, $T = 500\\text{ K}$ and $\\Delta S = 120\\text{ J/(mol·K)}$.",
+   "Use $\\Delta G = \\Delta H - T\\,\\Delta S$.",
+   "Substitute the values: $\\Delta G = {50\\,000} - {500} \\times {120}$."
+  ],
+  "answer": "$\\Delta G = -10\\,000\\text{ J/mol}$"
+ },
+ "assume": [
+  "Temperature is in kelvin.",
+  "ΔH and ΔS both use joules, not one in kilojoules.",
+  "The temperature and pressure are constant."
+ ],
+ "compare": {
+  "q": "A reaction takes in heat and increases entropy. It can happen by itself…",
+  "options": [
+   "Never",
+   "Only when hot enough",
+   "Only when cold"
+  ],
+  "answer": 1,
+  "why": "At a high enough temperature, TΔS beats ΔH."
+ },
+ "sim": {
+  "inputs": {
+   "T": [
+    100,
+    1500,
+    50,
+    300
+   ],
+   "H": [
+    -100000,
+    100000,
+    20000,
+    60000
+   ],
+   "S": [
+    -200,
+    200,
+    20,
+    100
+   ]
+  },
+  "look": "Raise the temperature until ΔG turns negative.",
+  "scene": "graph",
+  "out": "G",
+  "tasks": [
+   {
+    "out": 90000
+   },
+   {
+    "out": -20000
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.molar-enthalpy",
+  "chem.vault.gibbs-equilibrium"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "16.4 Free Energy",
+   "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2031eb5840db978b",
+    "note": "First draft"
+   }
+  ]
+ }
+}

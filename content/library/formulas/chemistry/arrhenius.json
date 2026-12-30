@@ -1,0 +1,196 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.arrhenius",
+ "name": "Arrhenius equation",
+ "category": "formula",
+ "cue": "how the rate constant depends on temperature",
+ "target": "k",
+ "lhs": "k",
+ "rhs": "A*exp(-E/(R*T))",
+ "vars": [
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "rate constant",
+   "unit": "s⁻¹",
+   "about": "Shown here for a first-order reaction."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "pre-exponential factor",
+   "unit": "s⁻¹",
+   "about": "How often molecules collide the right way round."
+  },
+  {
+   "s": "E",
+   "tex": "E_a",
+   "name": "activation energy",
+   "unit": "J/mol",
+   "about": "The energy needed to start. Tables often use kJ/mol."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "gas constant",
+   "unit": "J/(mol·K)",
+   "about": "8.314.",
+   "const": 8.314
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin. Add 273 to a Celsius temperature."
+  }
+ ],
+ "what": "The rate constant grows quickly with temperature and falls with activation energy.",
+ "why": "It explains why food keeps in a fridge and why catalysts matter.",
+ "where": [
+  "Food storage",
+  "Catalysts",
+  "Predicting shelf life"
+ ],
+ "solve": {
+  "k": "A*exp(-E/(R*T))",
+  "E": "-(R*T*ln(k/A))",
+  "T": "-E/(R*ln(k/A))"
+ },
+ "steps": {
+  "E": [
+   "Start with $k = Ae^{-\\frac{E_a}{RT}}$.",
+   "Divide both sides by $A$: $\\frac{k}{A} = e^{-\\frac{E_a}{RT}}$.",
+   "Take natural logs of both sides: $\\ln\\frac{k}{A} = -\\frac{E_a}{RT}$.",
+   "Multiply both sides by $-RT$: $E_a = -RT\\ln\\frac{k}{A}$."
+  ],
+  "T": [
+   "Start with $k = Ae^{-\\frac{E_a}{RT}}$.",
+   "Divide both sides by $A$: $\\frac{k}{A} = e^{-\\frac{E_a}{RT}}$.",
+   "Take natural logs of both sides: $\\ln\\frac{k}{A} = -\\frac{E_a}{RT}$.",
+   "Multiply by $T$ and divide by the log: $T = -\\frac{E_a}{R\\ln(k/A)}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A*exp(E/(R*T))",
+   "why": "A higher barrier slows the reaction, so the power is negative."
+  },
+  {
+   "e": "A*exp(-R*T/E)",
+   "why": "Activation energy goes on top in the power."
+  },
+  {
+   "e": "A*E/(R*T)",
+   "why": "It is an exponential, not a simple fraction."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction has $A$ = 1 × 10¹⁰ s⁻¹ and an activation energy of 50000 J/mol. Find the rate constant at 300 K. Use $R = 8.314$ J/(mol·K).",
+   "given": {
+    "A": 10000000000,
+    "E": 50000,
+    "T": 300
+   },
+   "find": "k"
+  },
+  {
+   "q": "A reaction has $A$ = 1 × 10¹² s⁻¹ and $k = 0.02$ s⁻¹ at 350 K. Find its activation energy.",
+   "given": {
+    "A": 1000000000000,
+    "k": 0.02,
+    "T": 350
+   },
+   "find": "E"
+  }
+ ],
+ "worked": {
+  "q": "Find the rate constant at 400 K when $A$ = 1 × 10¹⁰ s⁻¹ and the activation energy is 60000 J/mol.",
+  "steps": [
+   "Write down what you know: $A = 1 \\times 10^{10}\\text{ s⁻¹}$, $E_a = 60\\,000\\text{ J/mol}$, $R = 8.314\\text{ J/(mol·K)}$ and $T = 400\\text{ K}$.",
+   "Use $k = A\\,e^{\\frac{-E_a}{RT}}$.",
+   "Substitute the values: $k = {1 \\times 10^{10}}\\,e^{\\frac{-{60\\,000}}{{8.314} \\times {400}}}$."
+  ],
+  "answer": "$k \\approx 146.1\\text{ s⁻¹}$"
+ },
+ "assume": [
+  "Temperature is in kelvin.",
+  "The activation energy is in joules per mole.",
+  "A and the activation energy barely change over the range."
+ ],
+ "compare": {
+  "q": "A catalyst speeds up a reaction mainly by…",
+  "options": [
+   "Raising the temperature",
+   "Lowering the activation energy",
+   "Adding more reactant"
+  ],
+  "answer": 1,
+  "why": "It offers an easier route."
+ },
+ "sim": {
+  "inputs": {
+   "T": [
+    280,
+    500,
+    10,
+    300
+   ],
+   "E": [
+    40000,
+    80000,
+    5000,
+    50000
+   ]
+  },
+  "fixed": {
+   "A": 10000000000
+  },
+  "look": "Warm it by just 10 K. The rate constant often doubles or nearly so.",
+  "scene": "graph",
+  "out": "k",
+  "tasks": [
+   {
+    "out": 0.03
+   },
+   {
+    "out": 92
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.rate-law",
+  "maths.vault.exponential-growth"
+ ],
+ "further": [
+  {
+   "source": "openstax.chemistry-2e",
+   "title": "12.5 Collision Theory",
+   "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "3006affc27433e13",
+    "note": "First draft"
+   }
+  ]
+ }
+}

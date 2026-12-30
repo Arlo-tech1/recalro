@@ -1,0 +1,201 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.cramers-rule",
+ "name": "Cramer's rule for x",
+ "category": "law",
+ "cue": "x, in two simultaneous equations",
+ "target": "x",
+ "lhs": "x",
+ "rhs": "(p*d-b*q)/(a*d-b*c)",
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "first unknown",
+   "unit": "",
+   "about": "The solution for x."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "x term in equation 1",
+   "unit": "",
+   "about": "From ax + by = p."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "y term in equation 1",
+   "unit": "",
+   "about": "From ax + by = p."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "x term in equation 2",
+   "unit": "",
+   "about": "From cx + dy = q."
+  },
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "y term in equation 2",
+   "unit": "",
+   "about": "From cx + dy = q."
+  },
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "right side of equation 1",
+   "unit": "",
+   "about": "The constant in the first equation."
+  },
+  {
+   "s": "q",
+   "tex": "q",
+   "name": "right side of equation 2",
+   "unit": "",
+   "about": "The constant in the second equation."
+  }
+ ],
+ "what": "x is one determinant divided by another. On top, the constants replace the column of x terms.",
+ "why": "You get one unknown directly, without working out the other.",
+ "where": [
+  "Circuit currents",
+  "Forces in a frame",
+  "Mixing problems"
+ ],
+ "solve": {
+  "x": "(p*d-b*q)/(a*d-b*c)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "(a*q-p*c)/(a*d-b*c)",
+   "why": "That gives y. For x, replace the x column."
+  },
+  {
+   "e": "(p*d-b*q)/(a*d+b*c)",
+   "why": "The determinant underneath has a minus sign."
+  },
+  {
+   "e": "(a*d-b*c)/(p*d-b*q)",
+   "why": "It is upside down."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Solve $2x + 3y = 13$ and $4x - y = 5$ for $x$. Here $a = 2$, $b = 3$, $p = 13$, $c = 4$, $d = -1$ and $q = 5$.",
+   "given": {
+    "a": 2,
+    "b": 3,
+    "p": 13,
+    "c": 4,
+    "d": -1,
+    "q": 5
+   },
+   "find": "x"
+  },
+  {
+   "q": "Solve $5x + 2y = 16$ and $x + 4y = 14$ for $x$. Here $a = 5$, $b = 2$, $p = 16$, $c = 1$, $d = 4$ and $q = 14$.",
+   "given": {
+    "a": 5,
+    "b": 2,
+    "p": 16,
+    "c": 1,
+    "d": 4,
+    "q": 14
+   },
+   "find": "x"
+  }
+ ],
+ "worked": {
+  "q": "Solve $3x + 2y = 12$ and $x + 5y = 17$ for $x$. Here $a = 3$, $b = 2$, $p = 12$, $c = 1$, $d = 5$ and $q = 17$.",
+  "steps": [
+   "Write down what you know: $a = 3$, $b = 2$, $c = 1$, $d = 5$, $p = 12$ and $q = 17$.",
+   "Use $x = \\frac{pd - bq}{ad - bc}$.",
+   "Substitute the values: $x = \\frac{{12} \\times {5} - {2} \\times {17}}{{3} \\times {5} - {2} \\times {1}}$."
+  ],
+  "answer": "$x = 2$"
+ },
+ "assume": [
+  "Both equations are straight lines.",
+  "ad − bc is not zero."
+ ],
+ "compare": {
+  "q": "ad − bc = 0 for a pair of equations. Their lines are…",
+  "options": [
+   "At right angles",
+   "Parallel, or the same line",
+   "Crossing once"
+  ],
+  "answer": 1,
+  "why": "There is no single crossing point, so the rule would divide by zero."
+ },
+ "sim": {
+  "inputs": {
+   "p": [
+    -10,
+    20,
+    1,
+    5
+   ],
+   "q": [
+    -10,
+    20,
+    1,
+    4
+   ]
+  },
+  "fixed": {
+   "a": 2,
+   "b": 1,
+   "c": 1,
+   "d": 3
+  },
+  "look": "x changes steadily with each constant. That is what makes the system linear.",
+  "scene": "graph",
+  "out": "x",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 8
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.determinant-2x2"
+ ],
+ "further": [
+  {
+   "source": "openstax.algebra-trig-2e",
+   "title": "11.8 Solving Systems with Cramer's Rule",
+   "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-8-solving-systems-with-cramers-rule"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c30b1855918b60b9",
+    "note": "First draft"
+   }
+  ]
+ }
+}

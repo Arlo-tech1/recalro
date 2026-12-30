@@ -1,0 +1,183 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.friction",
+ "name": "Friction",
+ "category": "law",
+ "cue": "the friction force on a sliding object",
+ "target": "f",
+ "lhs": "f",
+ "rhs": "u*N",
+ "vars": [
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "friction force",
+   "unit": "N",
+   "about": "Acts along the surface, against the sliding."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu",
+   "name": "coefficient of friction",
+   "unit": "",
+   "about": "Depends on the two surfaces. It has no unit."
+  },
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "normal force",
+   "unit": "N",
+   "about": "The surface pushing back, at right angles to it."
+  }
+ ],
+ "what": "Friction equals the coefficient of friction times the normal force.",
+ "why": "It sets stopping distances, and decides whether something slips.",
+ "where": [
+  "Braking distances",
+  "Belts and clutches",
+  "Objects on ramps"
+ ],
+ "solve": {
+  "f": "u*N",
+  "u": "f/N",
+  "N": "f/u"
+ },
+ "steps": {
+  "u": [
+   "Start with $f = \\mu N$.",
+   "Divide both sides by $N$: $\\mu = \\frac{f}{N}$."
+  ],
+  "N": [
+   "Start with $f = \\mu N$.",
+   "Divide both sides by $\\mu$: $N = \\frac{f}{\\mu}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "N/u",
+   "why": "Multiply by the coefficient."
+  },
+  {
+   "e": "u*N^2",
+   "why": "The normal force isn't squared."
+  },
+  {
+   "e": "u/N",
+   "why": "Pressing harder gives more friction, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A crate on a level floor has a normal force of 200 N. The coefficient of friction is 0.3. Find the friction.",
+   "given": {
+    "u": 0.3,
+    "N": 200
+   },
+   "find": "f"
+  },
+  {
+   "q": "A 50 N friction force acts where the normal force is 125 N. Find the coefficient.",
+   "given": {
+    "f": 50,
+    "N": 125
+   },
+   "find": "u"
+  }
+ ],
+ "range": {
+  "u": [
+   0.1,
+   0.9,
+   0.1
+  ],
+  "N": [
+   50,
+   500,
+   50
+  ]
+ },
+ "worked": {
+  "q": "A sledge presses on snow with a normal force of 600 N. The coefficient is 0.05. Find the friction.",
+  "steps": [
+   "Write down what you know: $\\mu = 0.05$ and $N = 600\\text{ N}$.",
+   "Use $f = \\mu N$.",
+   "Substitute the values: $f = {0.05} \\times {600}$."
+  ],
+  "answer": "$f = 30\\text{ N}$"
+ },
+ "assume": [
+  "The object is sliding, or just about to slide.",
+  "Both surfaces are dry and rigid."
+ ],
+ "compare": {
+  "q": "You turn a brick onto its narrow side. In this model, friction…",
+  "options": [
+   "Halves",
+   "Stays the same",
+   "Doubles"
+  ],
+  "answer": 1,
+  "why": "Contact area isn't in the formula. Only the normal force and the surfaces matter."
+ },
+ "sim": {
+  "scene": "push",
+  "inputs": {
+   "N": [
+    20,
+    200,
+    10,
+    60
+   ],
+   "u": [
+    0.1,
+    0.9,
+    0.1,
+    0.3
+   ]
+  },
+  "look": "Go from an icy 0.1 to a rubbery 0.9 with the same load.",
+  "out": "f",
+  "tasks": [
+   {
+    "out": 60
+   },
+   {
+    "out": 10
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.weight",
+  "physics.vault.newton2"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "6.2 Friction",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2a8d6c41affeca3a",
+    "note": "First draft"
+   }
+  ]
+ }
+}

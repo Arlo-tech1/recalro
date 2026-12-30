@@ -1,0 +1,150 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.derivative-exp",
+ "name": "Derivative of e to the x",
+ "category": "formula",
+ "cue": "the derivative of e to the power x",
+ "op": "diff",
+ "lhsTex": "\\frac{d}{dx}\\left(e^x\\right)",
+ "rhs": "exp(x)",
+ "check": {
+  "f": "exp(x)",
+  "ans": "exp(x)"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you are differentiating with respect to."
+  }
+ ],
+ "what": "The slope of eˣ at any point equals its height at that point.",
+ "why": "It describes anything that grows in proportion to its size, like money, bacteria or charge on a capacitor.",
+ "where": [
+  "Population growth",
+  "Radioactive decay",
+  "Capacitor charging"
+ ],
+ "wrong": [
+  {
+   "e": "x*exp(x-1)",
+   "why": "That is the power rule. Here x is in the power, not the base."
+  },
+  {
+   "e": "exp(x-1)",
+   "why": "The power doesn't drop by 1."
+  },
+  {
+   "e": "1/exp(x)",
+   "why": "That would be the slope of −e⁻ˣ."
+  }
+ ],
+ "problems": [
+  {
+   "f": "3*exp(x)",
+   "ans": "3*exp(x)",
+   "steps": [
+    "The 3 is a constant multiplier, so it stays.",
+    "$e^x$ differentiates to itself."
+   ]
+  },
+  {
+   "f": "exp(2*x)",
+   "ans": "2*exp(2*x)",
+   "steps": [
+    "The outside function is $e^u$, with $u = 2x$.",
+    "Multiply by the derivative of the inside, which is 2."
+   ]
+  },
+  {
+   "f": "exp(x)+x^2",
+   "ans": "exp(x)+2*x",
+   "steps": [
+    "Differentiate each term.",
+    "$e^x$ stays the same and $x^2$ becomes $2x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 5e^{3x}$.",
+  "steps": [
+   "The 5 stays in front.",
+   "The inside is $3x$, and its derivative is 3.",
+   "$\\frac{dy}{dx} = 5 \\times 3e^{3x}$."
+  ],
+  "answer": "$\\frac{dy}{dx} = 15e^{3x}$"
+ },
+ "assume": [
+  "The base is e.",
+  "If the power is more than just x, use the chain rule as well."
+ ],
+ "compare": {
+  "q": "At x = 0, the slope of y = eˣ is…",
+  "options": [
+   "0",
+   "1",
+   "e"
+  ],
+  "answer": 1,
+  "why": "e⁰ = 1, and the slope equals the height."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "exp(x)",
+  "df": "exp(x)",
+  "inputs": {
+   "x": [
+    -2,
+    1.4,
+    0.1,
+    0
+   ]
+  },
+  "look": "Compare the slope with the height of the point. They are always equal.",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 0.15
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.derivative-ln",
+  "maths.vault.chain-rule",
+  "maths.vault.integral-exp"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.9 Derivatives of Exponential and Logarithmic Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "1eeabd44edf57a61",
+    "note": "First draft"
+   }
+  ]
+ }
+}

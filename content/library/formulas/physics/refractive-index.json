@@ -1,0 +1,158 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.refractive-index",
+ "name": "Refractive index",
+ "category": "formula",
+ "cue": "how much a material slows light down",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "c/v",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "refractive index",
+   "unit": "",
+   "about": "1 for a vacuum, about 1.33 for water and 1.5 for glass."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "speed of light in a vacuum",
+   "unit": "m/s",
+   "about": "3 × 10⁸ m/s.",
+   "const": 300000000
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed of light in the material",
+   "unit": "m/s",
+   "about": "Always less than c."
+  }
+ ],
+ "what": "It is the speed of light in a vacuum divided by its speed in the material.",
+ "why": "The bigger it is, the more light bends on the way in.",
+ "where": [
+  "Lenses and glasses",
+  "Optical fibres",
+  "Identifying gemstones"
+ ],
+ "solve": {
+  "n": "c/v",
+  "v": "c/n"
+ },
+ "steps": {
+  "v": [
+   "Start with $n = \\frac{c}{v}$.",
+   "Multiply both sides by $v$, then divide by $n$: $v = \\frac{c}{n}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "v/c",
+   "why": "It is upside down. The index is never less than 1 for these materials."
+  },
+  {
+   "e": "c*v",
+   "why": "It is a ratio, so divide."
+  },
+  {
+   "e": "c-v",
+   "why": "Compare the speeds by dividing, not subtracting."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Light travels at 2 × 10⁸ m/s in a glass block. Find its refractive index. Use $c = 3 \\times 10^8$ m/s.",
+   "given": {
+    "v": 200000000
+   },
+   "find": "n"
+  },
+  {
+   "q": "Diamond has a refractive index of 2.42. Find the speed of light in it.",
+   "given": {
+    "n": 2.42
+   },
+   "find": "v"
+  }
+ ],
+ "worked": {
+  "q": "Light travels at 2.25 × 10⁸ m/s in water. Find its refractive index.",
+  "steps": [
+   "Write down what you know: $c = 3 \\times 10^{8}\\text{ m/s}$ and $v = 2.25 \\times 10^{8}\\text{ m/s}$.",
+   "Use $n = \\frac{c}{v}$.",
+   "Substitute the values: $n = \\frac{{3 \\times 10^{8}}}{{2.25 \\times 10^{8}}}$."
+  ],
+  "answer": "$n \\approx 1.333$"
+ },
+ "assume": [
+  "The light has one colour. The index changes slightly with colour."
+ ],
+ "compare": {
+  "q": "Which slows light the most?",
+  "options": [
+   "Water, n = 1.33",
+   "Glass, n = 1.5",
+   "Diamond, n = 2.42"
+  ],
+  "answer": 2,
+  "why": "A larger index means a lower speed."
+ },
+ "sim": {
+  "inputs": {
+   "v": [
+    120000000,
+    300000000,
+    10000000,
+    250000000
+   ]
+  },
+  "look": "Slow the light down. The index rises from 1.",
+  "scene": "graph",
+  "out": "n",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.snells-law",
+  "physics.vault.wave-speed"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-3",
+   "title": "1.1 The Propagation of Light",
+   "url": "https://openstax.org/books/university-physics-volume-3/pages/1-1-the-propagation-of-light"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "caa470553df7e075",
+    "note": "First draft"
+   }
+  ]
+ }
+}
