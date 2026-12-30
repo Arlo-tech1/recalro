@@ -1,0 +1,196 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.density",
+ "name": "Density",
+ "category": "formula",
+ "cue": "how much mass is packed into each cubic metre",
+ "target": "rho",
+ "lhs": "rho",
+ "rhs": "m/V",
+ "vars": [
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "Mass of each cubic metre of the substance."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "Total mass of the sample."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume",
+   "unit": "m³",
+   "about": "Space the sample takes up."
+  }
+ ],
+ "what": "Density is mass divided by volume.",
+ "why": "It decides whether objects float, how much pressure a fluid creates and how heavy a tank will be when full.",
+ "where": [
+  "Choosing materials",
+  "Ship and tank design",
+  "Checking fuel and oil quality"
+ ],
+ "solve": {
+  "rho": "m/V",
+  "m": "rho*V",
+  "V": "m/rho"
+ },
+ "steps": {
+  "m": [
+   "Start with $\\rho = \\frac{m}{V}$.",
+   "Multiply both sides by $V$: $m = \\rho V$."
+  ],
+  "V": [
+   "Start with $\\rho = \\frac{m}{V}$.",
+   "Multiply both sides by $V$: $\\rho V = m$.",
+   "Divide by $\\rho$: $V = \\frac{m}{\\rho}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V/m",
+   "why": "This is upside down. It gives cubic metres per kilogram, which is called specific volume."
+  },
+  {
+   "e": "m*V",
+   "why": "Spreading the same mass over more volume lowers the density, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 2 m³ tank holds 1600 kg of oil. Find the density of the oil.",
+   "given": {
+    "m": 1600,
+    "V": 2
+   },
+   "find": "rho"
+  },
+  {
+   "q": "Find the mass of 0.5 m³ of water. Take the density of water as 1000 kg/m³.",
+   "given": {
+    "rho": 1000,
+    "V": 0.5
+   },
+   "find": "m"
+  },
+  {
+   "q": "What volume does 2720 kg of mercury fill? Its density is 13 600 kg/m³.",
+   "given": {
+    "rho": 13600,
+    "m": 2720
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "m": [
+   200,
+   4000,
+   200
+  ],
+  "V": [
+   0.5,
+   4,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A 500 mL sample of liquid has a mass of 0.4 kg. Find its density.",
+  "steps": [
+   "Convert the volume: $500\\text{ mL} = 5 \\times 10^{-4}\\text{ m}^3$.",
+   "Write the formula: $\\rho = \\frac{m}{V}$.",
+   "Substitute: $\\rho = \\frac{0.4}{5 \\times 10^{-4}}$."
+  ],
+  "answer": "$\\rho = 800\\text{ kg/m}^3$"
+ },
+ "assume": [
+  "Gives the average density if the sample isn't uniform.",
+  "Density changes with temperature and, for gases, strongly with pressure."
+ ],
+ "compare": {
+  "q": "You pour half of the water out of a full bottle. What happens to the density of the water left?",
+  "options": [
+   "It halves",
+   "It stays the same",
+   "It doubles"
+  ],
+  "answer": 1,
+  "why": "Mass and volume both halve, so their ratio doesn't change."
+ },
+ "sim": {
+  "scene": "tank",
+  "inputs": {
+   "m": [
+    100,
+    2000,
+    100,
+    1000
+   ],
+   "V": [
+    0.5,
+    4,
+    0.5,
+    1
+   ]
+  },
+  "out": "rho",
+  "tasks": [
+   {
+    "out": 500
+   },
+   {
+    "out": 1000,
+    "label": "Match the density of water, 1000 kg/m³, using a volume larger than 1 m³",
+    "need": {
+     "V": [
+      1.5,
+      4
+     ]
+    }
+   }
+  ],
+  "look": "Double both the mass and the volume. The density stays the same."
+ },
+ "related": [
+  "eng.vault.specific-weight"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.1 Fluids, Density, and Pressure",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "97948b1f3af4e211",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

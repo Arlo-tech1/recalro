@@ -1,0 +1,202 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.hydrostatic-pressure",
+ "name": "Hydrostatic pressure",
+ "category": "formula",
+ "cue": "the extra pressure at a depth in a still liquid",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "rho*g*h",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "gauge pressure",
+   "unit": "Pa",
+   "about": "Pressure above atmospheric pressure at that depth."
+  },
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "Mass of each cubic metre of the substance."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "About 9.8 m/s² near Earth's surface.",
+   "const": 9.8
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "depth",
+   "unit": "m",
+   "about": "Vertical distance below the free surface."
+  }
+ ],
+ "what": "The deeper you go in a still liquid, the greater the pressure, because more liquid presses down from above.",
+ "why": "It sets how thick a dam must be at its base and how deep a diver can safely go.",
+ "where": [
+  "Dams and water tanks",
+  "Diving and submarines",
+  "Manometers and drips"
+ ],
+ "solve": {
+  "p": "rho*g*h",
+  "h": "p/(rho*g)",
+  "rho": "p/(g*h)"
+ },
+ "steps": {
+  "h": [
+   "Start with $p = \\rho gh$.",
+   "Divide both sides by $\\rho g$: $h = \\frac{p}{\\rho g}$."
+  ],
+  "rho": [
+   "Start with $p = \\rho gh$.",
+   "Divide both sides by $gh$: $\\rho = \\frac{p}{gh}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "rho*g/h",
+   "why": "Pressure grows with depth, so h multiplies."
+  },
+  {
+   "e": "rho*h",
+   "why": "Gravity is missing. The liquid presses down with its weight."
+  },
+  {
+   "e": "1/2*rho*g*h",
+   "why": "There is no ½. Every layer above adds its full weight."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the gauge pressure 5 m below the surface of a water tank. Use ρ = 1000 kg/m³ and g = 9.8 m/s².",
+   "given": {
+    "rho": 1000,
+    "h": 5
+   },
+   "find": "p"
+  },
+  {
+   "q": "A gauge at the bottom of a water tank reads 29 400 Pa. How deep is the water? Use ρ = 1000 kg/m³ and g = 9.8 m/s².",
+   "given": {
+    "rho": 1000,
+    "p": 29400
+   },
+   "find": "h"
+  },
+  {
+   "q": "At a depth of 2 m in a liquid, the gauge pressure is 15 680 Pa. Find the liquid's density. Use g = 9.8 m/s².",
+   "given": {
+    "h": 2,
+    "p": 15680
+   },
+   "find": "rho"
+  }
+ ],
+ "range": {
+  "rho": [
+   800,
+   1200,
+   100
+  ],
+  "h": [
+   1,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A dam holds back water 30 m deep. Find the gauge pressure at its base.",
+  "steps": [
+   "Use $\\rho = 1000\\text{ kg/m}^3$ and $g = 9.8\\text{ m/s}^2$.",
+   "Write the formula: $p = \\rho gh$.",
+   "Substitute: $p = 1000 \\times 9.8 \\times 30$."
+  ],
+  "answer": "$p = 294\\,000\\text{ Pa}$, or 294 kPa"
+ },
+ "assume": [
+  "The liquid is at rest.",
+  "Its density is the same at every depth.",
+  "This is gauge pressure. Add atmospheric pressure to get the absolute pressure."
+ ],
+ "compare": {
+  "q": "A wide tank and a narrow pipe are both filled with water to a depth of 4 m. Where is the pressure at the bottom greater?",
+  "options": [
+   "In the wide tank",
+   "In the narrow pipe",
+   "It is the same in both"
+  ],
+  "answer": 2,
+  "why": "$p = \\rho gh$ depends on depth, not on the width or amount of water."
+ },
+ "sim": {
+  "scene": "tank",
+  "inputs": {
+   "rho": [
+    600,
+    1400,
+    100,
+    1000
+   ],
+   "h": [
+    0,
+    10,
+    0.5,
+    4
+   ]
+  },
+  "out": "p",
+  "tasks": [
+   {
+    "out": 49000
+   },
+   {
+    "out": 19600
+   }
+  ],
+  "look": "Double the depth. The pressure doubles too."
+ },
+ "related": [
+  "eng.vault.specific-weight",
+  "eng.vault.bernoulli"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.1 Fluids, Density, and Pressure",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c97a99754d41f9ba",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

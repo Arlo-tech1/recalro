@@ -1,0 +1,131 @@
+{
+ "schema": "recalro.formula-paths/1",
+ "note": "Order of formulas in each path. Every unit adds its own simulation, timed, review and mastery steps.",
+ "paths": [
+  {
+   "id": "mechanics",
+   "subject": "physics",
+   "subjectTitle": "Physics",
+   "section": "Mechanics",
+   "icon": "bolt",
+   "tone": "orange",
+   "description": "Describe motion, explain what changes it, and follow the energy.",
+   "units": [
+    {
+     "id": "mechanics.motion",
+     "title": "Motion in a straight line",
+     "goal": "Describe how fast something moves and how that changes.",
+     "formulas": [
+      "physics.vault.speed",
+      "physics.vault.acceleration",
+      "physics.vault.suvat-v",
+      "physics.vault.suvat-s",
+      "physics.vault.suvat-v2"
+     ],
+     "sim": "physics.vault.suvat-s"
+    },
+    {
+     "id": "mechanics.forces",
+     "title": "Force and momentum",
+     "goal": "Explain what makes motion change.",
+     "formulas": [
+      "physics.vault.newton2",
+      "physics.vault.momentum",
+      "physics.vault.impulse"
+     ],
+     "sim": "physics.vault.newton2"
+    },
+    {
+     "id": "mechanics.energy",
+     "title": "Work, energy and power",
+     "goal": "Follow energy as it moves from place to place.",
+     "formulas": [
+      "physics.vault.work-done",
+      "physics.vault.power",
+      "physics.vault.kinetic-energy",
+      "physics.vault.gravitational-pe"
+     ],
+     "sim": "physics.vault.kinetic-energy"
+    }
+   ]
+  },
+  {
+   "id": "differentiation",
+   "subject": "mathematics",
+   "subjectTitle": "Mathematics",
+   "section": "Differentiation",
+   "icon": "sigma",
+   "tone": "teal",
+   "description": "Find rates of change, from single terms to nested functions.",
+   "units": [
+    {
+     "id": "differentiation.basics",
+     "title": "First rules",
+     "goal": "Differentiate any polynomial.",
+     "formulas": [
+      "maths.vault.constant-rule",
+      "maths.vault.power-rule",
+      "maths.vault.sum-rule"
+     ],
+     "sim": "maths.vault.power-rule"
+    },
+    {
+     "id": "differentiation.combine",
+     "title": "Combining functions",
+     "goal": "Handle products, quotients and nested functions.",
+     "formulas": [
+      "maths.vault.product-rule",
+      "maths.vault.quotient-rule",
+      "maths.vault.chain-rule"
+     ],
+     "sim": "maths.vault.chain-rule"
+    },
+    {
+     "id": "differentiation.trig",
+     "title": "Trigonometric derivatives",
+     "goal": "Differentiate sine, cosine and tangent.",
+     "formulas": [
+      "maths.vault.derivative-sin",
+      "maths.vault.derivative-cos",
+      "maths.vault.derivative-tan"
+     ],
+     "sim": "maths.vault.derivative-sin"
+    }
+   ]
+  },
+  {
+   "id": "fluid-mechanics",
+   "subject": "engineering",
+   "subjectTitle": "Engineering",
+   "section": "Fluid mechanics",
+   "icon": "globe",
+   "tone": "blue",
+   "description": "Work out how liquids press, and how they flow.",
+   "units": [
+    {
+     "id": "fluid-mechanics.statics",
+     "title": "Fluids at rest",
+     "goal": "Find the pressure anywhere in a still liquid.",
+     "formulas": [
+      "eng.vault.density",
+      "eng.vault.specific-weight",
+      "eng.vault.pressure",
+      "eng.vault.hydrostatic-pressure"
+     ],
+     "sim": "eng.vault.hydrostatic-pressure"
+    },
+    {
+     "id": "fluid-mechanics.flow",
+     "title": "Fluids in motion",
+     "goal": "Predict speed, pressure and flow type in a pipe.",
+     "formulas": [
+      "eng.vault.continuity",
+      "eng.vault.bernoulli",
+      "eng.vault.reynolds"
+     ],
+     "sim": "eng.vault.continuity"
+    }
+   ]
+  }
+ ]
+}

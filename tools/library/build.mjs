@@ -5,6 +5,7 @@
    node tools/library/build.mjs            published content only  -> data/library/
    node tools/library/build.mjs --drafts   include unreviewed drafts -> data/library-preview/ (gitignored, local only)
    node tools/library/build.mjs --check    validate only, write nothing
+   add --keep to write over the existing output instead of clearing the folder first
 
    Nothing reaches data/library unless its review state is "published" and every source it
    adapts is verified at the publisher (or by written permission) for commercial use,
@@ -24,6 +25,7 @@ const CHECK = args.has("--check");
 const OUT = path.join(ROOT, DRAFTS ? "data/library-preview" : "data/library");
 
 import { REVIEW_STATES, reviewProblems } from "./review-lib.mjs";
+import { loadFormulas, buildFormulas } from "./formulas.mjs";
 export { REVIEW_STATES };
 const VERIFIED = new Set(["verified-publisher", "permission-granted"]);
 const ITEM_TYPES = new Set(["mcq", "truefalse", "numeric", "text"]);
@@ -244,6 +246,10 @@ for (const dir of fs.existsSync(BOOKS_SRC) ? fs.readdirSync(BOOKS_SRC, { withFil
   books.push(b);
 }
 
+/* ---------- formulas (Formula Quest) ---------- */
+const quest = loadFormulas(SRC, { sources, topics });
+for (const e of quest.errors) err(e.file, e.msg);
+
 if (errors.length) {
   console.error(`Library build failed with ${errors.length} error(s):\n- ${errors.join("\n- ")}`);
   process.exit(1);
@@ -287,6 +293,11 @@ for (const s of sources.values()) for (const ch of s.chapters || []) {
 }
 for (const s of sources.values()) docs.push({ id: `source:${s.id}`, kind: s.book && (DRAFTS || clearedBooks.has(s.book)) ? "book" : "reading", source: s.id, subject: s.subject || null, title: s.title, aliases: [], snippet: `${s.publisher} · ${s.license}${s.book && (DRAFTS || clearedBooks.has(s.book)) ? " · read in Recalro" : " · external link"}`, book: s.book && (DRAFTS || clearedBooks.has(s.book)) ? s.book : undefined, text: clip(`${s.title} ${(s.topics || []).join(" ")} ${s.subjectTitle || ""}`, 400) });
 
+/* Formulas: a formula that is already a Knowledge Vault entry keeps that one search result. */
+const formulas = buildFormulas(quest, { drafts: DRAFTS });
+const formulaCount = Object.keys(formulas.index.formulas).length;
+for (const d of formulas.docs) { const known = docs.find((x) => x.id === `vault:${d.quest}`); if (known) known.quest = d.quest; else docs.push(d); }
+
 /* Hosted books: drafts build has every valid book; the published build only cleared ones. */
 const includedBooks = books.filter((b) => DRAFTS || clearedBooks.has(b.id));
 const liveTopics = (ids) => (ids || []).filter((id) => includedIds.has(id)); // never link a withheld lesson from a published chapter
@@ -320,14 +331,15 @@ const index = {
   topicCourses: Object.fromEntries([...includedIds].map((id) => [id, courses.filter((c) => (c.units || []).some((u) => (u.topics || []).includes(id))).map((c) => c.id)]).filter(([, v]) => v.length)),
   pastqConcepts: Object.fromEntries(Object.entries(pastqMap.concepts || {}).filter(([, v]) => v && includedIds.has(v.topic))),
   lexicon,
+  formulas: formulaCount,
   books: includedBooks.map((b) => ({ id: b.id, title: b.title, subject: b.subject, license: b.license, chapters: b.chapters.length })),
   topicBooks,
 };
 const sourcesOut = { schema: "recalro.sources/1", sources: [...sources.values()] };
 
-const report = `${included.length} topic(s) [${DRAFTS ? "preview" : "published only"}], ${docs.length} search docs, ${sources.size} sources, ${courses.length} course map(s), ${includedBooks.length} book(s). ${topics.size - included.length} topic(s) and ${books.length - includedBooks.length} book(s) withheld (not published or not cleared).`;
+const report = `${formulaCount} of ${quest.formulas.size} formula(s), ${included.length} topic(s) [${DRAFTS ? "preview" : "published only"}], ${docs.length} search docs, ${sources.size} sources, ${courses.length} course map(s), ${includedBooks.length} book(s). ${topics.size - included.length} topic(s) and ${books.length - includedBooks.length} book(s) withheld (not published or not cleared).`;
 if (CHECK) { console.log(`Library OK: ${report}`); process.exit(0); }
-fs.rmSync(OUT, { recursive: true, force: true });
+if (!args.has("--keep")) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "topics"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
 fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify({ schema: "recalro.search-docs/1", docs }));
@@ -335,6 +347,11 @@ fs.writeFileSync(path.join(OUT, "sources.json"), JSON.stringify(sourcesOut));
 for (const t of included) {
   const { file, ...rest } = t;
   fs.writeFileSync(path.join(OUT, "topics", `${t.id}.json`), JSON.stringify(rest));
+}
+if (formulaCount) {
+  fs.mkdirSync(path.join(OUT, "formulas"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "formulas", "index.json"), JSON.stringify(formulas.index));
+  for (const [id, b] of formulas.bundles) fs.writeFileSync(path.join(OUT, "formulas", `${id}.json`), JSON.stringify(b));
 }
 fs.mkdirSync(path.join(OUT, "books"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "books", "index.json"), JSON.stringify({ schema: "recalro.books/1", books: includedBooks.map(bookSummary) }));

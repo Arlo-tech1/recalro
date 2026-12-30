@@ -1,0 +1,215 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.suvat-s",
+ "name": "Displacement under constant acceleration",
+ "category": "formula",
+ "topic": "physics.kinematics",
+ "concepts": [
+  "phy.kin.suvat"
+ ],
+ "cue": "displacement after accelerating steadily for a known time",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "u*t+1/2*a*t^2",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "displacement",
+   "unit": "m",
+   "about": "How far the object moves from its starting point."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "initial velocity",
+   "unit": "m/s",
+   "about": "Velocity when timing starts."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "constant acceleration",
+   "unit": "m/s²",
+   "about": "The same throughout the motion."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "How long the object moves."
+  }
+ ],
+ "what": "The displacement has two parts: ut is how far the object would go at its starting velocity, and ½at² is the extra distance gained by accelerating.",
+ "why": "It predicts where a moving object will be, which is what most motion problems ask for.",
+ "where": [
+  "Stopping distances",
+  "How far an object falls",
+  "Projectile motion, one direction at a time"
+ ],
+ "solve": {
+  "s": "u*t+1/2*a*t^2",
+  "a": "2*(s-u*t)/t^2",
+  "u": "s/t-1/2*a*t"
+ },
+ "steps": {
+  "a": [
+   "Start with $s = ut + \\frac{1}{2}at^2$.",
+   "Subtract $ut$: $s - ut = \\frac{1}{2}at^2$.",
+   "Multiply by 2: $2(s - ut) = at^2$.",
+   "Divide by $t^2$: $a = \\frac{2(s - ut)}{t^2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u*t+a*t^2",
+   "why": "The ½ is missing. Velocity builds up gradually, so the average extra velocity is only half of at."
+  },
+  {
+   "e": "u*t+1/2*a*t",
+   "why": "The time in the second part must be squared."
+  },
+  {
+   "e": "u+1/2*a*t^2",
+   "why": "The first part must be a distance, so the initial velocity is multiplied by time."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A car moving at 5 m/s accelerates at 2 m/s² for 4 s. How far does it travel in that time?",
+   "given": {
+    "u": 5,
+    "a": 2,
+    "t": 4
+   },
+   "find": "s"
+  },
+  {
+   "q": "A ball is dropped from rest and falls for 2 s. How far does it fall? Use a = 9.8 m/s² and ignore air resistance.",
+   "given": {
+    "u": 0,
+    "a": 9.8,
+    "t": 2
+   },
+   "find": "s"
+  },
+  {
+   "q": "Starting from rest, a trolley moves 18 m in 6 s with constant acceleration. Find the acceleration.",
+   "given": {
+    "u": 0,
+    "s": 18,
+    "t": 6
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "u": [
+   0,
+   10,
+   1
+  ],
+  "a": [
+   1,
+   6,
+   1
+  ],
+  "t": [
+   2,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A cyclist at 3 m/s accelerates at 0.5 m/s² for 8 s. How far do they go?",
+  "steps": [
+   "Write the formula: $s = ut + \\frac{1}{2}at^2$.",
+   "First part: $ut = 3 \\times 8 = 24$ m.",
+   "Second part: $\\frac{1}{2}at^2 = \\frac{1}{2} \\times 0.5 \\times 8^2 = 16$ m.",
+   "Add them: $24 + 16$."
+  ],
+  "answer": "$s = 40\\text{ m}$"
+ },
+ "assume": [
+  "Works only while the acceleration is constant.",
+  "Motion is along a straight line."
+ ],
+ "compare": {
+  "q": "An object starts from rest and accelerates steadily. If the time doubles, the displacement becomes:",
+  "options": [
+   "2 times as large",
+   "4 times as large",
+   "8 times as large"
+  ],
+  "answer": 1,
+  "why": "From rest, $s = \\frac{1}{2}at^2$. Doubling t multiplies $t^2$ by 4."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "u": [
+    0,
+    10,
+    1,
+    2
+   ],
+   "a": [
+    0,
+    6,
+    1,
+    2
+   ],
+   "t": [
+    0,
+    8,
+    1,
+    4
+   ]
+  },
+  "out": "s",
+  "tasks": [
+   {
+    "out": 30
+   },
+   {
+    "out": 50
+   }
+  ],
+  "look": "Double the time and compare the displacement. It more than doubles, because time is squared."
+ },
+ "related": [
+  "physics.vault.suvat-v",
+  "physics.vault.suvat-v2"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "3.4 Motion with Constant Acceleration",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "fc5a98a51e323a2e",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

@@ -76,6 +76,17 @@ if (files.includes("data/library/search.json")) {
     if (d.book && !sets.books.has(d.book)) problems.push(`search index: entry ${d.id} points at uncleared book ${d.book}`);
   }
 }
+// Formulas: only published ones, in the index, the path files and the count the app reads.
+let formulaCount = 0;
+const publishedFormulas = new Set();
+for (const rel of files.filter((f) => f.startsWith("data/library/formulas/"))) {
+  const doc = readJSON(rel);
+  const list = !doc ? [] : Array.isArray(doc.formulas) ? doc.formulas : Object.values(doc.formulas || {});
+  if (rel.endsWith("/index.json")) formulaCount = list.length;
+  for (const f of list) if (f.review?.state === "published") publishedFormulas.add(f.id); else problems.push(`${rel}: formula ${f.id} is "${f.review?.state}", not published`);
+}
+if (libIndex && (libIndex.formulas || 0) !== formulaCount) problems.push(`library index: says ${libIndex.formulas} formula(s), found ${formulaCount}`);
+if (files.includes("data/library/search.json")) for (const d of readJSON("data/library/search.json")?.docs || []) if (d.quest && !publishedFormulas.has(d.quest)) problems.push(`search index: entry ${d.id} points at unpublished formula ${d.quest}`);
 for (const rel of files.filter((f) => f.startsWith("data/library/books/") && f.split("/").length > 4)) {
   const book = rel.split("/")[3];
   if (!sets.books.has(book)) problems.push(`${rel}: book ${book} is not cleared for publication`);
@@ -95,7 +106,7 @@ if (files.includes("data/pastq/paper-library.json")) {
   for (const p of pl?.papers || []) if (!sets.papers.has(p.id)) problems.push(`paper library lists uncleared paper ${p.id} (${p.code})`);
 }
 
-const summary = `${path.relative(ROOT, DIST)}/: ${copied} files, ${(bytes / 1048576).toFixed(1)} MB. Published topics: ${publishedTopics.size}. Cleared: ${sets.collections.size} past-question collection(s), ${sets.papers.size} PDF(s), ${sets.books.size} book(s).`;
+const summary = `${path.relative(ROOT, DIST)}/: ${copied} files, ${(bytes / 1048576).toFixed(1)} MB. Published topics: ${publishedTopics.size}. Published formulas: ${formulaCount}. Cleared: ${sets.collections.size} past-question collection(s), ${sets.papers.size} PDF(s), ${sets.books.size} book(s).`;
 if (problems.length) {
   console.error(`Public build REFUSED: ${problems.length} problem(s)\n  ${problems.slice(0, 50).join("\n  ")}`);
   fs.rmSync(DIST, { recursive: true, force: true });

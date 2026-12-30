@@ -1,0 +1,154 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.derivative-cos",
+ "name": "Derivative of cos x",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.standard"
+ ],
+ "cue": "differentiating cos x",
+ "lhsTex": "\\frac{d}{dx}(\\cos x)",
+ "rhs": "-sin(x)",
+ "check": {
+  "f": "cos(x)",
+  "ans": "-sin(x)"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you differentiate with respect to."
+  }
+ ],
+ "what": "The slope of the cosine curve at any point is minus the sine at that point.",
+ "why": "The minus sign matters: just after x = 0 the cosine curve is falling, so its slope is negative.",
+ "where": [
+  "Velocity in simple harmonic motion",
+  "Signal processing",
+  "Rotating machinery"
+ ],
+ "wrong": [
+  {
+   "e": "sin(x)",
+   "why": "The minus sign is missing. The cosine curve falls just after x = 0."
+  },
+  {
+   "e": "cos(x)",
+   "why": "Cosine isn't its own derivative."
+  },
+  {
+   "e": "-cos(x)",
+   "why": "That is the second derivative of cos x."
+  }
+ ],
+ "problems": [
+  {
+   "f": "5*cos(x)",
+   "ans": "-5*sin(x)",
+   "steps": [
+    "The coefficient 5 stays.",
+    "$\\cos x$ becomes $-\\sin x$."
+   ]
+  },
+  {
+   "f": "cos(2*x)",
+   "ans": "-2*sin(2*x)",
+   "steps": [
+    "Use the chain rule with $u = 2x$.",
+    "Outer: $-\\sin(2x)$. Inner: 2."
+   ]
+  },
+  {
+   "f": "x^3-cos(x)",
+   "ans": "3*x^2+sin(x)",
+   "steps": [
+    "$x^3$ gives $3x^2$.",
+    "$-\\cos x$ gives $-(-\\sin x) = \\sin x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 2\\cos x - x^2$.",
+  "steps": [
+   "$2\\cos x$ gives $-2\\sin x$.",
+   "$-x^2$ gives $-2x$."
+  ],
+  "answer": "$\\frac{dy}{dx} = -2\\sin x - 2x$"
+ },
+ "assume": [
+  "x is in radians. The rule doesn't hold for degrees."
+ ],
+ "compare": {
+  "q": "Which function has the derivative $\\sin x$?",
+  "options": [
+   "$\\cos x$",
+   "$-\\cos x$",
+   "$-\\sin x$"
+  ],
+  "answer": 1,
+  "why": "The derivative of $-\\cos x$ is $-(-\\sin x) = \\sin x$."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "cos(x)",
+  "df": "-sin(x)",
+  "inputs": {
+   "x": [
+    -3,
+    3,
+    0.25,
+    0.5
+   ]
+  },
+  "tasks": [
+   {
+    "out": 0
+   },
+   {
+    "out": [
+     -1,
+     -0.9
+    ],
+    "label": "Find where the slope is close to −1"
+   }
+  ],
+  "look": "Just to the right of x = 0 the curve goes downhill, so the slope is negative."
+ },
+ "related": [
+  "maths.vault.derivative-sin",
+  "maths.vault.derivative-tan"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.5 Derivatives of Trigonometric Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "6fe81151dc7b1896",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

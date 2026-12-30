@@ -1,0 +1,235 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.impulse",
+ "name": "Impulse and change in momentum",
+ "category": "formula",
+ "topic": "physics.momentum",
+ "concepts": [
+  "phy.mom.impulse"
+ ],
+ "cue": "the average force needed to change an object's momentum in a known time",
+ "target": "F",
+ "lhs": "F*t",
+ "rhs": "m*(v-u)",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "average net force",
+   "unit": "N",
+   "about": "The average force during the push, hit or collision."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "contact time",
+   "unit": "s",
+   "about": "How long the force acts."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "Mass of the object being pushed."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "final velocity",
+   "unit": "m/s",
+   "about": "Velocity after the force has acted."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "initial velocity",
+   "unit": "m/s",
+   "about": "Velocity before the force acts."
+  }
+ ],
+ "what": "Impulse, force multiplied by time, equals the change in momentum it causes.",
+ "why": "It explains why airbags work: the change in momentum is fixed, so a longer time means a smaller force.",
+ "where": [
+  "Airbags, helmets and crumple zones",
+  "Hitting and catching a ball",
+  "Rocket thrust"
+ ],
+ "solve": {
+  "F": "m*(v-u)/t",
+  "t": "m*(v-u)/F",
+  "v": "u+F*t/m"
+ },
+ "steps": {
+  "F": [
+   "Start with $Ft = m(v - u)$.",
+   "Divide both sides by $t$: $F = \\frac{m(v - u)}{t}$."
+  ],
+  "v": [
+   "Start with $Ft = m(v - u)$.",
+   "Divide by $m$: $\\frac{Ft}{m} = v - u$.",
+   "Add $u$: $v = u + \\frac{Ft}{m}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*(u-v)",
+   "why": "Change is final minus initial, so it is v − u."
+  },
+  {
+   "e": "m*v-u",
+   "why": "The mass multiplies the whole change in velocity, not just v."
+  },
+  {
+   "e": "(v-u)/m",
+   "why": "A heavier object needs a bigger impulse, so m multiplies the change."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.5 kg ball at rest is kicked and leaves at 24 m/s. The foot touches it for 0.02 s. Find the average force.",
+   "given": {
+    "m": 0.5,
+    "u": 0,
+    "v": 24,
+    "t": 0.02
+   },
+   "find": "F"
+  },
+  {
+   "q": "A force of 150 N acts on a 30 kg cart for 4 s. The cart starts at 2 m/s. Find its final velocity.",
+   "given": {
+    "F": 150,
+    "m": 30,
+    "t": 4,
+    "u": 2
+   },
+   "find": "v"
+  },
+  {
+   "q": "How long must a 200 N force act to take a 50 kg crate from 1 m/s to 9 m/s?",
+   "given": {
+    "F": 200,
+    "m": 50,
+    "u": 1,
+    "v": 9
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   20,
+   1
+  ],
+  "u": [
+   0,
+   4,
+   1
+  ],
+  "v": [
+   6,
+   20,
+   1
+  ],
+  "t": [
+   0.5,
+   4,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A 70 kg passenger moving at 15 m/s is stopped by an airbag in 0.3 s. Find the average force on them.",
+  "steps": [
+   "Stopping means $v = 0$.",
+   "Rearrange: $F = \\frac{m(v - u)}{t}$.",
+   "Substitute: $F = \\frac{70 \\times (0 - 15)}{0.3}$."
+  ],
+  "answer": "$F = -3500\\text{ N}$, so 3500 N against the motion"
+ },
+ "assume": [
+  "F is the average net force over the contact time.",
+  "The mass doesn't change."
+ ],
+ "compare": {
+  "q": "Bending your knees when you land makes the force on your legs smaller. Why?",
+  "options": [
+   "Your momentum changes less",
+   "The same change in momentum takes longer",
+   "Your mass becomes smaller"
+  ],
+  "answer": 1,
+  "why": "Your momentum still drops to zero, but over a longer time, so $F = \\frac{m(v-u)}{t}$ is smaller."
+ },
+ "sim": {
+  "scene": "push",
+  "inputs": {
+   "m": [
+    1,
+    10,
+    1,
+    2
+   ],
+   "v": [
+    0,
+    20,
+    1,
+    6
+   ],
+   "t": [
+    0.1,
+    2,
+    0.1,
+    0.5
+   ]
+  },
+  "fixed": {
+   "u": 0
+  },
+  "out": "F",
+  "tasks": [
+   {
+    "out": 40
+   },
+   {
+    "out": 20
+   }
+  ],
+  "look": "Keep the mass and final velocity the same and lengthen the contact time. The force falls."
+ },
+ "related": [
+  "physics.vault.momentum",
+  "physics.vault.newton2"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "9.2 Impulse and Collisions",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/9-2-impulse-and-collisions"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "4f473fe12381eae5",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.specific-weight",
+ "name": "Specific weight",
+ "category": "formula",
+ "cue": "the weight of each cubic metre of a fluid",
+ "target": "gam",
+ "lhs": "gam",
+ "rhs": "rho*g",
+ "vars": [
+  {
+   "s": "gam",
+   "tex": "\\gamma",
+   "name": "specific weight",
+   "unit": "N/m³",
+   "about": "Weight of each cubic metre. Also called weight density."
+  },
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "Mass of each cubic metre of the substance."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "About 9.8 m/s² near Earth's surface.",
+   "const": 9.8
+  }
+ ],
+ "what": "Specific weight is density multiplied by gravitational field strength.",
+ "why": "Engineers use it because fluids in tanks and pipes push with their weight, not just their mass.",
+ "where": [
+  "Dam and tank design",
+  "Soil mechanics",
+  "Reading manometers"
+ ],
+ "solve": {
+  "gam": "rho*g",
+  "rho": "gam/g"
+ },
+ "steps": {
+  "rho": [
+   "Start with $\\gamma = \\rho g$.",
+   "Divide both sides by $g$: $\\rho = \\frac{\\gamma}{g}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "rho/g",
+   "why": "Weight is mass times g, so g multiplies."
+  },
+  {
+   "e": "rho+g",
+   "why": "Quantities with different units can't be added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the specific weight of water. Take its density as 1000 kg/m³ and g = 9.8 m/s².",
+   "given": {
+    "rho": 1000
+   },
+   "find": "gam"
+  },
+  {
+   "q": "An oil has a specific weight of 8330 N/m³. Find its density. Use g = 9.8 m/s².",
+   "given": {
+    "gam": 8330
+   },
+   "find": "rho"
+  }
+ ],
+ "range": {
+  "rho": [
+   700,
+   1400,
+   50
+  ]
+ },
+ "worked": {
+  "q": "Sea water has a density of 1025 kg/m³. Find its specific weight.",
+  "steps": [
+   "Write the formula: $\\gamma = \\rho g$.",
+   "Substitute: $\\gamma = 1025 \\times 9.8$."
+  ],
+  "answer": "$\\gamma = 10\\,045\\text{ N/m}^3$"
+ },
+ "assume": [
+  "Depends on gravity, so it would be different on the Moon. Density would not."
+ ],
+ "compare": {
+  "q": "A sealed can of oil is taken to the Moon. Which of these changes?",
+  "options": [
+   "Its density",
+   "Its specific weight",
+   "Both"
+  ],
+  "answer": 1,
+  "why": "The mass and volume stay the same, so density doesn't change. Gravity is weaker, so $\\gamma = \\rho g$ falls."
+ },
+ "sim": {
+  "scene": "tank",
+  "inputs": {
+   "rho": [
+    600,
+    1400,
+    50,
+    700
+   ]
+  },
+  "out": "gam",
+  "tasks": [
+   {
+    "out": 9800
+   },
+   {
+    "out": 7840
+   }
+  ],
+  "look": "Compare a light oil at 800 kg/m³ with water at 1000 kg/m³."
+ },
+ "related": [
+  "eng.vault.density",
+  "eng.vault.hydrostatic-pressure"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.1 Fluids, Density, and Pressure",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2f1e18d5b6e5b25a",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

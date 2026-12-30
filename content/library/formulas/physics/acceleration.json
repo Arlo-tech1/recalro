@@ -1,0 +1,219 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.acceleration",
+ "name": "Average acceleration",
+ "category": "formula",
+ "topic": "physics.kinematics",
+ "concepts": [
+  "phy.kin.accel"
+ ],
+ "cue": "average acceleration from a change in velocity",
+ "target": "a",
+ "lhs": "a",
+ "rhs": "(v-u)/t",
+ "vars": [
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "acceleration",
+   "unit": "m/s²",
+   "about": "How quickly velocity changes. A negative value means slowing down in the chosen direction."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "final velocity",
+   "unit": "m/s",
+   "about": "Velocity at the end of the time interval."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "initial velocity",
+   "unit": "m/s",
+   "about": "Velocity at the start. It is zero if the object starts from rest."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time taken",
+   "unit": "s",
+   "about": "How long the change takes."
+  }
+ ],
+ "what": "Acceleration is the change in velocity divided by the time the change takes.",
+ "why": "It links motion to force: once you know the acceleration, you can find the net force behind it.",
+ "where": [
+  "Car performance and braking",
+  "Lift and train design",
+  "The slope of a velocity–time graph"
+ ],
+ "solve": {
+  "a": "(v-u)/t",
+  "v": "u+a*t",
+  "t": "(v-u)/a",
+  "u": "v-a*t"
+ },
+ "steps": {
+  "v": [
+   "Start with $a = \\frac{v - u}{t}$.",
+   "Multiply both sides by $t$: $at = v - u$.",
+   "Add $u$ to both sides: $v = u + at$."
+  ],
+  "t": [
+   "Start with $a = \\frac{v - u}{t}$.",
+   "Multiply both sides by $t$: $at = v - u$.",
+   "Divide both sides by $a$: $t = \\frac{v - u}{a}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(u-v)/t",
+   "why": "The order is reversed. Change is always final minus initial."
+  },
+  {
+   "e": "(v-u)*t",
+   "why": "Acceleration is the change per second, so divide by time."
+  },
+  {
+   "e": "v/t",
+   "why": "This only works if the object starts from rest. In general, subtract the initial velocity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A motorbike speeds up from 5 m/s to 23 m/s in 6 s. Find its average acceleration.",
+   "given": {
+    "u": 5,
+    "v": 23,
+    "t": 6
+   },
+   "find": "a"
+  },
+  {
+   "q": "A bus moving at 20 m/s brakes to rest in 8 s. Find its average acceleration. Include the sign.",
+   "given": {
+    "u": 20,
+    "v": 0,
+    "t": 8
+   },
+   "find": "a"
+  },
+  {
+   "q": "How long does it take to speed up from 4 m/s to 16 m/s at 3 m/s²?",
+   "given": {
+    "u": 4,
+    "v": 16,
+    "a": 3
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "u": [
+   0,
+   10,
+   1
+  ],
+  "v": [
+   12,
+   40,
+   2
+  ],
+  "t": [
+   2,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A car goes from 10 m/s to 25 m/s in 5 s. Find its average acceleration.",
+  "steps": [
+   "Write the formula: $a = \\frac{v - u}{t}$.",
+   "Substitute: $a = \\frac{25 - 10}{5}$.",
+   "Simplify the top first: $a = \\frac{15}{5}$."
+  ],
+  "answer": "$a = 3\\text{ m/s}^2$"
+ },
+ "assume": [
+  "Gives the average acceleration over the time interval.",
+  "Velocities are along one straight line, with one direction chosen as positive."
+ ],
+ "compare": {
+  "q": "A ball moving in the positive direction has an acceleration of −2 m/s². What is happening to its speed?",
+  "options": [
+   "It is increasing",
+   "It is decreasing",
+   "It is constant"
+  ],
+  "answer": 1,
+  "why": "The acceleration points against the motion, so the velocity gets smaller each second."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "u": [
+    0,
+    10,
+    1,
+    2
+   ],
+   "v": [
+    0,
+    30,
+    1,
+    14
+   ],
+   "t": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "out": "a",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 0
+   }
+  ],
+  "look": "Make the final velocity equal to the initial velocity. The acceleration becomes zero."
+ },
+ "related": [
+  "physics.vault.suvat-v",
+  "physics.vault.newton2"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "3.3 Average and Instantaneous Acceleration",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/3-3-average-and-instantaneous-acceleration"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "a07c81cf16d3f9dc",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

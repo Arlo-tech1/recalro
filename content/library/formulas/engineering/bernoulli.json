@@ -1,0 +1,238 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.bernoulli",
+ "name": "Bernoulli's equation",
+ "category": "law",
+ "cue": "how pressure, speed and height trade off along a flow without friction",
+ "target": "p2",
+ "lhs": "p1+1/2*rho*v1^2+rho*g*h1",
+ "rhs": "p2+1/2*rho*v2^2+rho*g*h2",
+ "vars": [
+  {
+   "s": "p1",
+   "tex": "p_1",
+   "name": "pressure at point 1",
+   "unit": "Pa",
+   "about": "Static pressure at the first point."
+  },
+  {
+   "s": "p2",
+   "tex": "p_2",
+   "name": "pressure at point 2",
+   "unit": "Pa",
+   "about": "Static pressure at the second point."
+  },
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "Mass of each cubic metre of the substance."
+  },
+  {
+   "s": "v1",
+   "tex": "v_1",
+   "name": "velocity at point 1",
+   "unit": "m/s",
+   "about": "Flow velocity at the first point."
+  },
+  {
+   "s": "v2",
+   "tex": "v_2",
+   "name": "velocity at point 2",
+   "unit": "m/s",
+   "about": "Flow velocity at the second point."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "About 9.8 m/s² near Earth's surface.",
+   "const": 9.8
+  },
+  {
+   "s": "h1",
+   "tex": "h_1",
+   "name": "height of point 1",
+   "unit": "m",
+   "about": "Height above a level you choose."
+  },
+  {
+   "s": "h2",
+   "tex": "h_2",
+   "name": "height of point 2",
+   "unit": "m",
+   "about": "Height above the same level."
+  }
+ ],
+ "what": "Along a streamline, pressure energy, kinetic energy and height energy per cubic metre always add up to the same total.",
+ "why": "It is conservation of energy for a fluid. If the fluid speeds up at the same height, its pressure must fall.",
+ "where": [
+  "Venturi and flow meters",
+  "Aircraft speed sensors",
+  "Draining tanks"
+ ],
+ "solve": {
+  "p2": "p1+1/2*rho*(v1^2-v2^2)+rho*g*(h1-h2)",
+  "p1": "p2+1/2*rho*(v2^2-v1^2)+rho*g*(h2-h1)"
+ },
+ "steps": {
+  "p2": [
+   "Start with $p_1 + \\frac{1}{2}\\rho v_1^2 + \\rho gh_1 = p_2 + \\frac{1}{2}\\rho v_2^2 + \\rho gh_2$.",
+   "Subtract the velocity and height terms for point 2 from both sides.",
+   "Group them: $p_2 = p_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) + \\rho g(h_1 - h_2)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "p2+rho*v2^2+rho*g*h2",
+   "why": "The velocity term needs the ½, just like kinetic energy."
+  },
+  {
+   "e": "p2+1/2*rho*v2+rho*g*h2",
+   "why": "The velocity must be squared."
+  },
+  {
+   "e": "p2+1/2*rho*v2^2-rho*g*h2",
+   "why": "All three terms are added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Water (ρ = 1000 kg/m³) flows through a level pipe. The pressure is 150 000 Pa where the velocity is 2 m/s. Find the pressure where the velocity is 6 m/s.",
+   "given": {
+    "p1": 150000,
+    "rho": 1000,
+    "v1": 2,
+    "v2": 6,
+    "h1": 0,
+    "h2": 0
+   },
+   "find": "p2"
+  },
+  {
+   "q": "Water flows at a steady 3 m/s up a uniform pipe that rises 5 m. The pressure at the bottom is 200 000 Pa. Find the pressure at the top. Use ρ = 1000 kg/m³ and g = 9.8 m/s².",
+   "given": {
+    "p1": 200000,
+    "rho": 1000,
+    "v1": 3,
+    "v2": 3,
+    "h1": 0,
+    "h2": 5
+   },
+   "find": "p2"
+  }
+ ],
+ "worked": {
+  "q": "Water flows in a level pipe at 1 m/s with a pressure of 120 kPa, then speeds up to 5 m/s. Find the new pressure.",
+  "steps": [
+   "The pipe is level, so the height terms cancel.",
+   "$p_2 = p_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2)$.",
+   "$p_2 = 120\\,000 + \\frac{1}{2} \\times 1000 \\times (1 - 25)$.",
+   "$p_2 = 120\\,000 - 12\\,000$."
+  ],
+  "answer": "$p_2 = 108\\,000\\text{ Pa}$, or 108 kPa"
+ },
+ "assume": [
+  "Steady flow along one streamline.",
+  "Incompressible fluid.",
+  "No friction, and no pump or turbine between the two points."
+ ],
+ "compare": {
+  "q": "In a level pipe, the fluid speeds up as it enters a narrow section. What happens to its pressure there?",
+  "options": [
+   "It rises",
+   "It falls",
+   "It stays the same"
+  ],
+  "answer": 1,
+  "why": "The total stays constant, so when $\\frac{1}{2}\\rho v^2$ grows, the pressure must drop."
+ },
+ "sim": {
+  "scene": "pipe",
+  "inputs": {
+   "v1": [
+    1,
+    5,
+    0.5,
+    2
+   ],
+   "v2": [
+    1,
+    10,
+    0.5,
+    2
+   ],
+   "h2": [
+    0,
+    5,
+    0.5,
+    0
+   ]
+  },
+  "fixed": {
+   "p1": 150000,
+   "rho": 1000,
+   "h1": 0
+  },
+  "out": "p2",
+  "tasks": [
+   {
+    "out": 144000
+   },
+   {
+    "out": 101000,
+    "label": "Set both velocities to 2 m/s, then use height alone to reach 101 000 Pa",
+    "need": {
+     "v1": [
+      2,
+      2
+     ],
+     "v2": [
+      2,
+      2
+     ]
+    }
+   }
+  ],
+  "look": "Raise point 2. The fluid spends pressure to climb."
+ },
+ "related": [
+  "eng.vault.continuity",
+  "eng.vault.hydrostatic-pressure"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.6 Bernoulli's Equation",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation"
+  }
+ ],
+ "tol": 0.002,
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "82492ce6394b9317",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

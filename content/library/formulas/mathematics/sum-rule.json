@@ -1,0 +1,176 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.sum-rule",
+ "name": "Sum rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-intro",
+ "concepts": [
+  "maths.diff.sum-constant"
+ ],
+ "cue": "differentiating two functions added together",
+ "lhsTex": "\\frac{d}{dx}(u + v)",
+ "rhs": "du+dv",
+ "vars": [
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "first function",
+   "unit": "",
+   "about": "Any function of x."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "second function",
+   "unit": "",
+   "about": "Another function of x."
+  },
+  {
+   "s": "du",
+   "tex": "u'",
+   "name": "derivative of the first function",
+   "unit": "",
+   "about": "How fast u changes with x."
+  },
+  {
+   "s": "dv",
+   "tex": "v'",
+   "name": "derivative of the second function",
+   "unit": "",
+   "about": "How fast v changes with x."
+  }
+ ],
+ "what": "Differentiate each part separately, then add the results.",
+ "why": "It lets you split a long expression into easy pieces and deal with one term at a time.",
+ "where": [
+  "Polynomials",
+  "Combining motions",
+  "Adding rates of change"
+ ],
+ "wrong": [
+  {
+   "e": "du*dv",
+   "why": "The derivatives are added, not multiplied."
+  },
+  {
+   "e": "du*v+u*dv",
+   "why": "That is the product rule, for functions multiplied together."
+  }
+ ],
+ "problems": [
+  {
+   "f": "x^3+4*x",
+   "ans": "3*x^2+4",
+   "steps": [
+    "Differentiate $x^3$: $3x^2$.",
+    "Differentiate $4x$: 4.",
+    "Add them."
+   ]
+  },
+  {
+   "f": "2*x^2+5*x+1",
+   "ans": "4*x+5",
+   "steps": [
+    "$2x^2$ gives $4x$.",
+    "$5x$ gives 5.",
+    "The constant 1 gives 0."
+   ]
+  },
+  {
+   "f": "x^4-3*x^2",
+   "ans": "4*x^3-6*x",
+   "steps": [
+    "$x^4$ gives $4x^3$.",
+    "$-3x^2$ gives $-6x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 2x^3 - 7x + 4$.",
+  "steps": [
+   "$2x^3$ gives $6x^2$.",
+   "$-7x$ gives $-7$.",
+   "4 is a constant, so it gives 0."
+  ],
+  "answer": "$\\frac{dy}{dx} = 6x^2 - 7$"
+ },
+ "assume": [
+  "Both functions must be differentiable.",
+  "It works for subtraction too: the derivative of $u - v$ is $u' - v'$."
+ ],
+ "compare": {
+  "q": "For which expression do you need the product rule instead of the sum rule?",
+  "options": [
+   "$x^2 + \\sin x$",
+   "$x^2 \\sin x$",
+   "$x^2 - \\sin x$"
+  ],
+  "answer": 1,
+  "why": "In $x^2 \\sin x$ the two functions are multiplied together."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "x^2/2+k*x",
+  "df": "x+k",
+  "inputs": {
+   "k": [
+    -2,
+    2,
+    0.5,
+    1
+   ],
+   "x": [
+    -3,
+    3,
+    0.25,
+    1
+   ]
+  },
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 0
+   }
+  ],
+  "look": "The slope is the slope of ½x² plus the slope of kx. Change k and it shifts by exactly that much."
+ },
+ "related": [
+  "maths.vault.power-rule",
+  "maths.vault.product-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.3 Differentiation Rules",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+ ],
+ "check": {
+  "of": "u+v"
+ },
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "7c7e2f11138dc883",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

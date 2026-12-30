@@ -1,0 +1,180 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.product-rule",
+ "name": "Product rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.product"
+ ],
+ "cue": "differentiating two functions multiplied together",
+ "lhsTex": "\\frac{d}{dx}(uv)",
+ "rhs": "du*v+u*dv",
+ "vars": [
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "first function",
+   "unit": "",
+   "about": "The first factor, left as it is in one of the terms."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "second function",
+   "unit": "",
+   "about": "The second factor, left as it is in the other term."
+  },
+  {
+   "s": "du",
+   "tex": "u'",
+   "name": "derivative of the first function",
+   "unit": "",
+   "about": "Multiplies the untouched second function."
+  },
+  {
+   "s": "dv",
+   "tex": "v'",
+   "name": "derivative of the second function",
+   "unit": "",
+   "about": "Multiplies the untouched first function."
+  }
+ ],
+ "what": "Differentiate one function at a time while leaving the other alone, then add the two results.",
+ "why": "When both factors change, each one contributes to the overall change. The rule counts both contributions.",
+ "where": [
+  "Growth multiplied by price in economics",
+  "Damped vibrations in engineering",
+  "Functions such as $x^2 \\sin x$"
+ ],
+ "wrong": [
+  {
+   "e": "du*dv",
+   "why": "You can't just multiply the derivatives. Try it with $x \\times x$: you'd get 1 instead of $2x$."
+  },
+  {
+   "e": "du*v-u*dv",
+   "why": "The terms are added. The minus sign belongs to the quotient rule."
+  },
+  {
+   "e": "du*u+v*dv",
+   "why": "Each derivative multiplies the other function, not its own."
+  }
+ ],
+ "problems": [
+  {
+   "f": "x^2*sin(x)",
+   "ans": "2*x*sin(x)+x^2*cos(x)",
+   "steps": [
+    "Let $u = x^2$ and $v = \\sin x$.",
+    "Then $u' = 2x$ and $v' = \\cos x$.",
+    "$u'v + uv' = 2x\\sin x + x^2\\cos x$."
+   ]
+  },
+  {
+   "f": "x*cos(x)",
+   "ans": "cos(x)-x*sin(x)",
+   "steps": [
+    "Let $u = x$ and $v = \\cos x$.",
+    "Then $u' = 1$ and $v' = -\\sin x$.",
+    "$u'v + uv' = \\cos x - x\\sin x$."
+   ]
+  },
+  {
+   "f": "x^3*(x+2)",
+   "ans": "4*x^3+6*x^2",
+   "steps": [
+    "Let $u = x^3$ and $v = x + 2$.",
+    "Then $u' = 3x^2$ and $v' = 1$.",
+    "$3x^2(x + 2) + x^3 = 4x^3 + 6x^2$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = x^3 \\sin x$.",
+  "steps": [
+   "Let $u = x^3$ and $v = \\sin x$.",
+   "Differentiate each: $u' = 3x^2$ and $v' = \\cos x$.",
+   "Put them into $u'v + uv'$."
+  ],
+  "answer": "$\\frac{dy}{dx} = 3x^2\\sin x + x^3\\cos x$"
+ },
+ "assume": [
+  "u and v are both differentiable functions of x."
+ ],
+ "compare": {
+  "q": "What is the fastest correct way to differentiate $5x^3$?",
+  "options": [
+   "The product rule with $u = 5$ and $v = x^3$",
+   "The power rule",
+   "The quotient rule"
+  ],
+  "answer": 1,
+  "why": "5 is a constant, so the power rule gives $15x^2$ at once. The product rule works too, but takes longer."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "x*(x+k)/2",
+  "df": "(2*x+k)/2",
+  "inputs": {
+   "k": [
+    -3,
+    3,
+    0.5,
+    1
+   ],
+   "x": [
+    -3,
+    3,
+    0.25,
+    1
+   ]
+  },
+  "tasks": [
+   {
+    "out": 0
+   },
+   {
+    "out": 2
+   }
+  ],
+  "look": "Here $u = x$ and $v = (x + k)/2$. Compare the slope with $u'v + uv'$ as you move x."
+ },
+ "related": [
+  "maths.vault.quotient-rule",
+  "maths.vault.chain-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.3 Differentiation Rules",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+ ],
+ "check": {
+  "of": "u*v"
+ },
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "c83ef1229b16a354",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

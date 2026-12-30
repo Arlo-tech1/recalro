@@ -1,0 +1,189 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.pressure",
+ "name": "Pressure",
+ "category": "formula",
+ "cue": "how concentrated a force is over an area",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "F/A",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "pressure",
+   "unit": "Pa",
+   "about": "Force on each square metre. One pascal is one newton per square metre."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "The force pressing at right angles to the surface."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The area the force is spread over."
+  }
+ ],
+ "what": "Pressure is force divided by the area it acts on.",
+ "why": "The same force can be harmless or destructive depending on how it is spread.",
+ "where": [
+  "Hydraulic jacks",
+  "Foundations of buildings",
+  "Cutting tools and tyres"
+ ],
+ "solve": {
+  "p": "F/A",
+  "F": "p*A",
+  "A": "F/p"
+ },
+ "steps": {
+  "F": [
+   "Start with $p = \\frac{F}{A}$.",
+   "Multiply both sides by $A$: $F = pA$."
+  ],
+  "A": [
+   "Start with $p = \\frac{F}{A}$.",
+   "Multiply both sides by $A$: $pA = F$.",
+   "Divide by $p$: $A = \\frac{F}{p}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*A",
+   "why": "A larger area spreads the force and lowers the pressure, so divide."
+  },
+  {
+   "e": "A/F",
+   "why": "This is upside down. More force means more pressure."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 600 N force acts at right angles to a 0.02 m² plate. Find the pressure in pascals.",
+   "given": {
+    "F": 600,
+    "A": 0.02
+   },
+   "find": "p"
+  },
+  {
+   "q": "A pressure of 200 000 Pa acts on a piston of area 0.015 m². Find the force on it.",
+   "given": {
+    "p": 200000,
+    "A": 0.015
+   },
+   "find": "F"
+  },
+  {
+   "q": "A 12 000 N load must not press on the floor with more than 40 000 Pa. What is the smallest area it can stand on?",
+   "given": {
+    "F": 12000,
+    "p": 40000
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "F": [
+   100,
+   3000,
+   100
+  ],
+  "A": [
+   0.05,
+   0.5,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "A hydraulic press applies 5 kN to a piston of area 25 cm². Find the pressure.",
+  "steps": [
+   "Convert: $5\\text{ kN} = 5000\\text{ N}$ and $25\\text{ cm}^2 = 0.0025\\text{ m}^2$.",
+   "Write the formula: $p = \\frac{F}{A}$.",
+   "Substitute: $p = \\frac{5000}{0.0025}$."
+  ],
+  "answer": "$p = 2 \\times 10^6\\text{ Pa}$, or 2 MPa"
+ },
+ "assume": [
+  "The force is at right angles to the surface.",
+  "Gives the average pressure if the force isn't spread evenly."
+ ],
+ "compare": {
+  "q": "Why does a sharp knife cut better than a blunt one with the same push?",
+  "options": [
+   "It applies a bigger force",
+   "Its edge has a smaller area, so the pressure is higher",
+   "It is heavier"
+  ],
+  "answer": 1,
+  "why": "With the same force, a smaller area gives a larger $p = \\frac{F}{A}$."
+ },
+ "sim": {
+  "scene": "press",
+  "inputs": {
+   "F": [
+    100,
+    2000,
+    100,
+    1000
+   ],
+   "A": [
+    0.1,
+    1,
+    0.1,
+    0.5
+   ]
+  },
+  "out": "p",
+  "tasks": [
+   {
+    "out": 4000
+   },
+   {
+    "out": 1000
+   }
+  ],
+  "look": "Keep the force the same and halve the area. The pressure doubles."
+ },
+ "related": [
+  "eng.vault.hydrostatic-pressure"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.1 Fluids, Density, and Pressure",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "84171b9b178d9cc7",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

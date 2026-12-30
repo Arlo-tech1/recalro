@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.continuity",
+ "name": "Continuity equation",
+ "category": "law",
+ "cue": "the speed of a steady flow when a pipe changes size",
+ "target": "v2",
+ "lhs": "A1*v1",
+ "rhs": "A2*v2",
+ "vars": [
+  {
+   "s": "A1",
+   "tex": "A_1",
+   "name": "area at section 1",
+   "unit": "m²",
+   "about": "Cross-section of the pipe at the first point."
+  },
+  {
+   "s": "v1",
+   "tex": "v_1",
+   "name": "velocity at section 1",
+   "unit": "m/s",
+   "about": "Average flow velocity at the first point."
+  },
+  {
+   "s": "A2",
+   "tex": "A_2",
+   "name": "area at section 2",
+   "unit": "m²",
+   "about": "Cross-section at the second point."
+  },
+  {
+   "s": "v2",
+   "tex": "v_2",
+   "name": "velocity at section 2",
+   "unit": "m/s",
+   "about": "Average flow velocity at the second point."
+  }
+ ],
+ "what": "Whatever volume flows in each second must flow out, so area times velocity is the same all along the pipe.",
+ "why": "It explains why water speeds up when a pipe narrows, or when you put your thumb over a hose.",
+ "where": [
+  "Pipe networks",
+  "Nozzles and hoses",
+  "Blood flow"
+ ],
+ "solve": {
+  "v2": "A1*v1/A2",
+  "A2": "A1*v1/v2",
+  "v1": "A2*v2/A1",
+  "A1": "A2*v2/v1"
+ },
+ "steps": {
+  "v2": [
+   "Start with $A_1v_1 = A_2v_2$.",
+   "Divide both sides by $A_2$: $v_2 = \\frac{A_1v_1}{A_2}$."
+  ],
+  "A2": [
+   "Start with $A_1v_1 = A_2v_2$.",
+   "Divide both sides by $v_2$: $A_2 = \\frac{A_1v_1}{v_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A2/v2",
+   "why": "Flow rate is area times velocity, not area divided by velocity."
+  },
+  {
+   "e": "A2+v2",
+   "why": "An area and a velocity can't be added."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Water flows at 2 m/s in a pipe of area 0.06 m². The pipe narrows to 0.02 m². Find the velocity in the narrow part.",
+   "given": {
+    "A1": 0.06,
+    "v1": 2,
+    "A2": 0.02
+   },
+   "find": "v2"
+  },
+  {
+   "q": "Water flows at 1.5 m/s through an area of 0.08 m² and must leave a nozzle at 12 m/s. What area should the nozzle have?",
+   "given": {
+    "A1": 0.08,
+    "v1": 1.5,
+    "v2": 12
+   },
+   "find": "A2"
+  }
+ ],
+ "range": {
+  "A1": [
+   0.04,
+   0.2,
+   0.02
+  ],
+  "v1": [
+   1,
+   5,
+   0.5
+  ],
+  "A2": [
+   0.01,
+   0.04,
+   0.01
+  ]
+ },
+ "worked": {
+  "q": "A pipe's diameter halves. Water enters at 3 m/s. How fast does it leave?",
+  "steps": [
+   "Area depends on diameter squared, so half the diameter gives a quarter of the area: $A_2 = \\frac{A_1}{4}$.",
+   "Rearrange: $v_2 = \\frac{A_1v_1}{A_2}$.",
+   "Substitute: $v_2 = 4 \\times 3$."
+  ],
+  "answer": "$v_2 = 12\\text{ m/s}$"
+ },
+ "assume": [
+  "The flow is steady.",
+  "The fluid is incompressible, a good model for liquids.",
+  "There are no leaks or branches between the two sections."
+ ],
+ "compare": {
+  "q": "Water flows from a wide pipe into a narrow one. Which quantity stays the same?",
+  "options": [
+   "Velocity",
+   "Volume flowing each second",
+   "Pressure"
+  ],
+  "answer": 1,
+  "why": "$A_1v_1 = A_2v_2$ says the volume flow rate is equal at both sections."
+ },
+ "sim": {
+  "scene": "pipe",
+  "inputs": {
+   "A1": [
+    0.04,
+    0.1,
+    0.01,
+    0.08
+   ],
+   "v1": [
+    1,
+    5,
+    0.5,
+    2
+   ],
+   "A2": [
+    0.02,
+    0.1,
+    0.01,
+    0.04
+   ]
+  },
+  "out": "v2",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 2
+   }
+  ],
+  "look": "Squeeze the second section. The fluid speeds up to keep the flow rate the same."
+ },
+ "related": [
+  "eng.vault.bernoulli",
+  "eng.vault.reynolds"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.5 Fluid Dynamics",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "47e3a8b66bc0c981",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

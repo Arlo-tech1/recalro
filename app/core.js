@@ -424,6 +424,8 @@
       if (!(item.id.startsWith("review") && picks.some((p) => p.id.startsWith("review")))) picks.push(item);
       i = Math.imul(i, 31) + 7 >>> 0;
     }
+    // Extra goals for features this learner already uses (never replaces the daily three).
+    (C.extraQuests || []).forEach((q) => { if (q.when()) picks.push(q); });
     const today = R.activityOn(day), claims = R.state.questClaims[day] || {};
     return picks.map((qd) => { const progress = Math.min(qd.target, qd.count(today)); return { ...qd, progress, done: progress >= qd.target, claimed: !!claims[qd.id] }; });
   };
@@ -474,6 +476,8 @@
     R.emit("earned", result);
     return result;
   };
+  /* Schedule anything that is revised like a flashcard but recorded elsewhere (formulas). */
+  R.scheduleItem = (id, rating) => { R.state.cards[id] = nextState(R.cardState(id), rating); R.save(); return R.state.cards[id]; };
   /* Rate a flashcard: update its schedule and record the review. */
   R.rateCard = (id, rating, anchor) => {
     const c = R.card(id);

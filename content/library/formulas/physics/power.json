@@ -1,0 +1,191 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.power",
+ "name": "Power",
+ "category": "formula",
+ "topic": "physics.work-energy-power",
+ "concepts": [
+  "phy.wep.power"
+ ],
+ "cue": "how quickly work is done",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "W/t",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "average power",
+   "unit": "W",
+   "about": "Rate of transferring energy. One watt is one joule per second."
+  },
+  {
+   "s": "W",
+   "tex": "W",
+   "name": "work done",
+   "unit": "J",
+   "about": "Energy transferred."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time taken",
+   "unit": "s",
+   "about": "How long the transfer takes."
+  }
+ ],
+ "what": "Power is the work done divided by the time taken to do it.",
+ "why": "Two machines can do the same work, but the more powerful one does it faster.",
+ "where": [
+  "Engines and motors",
+  "Electric appliances",
+  "Athletic performance"
+ ],
+ "solve": {
+  "P": "W/t",
+  "W": "P*t",
+  "t": "W/P"
+ },
+ "steps": {
+  "W": [
+   "Start with $P = \\frac{W}{t}$.",
+   "Multiply both sides by $t$: $W = Pt$."
+  ],
+  "t": [
+   "Start with $P = \\frac{W}{t}$.",
+   "Multiply both sides by $t$: $Pt = W$.",
+   "Divide by $P$: $t = \\frac{W}{P}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "W*t",
+   "why": "Taking longer means less power, so divide by time."
+  },
+  {
+   "e": "t/W",
+   "why": "This is upside down. Power is joules per second."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A motor does 6000 J of work in 12 s. Find its average power.",
+   "given": {
+    "W": 6000,
+    "t": 12
+   },
+   "find": "P"
+  },
+  {
+   "q": "How much energy does a 60 W lamp transfer in 300 s?",
+   "given": {
+    "P": 60,
+    "t": 300
+   },
+   "find": "W"
+  },
+  {
+   "q": "A 1500 W pump must do 90 000 J of work. How long does it take?",
+   "given": {
+    "P": 1500,
+    "W": 90000
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "W": [
+   200,
+   6000,
+   200
+  ],
+  "t": [
+   5,
+   60,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A crane lifts a 200 kg load by 15 m in 10 s. Find its average power. Use g = 9.8 m/s².",
+  "steps": [
+   "Find the work done: $W = mgh = 200 \\times 9.8 \\times 15 = 29\\,400$ J.",
+   "Write the formula: $P = \\frac{W}{t}$.",
+   "Substitute: $P = \\frac{29\\,400}{10}$."
+  ],
+  "answer": "$P = 2940\\text{ W}$"
+ },
+ "assume": [
+  "Gives the average power over the time taken.",
+  "Here W on its own is work in joules. As a unit, W means watts."
+ ],
+ "compare": {
+  "q": "Two people of equal mass climb the same stairs. One takes 10 s and the other 20 s. Which statement is right?",
+  "options": [
+   "The faster one does more work",
+   "They do the same work, but the faster one has twice the power",
+   "They have the same power"
+  ],
+  "answer": 1,
+  "why": "The work depends on mass and height, which are equal. Half the time means twice the power."
+ },
+ "sim": {
+  "scene": "lift",
+  "inputs": {
+   "W": [
+    100,
+    2000,
+    100,
+    1000
+   ],
+   "t": [
+    1,
+    20,
+    1,
+    10
+   ]
+  },
+  "out": "P",
+  "tasks": [
+   {
+    "out": 200
+   },
+   {
+    "out": 50
+   }
+  ],
+  "look": "Keep the work fixed and halve the time. The power doubles."
+ },
+ "related": [
+  "physics.vault.work-done"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "7.4 Power",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/7-4-power"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "bbc5df13b69e0089",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

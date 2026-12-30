@@ -62,7 +62,7 @@
   const TABS = [
     { id: "home", label: "Home", icon: "home", route: "dashboard", covers: ["dashboard", "subjects"] },
     { id: "learn", label: "Learn", icon: "book", route: "learn", covers: ["learn", "library"] },
-    { id: "practice", label: "Practice", icon: "cards", route: "pastq", covers: ["review", "flashcards", "practice", "exam", "pastq"], badge: "due" },
+    { id: "practice", label: "Practice", icon: "cards", route: "pastq", covers: ["review", "flashcards", "practice", "exam", "pastq", "formulas"], badge: "due" },
     { id: "tutor", label: "AI Tutor", icon: "sparkles", route: "tutor", covers: ["tutor", "summaries"] },
   ];
   const navItem = (route) => { for (const g of R.NAV) for (const it of g.items) if (it.route === route) return { ...it, group: g }; const a = R.ACCOUNT.find((x) => x.route === route); return a ? { ...a, group: { id: "account", label: "Account" } } : null; };
@@ -165,6 +165,14 @@
         <div class="nav-group-items" id="ng-${g.id}"><div>${g.items.map(navLink).join("")}</div></div></div>`;
     }).join("");
   }
+  // R.NAV can gain an entry once the site knows it can offer it (Formula Quest).
+  R.refreshNav = () => {
+    const nav = R.$("#sbNav");
+    if (!nav) return;
+    nav.innerHTML = navMarkup();
+    applyCollapsed(); R.updateChips();
+    if (current) updateChrome(current.ctx, current.def);
+  };
   function build() {
     const appEl = document.getElementById("app");
     appEl.innerHTML = `

@@ -1,0 +1,219 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.suvat-v2",
+ "name": "Velocity and displacement without time",
+ "category": "formula",
+ "topic": "physics.kinematics",
+ "concepts": [
+  "phy.kin.suvat"
+ ],
+ "cue": "final velocity when the time is unknown but the displacement is given",
+ "target": "v",
+ "lhs": "v^2",
+ "rhs": "u^2+2*a*s",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "final velocity",
+   "unit": "m/s",
+   "about": "Velocity after moving through the displacement."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "initial velocity",
+   "unit": "m/s",
+   "about": "Velocity at the start."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "constant acceleration",
+   "unit": "m/s²",
+   "about": "Negative when the object is slowing down."
+  },
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "displacement",
+   "unit": "m",
+   "about": "How far the object moves while accelerating."
+  }
+ ],
+ "what": "The square of the velocity grows by 2as as the object moves through a displacement s.",
+ "why": "It is the equation to reach for when a problem never mentions time.",
+ "where": [
+  "Braking distance of vehicles",
+  "Speed of an object after falling a height",
+  "Runway length"
+ ],
+ "solve": {
+  "v": "sqrt(u^2+2*a*s)",
+  "s": "(v^2-u^2)/(2*a)",
+  "a": "(v^2-u^2)/(2*s)",
+  "u": "sqrt(v^2-2*a*s)"
+ },
+ "steps": {
+  "s": [
+   "Start with $v^2 = u^2 + 2as$.",
+   "Subtract $u^2$: $v^2 - u^2 = 2as$.",
+   "Divide by $2a$: $s = \\frac{v^2 - u^2}{2a}$."
+  ],
+  "a": [
+   "Start with $v^2 = u^2 + 2as$.",
+   "Subtract $u^2$: $v^2 - u^2 = 2as$.",
+   "Divide by $2s$: $a = \\frac{v^2 - u^2}{2s}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u^2+a*s",
+   "why": "The factor of 2 is missing."
+  },
+  {
+   "e": "u+2*a*s",
+   "why": "The initial velocity must be squared too."
+  },
+  {
+   "e": "u^2+2*a*s^2",
+   "why": "Displacement isn't squared. Only the velocities are."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A car moving at 6 m/s accelerates at 2 m/s² over 16 m. Find its final velocity.",
+   "given": {
+    "u": 6,
+    "a": 2,
+    "s": 16
+   },
+   "find": "v"
+  },
+  {
+   "q": "An object falls from rest through 10 m. How fast is it moving at the bottom? Use a = 9.8 m/s² and ignore air resistance.",
+   "given": {
+    "u": 0,
+    "a": 9.8,
+    "s": 10
+   },
+   "find": "v"
+  },
+  {
+   "q": "A plane must reach 60 m/s from rest while accelerating at 3 m/s². What runway length does it need?",
+   "given": {
+    "u": 0,
+    "v": 60,
+    "a": 3
+   },
+   "find": "s"
+  }
+ ],
+ "range": {
+  "u": [
+   0,
+   10,
+   1
+  ],
+  "a": [
+   1,
+   6,
+   1
+  ],
+  "s": [
+   5,
+   60,
+   5
+  ]
+ },
+ "worked": {
+  "q": "A car at 20 m/s brakes at −5 m/s². How far does it go before stopping?",
+  "steps": [
+   "Stopping means $v = 0$.",
+   "Rearrange: $s = \\frac{v^2 - u^2}{2a}$.",
+   "Substitute: $s = \\frac{0 - 20^2}{2 \\times (-5)} = \\frac{-400}{-10}$."
+  ],
+  "answer": "$s = 40\\text{ m}$"
+ },
+ "assume": [
+  "Works only while the acceleration is constant.",
+  "Taking the square root gives the size of v. Decide its direction from the situation."
+ ],
+ "compare": {
+  "q": "A driver doubles their speed. With the same braking, the stopping distance becomes:",
+  "options": [
+   "2 times as long",
+   "4 times as long",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "With v = 0, the distance depends on $u^2$. Doubling u gives 4 times the distance."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "u": [
+    0,
+    10,
+    1,
+    0
+   ],
+   "a": [
+    0,
+    8,
+    1,
+    2
+   ],
+   "s": [
+    0,
+    50,
+    1,
+    10
+   ]
+  },
+  "out": "v",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 6
+   }
+  ],
+  "look": "Start from rest and make the displacement 4 times bigger. The velocity only doubles."
+ },
+ "related": [
+  "physics.vault.suvat-v",
+  "physics.vault.kinetic-energy"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "3.4 Motion with Constant Acceleration",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "b1463eebc3ff4ba5",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.kinetic-energy",
+ "name": "Kinetic energy",
+ "category": "formula",
+ "topic": "physics.work-energy-power",
+ "concepts": [
+  "phy.wep.ke"
+ ],
+ "cue": "the energy an object has because it is moving",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "1/2*m*v^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E_k",
+   "name": "kinetic energy",
+   "unit": "J",
+   "about": "Energy of motion. Measured in joules."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "Mass of the moving object."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "How fast it moves. Direction doesn't matter here."
+  }
+ ],
+ "what": "Kinetic energy is half the mass times the square of the speed.",
+ "why": "Because speed is squared, going twice as fast means four times the energy. That is why speed matters so much in a crash.",
+ "where": [
+  "Road safety",
+  "Wind turbines",
+  "Energy conservation problems"
+ ],
+ "solve": {
+  "E": "1/2*m*v^2",
+  "m": "2*E/v^2",
+  "v": "sqrt(2*E/m)"
+ },
+ "steps": {
+  "m": [
+   "Start with $E_k = \\frac{1}{2}mv^2$.",
+   "Multiply both sides by 2: $2E_k = mv^2$.",
+   "Divide by $v^2$: $m = \\frac{2E_k}{v^2}$."
+  ],
+  "v": [
+   "Start with $E_k = \\frac{1}{2}mv^2$.",
+   "Multiply by 2 and divide by $m$: $v^2 = \\frac{2E_k}{m}$.",
+   "Take the square root: $v = \\sqrt{\\frac{2E_k}{m}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*v^2",
+   "why": "The ½ is missing."
+  },
+  {
+   "e": "1/2*m*v",
+   "why": "The speed must be squared."
+  },
+  {
+   "e": "m*v",
+   "why": "That is momentum, not energy."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the kinetic energy of a 2 kg ball moving at 5 m/s.",
+   "given": {
+    "m": 2,
+    "v": 5
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 1000 kg car has 200 000 J of kinetic energy. How fast is it moving?",
+   "given": {
+    "m": 1000,
+    "E": 200000
+   },
+   "find": "v"
+  },
+  {
+   "q": "An object moving at 4 m/s has 48 J of kinetic energy. Find its mass.",
+   "given": {
+    "v": 4,
+    "E": 48
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   40,
+   2
+  ],
+  "v": [
+   2,
+   12,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the kinetic energy of a 60 kg sprinter running at 10 m/s.",
+  "steps": [
+   "Write the formula: $E_k = \\frac{1}{2}mv^2$.",
+   "Square the speed first: $10^2 = 100$.",
+   "Substitute: $E_k = \\frac{1}{2} \\times 60 \\times 100$."
+  ],
+  "answer": "$E_k = 3000\\text{ J}$"
+ },
+ "assume": [
+  "The object moves from place to place without spinning.",
+  "Speeds are far below the speed of light."
+ ],
+ "compare": {
+  "q": "A car's speed goes from 10 m/s to 30 m/s. Its kinetic energy becomes:",
+  "options": [
+   "3 times as large",
+   "6 times as large",
+   "9 times as large"
+  ],
+  "answer": 2,
+  "why": "The speed is 3 times as large, and $3^2 = 9$."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "m": [
+    1,
+    20,
+    1,
+    4
+   ],
+   "v": [
+    0,
+    12,
+    1,
+    3
+   ]
+  },
+  "out": "E",
+  "tasks": [
+   {
+    "out": 100
+   },
+   {
+    "out": 36
+   }
+  ],
+  "look": "Double the speed and compare the energy. Then double the mass instead."
+ },
+ "related": [
+  "physics.vault.momentum",
+  "physics.vault.gravitational-pe"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "7.2 Kinetic Energy",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "e2a71fd3aaf3a9d1",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

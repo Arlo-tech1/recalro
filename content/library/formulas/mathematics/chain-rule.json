@@ -1,0 +1,180 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.chain-rule",
+ "name": "Chain rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.chain"
+ ],
+ "cue": "differentiating a function inside another function",
+ "lhsTex": "\\frac{dy}{dx}",
+ "rhs": "yu*ux",
+ "vars": [
+  {
+   "s": "yu",
+   "tex": "\\frac{dy}{du}",
+   "name": "derivative of the outer function",
+   "unit": "",
+   "about": "Differentiate the outside, leaving the inside as it is."
+  },
+  {
+   "s": "ux",
+   "tex": "\\frac{du}{dx}",
+   "name": "derivative of the inner function",
+   "unit": "",
+   "about": "Differentiate the inside on its own."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "inner function",
+   "unit": "",
+   "about": "The part inside, such as $3x + 1$ in $(3x + 1)^5$."
+  }
+ ],
+ "what": "Differentiate the outside function, then multiply by the derivative of the inside function.",
+ "why": "Most real functions are nested, like $\\sin(3x)$ or $(2x + 1)^5$. The rule peels off one layer at a time.",
+ "where": [
+  "Related rates, such as a balloon filling",
+  "Machine-learning training",
+  "Anything of the form $f(ax + b)$"
+ ],
+ "wrong": [
+  {
+   "e": "yu+ux",
+   "why": "The two rates multiply. If y changes 3 times as fast as u, and u 2 times as fast as x, then y changes 6 times as fast as x."
+  },
+  {
+   "e": "yu/ux",
+   "why": "Multiply the rates; don't divide them."
+  }
+ ],
+ "problems": [
+  {
+   "f": "(2*x+1)^3",
+   "ans": "6*(2*x+1)^2",
+   "steps": [
+    "Let $u = 2x + 1$, so $y = u^3$.",
+    "Outer: $\\frac{dy}{du} = 3u^2$. Inner: $\\frac{du}{dx} = 2$.",
+    "Multiply: $6(2x + 1)^2$."
+   ]
+  },
+  {
+   "f": "sin(3*x)",
+   "ans": "3*cos(3*x)",
+   "steps": [
+    "Let $u = 3x$, so $y = \\sin u$.",
+    "Outer: $\\cos u$. Inner: 3.",
+    "Multiply: $3\\cos(3x)$."
+   ]
+  },
+  {
+   "f": "(x^2+1)^4",
+   "ans": "8*x*(x^2+1)^3",
+   "steps": [
+    "Let $u = x^2 + 1$, so $y = u^4$.",
+    "Outer: $4u^3$. Inner: $2x$.",
+    "Multiply: $8x(x^2 + 1)^3$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = (3x + 2)^4$.",
+  "steps": [
+   "Let $u = 3x + 2$, so $y = u^4$.",
+   "Outer: $\\frac{dy}{du} = 4u^3$.",
+   "Inner: $\\frac{du}{dx} = 3$.",
+   "Multiply: $4u^3 \\times 3$, then replace u."
+  ],
+  "answer": "$\\frac{dy}{dx} = 12(3x + 2)^3$"
+ },
+ "assume": [
+  "y is a differentiable function of u, and u is a differentiable function of x."
+ ],
+ "compare": {
+  "q": "A student says the derivative of $(5x)^2$ is $2(5x) = 10x$. What did they forget?",
+  "options": [
+   "To multiply by the derivative of $5x$",
+   "To reduce the power",
+   "Nothing, it's right"
+  ],
+  "answer": 0,
+  "why": "The inside function $5x$ has derivative 5, so the answer is $10x \\times 5 = 50x$."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "sin(k*x)",
+  "df": "k*cos(k*x)",
+  "inputs": {
+   "k": [
+    1,
+    4,
+    0.5,
+    1
+   ],
+   "x": [
+    -3,
+    3,
+    0.25,
+    0
+   ]
+  },
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "need": {
+     "k": [
+      2,
+      2
+     ],
+     "x": [
+      0,
+      0
+     ]
+    },
+    "label": "Set k = 2 and x = 0, and read the slope"
+   }
+  ],
+  "look": "At x = 0 the slope of sin(kx) is k. The inner function's derivative multiplies everything."
+ },
+ "related": [
+  "maths.vault.power-rule",
+  "maths.vault.derivative-sin"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.6 The Chain Rule",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule"
+  }
+ ],
+ "check": {
+  "chain": true
+ },
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0469e459c9b9ec75",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

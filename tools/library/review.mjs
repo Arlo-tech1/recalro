@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Academic review workflow for Recalro lessons.
+/* Academic review workflow for Recalro lessons and Formula Quest formulas.
+   Use a lesson topic id or a formula id (for example physics.vault.newton2).
 
    npm run review -- list [--state awaiting-review]
    npm run review -- sheet <topic-id>                       write a printable review sheet (Markdown)
@@ -23,7 +24,7 @@ import { fileURLToPath } from "node:url";
 import { REVIEW_STATES, STATE_LABELS, TRANSITIONS, CHECKLIST, CHECK_KEYS, contentHash, lastVerification, reviewProblems } from "./review-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const TOPICS = path.join(ROOT, "content/library/topics");
+const FOLDERS = ["content/library/topics", "content/library/formulas"].map((d) => path.join(ROOT, d));
 const SHEETS = path.join(ROOT, "content/library/review-sheets");
 const [cmd, id, ...rest] = process.argv.slice(2);
 const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
@@ -32,11 +33,11 @@ const today = () => new Date().toISOString().slice(0, 10);
 const die = (msg) => { console.error(msg); process.exit(1); };
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".json") ? [path.join(dir, d.name)] : []));
-const all = () => walk(TOPICS).map((file) => ({ file, t: JSON.parse(fs.readFileSync(file, "utf8")) }));
+const all = () => FOLDERS.filter((d) => fs.existsSync(d)).flatMap(walk).map((file) => ({ file, t: JSON.parse(fs.readFileSync(file, "utf8")) }));
 function find(topicId) {
   if (!topicId) die("Give a topic id. See: npm run review -- list");
   const hit = all().find((x) => x.t.id === topicId);
-  return hit || die(`No topic ${topicId}`);
+  return hit || die(`No lesson or formula ${topicId}`);
 }
 const save = ({ file, t }) => fs.writeFileSync(file, `${JSON.stringify(t, null, 1)}\n`);
 function move({ file, t }, to, entry) {
@@ -60,12 +61,21 @@ if (cmd === "list") {
   const rows = all().map(({ t }) => ({ id: t.id, state: t.review.state, v: t.review.version, edited: lastVerification(t) && lastVerification(t).contentHash !== contentHash(t) })).filter((r) => !want || r.state === want);
   const counts = Object.fromEntries(REVIEW_STATES.map((s) => [s, rows.filter((r) => r.state === s).length]).filter(([, n]) => n));
   for (const r of rows.sort((a, b) => a.id.localeCompare(b.id))) console.log(`${r.state.padEnd(26)} v${String(r.v).padEnd(3)} ${r.id}${r.edited ? "  (edited since verification)" : ""}`);
-  console.log(`\n${rows.length} topic(s): ${Object.entries(counts).map(([s, n]) => `${n} ${STATE_LABELS[s].toLowerCase()}`).join(", ")}`);
+  console.log(`\n${rows.length} item(s): ${Object.entries(counts).map(([s, n]) => `${n} ${STATE_LABELS[s].toLowerCase()}`).join(", ")}`);
   process.exit(0);
 }
 
 const hit = find(id);
 const { t } = hit;
+
+if (cmd === "sheet" && t.schema === "recalro.formula/1") {
+  const { formulaSheet } = await import("./formula-sheet.mjs");
+  fs.mkdirSync(SHEETS, { recursive: true });
+  const out = path.join(SHEETS, `${t.id}.v${t.review.version}.md`);
+  fs.writeFileSync(out, `${formulaSheet(t, today())}\n`);
+  console.log(`Review sheet written: ${path.relative(ROOT, out)}`);
+  process.exit(0);
+}
 
 if (cmd === "sheet") {
   const items = t.items || [];
@@ -121,7 +131,7 @@ else if (cmd === "verify") {
   t.review.approvedBy = opt("by"); t.review.approvedAt = today();
   move(hit, "approved-for-publication", { by: opt("by"), note: opt("note") });
 } else if (cmd === "publish") {
-  if (!flag("confirm")) die("Publishing makes this lesson visible to every student. Re-run with --confirm once the owner has approved it.");
+  if (!flag("confirm")) die("Publishing makes this visible to every student. Re-run with --confirm once the owner has approved it.");
   move(hit, "published", { by: opt("by"), note: opt("note") });
   console.log("Now run: npm run library:build");
 } else if (cmd === "bump") {

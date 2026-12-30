@@ -1,0 +1,218 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.suvat-v",
+ "name": "Velocity after constant acceleration",
+ "category": "formula",
+ "topic": "physics.kinematics",
+ "concepts": [
+  "phy.kin.suvat"
+ ],
+ "cue": "final velocity after accelerating steadily for a known time",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "u+a*t",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "final velocity",
+   "unit": "m/s",
+   "about": "Velocity after time t."
+  },
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "initial velocity",
+   "unit": "m/s",
+   "about": "Velocity when timing starts."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "constant acceleration",
+   "unit": "m/s²",
+   "about": "The same throughout the motion."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "How long the object accelerates."
+  }
+ ],
+ "what": "An object with constant acceleration gains the same extra velocity, a, in every second. After t seconds it has gained at.",
+ "why": "It is the first of the equations of motion and the quickest way to connect velocity and time.",
+ "where": [
+  "Falling objects",
+  "Take-off and landing calculations",
+  "Velocity–time graphs that are straight lines"
+ ],
+ "solve": {
+  "v": "u+a*t",
+  "a": "(v-u)/t",
+  "t": "(v-u)/a",
+  "u": "v-a*t"
+ },
+ "steps": {
+  "a": [
+   "Start with $v = u + at$.",
+   "Subtract $u$: $v - u = at$.",
+   "Divide by $t$: $a = \\frac{v - u}{t}$."
+  ],
+  "u": [
+   "Start with $v = u + at$.",
+   "Subtract $at$ from both sides: $u = v - at$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u*a+t",
+   "why": "Acceleration multiplies time, not the initial velocity."
+  },
+  {
+   "e": "u-a*t",
+   "why": "The change in velocity is added. If the object slows down, a itself is negative."
+  },
+  {
+   "e": "(u+a)*t",
+   "why": "Only the acceleration is multiplied by time. The initial velocity is already a velocity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A car starts at 8 m/s and accelerates at 2 m/s² for 6 s. Find its final velocity.",
+   "given": {
+    "u": 8,
+    "a": 2,
+    "t": 6
+   },
+   "find": "v"
+  },
+  {
+   "q": "A stone is dropped from rest. Ignoring air resistance, how fast is it falling after 3 s? Use a = 9.8 m/s².",
+   "given": {
+    "u": 0,
+    "a": 9.8,
+    "t": 3
+   },
+   "find": "v"
+  },
+  {
+   "q": "After accelerating at 1.5 m/s² for 10 s, a train moves at 27 m/s. What was its initial velocity?",
+   "given": {
+    "a": 1.5,
+    "t": 10,
+    "v": 27
+   },
+   "find": "u"
+  }
+ ],
+ "range": {
+  "u": [
+   0,
+   12,
+   1
+  ],
+  "a": [
+   1,
+   6,
+   0.5
+  ],
+  "t": [
+   2,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A rocket sled starts from rest and accelerates at 12 m/s² for 4 s. Find its final velocity.",
+  "steps": [
+   "Starting from rest means $u = 0$.",
+   "Write the formula: $v = u + at$.",
+   "Substitute: $v = 0 + 12 \\times 4$."
+  ],
+  "answer": "$v = 48\\text{ m/s}$"
+ },
+ "assume": [
+  "Works only while the acceleration is constant.",
+  "Motion is along a straight line."
+ ],
+ "compare": {
+  "q": "You know u, a and s, but not the time. Which equation finds v directly?",
+  "options": [
+   "$v = u + at$",
+   "$s = ut + \\frac{1}{2}at^2$",
+   "$v^2 = u^2 + 2as$"
+  ],
+  "answer": 2,
+  "why": "Only $v^2 = u^2 + 2as$ leaves out time, so it needs just u, a and s."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "u": [
+    0,
+    10,
+    1,
+    2
+   ],
+   "a": [
+    0,
+    6,
+    0.5,
+    2
+   ],
+   "t": [
+    0,
+    10,
+    1,
+    5
+   ]
+  },
+  "out": "v",
+  "tasks": [
+   {
+    "out": 20
+   },
+   {
+    "out": 8
+   }
+  ],
+  "look": "Set the acceleration to zero. The velocity stays at its initial value, however long you wait."
+ },
+ "related": [
+  "physics.vault.suvat-s",
+  "physics.vault.suvat-v2"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "3.4 Motion with Constant Acceleration",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "0eec5880f0127df8",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

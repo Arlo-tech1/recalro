@@ -1,0 +1,189 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.power-rule",
+ "name": "Power rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-intro",
+ "concepts": [
+  "maths.diff.power-rule"
+ ],
+ "cue": "differentiating a power of x with a coefficient",
+ "lhsTex": "\\frac{d}{dx}\\left(ax^n\\right)",
+ "rhs": "n*a*x^(n-1)",
+ "check": {
+  "f": "a*x^n",
+  "ans": "n*a*x^(n-1)"
+ },
+ "vars": [
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "coefficient",
+   "unit": "",
+   "about": "The number multiplying the power. It stays as a multiplier."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "power",
+   "unit": "",
+   "about": "It comes down in front, then drops by one."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you differentiate with respect to."
+  }
+ ],
+ "what": "Bring the power down as a multiplier, then reduce the power by one.",
+ "why": "It differentiates every term of a polynomial in one step, so you'll use it more than any other rule.",
+ "where": [
+  "Finding slopes and turning points",
+  "Velocity from a displacement equation",
+  "Rates of change in economics and engineering"
+ ],
+ "wrong": [
+  {
+   "e": "a*x^(n-1)",
+   "why": "The power must also come down in front as a multiplier."
+  },
+  {
+   "e": "n*a*x^n",
+   "why": "The power must drop by one."
+  },
+  {
+   "e": "n*a*x^(n+1)",
+   "why": "The power goes down by one when differentiating. It goes up when integrating."
+  }
+ ],
+ "problems": [
+  {
+   "f": "3*x^4",
+   "ans": "12*x^3",
+   "steps": [
+    "Bring down the 4: $4 \\times 3 = 12$.",
+    "Reduce the power by one: $x^3$."
+   ]
+  },
+  {
+   "f": "x^5",
+   "ans": "5*x^4",
+   "steps": [
+    "The coefficient is 1, so bringing down the 5 gives 5.",
+    "Reduce the power by one: $x^4$."
+   ]
+  },
+  {
+   "f": "4*x^2",
+   "ans": "8*x",
+   "steps": [
+    "Bring down the 2: $2 \\times 4 = 8$.",
+    "Reduce the power by one: $x^1 = x$."
+   ]
+  },
+  {
+   "f": "6*x^(-2)",
+   "fTex": "\\frac{6}{x^2}",
+   "ans": "-12*x^(-3)",
+   "steps": [
+    "Write it as a power: $6x^{-2}$.",
+    "Bring down the $-2$: $-2 \\times 6 = -12$.",
+    "Reduce the power by one: $x^{-3}$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 5x^3$.",
+  "steps": [
+   "Here $a = 5$ and $n = 3$.",
+   "Bring the power down: $3 \\times 5 = 15$.",
+   "Reduce the power by one: $x^{2}$."
+  ],
+  "answer": "$\\frac{dy}{dx} = 15x^2$"
+ },
+ "assume": [
+  "n is a constant. It can be negative or a fraction.",
+  "It doesn't apply when x is in the power, as in $2^x$."
+ ],
+ "compare": {
+  "q": "Which of these can you differentiate with the power rule alone?",
+  "options": [
+   "$2^x$",
+   "$x^{1/2}$",
+   "$\\sin x$"
+  ],
+  "answer": 1,
+  "why": "$x^{1/2}$ is x raised to a constant power. In $2^x$ the variable is in the power, so a different rule applies."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "x^n",
+  "df": "n*x^(n-1)",
+  "inputs": {
+   "n": [
+    1,
+    4,
+    1,
+    2
+   ],
+   "x": [
+    -2,
+    2,
+    0.25,
+    1
+   ]
+  },
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 0,
+    "label": "Find a point where the slope is 0",
+    "need": {
+     "n": [
+      2,
+      4
+     ]
+    }
+   }
+  ],
+  "look": "With n = 2, move x along the curve. The slope is always twice x."
+ },
+ "related": [
+  "maths.vault.sum-rule",
+  "maths.vault.chain-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.3 Differentiation Rules",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "43f3ffa2a56b9661",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

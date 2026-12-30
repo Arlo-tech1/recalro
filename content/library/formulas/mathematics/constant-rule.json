@@ -1,0 +1,168 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.constant-rule",
+ "name": "Constant rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-intro",
+ "concepts": [
+  "maths.diff.sum-constant"
+ ],
+ "cue": "differentiating a constant",
+ "lhsTex": "\\frac{d}{dx}(c)",
+ "rhs": "0",
+ "noBuild": true,
+ "vars": [
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "constant",
+   "unit": "",
+   "about": "A fixed number that doesn't change when x changes."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you differentiate with respect to."
+  }
+ ],
+ "what": "The derivative of any constant is zero.",
+ "why": "A derivative measures how fast something changes. A constant never changes, so its rate of change is zero.",
+ "where": [
+  "The last term of a polynomial",
+  "Flat parts of a graph",
+  "Checking that a quantity stays constant"
+ ],
+ "wrong": [
+  {
+   "e": "1",
+   "why": "1 is the derivative of x, not of a constant."
+  },
+  {
+   "e": "c",
+   "why": "The constant doesn't survive. A flat line has zero slope."
+  },
+  {
+   "e": "x",
+   "why": "There is no x in the function, so none can appear."
+  }
+ ],
+ "problems": [
+  {
+   "f": "7",
+   "ans": "0",
+   "steps": [
+    "7 is a constant.",
+    "The derivative of a constant is 0."
+   ]
+  },
+  {
+   "f": "x+12",
+   "ans": "1",
+   "steps": [
+    "The derivative of $x$ is 1.",
+    "The derivative of 12 is 0."
+   ]
+  },
+  {
+   "f": "5*x-9",
+   "ans": "5",
+   "steps": [
+    "The derivative of $5x$ is 5.",
+    "The derivative of $-9$ is 0."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 4x + 100$.",
+  "steps": [
+   "The derivative of $4x$ is 4.",
+   "100 is a constant, so its derivative is 0.",
+   "Add them: $4 + 0$."
+  ],
+  "answer": "$\\frac{dy}{dx} = 4$"
+ },
+ "assume": [
+  "c must not depend on x. Something like $2t$ counts as a constant only if t doesn't change with x."
+ ],
+ "compare": {
+  "q": "What is the derivative of $\\pi^2$ with respect to x?",
+  "options": [
+   "$2\\pi$",
+   "$0$",
+   "$\\pi^2$"
+  ],
+  "answer": 1,
+  "why": "$\\pi^2$ is just a number, about 9.87, so its derivative is 0."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "c",
+  "df": "0",
+  "inputs": {
+   "c": [
+    -3,
+    3,
+    0.5,
+    2
+   ],
+   "x": [
+    -3,
+    3,
+    0.25,
+    1
+   ]
+  },
+  "tasks": [
+   {
+    "need": {
+     "c": [
+      -3,
+      -1
+     ]
+    },
+    "label": "Move the line below −1 and check the slope"
+   }
+  ],
+  "look": "Move the line up and down. The slope never changes from zero."
+ },
+ "related": [
+  "maths.vault.power-rule",
+  "maths.vault.sum-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.3 Differentiation Rules",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+ ],
+ "check": {
+  "f": "c",
+  "ans": "0"
+ },
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "cacdd1b585e239d7",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

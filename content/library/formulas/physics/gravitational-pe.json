@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.gravitational-pe",
+ "name": "Gravitational potential energy",
+ "category": "formula",
+ "topic": "physics.work-energy-power",
+ "concepts": [
+  "phy.wep.gpe"
+ ],
+ "cue": "the energy stored by lifting an object",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "m*g*h",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E_p",
+   "name": "gravitational potential energy",
+   "unit": "J",
+   "about": "Energy stored because of height. Measured in joules."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "Mass of the object lifted."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravitational field strength",
+   "unit": "m/s²",
+   "about": "The acceleration of free fall. Near Earth's surface it is about 9.8 m/s².",
+   "const": 9.8
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "height",
+   "unit": "m",
+   "about": "Height above the level you choose as zero."
+  }
+ ],
+ "what": "Lifting an object stores energy equal to its weight, mg, times the height it rises.",
+ "why": "That stored energy can turn into motion. It is how hydroelectric dams and roller coasters work.",
+ "where": [
+  "Hydroelectric power",
+  "Roller coasters",
+  "Lifting and cranes"
+ ],
+ "solve": {
+  "E": "m*g*h",
+  "h": "E/(m*g)",
+  "m": "E/(g*h)"
+ },
+ "steps": {
+  "h": [
+   "Start with $E_p = mgh$.",
+   "Divide both sides by $mg$: $h = \\frac{E_p}{mg}$."
+  ],
+  "m": [
+   "Start with $E_p = mgh$.",
+   "Divide both sides by $gh$: $m = \\frac{E_p}{gh}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*g/h",
+   "why": "A greater height stores more energy, so h multiplies."
+  },
+  {
+   "e": "1/2*m*g*h",
+   "why": "There is no ½ here. That belongs to kinetic energy."
+  },
+  {
+   "e": "m*h",
+   "why": "Gravity is missing. The force you lift against is mg."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 3 kg book is lifted 2 m onto a shelf. How much potential energy does it gain? Use g = 9.8 m/s².",
+   "given": {
+    "m": 3,
+    "h": 2
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 50 kg climber gains 14 700 J of potential energy. How high did they climb? Use g = 9.8 m/s².",
+   "given": {
+    "m": 50,
+    "E": 14700
+   },
+   "find": "h"
+  },
+  {
+   "q": "Lifting a box by 1.5 m stores 294 J. Find its mass. Use g = 9.8 m/s².",
+   "given": {
+    "h": 1.5,
+    "E": 294
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   50,
+   2
+  ],
+  "h": [
+   1,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A 0.5 kg ball is dropped from 5 m. Ignoring air resistance, how much kinetic energy does it have just before landing?",
+  "steps": [
+   "Find the energy stored at the top: $E_p = mgh$.",
+   "Substitute: $E_p = 0.5 \\times 9.8 \\times 5 = 24.5$ J.",
+   "All of it becomes kinetic energy."
+  ],
+  "answer": "$E_k = 24.5\\text{ J}$"
+ },
+ "assume": [
+  "g is constant, which holds near Earth's surface.",
+  "Height is measured from a zero level you choose. Only changes in height matter."
+ ],
+ "compare": {
+  "q": "Two students climb to the same floor. One takes the stairs, the other a longer ramp. They have equal mass. Who gains more potential energy?",
+  "options": [
+   "The one on the stairs",
+   "The one on the ramp",
+   "Both gain the same"
+  ],
+  "answer": 2,
+  "why": "$E_p = mgh$ depends on the height gained, not the path."
+ },
+ "sim": {
+  "scene": "lift",
+  "inputs": {
+   "m": [
+    1,
+    20,
+    1,
+    5
+   ],
+   "h": [
+    0,
+    10,
+    0.5,
+    3
+   ]
+  },
+  "out": "E",
+  "tasks": [
+   {
+    "out": 98
+   },
+   {
+    "out": 196
+   }
+  ],
+  "look": "Lift a light object high, then a heavy object low. Can you store the same energy?"
+ },
+ "related": [
+  "physics.vault.kinetic-energy",
+  "physics.vault.work-done"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "8.1 Potential Energy of a System",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/8-1-potential-energy-of-a-system"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2d4293e88a186352",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

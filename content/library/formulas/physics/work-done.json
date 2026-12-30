@@ -1,0 +1,224 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.work-done",
+ "name": "Work done by a constant force",
+ "category": "formula",
+ "topic": "physics.work-energy-power",
+ "concepts": [
+  "phy.wep.work"
+ ],
+ "cue": "the energy transferred when a force moves something at an angle",
+ "target": "W",
+ "lhs": "W",
+ "rhs": "F*s*cos(q)",
+ "vars": [
+  {
+   "s": "W",
+   "tex": "W",
+   "name": "work done",
+   "unit": "J",
+   "about": "Energy transferred by the force. Measured in joules."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "force",
+   "unit": "N",
+   "about": "Size of the constant force."
+  },
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "displacement",
+   "unit": "m",
+   "about": "How far the object moves."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle between force and motion",
+   "unit": "°",
+   "about": "Zero when the force points the way the object moves.",
+   "deg": true
+  }
+ ],
+ "what": "Work is the part of the force along the motion, F cos θ, multiplied by the distance moved.",
+ "why": "Work is how forces transfer energy. It connects force problems to energy problems.",
+ "where": [
+  "Pulling a suitcase by its handle",
+  "Cranes and lifts",
+  "Working out the energy a machine uses"
+ ],
+ "solve": {
+  "W": "F*s*cos(q)",
+  "F": "W/(s*cos(q))",
+  "s": "W/(F*cos(q))"
+ },
+ "steps": {
+  "F": [
+   "Start with $W = Fs\\cos\\theta$.",
+   "Divide both sides by $s\\cos\\theta$: $F = \\frac{W}{s\\cos\\theta}$."
+  ],
+  "s": [
+   "Start with $W = Fs\\cos\\theta$.",
+   "Divide both sides by $F\\cos\\theta$: $s = \\frac{W}{F\\cos\\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*s*sin(q)",
+   "why": "Sine gives the part of the force across the motion, which does no work."
+  },
+  {
+   "e": "F*cos(q)/s",
+   "why": "Moving further transfers more energy, so s multiplies."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 50 N force pulls a crate 6 m in the direction of the force. How much work is done?",
+   "given": {
+    "F": 50,
+    "s": 6,
+    "q": 0
+   },
+   "find": "W"
+  },
+  {
+   "q": "A suitcase is pulled 20 m with a 40 N force at 60° to the floor. Find the work done by the force.",
+   "given": {
+    "F": 40,
+    "s": 20,
+    "q": 60
+   },
+   "find": "W"
+  },
+  {
+   "q": "A rope at 60° to the ground does 450 J of work moving a sledge 15 m. Find the force in the rope.",
+   "given": {
+    "W": 450,
+    "s": 15,
+    "q": 60
+   },
+   "find": "F"
+  }
+ ],
+ "range": {
+  "F": [
+   10,
+   80,
+   5
+  ],
+  "s": [
+   2,
+   20,
+   1
+  ],
+  "q": [
+   0,
+   60,
+   30
+  ]
+ },
+ "worked": {
+  "q": "A gardener pushes a mower with 80 N at 30° to the ground for 10 m. Find the work done.",
+  "steps": [
+   "Write the formula: $W = Fs\\cos\\theta$.",
+   "Substitute: $W = 80 \\times 10 \\times \\cos 30°$.",
+   "Use $\\cos 30° = 0.866$."
+  ],
+  "answer": "$W \\approx 693\\text{ J}$"
+ },
+ "assume": [
+  "The force stays constant in size and direction.",
+  "θ is the angle between the force and the motion, in degrees here."
+ ],
+ "compare": {
+  "q": "You carry a heavy bag along a level corridor at a steady speed. How much work does your upward force do on the bag?",
+  "options": [
+   "None",
+   "The weight times the distance",
+   "It depends on your speed"
+  ],
+  "answer": 0,
+  "why": "The force is at 90° to the motion and $\\cos 90° = 0$, so the work is zero."
+ },
+ "sim": {
+  "scene": "push",
+  "inputs": {
+   "F": [
+    0,
+    100,
+    5,
+    50
+   ],
+   "s": [
+    0,
+    20,
+    1,
+    5
+   ],
+   "q": [
+    0,
+    90,
+    15,
+    0
+   ]
+  },
+  "out": "W",
+  "tasks": [
+   {
+    "out": 500
+   },
+   {
+    "out": 0,
+    "label": "Make the work zero without changing the force to zero",
+    "need": {
+     "F": [
+      5,
+      100
+     ],
+     "s": [
+      1,
+      20
+     ]
+    }
+   }
+  ],
+  "look": "Turn the force towards 90°. The work falls to zero even though you're still pushing."
+ },
+ "related": [
+  "physics.vault.power",
+  "physics.vault.kinetic-energy"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "7.1 Work",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/7-1-work"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "79d15c686b6fab32",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

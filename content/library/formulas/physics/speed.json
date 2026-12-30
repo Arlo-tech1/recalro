@@ -1,0 +1,191 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.speed",
+ "name": "Average speed and velocity",
+ "category": "formula",
+ "topic": "physics.kinematics",
+ "concepts": [
+  "phy.kin.accel"
+ ],
+ "cue": "average velocity from displacement and time",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "s/t",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "average velocity",
+   "unit": "m/s",
+   "about": "How fast position changes, and in which direction."
+  },
+  {
+   "s": "s",
+   "tex": "s",
+   "name": "displacement",
+   "unit": "m",
+   "about": "Change in position in a straight line from start to finish. For average speed, use the distance travelled."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time taken",
+   "unit": "s",
+   "about": "How long the motion lasts."
+  }
+ ],
+ "what": "Average velocity tells you how much displacement happens in each second, on average.",
+ "why": "It is the starting point for describing any motion. Every other equation in mechanics builds on it.",
+ "where": [
+  "Journey planning and navigation",
+  "Timing sprints and machine parts",
+  "Reading displacement–time graphs, where it is the slope"
+ ],
+ "solve": {
+  "v": "s/t",
+  "s": "v*t",
+  "t": "s/v"
+ },
+ "steps": {
+  "s": [
+   "Start with $v = \\frac{s}{t}$.",
+   "Multiply both sides by $t$: $vt = s$."
+  ],
+  "t": [
+   "Start with $v = \\frac{s}{t}$.",
+   "Multiply both sides by $t$: $vt = s$.",
+   "Divide both sides by $v$: $t = \\frac{s}{v}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "t/s",
+   "why": "This is upside down. It gives seconds per metre, not metres per second."
+  },
+  {
+   "e": "s*t",
+   "why": "Multiplying gives metre-seconds, which isn't a velocity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A runner covers 200 m in 25 s along a straight track. What is their average velocity?",
+   "given": {
+    "s": 200,
+    "t": 25
+   },
+   "find": "v"
+  },
+  {
+   "q": "A train travels at an average velocity of 30 m/s for 120 s. How far does it move?",
+   "given": {
+    "v": 30,
+    "t": 120
+   },
+   "find": "s"
+  },
+  {
+   "q": "A cyclist rides 900 m in a straight line at an average of 6 m/s. How long does it take?",
+   "given": {
+    "s": 900,
+    "v": 6
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "s": [
+   20,
+   400,
+   10
+  ],
+  "t": [
+   4,
+   40,
+   2
+  ]
+ },
+ "worked": {
+  "q": "A car moves 1.5 km in a straight line in 75 s. Find its average velocity.",
+  "steps": [
+   "Convert the distance: $1.5\\text{ km} = 1500\\text{ m}$.",
+   "Write the formula: $v = \\frac{s}{t}$.",
+   "Substitute: $v = \\frac{1500}{75}$."
+  ],
+  "answer": "$v = 20\\text{ m/s}$"
+ },
+ "assume": [
+  "Gives the average over the whole time, not the velocity at one instant.",
+  "Displacement is measured in a straight line. Distance travelled gives average speed instead."
+ ],
+ "compare": {
+  "q": "An athlete runs one full 400 m lap in 50 s and stops where they started. What is their average velocity?",
+  "options": [
+   "8 m/s",
+   "0 m/s",
+   "20 000 m/s"
+  ],
+  "answer": 1,
+  "why": "The displacement is zero because they finish where they began, so the average velocity is zero. Their average speed is 400 ÷ 50 = 8 m/s."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "s": [
+    10,
+    100,
+    5,
+    50
+   ],
+   "t": [
+    1,
+    20,
+    1,
+    10
+   ]
+  },
+  "out": "v",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 4
+   }
+  ],
+  "look": "Keep the displacement fixed and shorten the time. The velocity rises."
+ },
+ "related": [
+  "physics.vault.acceleration"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "3.1 Position, Displacement, and Average Velocity",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/3-1-position-displacement-and-average-velocity"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "35debef0fbf17b72",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.derivative-tan",
+ "name": "Derivative of tan x",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.standard"
+ ],
+ "cue": "differentiating tan x",
+ "lhsTex": "\\frac{d}{dx}(\\tan x)",
+ "rhs": "sec(x)^2",
+ "check": {
+  "f": "tan(x)",
+  "ans": "sec(x)^2"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you differentiate with respect to."
+  }
+ ],
+ "what": "The derivative of tan x is sec²x, which is the same as 1 ÷ cos²x.",
+ "why": "It comes straight from the quotient rule applied to sin x over cos x, so you can always rebuild it.",
+ "where": [
+  "Angles in surveying",
+  "Slopes and camera angles",
+  "Integrals that give tan x"
+ ],
+ "wrong": [
+  {
+   "e": "sec(x)",
+   "why": "The secant must be squared."
+  },
+  {
+   "e": "-sec(x)^2",
+   "why": "There is no minus sign. The tangent curve always rises."
+  },
+  {
+   "e": "1/sin(x)^2",
+   "why": "The bottom of tan x is cos x, so cos²x appears underneath."
+  }
+ ],
+ "problems": [
+  {
+   "f": "3*tan(x)",
+   "ans": "3*sec(x)^2",
+   "steps": [
+    "The coefficient 3 stays.",
+    "$\\tan x$ becomes $\\sec^2 x$."
+   ]
+  },
+  {
+   "f": "tan(x)+x",
+   "ans": "sec(x)^2+1",
+   "steps": [
+    "$\\tan x$ gives $\\sec^2 x$.",
+    "$x$ gives 1."
+   ]
+  },
+  {
+   "f": "tan(4*x)",
+   "ans": "4*sec(4*x)^2",
+   "steps": [
+    "Use the chain rule with $u = 4x$.",
+    "Outer: $\\sec^2(4x)$. Inner: 4."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Show that the derivative of $\\tan x$ is $\\sec^2 x$.",
+  "steps": [
+   "Write $\\tan x = \\frac{\\sin x}{\\cos x}$.",
+   "Quotient rule: $\\frac{\\cos x \\cos x - \\sin x(-\\sin x)}{\\cos^2 x}$.",
+   "The top is $\\cos^2 x + \\sin^2 x = 1$."
+  ],
+  "answer": "$\\frac{1}{\\cos^2 x} = \\sec^2 x$"
+ },
+ "assume": [
+  "x is in radians. The rule doesn't hold for degrees.",
+  "x must not be a value where cos x = 0, such as $\\frac{\\pi}{2}$."
+ ],
+ "compare": {
+  "q": "What is the slope of $\\tan x$ at $x = 0$?",
+  "options": [
+   "$0$",
+   "$1$",
+   "It isn't defined"
+  ],
+  "answer": 1,
+  "why": "$\\sec^2 0 = \\frac{1}{\\cos^2 0} = 1$."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "tan(x)",
+  "df": "sec(x)^2",
+  "inputs": {
+   "x": [
+    -1.2,
+    1.2,
+    0.1,
+    0.5
+   ]
+  },
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": [
+     3,
+     5
+    ],
+    "label": "Find where the slope is between 3 and 5"
+   }
+  ],
+  "look": "The slope is never less than 1, so the curve always rises."
+ },
+ "related": [
+  "maths.vault.quotient-rule",
+  "maths.vault.derivative-sin"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.5 Derivatives of Trigonometric Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "1407906fdb1e5e7a",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

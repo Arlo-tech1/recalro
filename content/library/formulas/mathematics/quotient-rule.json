@@ -1,0 +1,185 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.quotient-rule",
+ "name": "Quotient rule",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.quotient"
+ ],
+ "cue": "differentiating one function divided by another",
+ "lhsTex": "\\frac{d}{dx}\\left(\\frac{u}{v}\\right)",
+ "rhs": "(du*v-u*dv)/v^2",
+ "vars": [
+  {
+   "s": "u",
+   "tex": "u",
+   "name": "top function (numerator)",
+   "unit": "",
+   "about": "The function on top of the fraction."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "bottom function (denominator)",
+   "unit": "",
+   "about": "The function underneath. It must not be zero."
+  },
+  {
+   "s": "du",
+   "tex": "u'",
+   "name": "derivative of the top",
+   "unit": "",
+   "about": "It comes first, multiplied by v."
+  },
+  {
+   "s": "dv",
+   "tex": "v'",
+   "name": "derivative of the bottom",
+   "unit": "",
+   "about": "It is subtracted, multiplied by u."
+  }
+ ],
+ "what": "Bottom times the derivative of the top, minus top times the derivative of the bottom, all over the bottom squared.",
+ "why": "It handles any function written as a fraction, including $\\tan x = \\frac{\\sin x}{\\cos x}$.",
+ "where": [
+  "Average cost in economics",
+  "Rational functions in control engineering",
+  "Deriving the derivative of tan x"
+ ],
+ "wrong": [
+  {
+   "e": "(u*dv-du*v)/v^2",
+   "why": "The order matters because of the minus sign. The derivative of the top comes first."
+  },
+  {
+   "e": "du/dv",
+   "why": "You can't divide the derivatives. Test it with $x^2 \\div x$: you'd get $2x$ instead of 1."
+  },
+  {
+   "e": "(du*v-u*dv)/v",
+   "why": "The bottom must be squared."
+  },
+  {
+   "e": "(du*v+u*dv)/v^2",
+   "why": "The top has a minus sign. The plus belongs to the product rule."
+  }
+ ],
+ "problems": [
+  {
+   "f": "x/(x+1)",
+   "ans": "1/(x+1)^2",
+   "steps": [
+    "Let $u = x$ and $v = x + 1$, so $u' = 1$ and $v' = 1$.",
+    "$\\frac{(1)(x + 1) - (x)(1)}{(x + 1)^2}$.",
+    "The top simplifies to 1."
+   ]
+  },
+  {
+   "f": "sin(x)/x",
+   "ans": "(x*cos(x)-sin(x))/x^2",
+   "steps": [
+    "Let $u = \\sin x$ and $v = x$, so $u' = \\cos x$ and $v' = 1$.",
+    "$\\frac{x\\cos x - \\sin x}{x^2}$."
+   ]
+  },
+  {
+   "f": "x^2/(x+3)",
+   "ans": "(x^2+6*x)/(x+3)^2",
+   "steps": [
+    "Let $u = x^2$ and $v = x + 3$, so $u' = 2x$ and $v' = 1$.",
+    "$\\frac{2x(x + 3) - x^2}{(x + 3)^2}$.",
+    "The top simplifies to $x^2 + 6x$."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = \\frac{x^2}{x + 1}$.",
+  "steps": [
+   "Let $u = x^2$ and $v = x + 1$, so $u' = 2x$ and $v' = 1$.",
+   "Substitute: $\\frac{2x(x + 1) - x^2(1)}{(x + 1)^2}$.",
+   "Simplify the top: $2x^2 + 2x - x^2 = x^2 + 2x$."
+  ],
+  "answer": "$\\frac{dy}{dx} = \\frac{x^2 + 2x}{(x + 1)^2}$"
+ },
+ "assume": [
+  "u and v are differentiable functions of x.",
+  "v must not be zero."
+ ],
+ "compare": {
+  "q": "Which expression is easier to differentiate without the quotient rule?",
+  "options": [
+   "$\\frac{\\sin x}{x}$",
+   "$\\frac{x^3}{4}$",
+   "$\\frac{x}{x + 1}$"
+  ],
+  "answer": 1,
+  "why": "Dividing by 4 is the same as multiplying by the constant ¼, so the power rule is enough."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "k*x/(1+x^2)",
+  "df": "k*(1-x^2)/(1+x^2)^2",
+  "inputs": {
+   "k": [
+    1,
+    4,
+    0.5,
+    3
+   ],
+   "x": [
+    -3,
+    3,
+    0.25,
+    0.5
+   ]
+  },
+  "tasks": [
+   {
+    "out": 0
+   },
+   {
+    "out": 3,
+    "label": "Find where the slope is 3"
+   }
+  ],
+  "look": "The curve $\\frac{kx}{1 + x^2}$ is flat where the top of the quotient rule is zero. Find those points."
+ },
+ "related": [
+  "maths.vault.product-rule",
+  "maths.vault.derivative-tan"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.3 Differentiation Rules",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules"
+  }
+ ],
+ "check": {
+  "of": "u/v"
+ },
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "5e113eff500398b9",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

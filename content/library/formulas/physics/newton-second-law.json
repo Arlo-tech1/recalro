@@ -1,0 +1,196 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.newton2",
+ "name": "Newton's second law",
+ "category": "law",
+ "topic": "physics.newtons-second-law",
+ "concepts": [
+  "physics.n2.relation"
+ ],
+ "cue": "the net force needed to accelerate a mass",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "m*a",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "net force",
+   "unit": "N",
+   "about": "The total of all the forces on the object, after opposite forces cancel. Measured in newtons."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much matter the object has, and how hard it is to accelerate. Measured in kilograms."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "acceleration",
+   "unit": "m/s²",
+   "about": "How quickly the velocity changes. It points the same way as the net force. Measured in metres per second squared."
+  }
+ ],
+ "what": "The net force on an object equals its mass times its acceleration.",
+ "why": "It explains why objects speed up, slow down or change direction. A bigger push gives a bigger acceleration; a bigger mass gives a smaller one.",
+ "where": [
+  "Vehicle engines and brakes",
+  "Rockets and lifts",
+  "Any problem that links forces to motion"
+ ],
+ "solve": {
+  "F": "m*a",
+  "a": "F/m",
+  "m": "F/a"
+ },
+ "steps": {
+  "a": [
+   "Start with $F = ma$.",
+   "Divide both sides by $m$: $a = \\frac{F}{m}$."
+  ],
+  "m": [
+   "Start with $F = ma$.",
+   "Divide both sides by $a$: $m = \\frac{F}{a}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m/a",
+   "why": "A larger acceleration needs a larger force, so a multiplies m."
+  },
+  {
+   "e": "m+a",
+   "why": "You can't add a mass and an acceleration. They have different units."
+  },
+  {
+   "e": "a/m",
+   "why": "A heavier object needs more force, not less, so m belongs on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 5 kg trolley accelerates at 3 m/s². What net force acts on it?",
+   "given": {
+    "m": 5,
+    "a": 3
+   },
+   "find": "F"
+  },
+  {
+   "q": "A net force of 24 N acts on an 8 kg box. Find its acceleration.",
+   "given": {
+    "F": 24,
+    "m": 8
+   },
+   "find": "a"
+  },
+  {
+   "q": "A net force of 600 N gives a motorbike and its rider an acceleration of 2.5 m/s². Find their total mass.",
+   "given": {
+    "F": 600,
+    "a": 2.5
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   20,
+   1
+  ],
+  "a": [
+   1,
+   8,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A 1200 kg car is pushed forward by 3000 N while friction acts backwards with 600 N. Find its acceleration.",
+  "steps": [
+   "Find the net force first: $3000 - 600 = 2400$ N.",
+   "Rearrange $F = ma$ to $a = \\frac{F}{m}$.",
+   "Substitute: $a = \\frac{2400}{1200}$."
+  ],
+  "answer": "$a = 2\\text{ m/s}^2$"
+ },
+ "assume": [
+  "F is the net force, not just one of the forces.",
+  "The mass stays constant.",
+  "Speeds are far below the speed of light."
+ ],
+ "compare": {
+  "q": "A box slides at a constant velocity. What is the net force on it?",
+  "options": [
+   "Zero",
+   "Equal to its weight",
+   "In the direction of motion"
+  ],
+  "answer": 0,
+  "why": "Constant velocity means zero acceleration, so $F = ma = 0$. Any push is balanced by friction."
+ },
+ "sim": {
+  "scene": "push",
+  "inputs": {
+   "F": [
+    0,
+    60,
+    2,
+    30
+   ],
+   "m": [
+    1,
+    20,
+    1,
+    5
+   ]
+  },
+  "out": "a",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 1.5
+   }
+  ],
+  "look": "Double the force, then double the mass. The acceleration returns to where it started."
+ },
+ "related": [
+  "physics.vault.momentum",
+  "physics.vault.impulse"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "5.3 Newton's Second Law",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2fed308467d95cb7",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

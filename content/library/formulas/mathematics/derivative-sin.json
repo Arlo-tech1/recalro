@@ -1,0 +1,154 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "rule",
+ "subject": "mathematics",
+ "id": "maths.vault.derivative-sin",
+ "name": "Derivative of sin x",
+ "category": "formula",
+ "topic": "mathematics.differentiation-rules",
+ "concepts": [
+  "math.drule.standard"
+ ],
+ "cue": "differentiating sin x",
+ "lhsTex": "\\frac{d}{dx}(\\sin x)",
+ "rhs": "cos(x)",
+ "check": {
+  "f": "sin(x)",
+  "ans": "cos(x)"
+ },
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "variable",
+   "unit": "",
+   "about": "The quantity you differentiate with respect to."
+  }
+ ],
+ "what": "The slope of the sine curve at any point equals the cosine at that point.",
+ "why": "Waves, vibrations and alternating currents are all built from sines, so their rates of change need this result.",
+ "where": [
+  "Sound and vibration",
+  "Alternating current",
+  "Simple harmonic motion"
+ ],
+ "wrong": [
+  {
+   "e": "-cos(x)",
+   "why": "There is no minus sign here. At x = 0 the sine curve is rising, and cos 0 = 1 is positive."
+  },
+  {
+   "e": "-sin(x)",
+   "why": "That is the second derivative of sin x."
+  },
+  {
+   "e": "sin(x)",
+   "why": "The derivative of sine is cosine. Only $e^x$ is its own derivative."
+  }
+ ],
+ "problems": [
+  {
+   "f": "4*sin(x)",
+   "ans": "4*cos(x)",
+   "steps": [
+    "The coefficient 4 stays.",
+    "$\\sin x$ becomes $\\cos x$."
+   ]
+  },
+  {
+   "f": "x^2+sin(x)",
+   "ans": "2*x+cos(x)",
+   "steps": [
+    "$x^2$ gives $2x$.",
+    "$\\sin x$ gives $\\cos x$."
+   ]
+  },
+  {
+   "f": "sin(5*x)",
+   "ans": "5*cos(5*x)",
+   "steps": [
+    "Use the chain rule with $u = 5x$.",
+    "Outer: $\\cos(5x)$. Inner: 5."
+   ]
+  }
+ ],
+ "worked": {
+  "q": "Differentiate $y = 3\\sin x + x$.",
+  "steps": [
+   "$3\\sin x$ gives $3\\cos x$.",
+   "$x$ gives 1."
+  ],
+  "answer": "$\\frac{dy}{dx} = 3\\cos x + 1$"
+ },
+ "assume": [
+  "x is in radians. The rule doesn't hold for degrees."
+ ],
+ "compare": {
+  "q": "Where is the sine curve steepest and rising?",
+  "options": [
+   "At $x = 0$",
+   "At $x = \\frac{\\pi}{2}$",
+   "At $x = \\pi$"
+  ],
+  "answer": 0,
+  "why": "The slope is $\\cos x$, which has its largest value, 1, at $x = 0$."
+ },
+ "sim": {
+  "scene": "curve",
+  "f": "sin(x)",
+  "df": "cos(x)",
+  "inputs": {
+   "x": [
+    -3,
+    3,
+    0.25,
+    1
+   ]
+  },
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": [
+     -1,
+     -0.9
+    ],
+    "label": "Find where the slope is close to −1"
+   }
+  ],
+  "look": "Move along the curve. At the top of the wave the slope is zero, and so is cos x."
+ },
+ "related": [
+  "maths.vault.derivative-cos",
+  "maths.vault.chain-rule"
+ ],
+ "further": [
+  {
+   "source": "openstax.calculus-1",
+   "title": "3.5 Derivatives of Trigonometric Functions",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "8bc46968af8840ee",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

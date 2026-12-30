@@ -1,0 +1,190 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.momentum",
+ "name": "Momentum",
+ "category": "formula",
+ "topic": "physics.momentum",
+ "concepts": [
+  "phy.mom.momentum"
+ ],
+ "cue": "how much motion a moving mass carries",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "m*v",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "momentum",
+   "unit": "kg·m/s",
+   "about": "The quantity of motion of an object. It has the same direction as the velocity."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "How much matter is moving."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "velocity",
+   "unit": "m/s",
+   "about": "How fast it moves, and in which direction."
+  }
+ ],
+ "what": "Momentum is mass multiplied by velocity.",
+ "why": "In a collision, the total momentum stays the same when no outside force acts. That makes it one of the most useful quantities in physics.",
+ "where": [
+  "Collisions and crash investigations",
+  "Rocket launches",
+  "Sport: tackles, bats and balls"
+ ],
+ "solve": {
+  "p": "m*v",
+  "v": "p/m",
+  "m": "p/v"
+ },
+ "steps": {
+  "v": [
+   "Start with $p = mv$.",
+   "Divide both sides by $m$: $v = \\frac{p}{m}$."
+  ],
+  "m": [
+   "Start with $p = mv$.",
+   "Divide both sides by $v$: $m = \\frac{p}{v}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/2*m*v^2",
+   "why": "That is kinetic energy. Momentum has no ½ and the velocity isn't squared."
+  },
+  {
+   "e": "m/v",
+   "why": "A faster object has more momentum, so v multiplies m."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the momentum of a 70 kg runner moving at 6 m/s.",
+   "given": {
+    "m": 70,
+    "v": 6
+   },
+   "find": "p"
+  },
+  {
+   "q": "A 0.16 kg ball has a momentum of 4.8 kg·m/s. How fast is it moving?",
+   "given": {
+    "m": 0.16,
+    "p": 4.8
+   },
+   "find": "v"
+  },
+  {
+   "q": "A cart moving at 2.5 m/s has a momentum of 45 kg·m/s. Find its mass.",
+   "given": {
+    "v": 2.5,
+    "p": 45
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   60,
+   2
+  ],
+  "v": [
+   1,
+   12,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "Which has more momentum: a 1000 kg car at 3 m/s or a 60 kg cyclist at 15 m/s?",
+  "steps": [
+   "Car: $p = 1000 \\times 3 = 3000\\text{ kg·m/s}$.",
+   "Cyclist: $p = 60 \\times 15 = 900\\text{ kg·m/s}$."
+  ],
+  "answer": "The car, with $3000\\text{ kg·m/s}$"
+ },
+ "assume": [
+  "Velocity has a direction, so momentum does too. Choose one direction as positive.",
+  "Speeds are far below the speed of light."
+ ],
+ "compare": {
+  "q": "The velocity of an object doubles. What happens to its momentum and its kinetic energy?",
+  "options": [
+   "Both double",
+   "Momentum doubles; kinetic energy becomes 4 times as large",
+   "Momentum becomes 4 times as large; kinetic energy doubles"
+  ],
+  "answer": 1,
+  "why": "$p = mv$ depends on v, but $E_k = \\frac{1}{2}mv^2$ depends on $v^2$."
+ },
+ "sim": {
+  "scene": "track",
+  "inputs": {
+   "m": [
+    1,
+    20,
+    1,
+    5
+   ],
+   "v": [
+    0,
+    12,
+    1,
+    4
+   ]
+  },
+  "out": "p",
+  "tasks": [
+   {
+    "out": 36
+   },
+   {
+    "out": 50
+   }
+  ],
+  "look": "Find two different pairs of mass and velocity with the same momentum."
+ },
+ "related": [
+  "physics.vault.impulse",
+  "physics.vault.kinetic-energy"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "9.1 Linear Momentum",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/9-1-linear-momentum"
+  }
+ ],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "2d38910e8d2b27f6",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}

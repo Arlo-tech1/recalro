@@ -1,0 +1,231 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.reynolds",
+ "name": "Reynolds number",
+ "category": "formula",
+ "cue": "whether a pipe flow is likely to be smooth or turbulent",
+ "target": "Re",
+ "lhs": "Re",
+ "rhs": "rho*v*D/mu",
+ "vars": [
+  {
+   "s": "Re",
+   "tex": "Re",
+   "name": "Reynolds number",
+   "unit": "",
+   "about": "A pure number with no units. It compares the effect of the fluid's motion with the effect of its stickiness."
+  },
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "Mass of each cubic metre of the substance."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "average velocity",
+   "unit": "m/s",
+   "about": "Average flow velocity in the pipe."
+  },
+  {
+   "s": "D",
+   "tex": "D",
+   "name": "pipe diameter",
+   "unit": "m",
+   "about": "Inside diameter of the pipe."
+  },
+  {
+   "s": "mu",
+   "tex": "\\mu",
+   "name": "dynamic viscosity",
+   "unit": "Pa·s",
+   "about": "How strongly the fluid resists flowing. Honey has a high value; water a low one."
+  }
+ ],
+ "what": "The Reynolds number compares inertia, ρvD, with viscosity, μ.",
+ "why": "It predicts the type of flow. In a round pipe, flow is usually laminar below about 2000 and turbulent above about 4000.",
+ "where": [
+  "Pipeline design",
+  "Scale models in wind tunnels",
+  "Heat-transfer calculations"
+ ],
+ "solve": {
+  "Re": "rho*v*D/mu",
+  "v": "Re*mu/(rho*D)",
+  "D": "Re*mu/(rho*v)"
+ },
+ "steps": {
+  "v": [
+   "Start with $Re = \\frac{\\rho vD}{\\mu}$.",
+   "Multiply both sides by $\\mu$: $Re\\,\\mu = \\rho vD$.",
+   "Divide by $\\rho D$: $v = \\frac{Re\\,\\mu}{\\rho D}$."
+  ],
+  "D": [
+   "Start with $Re = \\frac{\\rho vD}{\\mu}$.",
+   "Multiply both sides by $\\mu$: $Re\\,\\mu = \\rho vD$.",
+   "Divide by $\\rho v$: $D = \\frac{Re\\,\\mu}{\\rho v}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "mu/(rho*v*D)",
+   "why": "This is upside down. Faster flow gives a larger Reynolds number."
+  },
+  {
+   "e": "rho*v*mu/D",
+   "why": "A sticky fluid flows more smoothly, so μ belongs underneath."
+  },
+  {
+   "e": "rho*v/(mu*D)",
+   "why": "A larger pipe makes turbulence more likely, so D belongs on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Water (ρ = 1000 kg/m³, μ = 0.001 Pa·s) flows at 0.5 m/s in a pipe of diameter 0.02 m. Find the Reynolds number.",
+   "given": {
+    "rho": 1000,
+    "mu": 0.001,
+    "v": 0.5,
+    "D": 0.02
+   },
+   "find": "Re"
+  },
+  {
+   "q": "Oil (ρ = 900 kg/m³, μ = 0.09 Pa·s) flows in a pipe of diameter 0.1 m. What velocity gives a Reynolds number of 2000?",
+   "given": {
+    "rho": 900,
+    "mu": 0.09,
+    "D": 0.1,
+    "Re": 2000
+   },
+   "find": "v"
+  }
+ ],
+ "range": {
+  "rho": [
+   800,
+   1000,
+   100
+  ],
+  "v": [
+   0.2,
+   2,
+   0.2
+  ],
+  "D": [
+   0.02,
+   0.1,
+   0.02
+  ],
+  "mu": [
+   0.002,
+   0.01,
+   0.002
+  ]
+ },
+ "worked": {
+  "q": "Oil with ρ = 850 kg/m³ and μ = 0.05 Pa·s flows at 1 m/s in a 0.1 m pipe. Is the flow likely to be laminar?",
+  "steps": [
+   "Write the formula: $Re = \\frac{\\rho vD}{\\mu}$.",
+   "Substitute: $Re = \\frac{850 \\times 1 \\times 0.1}{0.05}$.",
+   "Compare the result with 2000."
+  ],
+  "answer": "$Re = 1700$, which is below 2000, so laminar flow is likely"
+ },
+ "assume": [
+  "D is the inside diameter, for a round pipe running full.",
+  "The limits of about 2000 and 4000 are approximate and apply to pipes only."
+ ],
+ "compare": {
+  "q": "Which change makes laminar flow more likely in a pipe?",
+  "options": [
+   "Increasing the velocity",
+   "Using a more viscous fluid",
+   "Using a larger pipe at the same velocity"
+  ],
+  "answer": 1,
+  "why": "A larger μ makes $Re = \\frac{\\rho vD}{\\mu}$ smaller."
+ },
+ "sim": {
+  "scene": "pipe",
+  "inputs": {
+   "v": [
+    0.1,
+    2,
+    0.1,
+    0.6
+   ],
+   "D": [
+    0.01,
+    0.1,
+    0.01,
+    0.02
+   ],
+   "mu": [
+    0.001,
+    0.02,
+    0.001,
+    0.005
+   ]
+  },
+  "fixed": {
+   "rho": 1000
+  },
+  "out": "Re",
+  "tasks": [
+   {
+    "out": [
+     500,
+     2000
+    ],
+    "label": "Find settings where laminar flow is likely (Re from 500 to 2000)"
+   },
+   {
+    "out": [
+     4000,
+     200000
+    ],
+    "label": "Now find settings where turbulent flow is likely (Re above 4000)"
+   }
+  ],
+  "look": "Speed up the flow and watch the streamlines change once Re passes 2000."
+ },
+ "related": [
+  "eng.vault.continuity"
+ ],
+ "further": [
+  {
+   "source": "openstax.university-physics-1",
+   "title": "14.7 Viscosity and Turbulence",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "ai-draft",
+  "drafted": "2026-12-30",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-30",
+    "version": 1,
+    "contentHash": "e4fd0b41237b55a5",
+    "note": "First draft"
+   }
+  ],
+  "approvedBy": null,
+  "approvedAt": null
+ }
+}
