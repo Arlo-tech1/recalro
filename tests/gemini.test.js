@@ -149,7 +149,7 @@ test('assigned groups use the same connection across tutor, study and voice', as
     for (const slot of [1, 2, 3]) {
       groupSlot = slot;
       requests.length = 0;
-      assert.equal((await post('/api/tutor', { message:'Hello' })).status, 200);
+      assert.equal((await post('/api/tutor', { message:'Explain how osmosis works' })).status, 200);
       assert.equal((await post('/api/gemini-study', { kind:'cards', topic:'cells' })).status, 200);
       assert.equal((await post('/api/gemini-voice', {})).status, 200);
       const paperId = require('../data/pastq/paper-library.json').papers[0].id;
@@ -161,11 +161,11 @@ test('assigned groups use the same connection across tutor, study and voice', as
     delete process.env.GEMINI_API_KEY_3;
     groupSlot = 3;
     requests.length = 0;
-    assert.equal((await post('/api/tutor', { message:'Hello' })).status, 200);
+    assert.equal((await post('/api/tutor', { message:'Explain how osmosis works' })).status, 200);
     assert.equal(requests.find(item => item.url.includes(':generateContent')).options.headers['x-goog-api-key'], 'test-key');
     groupUnavailable = true;
     requests.length = 0;
-    assert.equal((await post('/api/tutor', { message:'Hello' })).status, 503);
+    assert.equal((await post('/api/tutor', { message:'Explain how osmosis works' })).status, 503);
     assert.ok(!requests.some(item => item.url.includes('generativelanguage.googleapis.com')));
   } finally {
     delete process.env.GEMINI_API_KEY_2;
@@ -176,7 +176,8 @@ test('assigned groups use the same connection across tutor, study and voice', as
 
 test('duplicate AI admission stops the request before provider work', async()=>{quotaAllowed=true;admissionState='duplicate';const before=requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length;try{const response=await post('/api/gemini-study',{kind:'cards',topic:'test'});assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'5');assert.equal(requests.filter(r=>r.url.includes('generativelanguage.googleapis.com')).length,before);}finally{admissionState='active';}});
 
-test('AI lease cleanup completes before successful tutor response reaches browser',async()=>{quotaAllowed=true;admissionState='active';releaseDelay=90;releaseCompleted=false;try{const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,200);await response.json();assert.equal(releaseCompleted,true);}finally{releaseDelay=0;}});
-test('quota and provider errors also release admission before responding',async()=>{releaseDelay=50;try{quotaAllowed=false;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Hello'})).status,429);assert.equal(releaseCompleted,true);quotaAllowed=true;geminiErrorStatus=404;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Hello'})).status,502);assert.equal(releaseCompleted,true);}finally{releaseDelay=0;quotaAllowed=true;geminiErrorStatus=0;}});
-test('transient release failure is retried before delivering response',async()=>{releaseCompleted=false;releaseAttempts=0;failReleaseOnce=true;const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,200);assert.equal(releaseAttempts,2);assert.equal(releaseCompleted,true);});
-test('duplicate admission has explicit pre-provider retry code',async()=>{admissionState='duplicate';try{const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,429);assert.equal((await response.json()).code,'AI_REQUEST_IN_PROGRESS');}finally{admissionState='active';}});
+test('AI lease cleanup completes before successful tutor response reaches browser',async()=>{quotaAllowed=true;admissionState='active';releaseDelay=90;releaseCompleted=false;try{const response=await post('/api/tutor',{message:'Explain how osmosis works'});assert.equal(response.status,200);await response.json();assert.equal(releaseCompleted,true);}finally{releaseDelay=0;}});
+test('quota and provider errors also release admission before responding',async()=>{releaseDelay=50;try{quotaAllowed=false;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Explain how osmosis works'})).status,429);assert.equal(releaseCompleted,true);quotaAllowed=true;geminiErrorStatus=404;releaseCompleted=false;assert.equal((await post('/api/tutor',{message:'Explain how osmosis works'})).status,502);assert.equal(releaseCompleted,true);}finally{releaseDelay=0;quotaAllowed=true;geminiErrorStatus=0;}});
+test('transient release failure is retried before delivering response',async()=>{releaseCompleted=false;releaseAttempts=0;failReleaseOnce=true;const response=await post('/api/tutor',{message:'Explain how osmosis works'});assert.equal(response.status,200);assert.equal(releaseAttempts,2);assert.equal(releaseCompleted,true);});
+test('duplicate admission has explicit pre-provider retry code',async()=>{admissionState='duplicate';try{const response=await post('/api/tutor',{message:'Explain how osmosis works'});assert.equal(response.status,429);assert.equal((await response.json()).code,'AI_REQUEST_IN_PROGRESS');}finally{admissionState='active';}});
+test('a plain greeting is answered locally: no admission, quota or provider call',async()=>{requests.length=0;const response=await post('/api/tutor',{message:'Hello'});assert.equal(response.status,200);assert.match((await response.json()).answer,/Recalro/);assert.ok(!requests.some(r=>/generativelanguage|recalro_ai_admit|consume_ai_daily_quota/.test(r.url)));});
