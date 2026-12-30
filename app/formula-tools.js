@@ -28,15 +28,21 @@
   const GREEK = { ρ: "rho", λ: "lambda", μ: "mu", µ: "mu", θ: "q", ω: "w", Δ: "d", σ: "sigma", η: "eta", α: "alpha", ε: "eps", τ: "tau", φ: "phi", γ: "gamma" };
   const plain = (s) => String(s).replace(/[α-ωΔΦµ]/g, (c) => GREEK[c] || c);
   /* Is this text the same maths as the formula, in any arrangement? */
+  const swap = (e, s, x) => (!e || typeof e !== "object" ? e : e.v === s ? x : { ...e, a: swap(e.a, s, x), b: swap(e.b, s, x), neg: swap(e.neg, s, x) });
+  const parts = (e) => (!e ? 0 : (e.op || e.fn || e.neg ? 1 : 0) + parts(e.a) + parts(e.b) + parts(e.neg));
   function sameMaths(text, e) {
-    const [l, r, more] = plain(text).split("=").map((x) => x.trim());
+    const [l, r, more] = plain(String(text).replace(/[α-ωΔΦµ]/g, (c) => e.greek?.[c === "µ" ? "μ" : c] || c)).split("=").map((x) => x.trim());
     if (more !== undefined || !l) return false;
     const read = (x) => { for (const list of [e.syms, e.syms.map((s) => s.toLowerCase())]) try { return M.parse(list === e.syms ? x : x.toLowerCase(), list); } catch { /* not this formula's symbols */ } return null; };
     const a = read(l), b = r ? read(r) : null;
     if (!a || (r && !b)) return false;
+    // An equation is this formula if replacing a symbol by the formula makes both sides agree.
+    if (r && M.equivalent(a, b)) return false;
     return Object.entries(e.solve).some(([s, x]) => {
       const want = M.parse(x, e.syms);
-      return r ? (a.v === s && M.equivalent(b, want)) || (b.v === s && M.equivalent(a, want)) : M.varsIn(a).size > 1 && M.equivalent(a, want);
+      if (!r) return (M.varsIn(a).size > 1 || parts(a) > 1) && M.equivalent(a, want);
+      const used = new Set([...M.varsIn(a), ...M.varsIn(b)]);
+      return used.has(s) && M.equivalent(swap(a, s, want), swap(b, s, want));
     });
   }
   function find(q, ids) {

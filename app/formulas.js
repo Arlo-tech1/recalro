@@ -330,7 +330,7 @@
     const list = paths().map((p, i) => {
       const ids = pathFormulas(p), started = ids.some((id) => rank(id) > 0), { current } = pathNodes(p), bad = ids.filter((id) => poor.has(id)).length, field = (p.for || []).find((w) => details.includes(w)), like = (p.for || []).find((w) => likes.includes(w));
       let score = -i / 100, why = "";
-      if (field) { score += 3; why = "Fits what you're studying"; } if (like) { score += 2; why ||= "Matches your interests"; }
+      if (field) { score += details.includes(p.subject) ? 4 : 3; why = "Fits what you're studying"; } if (like) { score += 2; why ||= "Matches your interests"; }
       if ((early && p.level === 1) || (late && p.level === 3)) { score += 1; if (score > 0) why ||= "Right for your level"; } if (early && p.level === 3) score -= 2;
       if (started && current) { score += 4; why = "You've started this"; } if (bad) { score += 3; why = `${bad} to strengthen here`; }
       if (!current) score -= 6;

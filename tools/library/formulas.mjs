@@ -187,6 +187,9 @@ export function loadFormulas(SRC, refs = {}) {
 }
 
 /* Output for the browser. Only published formulas unless drafts are asked for. */
+const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", varepsilon: "ε", eta: "η", theta: "θ", lambda: "λ", mu: "μ", rho: "ρ", sigma: "σ", tau: "τ", omega: "ω", Phi: "Φ" };
+/* Greek letters a student might type, matched to this formula's own symbols. */
+const greekOf = (f) => { const o = {}; for (const v of f.vars) { const g = GREEK[(v.tex.match(/^\\(?:Delta ?\\)?([A-Za-z]+)(?:_\w+)?$/) || [])[1]]; if (g && !o[g]) o[g] = v.s; } return Object.keys(o).length ? { greek: o } : {}; };
 export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = {} } = {}) {
   const show = (id) => { const s = formulas.get(id)?.review.state; return drafts ? s && s !== "archived" : s === "published"; };
   const outPaths = [], index = {}, bundles = new Map(), book = {};
@@ -203,7 +206,7 @@ export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = 
       if (own.length || others.length) rest.problems = [...own, ...f.problems, ...others];
       delete rest.uses;
       if (index[id]) index[id].also = [...(index[id].also || []), p.id];
-      book[id] ||= { syms: f.vars.map((v) => v.s), solve: Object.fromEntries(Object.entries(f.solve || {})), forms: [`${f.lhs || ""}=${f.rhs}`, ...Object.entries(f.solve || {}).map(([s, e]) => `${s}=${e}`)], names: f.vars.map((v) => v.name).join(" ") };
+      book[id] ||= { syms: f.vars.map((v) => v.s), solve: Object.fromEntries(Object.entries(f.solve || {})), forms: [`${f.lhs || ""}=${f.rhs}`, ...Object.entries(f.solve || {}).map(([s, e]) => `${s}=${e}`)], names: f.vars.map((v) => v.name).join(" "), ...greekOf(f) };
       index[id] ||= { id, name: f.name, tex: full, cue: f.cue, category: f.category, kind: f.kind, subject: p.subject, path: p.id, unit: u.id, topic: f.topic, concepts: f.concepts, skills, related: (f.related || []).filter(show), what: f.what, review: { state: review.state, version: review.version } };
       return { ...rest, tex: full, skills, related: (f.related || []).filter(show), review: { state: review.state, version: review.version } };
     }));
