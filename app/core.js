@@ -527,6 +527,7 @@
   R.recommendations = () => {
     const recs = [], due = R.dueCards(), weak = R.weakTopics(), st = R.streak();
     recs.push(...(R.learn?.recommendations?.() || []));
+    recs.push(...(R.formulas?.recommendations?.() || []));
     if (st.atRisk && st.current > 0) recs.push({ icon: "flame", tone: "orange", title: `Keep your ${st.current}-day streak alive`, body: "You studied yesterday but not yet today. A five-minute review keeps it going.", action: { label: "Quick review", route: "flashcards" }, reason: "Based on your study days" });
     if (weak[0]) {
       const w = weak[0];

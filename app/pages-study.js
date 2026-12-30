@@ -198,6 +198,7 @@
         <a class="queue-card q-due ${due.length ? "" : "is-empty"}" href="#/app/flashcards?mode=due"><span class="q-ic">${icon("refresh")}</span><div><b>${due.length}</b><span>Due now</span><small>Scheduled by spaced repetition</small></div>${due.length ? icon("arrow-right", "q-go") : ui.pill("Clear", "teal", "check")}</a>
         <a class="queue-card q-risk ${atRisk.length ? "" : "is-empty"}" href="#/app/flashcards?mode=risk"><span class="q-ic">${icon("brain")}</span><div><b>${atRisk.length}</b><span>Fading</span><small>Below 80% estimated recall</small></div>${atRisk.length ? icon("arrow-right", "q-go") : ui.pill("None", "neutral")}</a>
         <a class="queue-card q-new ${fresh.length ? "" : "is-empty"}" href="#/app/flashcards?mode=all"><span class="q-ic">${icon("sparkles")}</span><div><b>${fresh.length}</b><span>New cards</span><small>Up to 10 per session</small></div>${fresh.length ? icon("arrow-right", "q-go") : ui.pill("All learned", "teal")}</a>
+        ${R.formulas?.queueHTML?.() || ""}
         <a class="queue-card q-vault" href="#/app/vault?cat=fav&recall=1"><span class="q-ic">${icon("archive")}</span><div><b>${favs.length}</b><span>Saved favourites</span><small>Quick recall from your vault</small></div>${icon("arrow-right", "q-go")}</a>
       </div>
       <div class="grid-12">

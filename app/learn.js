@@ -400,6 +400,7 @@
       ${cont.length ? `<section class="lx-section"><h2>Continue learning</h2><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div></section>` : ""}
       ${(L().bookmarks || []).length ? `<section class="lx-section"><h2>Bookmarks</h2><ul class="lx-marks">${L().bookmarks.slice(0, 4).map((b) => `<li><a href="#/app/learn/lesson/${b.topic}?step=${b.step}${b.course ? `&course=${encodeURIComponent(b.course)}` : ""}">${icon("bookmark")}<span><b>${esc(b.label)}</b><small>${esc(b.title)}</small></span></a></li>`).join("")}</ul></section>` : ""}
       ${weak.length ? `<section class="lx-section"><h2>Concepts to revisit</h2><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)} · missed ${w.errors} of your last ${w.attempts}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul></section>` : ""}
+      ${R.formulas?.learnHTML?.() || ""}
       <section class="lx-section"><h2>Subjects</h2>
         ${subjects.length ? `<div class="lx-subjects">${subjects.map((s) => { const n = R.library.lessonCount(s.id); return `<a class="lx-subject" href="#/app/learn/subject/${s.id}"><span class="lx-subject-ic">${icon(s.icon || "book")}</span><b>${esc(s.title)}</b><small>${R.plural(n, "lesson")}</small></a>`; }).join("")}</div>`
           : `<div class="lx-empty-lib">${icon("book")}<div><b>Reviewed lessons are on their way</b><p>Recalro's own lessons appear here once an academic reviewer has approved them. Meanwhile, search any topic for an AI-generated lesson (clearly labelled), or practise verified past questions.</p><a class="btn btn-soft btn-sm" href="#/app/pastq">${icon("cap")}<span>Past questions</span></a></div></div>`}
@@ -496,7 +497,7 @@
       let href = "#", ext = false, body = d.snippet ? `<small>${R.texText(d.snippet)}</small>` : "";
       if (d.kind === "lesson") href = `#/app/learn/topic/${d.topic}`;
       else if (d.kind === "concept") href = `#/app/learn/topic/${d.topic}`;
-      else if (d.kind === "formula") { href = `#/app/learn/topic/${d.topic}`; body = d.formula ? `<small class="lx-formula">${R.texText(`$${d.formula}$`)}</small>` : body; }
+      else if (d.kind === "formula") { href = d.quest ? `#/app/formulas/formula/${encodeURIComponent(d.quest)}` : `#/app/learn/topic/${d.topic}`; body = d.formula ? `<small class="lx-formula">${R.texText(`$${d.formula}$`)}</small>` : body; }
       else if (d.kind === "example") href = `#/app/learn/lesson/${d.topic}?block=${d.block}`;
       else if (d.kind === "practice") href = `#/app/learn/lesson/${d.topic}?item=${encodeURIComponent(d.item)}`;
       else if (d.kind === "course") href = `#/app/learn/course/${d.course}`;
@@ -550,7 +551,7 @@
 
   /* ---------- Topic overview ---------- */
   function renderTopic(view, id) {
-    R.library.topic(id).then((t) => {
+    Promise.all([R.library.topic(id), R.formulas?.load?.().catch(() => null)]).then(([t]) => {
       if (!view.isConnected) return;
       if (!t) { view.innerHTML = ui.empty({ icon: "book", title: "This lesson isn't available", body: "It may not have been published yet.", action: ui.link("Search Learn", "learn") }); return; }
       const p = topicProgress(t.id, t), steps = buildSteps(t), sess = p.sess;
@@ -573,6 +574,7 @@
           <section class="card lx-card"><h2>Concepts</h2><ul class="lx-concepts">${t.concepts.map((c) => { const st = conceptStats(c.id, ev); return `<li><div><b>${esc(c.title)}</b><small>${mdi(c.definition)}</small></div><span class="lx-cstate ${st.weak ? "is-weak" : st.independent >= 2 ? "is-ok" : ""}">${st.weak ? "Needs work" : st.independent >= 2 ? "Answering well" : st.attempts ? "Practising" : "Not tried"}</span></li>`; }).join("")}</ul></section>
           ${(t.prerequisites || []).length ? `<section class="card lx-card"><h2>Before you start</h2><ul class="lx-list">${t.prerequisites.map((x) => typeof x === "string" ? `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>` : `<li>${esc(x.title)} <a class="muted small" href="#/app/learn/search?q=${encodeURIComponent(x.title)}">find</a></li>`).join("")}</ul></section>` : ""}
           <section class="card lx-card"><h2>In this lesson</h2><ul class="lx-includes"><li>${icon("book")}${R.plural(steps.filter((s) => s.type === "explain").length, "explanation")}</li><li>${icon("edit")}${R.plural(steps.filter((s) => s.type === "worked").length, "worked example")}</li><li>${icon("zap")}${R.plural(t.items.filter((i) => i.use !== "assess").length, "check and practice question", "checks and practice questions")}</li><li>${icon("target")}Mastery check (${t.lesson.blocks.find((b) => b.type === "assess")?.count || 0} questions)</li><li>${icon("cards")}${R.plural((t.flashcards || []).length, "flashcard")}</li><li>${icon("archive")}${R.plural((t.vault || []).length, "vault entry", "vault entries")}</li></ul></section>
+          ${R.formulas?.topicCard?.(t.id) || ""}
           ${bookLinksHTML(t.id, { card: true })}
           ${chapters.length ? `<section class="card lx-card"><h2>Further reading</h2><p class="muted small">External textbooks, opened on the publisher's site.</p><div class="lx-reading">${chapters.map(readingLink).join("")}</div></section>` : ""}
           ${related.length ? `<section class="card lx-card"><h2>Related topics</h2><ul class="lx-list">${related.map((x) => `<li><a href="#/app/learn/topic/${x}">${esc(topicTitle(x))}</a></li>`).join("")}</ul></section>` : ""}
@@ -1140,12 +1142,13 @@
       box.innerHTML = `
         ${cont.length ? `<h3 class="lx-dash-h">Continue learning</h3><div class="lx-cont">${cont.map(({ s, p }) => continueCard(s, p)).join("")}</div>` : ""}
         ${weak.length ? `<h3 class="lx-dash-h">Revisit</h3><ul class="lx-weak">${weak.map((w) => `<li><span>${icon("target")}</span><div><b>${esc(w.title)}</b><small>${esc(w.topicTitle)}</small></div><a class="btn btn-soft btn-sm" href="#/app/${lessonRoute(w.topic)}">Review</a></li>`).join("")}</ul>` : ""}
+        ${R.formulas?.dashboardHTML?.() || ""}
         ${subjects.length ? `<h3 class="lx-dash-h">Subjects</h3><div class="lx-chips">${subjects.map((s) => `<a class="lx-chip" href="#/app/learn/subject/${s.id}">${icon(s.icon || "book")}${esc(s.title)}</a>`).join("")}</div>` : ""}
         ${!cont.length && popular.length ? `<h3 class="lx-dash-h">Start with</h3><div class="lx-chips">${popular.map((t) => `<a class="lx-chip" href="#/app/learn/topic/${t.id}">${esc(t.title)}</a>`).join("")}</div>` : ""}
         ${courses.length ? `<h3 class="lx-dash-h">Courses</h3><div class="lx-courses">${courses.map(courseCard).join("")}</div>` : ""}
         ${!subjects.length && !cont.length ? `<p class="muted small">Reviewed lessons appear here as they're published. Search any topic to get an AI lesson (clearly labelled), or <a href="#/app/pastq">practise past questions</a>.</p>` : ""}`;
     };
-    R.library.load().then(fill).catch(() => { const box = R.$("#lxDashBody", view); if (box) box.innerHTML = `<p class="muted small">The library couldn't load. Search still offers AI lessons.</p>`; });
+    R.library.load().then(() => R.formulas?.load?.().catch(() => null)).then(fill).catch(() => { const box = R.$("#lxDashBody", view); if (box) box.innerHTML = `<p class="muted small">The library couldn't load. Search still offers AI lessons.</p>`; });
   }
   function recommendations() {
     const recs = [];
@@ -1158,7 +1161,7 @@
   /* For Past Questions: the library lesson that teaches a question's concept, if any. */
   function pastqLink(course, concept) {
     const hit = R.library.ready() ? R.library.forPastq(course, concept) : null;
-    return hit ? `<a class="btn btn-soft" href="#/app/learn/topic/${hit.topic}">${icon("book")}<span>Learn this concept</span></a>` : "";
+    return hit ? `<a class="btn btn-soft" href="#/app/learn/topic/${hit.topic}">${icon("book")}<span>Learn this concept</span></a>${R.formulas?.topicLink?.(hit.topic) || ""}` : "";
   }
   R.learn = { dashboardHTML, attachDashboard, recommendations, pastqLink, weakConcepts, topicProgress, continueList,
     // Shared with Quick Practice, the Exam Simulator, Exam Readiness and Save as Lesson (app/learn-practice.js, app/tutor.js).

@@ -28,7 +28,7 @@
 
   /* Small original drawings, one per unit. Decorative only. */
   const ART = {
-    "mechanics.motion": '<path d="M6 74h108"/><g class="a2"><circle cx="16" cy="58" r="4"/><circle cx="28" cy="58" r="4"/><circle cx="46" cy="58" r="4"/><circle cx="70" cy="58" r="4"/></g><rect class="a1" x="84" y="42" width="30" height="20" rx="7"/><circle cx="92" cy="66" r="6"/><circle cx="107" cy="66" r="6"/>',
+    "mechanics.motion": '<path d="M4 80h112"/><path class="a1" d="M56 66V46q0-8 8-8h10l8-14h16q8 0 11 8l5 14v20z"/><circle class="a1" cx="72" cy="69" r="10"/><circle class="a1" cx="100" cy="69" r="10"/><path class="a2" d="M8 34h32M18 50h24M4 66h38"/>',
     "mechanics.forces": '<rect class="a1" x="46" y="34" width="36" height="36" rx="8"/><path class="a2" d="M8 52h28m-9-8 9 8-9 8"/><path d="M20 78h92M92 30a30 30 0 0 1 0 44"/>',
     "mechanics.energy": '<path d="M6 78C24 78 24 20 44 20s22 48 40 48 16-22 32-22"/><circle class="a2" cx="44" cy="12" r="7"/><path class="a1" d="M36 78h16V46H36z"/>',
     "differentiation.basics": '<path d="M12 6v72h102"/><path class="a3" d="M18 72C50 72 74 50 100 10"/><path class="a2" d="M50 74 98 26"/><circle class="a1" cx="74" cy="50" r="6"/>',
@@ -110,10 +110,11 @@
   }
 
   /* ---------------- Path ---------------- */
-  const STEP = 112, SWAY = [0, 58, 82, 58, 0, -58, -82, -58];
+  const STEP = 118, TOP = 104, SWAY = [0, 58, 82, 58, 0, -58, -82, -58];
   function unitHTML(p, u, ui_, nodes) {
     const mine = nodes.filter((n) => n.ui === ui_), first = nodes.indexOf(mine[0]);
-    const pos = mine.map((n, i) => ({ x: SWAY[(first + i) % 8], y: 60 + i * STEP })), H = 60 + mine.length * STEP;
+    const cur = mine.findIndex((n) => n.current), room = cur > 0 ? 34 : 0; // space for the "Start" flag under the label above it
+    const pos = mine.map((n, i) => ({ x: SWAY[(first + i) % 8], y: TOP + i * STEP + (i >= cur ? room : 0) })), H = TOP + mine.length * STEP + room;
     const curve = pos.map((a, i) => (i ? `C${160 + pos[i - 1].x} ${pos[i - 1].y + STEP / 2} ${160 + a.x} ${a.y - STEP / 2} ${160 + a.x} ${a.y}` : `M${160 + a.x} ${a.y}`));
     let last = -1; mine.forEach((n, i) => { if (["done", "placed", "mastered", "revise"].includes(n.state)) last = i; });
     const upto = last < 0 ? "" : curve.slice(0, Math.min(mine.length, last + 2)).join("");
@@ -315,7 +316,7 @@
       const assisted = a.hint || a.kind === "learn", retry = !!s.retry;
       checked = g;
       a.answers.push({ formula: s.f, skill: q.skill, correct: g.ok, assisted, retry });
-      const res = F.answer({ f: q.f, skill: q.skill, item: q.item, correct: g.ok, assisted, retry, built: q.kind === "build" && q.skill === "recall", session: a.id }, foot.querySelector("[data-check]"));
+      const res = F.answer({ f: q.f, skill: q.skill, item: q.item, correct: g.ok, assisted, retry, built: q.kind === "build" && q.skill === "recall", session: a.id }, false); // the feedback panel shows the XP
       a.xp = (a.xp || 0) + res.xp;
       if (!g.ok && !timed && !strict && a.retries < 3 && !retry) { const f = formulas.get(s.f); a.steps.push({ t: "q", ...Z.similar(s, f, newSeed()), retry: true }); a.retries++; }
       a.i++; a.hint = false; a.draft = null; R.save(); // counted now, so leaving here can't lose or repeat it

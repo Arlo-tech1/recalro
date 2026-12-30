@@ -315,7 +315,7 @@
   /* Standard reaction to R.record(): float XP, celebrate unlocks. */
   R.reward = (result, anchor) => {
     if (!result) return;
-    if (result.xp > 0) R.floatReward(`+${result.xp} XP`, anchor || document.querySelector("[data-xp-chip]"));
+    if (result.xp > 0 && anchor !== false) R.floatReward(`+${result.xp} XP`, anchor || document.querySelector("[data-xp-chip]"));
     result.quests.forEach((q) => R.toast(`Quest complete: ${q.title} · +${q.xp} XP, +5 gems`, { icon: "check-circle", tone: "toast-reward" }));
     if (result.streakUp && result.streakUp > 1 && [3, 7, 14, 30, 50, 100].includes(result.streakUp)) R.celebrate({ eyebrow: "Streak milestone", title: `${result.streakUp}-day streak!`, subtitle: "Consistency is what makes knowledge stick. Keep showing up.", icon: "flame", tone: "orange", big: true });
     else if (result.streakUp) R.toast(`Streak extended: ${result.streakUp} ${result.streakUp === 1 ? "day" : "days"}`, { icon: "flame", tone: "toast-reward" });

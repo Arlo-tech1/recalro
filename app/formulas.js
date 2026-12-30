@@ -226,7 +226,7 @@
     best("run", longest, `${longest} right in a row`);
     if (s.kind === "timed") best(`timed:${s.unit}`, score, `${score} in one timed round`);
     q.active = null;
-    const result = R.record({ t: "formula", kind: "session", formula: s.formula || null, node: s.kind, path: s.path || null, unit: s.unit || null, score, total, clean, passed, xp: first && s.kind !== "placement" ? 10 : 0, libSubject: s.subject || null }, null);
+    const result = R.record({ t: "formula", kind: "session", formula: s.formula || null, node: s.kind, path: s.path || null, unit: s.unit || null, score, total, clean, passed, xp: first && s.kind !== "placement" ? 10 : 0, libSubject: s.subject || null }, false);
     return { first, stars, records, result };
   }
   /* One reward per unit, and only after its mastery challenge has really been passed. */
@@ -306,7 +306,32 @@
   /* A card other pages can drop in. Empty when there is nothing real to say. */
   const link = (id, label) => `<a href="#/app/formulas/formula/${encodeURIComponent(id)}">${esc(label || summary(id).name)}</a>`;
 
-  R.formulas = { load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
+  /* Small sections for pages that already exist. Each returns "" when it has nothing real to show. */
+  const to = (r) => `#/app/formulas${r ? `/${r}` : ""}`, ic = (n) => R.icon(n);
+  const topicFormulas = (topic) => allIds().filter((id) => summary(id).topic === topic);
+  const topicLink = (topic) => { const id = topicFormulas(topic)[0]; return id ? `<a class="btn btn-ghost" href="${to(`formula/${encodeURIComponent(id)}`)}">${ic("sigma")}<span>Practise the formula</span></a>` : ""; };
+  const topicCard = (topic) => { const l = topicFormulas(topic); return l.length ? `<section class="card lx-card"><h2>Formulas from this lesson</h2><ul class="lx-list">${l.map((id) => `<li>${link(id)} <span class="muted small">${STATES[progress(id).state].label}</span></li>`).join("")}</ul></section>` : ""; };
+  function dashboardHTML() {
+    const n = next(); if (!n) return "";
+    const d = due().length, started = allIds().some((id) => rank(id) > 0), g = group(pathFormulas(n.p));
+    return `<h3 class="lx-dash-h">Formula Quest</h3><a class="fq-dash" href="${to(started ? `path/${n.p.id}` : "")}"><span class="fq-dash-ic">${ic("sigma")}</span><span><b>${started ? `Continue ${esc(n.p.section)}` : "Learn formulas you can actually use"}</b><small>${started ? `${g.understood} of ${g.total} formulas understood${d ? ` · ${d} due for revision` : ""}` : "Rebuild, rearrange and apply them, one short step at a time."}</small></span>${ic("chevron-right")}</a>`;
+  }
+  const learnHTML = () => (index ? `<section class="lx-section"><h2>Formulas</h2>${dashboardHTML().replace(/^<h3.*?<\/h3>/, "") || `<a class="fq-dash" href="${to("")}"><span class="fq-dash-ic">${ic("sigma")}</span><span><b>Formula Quest</b><small>Every path finished. Keep them fresh with revision.</small></span>${ic("chevron-right")}</a>`}</section>` : "");
+  function weakHTML() {
+    const w = weak(); if (!w.length) return "";
+    const open = mistakes();
+    return `<h2 class="sub-h">Formulas</h2><div class="weak-list">${w.slice(0, 6).map((x) => { const sk = open.filter((m) => m.formula === x.id).map((m) => SKILL[m.skill].toLowerCase()); return `<article class="weak-item"><div class="weak-rank">${ic("sigma")}</div>
+      <div class="weak-body"><div class="weak-top"><h3>${esc(x.name)}</h3>${R.ui.pill(x.errors / x.attempts >= 0.6 ? "High focus" : "Review", "orange")}</div><p>Missed ${x.errors} of your last ${x.attempts}${sk.length ? ` · still to fix: ${sk.join(", ")}` : ""}</p>${R.ui.progress((x.errors / x.attempts) * 100, { tone: "orange", label: "Error rate" })}</div>
+      <div class="weak-actions"><a class="btn btn-primary btn-sm" href="${to(`formula/${encodeURIComponent(x.id)}`)}">${ic("sigma")}<span>Practise</span></a></div></article>`; }).join("")}</div>`;
+  }
+  function memoryHTML() {
+    const l = allIds().filter((id) => R.state.cards[cardKey(id)]).map((id) => ({ id, r: R.retention(cardKey(id)), l: recall(id) })).sort((a, b) => a.r - b.r);
+    return l.length ? R.ui.card(`<ul class="mini-list">${l.slice(0, 6).map((x) => `<li><span>${link(x.id)}</span><b class="${x.r < 0.6 ? "bad" : ""}">${x.l.label} · ${R.pct(x.r * 100)}</b></li>`).join("")}</ul>${R.ui.link(due().length ? `Revise ${R.plural(due().length, "due formula")}` : "Formula revision", "formulas/revision", { size: "block", tone: "soft", icon: "refresh" })}`, { title: "Formulas you're remembering", icon: "sigma", cls: "span-6", sub: "Estimated recall now" }) : "";
+  }
+  const queueHTML = () => { if (!index || !allIds().some((id) => R.state.cards[cardKey(id)])) return ""; const n = due().length; return `<a class="queue-card q-due ${n ? "" : "is-empty"}" href="${to("revision")}"><span class="q-ic">${ic("sigma")}</span><div><b>${n}</b><span>${n === 1 ? "Formula" : "Formulas"} due</span><small>Rebuild them from memory</small></div>${n ? R.icon("arrow-right", "q-go") : R.ui.pill("Clear", "teal", "check")}</a>`; };
+  const tiersHTML = () => { const by = [...new Set(paths().map((p) => p.subject))].map((s) => ({ name: paths().find((p) => p.subject === s).subjectTitle, xp: formulaXP(s) })).filter((x) => x.xp).sort((a, b) => b.xp - a.xp); return by.length ? R.ui.card(`<div class="circle-members">${by.map((x) => `<div class="circle-member"><b>${esc(x.name)}</b><strong>${R.fmt(x.xp)} XP</strong></div>`).join("")}</div>`, { title: "Formula XP by subject", icon: "sigma" }) : ""; };
+
+  R.formulas = { topicLink, topicCard, dashboardHTML, learnHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
 
   /* ---------- Page: loads the rest of Formula Quest on first use ---------- */
   let ui = null;
@@ -331,4 +356,7 @@
   });
   // Learn what this site offers once the library is there; never fetch it just for this.
   R.on("library-ready", () => { load().catch(() => {}); });
+  // Someone who already practises formulas should see them wherever they land first.
+  const SHOWS = ["weakness", "memory", "review", "vault", "leaderboards"];
+  R.on("route", () => { if (index || loading || !R.state.formulaQuest || !Object.keys(Q().nodes).length) return; load().then((ix) => { if (ix && SHOWS.includes(R.currentRoute()?.page)) R.refresh(); }).catch(() => {}); });
 })();

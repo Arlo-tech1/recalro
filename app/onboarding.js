@@ -48,8 +48,9 @@
     const quiet = (p) => Promise.race([Promise.resolve(p).catch(() => null), new Promise((r) => setTimeout(() => r(null), 2500))]);
     const [, , books] = await Promise.all([quiet(R.library?.load?.()), quiet(R.pastq?.load?.()), quiet(R.library?.books?.()),
       paperCount == null ? quiet(fetch("/data/pastq/paper-library.json").then((r) => r.json()).then((d) => { paperCount = (d.papers || []).length; })) : null]);
+    await quiet(R.formulas?.load?.());
     const lessons = R.library?.ready?.() ? R.library.subjectsWithLessons().length : 0;
-    return { lessons, books: (books || []).length, papers: paperCount || 0, pastq: (R.pastq?.courses?.() || []).length,
+    return { lessons, books: (books || []).length, papers: paperCount || 0, pastq: (R.pastq?.courses?.() || []).length, formulas: Object.keys(R.formulas?.index?.()?.formulas || {}).length,
       quick: lessons > 0 || Object.keys(R.state.learn?.ai || {}).length > 0 };
   }
 

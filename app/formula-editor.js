@@ -27,7 +27,7 @@
     const symName = Object.fromEntries(keys.symbols.map((s) => [s.s, s]));
     at = { row, i: row.length, up: null };
     const lhsHTML = lhs ? `<span class="fe-lhs">${R.texText(`$${lhs}$`)}</span><span class="fe-eq" aria-hidden="true">=</span>` : "";
-    const tile = (attr, html, name, cls = "") => `<button type="button" class="fe-key ${cls}" ${attr} aria-label="${esc(name)}">${html}</button>`;
+    const tile = (attr, html, name, cls = "") => `<button type="button" class="fe-key ${cls}" ${attr} aria-label="${esc(name)}"><span class="fe-t">${html}</span></button>`;
     host.innerHTML = `<div class="fe">
       <div class="fe-screen" tabindex="0" role="textbox" aria-multiline="false" aria-label="${esc(label)}" aria-describedby="feHow"><span class="fe-line">${lhsHTML}<span class="fe-row" data-root></span></span></div>
       <p class="sr-only" id="feHow">Use the tiles below, or type. Slash makes a fraction, caret makes a power, arrow keys move.</p>

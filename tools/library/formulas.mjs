@@ -194,6 +194,6 @@ export function buildFormulas({ formulas, paths }, { drafts = false } = {}) {
     }));
     bundles.set(p.id, { schema: "recalro.formula-path/1", id: p.id, formulas: list });
   }
-  const docs = Object.values(index).map((f) => ({ id: `quest:${f.id}`, kind: "formula", quest: f.id, topic: null, subject: f.subject, title: f.name, aliases: [`${f.name} formula`, f.cue], snippet: f.tex, text: f.what }));
+  const docs = Object.values(index).map((f) => ({ id: `quest:${f.id}`, kind: "formula", quest: f.id, topic: null, subject: f.subject, title: f.name, aliases: [`${f.name} formula`, f.cue], formula: f.tex, snippet: "", text: f.what }));
   return { index: { schema: "recalro.formulas/1", paths: outPaths, formulas: index }, bundles, docs };
 }
