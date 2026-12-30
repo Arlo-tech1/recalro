@@ -173,7 +173,7 @@
         try {
           const use = pick(ids, cfg.count), maps = await mapBundles(use), steps = Z.plan("exam", use.map((id) => maps.get(id)), newSeed(), { limit: cfg.count, level: cfg.level });
           const label = picks.length === 1 ? F.path(picks[0]).section : picks.length === F.paths().length ? "All topics" : `${R.plural(picks.length, "topic")}`;
-          Q().exam = { id: R.uid(), label, level: cfg.level, timed: view.querySelector("[data-timed]").checked, seconds: steps.length * EACH[cfg.level], startedAt: new Date().toISOString(), steps, answers: {}, flags: [], i: 0, done: false };
+          Q().exam = { id: R.uid(), label, picks, level: cfg.level, timed: view.querySelector("[data-timed]").checked, seconds: steps.length * EACH[cfg.level], startedAt: new Date().toISOString(), steps, answers: {}, flags: [], i: 0, done: false };
           R.save(); R.go("formulas/exam/run");
         } catch { btn.disabled = false; R.toast("The exam couldn't load. Check your connection.", { icon: "info" }); }
       }
@@ -242,10 +242,12 @@
     if (!x?.done) { view.innerHTML = ui.empty({ icon: "clipboard", title: "No exam results to show", body: "Only your latest formula exam can be reviewed in full.", action: ui.link("Formula exams", "formulas/exam") }); return; }
     const N = x.results.length, pct = Math.round((x.score / N) * 100), count = (key) => { const m = new Map(); x.results.forEach((r) => { const k = key(r), b = m.get(k) || { ok: 0, n: 0 }; b.n++; if (r.ok) b.ok++; m.set(k, b); }); return [...m]; };
     const bars = (list) => R.chart.hbars(list.map(([l, b]) => ({ label: l, value: (b.ok / b.n) * 100, sub: `${b.ok} of ${b.n} correct` })));
+    // A shared formula counts under the topic that was chosen for this exam.
+    const topicOf = (id) => ((x.picks || []).map(F.path).find((p) => p && F.pathFormulas(p).includes(id)) || F.path(S(id)?.path))?.section || "Other";
     const fix = count((r) => r.f).filter(([, b]) => b.ok < b.n).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
     view.innerHTML = `<div class="fq fqt"><div class="fq-top">${back("exam", "Formula exams")}</div>${ui.header({ title: "Exam results", desc: `${esc(x.label)}. ${R.fmtDate(x.finishedAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}${x.auto ? ". Submitted when time ran out" : ""}` })}
       <section class="fq-lead is-slim fqx-score">${ui.ring(pct, { size: 112, label: `${pct}%`, aria: `Score ${pct}%` })}<div><h2>${x.score} of ${N} correct</h2><p>${clock(x.spent)} taken. +${x.xp} XP.</p></div></section>
-      <div class="fq-cols"><section class="card"><h2>By topic</h2>${bars(count((r) => F.path(S(r.f)?.path)?.section || "Other"))}</section><section class="card"><h2>By skill</h2>${bars(count((r) => F.SKILL[r.skill]))}</section></div>
+      <div class="fq-cols"><section class="card"><h2>By topic</h2>${bars(count((r) => topicOf(r.f)))}</section><section class="card"><h2>By skill</h2>${bars(count((r) => F.SKILL[r.skill]))}</section></div>
       ${fix.length ? `<section class="fq-sec"><h2>Learn these next</h2><ul class="fqt-fix">${fix.slice(0, 8).map(([id, b]) => S(id) ? `<li><span class="fq-row-tex">${tex(S(id).tex)}</span><span><b>${esc(S(id).name)}</b><small>${b.ok} of ${b.n} correct</small></span><span class="fqt-act"><a class="btn btn-soft btn-sm" href="${href(`formula/${encodeURIComponent(id)}`)}">Learn it</a><button type="button" class="btn btn-ghost btn-sm" data-focus="${esc(id)}">Practise</button></span></li>` : "").join("")}</ul></section>` : `<p class="fq-end">${icon("check-circle")}<span><b>Every answer was right.</b> These formulas will come back for revision.</span></p>`}
       <section class="fq-sec"><h2>Every question</h2><div class="fqt-review" data-review><div class="fq-wait"><i></i><i></i><i></i></div></div></section>
       <div class="fq-lead-act">${ui.link("New exam", "formulas/exam", { icon: "refresh" })}${ui.link("Exam readiness", "readiness?subject=formulas", { tone: "soft", icon: "gauge" })}</div></div>`;

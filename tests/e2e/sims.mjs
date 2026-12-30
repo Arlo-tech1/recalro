@@ -1,0 +1,7 @@
+/* Screenshots of one demonstration per scene: node sims.mjs port theme width */
+import {browser,HELP,S} from "./fqlib.mjs"; import fs from "node:fs";
+const [,,port,theme="light",w=390]=process.argv,b=await browser(+port);await b.viewport(+w,700,+w<800);
+await b.boot({lib:"preview",route:"formulas",theme,seed:`R.state.onboarding={v:1,kind:"existing",whatsNew:9};R.state.theme="${theme}"`});await b.eval(`document.body.classList.toggle("dark",${theme==="dark"})`);await b.waitFor(".fq-home");await b.eval(HELP);
+const pick=JSON.parse(await b.eval(`(async()=>{const m=await __fq.maps(),o={};for(const f of m.values())(o[f.sim.scene+(f.sim.shape||"")]=o[f.sim.scene+(f.sim.shape||"")]||[]).push(f.id);return JSON.stringify(o)})()`));
+const names=[];for(const [k,ids] of Object.entries(pick))for(const id of ids.slice(0,k==="graph"?2:1)){await b.eval(`R.formulas.start({kind:"sim",formula:"${id}",formulas:["${id}"],title:"x"})`);await b.sleep(150);await b.eval(`document.querySelectorAll("dialog[open] button").forEach(x=>/Start the new/.test(x.textContent)&&x.click())`);await b.waitFor(".fqs-card");await b.sleep(650);const n=`sim-${theme}-${k}-${names.length}.png`;await b.shot(S+n);names.push(n)}
+fs.writeFileSync(S+`sims-${theme}.txt`,names.join(" "));console.log(JSON.stringify(Object.fromEntries(Object.entries(pick).map(([k,v])=>[k,v.length]))),JSON.stringify(b.exc()));await b.close?.();process.exit(0);
