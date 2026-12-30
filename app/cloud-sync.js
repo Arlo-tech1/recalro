@@ -1,8 +1,11 @@
-/* Debounced, per-user persistence for the existing Recalro state document. */
+/* Debounced, per-user persistence for the existing Recalro state document.
+   Every write is conditional on the row this device last saw. If another device saved in
+   between, both copies are merged by record id (app/state-merge.js) and the write is tried
+   again. If that can't be done, the old behaviour remains: stop and keep a recovery copy. */
 (function () {
   "use strict";
 
-  const OWNER_KEY = "recalro-app-state-owner";
+  const OWNER_KEY = "recalro-app-state-owner", DIRTY_KEY = "recalro-sync-unsaved", MERGE_TRIES = 4;
   let activeUserId = null;
   let timer = 0;
   let pending = null;
@@ -16,6 +19,27 @@
   const client = async () => window.RecalroSupabase?.ready;
   const local = (fn) => { try { return fn(); } catch { return null; } };
 
+  const usable = (s) => s && typeof s === "object" && !Array.isArray(s) && Object.keys(s).length > 0;
+  /* Unfinished sessions stay the same objects, because an open page is still writing to them. */
+  const LIVE = [["pastq", "active"], ["learn", "active"], ["formulaQuest", "active"], ["formulaQuest", "exam"]];
+  function mergeIn(remote) {
+    const live = window.R.state, merged = window.RecalroStateMerge.mergeStates(snapshot(), remote);
+    LIVE.forEach(([a, b]) => { const mine = live[a]?.[b], kept = merged[a]?.[b]; if (mine && kept && mine.id === kept.id && !(kept.done && !mine.done)) merged[a][b] = mine; });
+    merged.materials = [...(merged.materials || []).filter((f) => f.storage !== "cloud"), ...(live.materials || []).filter((f) => f.storage === "cloud")];
+    Object.assign(live, merged);
+    window.R.save({ localOnly: true });
+    window.R.emit("sync-merged");
+  }
+  /* True when this device now holds both copies and may write again. */
+  async function mergeRemote(db) {
+    if (!window.RecalroStateMerge) return false;
+    const { data, error } = await db.from("user_app_state").select("state,updated_at").eq("user_id", activeUserId).maybeSingle();
+    if (error) throw error;
+    revision = data?.updated_at || null;
+    if (usable(data?.state)) mergeIn(data.state);
+    return true;
+  }
+
   async function writePending() {
     if (writing) return writing;
     if (!pending) return true;
@@ -25,15 +49,20 @@
       try {
         const db = await client();
         if (!db) return false;
+        let tries = 0;
         while (pending && db) {
           payload = pending;
           pending = null;
           const table=db.from("user_app_state");
           const result=revision===null?await table.insert(payload).select("updated_at").single():await table.update({state:payload.state}).eq("user_id",payload.user_id).eq("updated_at",revision).select("updated_at").maybeSingle();
-          if(result.error?.code==="23505"||(!result.error&&!result.data)){pending=pending||payload;markConflict(pending.state);return saveConflict(pending.state);}
+          if(result.error?.code==="23505"||(!result.error&&!result.data)){
+            if(tries++<MERGE_TRIES&&await mergeRemote(db)){pending={user_id:payload.user_id,state:snapshot(),updated_at:new Date().toISOString()};continue;}
+            pending=pending||payload;markConflict(pending.state);return saveConflict(pending.state);
+          }
           if(result.error)throw result.error;
           revision=result.data.updated_at;
         }
+        local(() => localStorage.removeItem(DIRTY_KEY));
         return true;
       } catch (error) {
         if (!pending && payload) pending = payload;
@@ -53,6 +82,7 @@
   function schedule() {
     if (!activeUserId || !window.R) return;
     pending = { user_id: activeUserId, state: snapshot(), updated_at: new Date().toISOString() };
+    local(() => localStorage.setItem(DIRTY_KEY, activeUserId));
     clearTimeout(timer);
     if(conflicted){saveConflict(pending.state);return;}
     timer = setTimeout(() => void writePending(), 700);
@@ -83,14 +113,14 @@
     const { data, error } = await db.from("user_app_state").select("state,updated_at").eq("user_id", userId).maybeSingle();
     if (error) throw error;
 
-    if (data?.state && typeof data.state === "object" && !Array.isArray(data.state) && Object.keys(data.state).length) {
-      window.R.replaceState(data.state);
-    }
+    // Study recorded here that never reached the cloud (a lost connection, a closed tab) is kept.
+    const unsaved = previousOwner === userId && local(() => localStorage.getItem(DIRTY_KEY)) === userId && !!window.RecalroStateMerge;
+    if (usable(data?.state)) window.R.replaceState(unsaved ? window.RecalroStateMerge.mergeStates(snapshot(), data.state) : data.state);
     local(() => localStorage.setItem(OWNER_KEY, userId));
     activeUserId = userId; revision=data?.updated_at||null;
     if(recovery())window.R?.toast("A saved recovery copy is available under Support & notices.",{icon:"info"});
     try { await window.R.refreshCloudMaterials?.(); } catch(error) { console.warn("Library sync unavailable",error); }
-    if (!data || !Object.keys(data.state || {}).length) await flush();
+    if (unsaved || !usable(data?.state)) await flush();
   }
 
   async function deactivate() {
@@ -106,7 +136,7 @@
     clearTimeout(timer);
     activeUserId = null;
     pending = null;
-    local(() => localStorage.removeItem(OWNER_KEY));
+    local(() => { localStorage.removeItem(OWNER_KEY); localStorage.removeItem(DIRTY_KEY); });
   }
 
   window.RecalroCloudSync = { activate, deactivate, flush, forget, schedule, recovery };

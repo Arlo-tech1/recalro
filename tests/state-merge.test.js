@@ -29,3 +29,12 @@ test('atomic paths come from the preferred side', () => {
   const m = mergeStates({ pastq: { active: { id: 'mine' } } }, { pastq: { active: { id: 'theirs', extra: 1 } } });
   assert.deepEqual(m.pastq.active, { id: 'mine' });
 });
+
+test('a formula exam open on one device is kept; a finished challenge is not reopened', () => {
+  const ex = { id: 'e1', startedAt: '2026-12-30T10:00:00Z', answers: { 0: {} }, done: false };
+  assert.equal(mergeStates({ formulaQuest: { exam: null }, activity: [] }, { formulaQuest: { exam: ex }, activity: [] }).formulaQuest.exam.id, 'e1');
+  assert.equal(mergeStates({ formulaQuest: { exam: ex } }, { formulaQuest: { exam: { ...ex, done: true } } }).formulaQuest.exam.done, true);
+  const other = { formulaQuest: { active: { id: 's1' } }, activity: [] };
+  assert.equal(mergeStates({ formulaQuest: { active: null }, activity: [] }, other).formulaQuest.active.id, 's1');
+  assert.equal(mergeStates({ formulaQuest: { active: null }, activity: [{ id: 's1:end', at: '2026-12-30T10:00:00Z' }] }, other).formulaQuest.active, null);
+});

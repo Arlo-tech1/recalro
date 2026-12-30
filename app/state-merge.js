@@ -75,11 +75,22 @@
     return clone(a);
   }
 
+  /* A challenge or exam open on only one side is kept, unless its results are already in. */
+  function pickSession(out, a, b) {
+    if (!isObj(out.formulaQuest) || !isObj(a) || !isObj(b)) return;
+    const ended = (x) => (out.activity || []).some((r) => r && r.id === `${x.id}:end`);
+    if (!a.active && b.active && !ended(b.active)) out.formulaQuest.active = clone(b.active);
+    const x = a.exam, y = b.exam;
+    if (y && (!x || (x.id === y.id ? y.done && !x.done : Date.parse(y.startedAt) > Date.parse(x.startedAt)))) out.formulaQuest.exam = clone(y);
+  }
+
   /* preferred: the copy whose scalar values win on a tie (normally this device). */
   function mergeStates(preferred, other) {
     if (!isObj(preferred)) return clone(other);
     if (!isObj(other)) return clone(preferred);
-    return mergeValue(preferred, other, "");
+    const out = mergeValue(preferred, other, "");
+    pickSession(out, preferred.formulaQuest, other.formulaQuest);
+    return out;
   }
 
   const api = { mergeStates };
