@@ -140,7 +140,7 @@
  "topic": null,
  "concepts": [],
  "review": {
-  "state": "ai-draft",
+  "state": "beta",
   "drafted": "2026-12-30",
   "draftedBy": "AI-assisted draft for Recalro",
   "reviewedBy": null,
@@ -155,7 +155,29 @@
     "version": 1,
     "contentHash": "038500a8f0d51001",
     "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "038500a8f0d51001",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
    }
-  ]
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "038500a8f0d51001",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
  }
 }

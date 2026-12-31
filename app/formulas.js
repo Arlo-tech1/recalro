@@ -85,7 +85,7 @@
   "use strict";
   if (typeof window === "undefined" || !window.R) return;
   const R = window.R, C = R.content, X = window.RecalroFormulaRules, esc = R.esc;
-  let index = null, loading = null;
+  let index = null, loading = null, full = null;
   const bundles = new Map();
   const now = () => new Date().toISOString();
   C.minutes.formula = 0;
@@ -96,19 +96,56 @@
     return q;
   };
   const getJSON = async (url) => { const r = await fetch(url, { cache: "no-cache", credentials: "same-origin" }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
+  /* ---------- Switched-off formulas ----------
+     data/formulas-off.json lists formulas taken down after release. They leave every screen
+     and every new challenge; the student's own records of them are kept. */
+  let off = { all: false, ids: new Set() }, offAt = 0;
+  const OFF_KEY = "recalro-formulas-off";
+  const setOff = (j) => { off = { all: j?.all === true, ids: new Set((j?.off || []).map((x) => (typeof x === "string" ? x : x?.id)).filter(Boolean)) }; };
+  async function readOff() {
+    offAt = Date.now();
+    try {
+      const j = await getJSON("/data/formulas-off.json"); setOff(j);
+      try { localStorage.setItem(OFF_KEY, JSON.stringify(j)); } catch { /* private mode */ }
+    } catch { try { setOff(JSON.parse(localStorage.getItem(OFF_KEY) || "null")); } catch { /* nothing known */ } } // the last list this device saw
+  }
+  const live = (id) => !off.ids.has(id), closed = () => off.all;
+  function without(ix) {
+    if (!off.ids.size) return ix;
+    const list = Object.values(ix.formulas).filter((f) => live(f.id)).map((f) => ({ ...f, related: (f.related || []).filter(live) }));
+    return { ...ix, formulas: Object.fromEntries(list.map((f) => [f.id, f])), pastq: Object.fromEntries(Object.entries(ix.pastq || {}).map(([k, ids]) => [k, ids.filter(live)]).filter(([, ids]) => ids.length)),
+      paths: ix.paths.map((p) => ({ ...p, units: p.units.map((u) => ({ ...u, formulas: u.formulas.filter(live), sim: u.sim && live(u.sim) ? u.sim : null })).filter((u) => u.formulas.length) })).filter((p) => p.units.length) };
+  }
+  /* Tabs stay open for days, so look again now and then. Never in the middle of a challenge or an exam. */
+  const busy = () => { const r = R.currentRoute?.(); return r?.page === "formulas" && (r.sub?.[0] === "session" || (r.sub?.[0] === "exam" && r.sub?.[1] === "run")); };
+  let applied = "";
+  const offSign = () => JSON.stringify([off.all, [...off.ids].sort()]);
+  async function checkOff() {
+    if (!full || busy()) return;
+    if (Date.now() - offAt > 60e3) await readOff();
+    if (busy() || offSign() === applied) return;
+    applied = offSign(); bundles.clear();
+    index = off.all ? null : without(full);
+    if (index) enable(); else { const s = R.NAV.find((g) => g.id === "study"); if (s) { s.items = s.items.filter((i) => i.route !== "formulas"); R.refreshNav?.(); } R.emit("formulas-ready"); }
+    if (R.currentRoute?.()?.page === "formulas") R.renderRoute();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkOff(); });
   /* Resolves to the index, or null when this site has no formulas to offer. */
   function load() {
     if (index) return Promise.resolve(index);
     loading ||= R.library.load().then(async (lib) => {
       if (!lib.index.formulas) { loading = null; return null; }
-      index = await getJSON(`${lib.base}formulas/index.json`);
+      const [ix] = await Promise.all([getJSON(`${lib.base}formulas/index.json`), readOff()]);
+      full = ix;
+      if (off.all) { loading = null; return null; }
+      index = without(full);
       enable();
       return index;
     }).catch((e) => { loading = null; throw e; });
     return loading;
   }
   function bundle(pathId) {
-    if (!bundles.has(pathId)) bundles.set(pathId, load().then(() => getJSON(`${R.formulas.base()}formulas/${encodeURIComponent(pathId)}.json`)).then((b) => new Map(b.formulas.map((f) => [f.id, f]))).catch((e) => { bundles.delete(pathId); throw e; }));
+    if (!bundles.has(pathId)) bundles.set(pathId, load().then(() => getJSON(`${R.formulas.base()}formulas/${encodeURIComponent(pathId)}.json`)).then((b) => new Map(b.formulas.filter((f) => live(f.id)).map((f) => [f.id, { ...f, related: (f.related || []).filter(live) }]))).catch((e) => { bundles.delete(pathId); throw e; }));
     return bundles.get(pathId);
   }
 
@@ -288,12 +325,24 @@
   const DAILY = { id: "formula-recall", title: "Recall 3 formulas without hints", icon: "sigma", target: 3, xp: 15, route: "formulas/revision", when: () => !!index && Object.values(Q().nodes).some((n) => n.at), count: (a) => new Set(a.filter((x) => x.kind === "formula" && x.skill === "recall" && x.correct && !x.assisted && !x.retry).map((x) => x.formula)).size };
   /* A badge is only listed if the published formulas make it possible to earn. */
   const possible = { "fq-physics": () => allIds().filter((i) => summary(i).subject === "physics").length >= 5, "fq-engineering": () => allIds().filter((i) => summary(i).subject === "engineering").length >= 5, "fq-chemistry": () => allIds().filter((i) => summary(i).subject === "chemistry").length >= 5, "fq-maths": () => allIds().filter((i) => summary(i).subject === "mathematics").length >= 5, "fq-master": () => allIds().length >= 10, "fq-mechanics": () => !!path("mechanics") };
+  /* Copies saved to the vault or as flashcards follow the formula when its wording is corrected. */
+  function freshen() {
+    let n = 0;
+    const set = (o, k, v) => { if (o[k] !== v) { o[k] = v; n++; } };
+    for (const v of R.state.savedVault) { const f = v.source === "library" && v.formula && summary(v.formula); if (f) { set(v, "title", f.name); set(v, "detail", `$${f.tex}$\n${f.what}`); } }
+    for (const c of R.state.customCards) { const f = c.source === "library" && c.formula && summary(c.formula); if (f) { set(c, "front", `Write the formula for ${f.cue}.`); set(c, "back", `$${f.tex}$`); } }
+    if (n) R.save();
+  }
+  /* Beta: at least one formula here has been checked by AI but not yet by an academic. */
+  const beta = () => !!index && Object.values(index.formulas).some((f) => f.review?.state === "beta");
+  const betaTag = () => (beta() ? ' <span class="fq-tag">Beta</span>' : "");
   function enable() {
+    applied = offSign(); freshen();
     ACHIEVEMENTS.forEach((a) => { if (!C.achievements.some((x) => x.id === a.id) && (possible[a.id]?.() ?? true)) C.achievements.push(a); });
     if (!C.challenges.some((c) => c.id === WEEKLY.id)) C.challenges.push(WEEKLY);
     C.extraQuests = [...(C.extraQuests || []).filter((q) => q.id !== DAILY.id), DAILY];
     const study = R.NAV.find((g) => g.id === "study");
-    if (study && !study.items.some((i) => i.route === "formulas")) { study.items.splice(2, 0, { route: "formulas", label: "Formula Quest", icon: "sigma", keywords: "formulas equations path mastery units rearrange physics maths engineering chemistry" }); R.refreshNav?.(); }
+    if (study && !study.items.some((i) => i.route === "formulas")) { study.items.splice(2, 0, { route: "formulas", label: "Formula Quest", tag: beta() ? "Beta" : "", icon: "sigma", keywords: "formulas equations path mastery units rearrange physics maths engineering chemistry" }); R.refreshNav?.(); }
     R.emit("formulas-ready");
   }
 
@@ -380,7 +429,7 @@
     const line = !started ? `${R.plural(all.total, "formula")} in ${paths().map((p) => p.section).join(", ").replace(/, ([^,]*)$/, " and $1")}. Short steps, on a path you can follow at your own pace.`
       : d ? `Recall ${d === 1 ? "it" : "them"} now, before ${d === 1 ? "it fades" : "they fade"}.` : n ? `Your next step in ${n.p.section}. ${all.understood} of ${all.total} formulas understood so far.` : "Keep your formulas fresh with a short revision.";
     const main = !started ? [to(""), "Start Formula Quest"] : d ? [to("revision"), "Revise now"] : n ? [to(`path/${n.p.id}`), "Continue"] : [to("revision"), "Open revision"];
-    return `<section class="fq-promo" aria-labelledby="fqPromo"><div class="fq-promo-t"><p class="fq-promo-k">${ic("sigma")}Formula Quest</p><h2 id="fqPromo">${esc(title)}</h2><p>${esc(line)}</p>
+    return `<section class="fq-promo" aria-labelledby="fqPromo"><div class="fq-promo-t"><p class="fq-promo-k">${ic("sigma")}Formula Quest${betaTag()}</p><h2 id="fqPromo">${esc(title)}</h2><p>${esc(line)}</p>
       <div class="fq-promo-act"><a class="btn btn-lg" href="${main[0]}"><span>${main[1]}</span>${ic("arrow-right")}</a>${started ? `<a class="fq-promo-all" href="${to("")}">All paths</a>` : ""}</div></div>
       <svg class="fq-promo-art" viewBox="0 0 260 170" aria-hidden="true"><path class="l" d="M34 136C34 92 96 128 98 88S160 78 164 46"/><path class="l is-todo" d="M164 46C168 18 200 20 226 30"/>
         <g class="n"><rect x="12" y="118" width="44" height="44" rx="14"/><path d="m24 140 7 7 14-15"/></g><g class="n"><rect x="76" y="68" width="44" height="44" rx="14"/><path d="m88 90 7 7 14-15"/></g>
@@ -424,7 +473,7 @@
   const queueHTML = () => { if (!index || !allIds().some((id) => R.state.cards[cardKey(id)])) return ""; const n = due().length; return `<a class="queue-card q-due ${n ? "" : "is-empty"}" href="${to("revision")}"><span class="q-ic">${ic("sigma")}</span><div><b>${n}</b><span>${n === 1 ? "Formula" : "Formulas"} due</span><small>Rebuild them from memory</small></div>${n ? R.icon("arrow-right", "q-go") : R.ui.pill("Clear", "teal", "check")}</a>`; };
   const tiersHTML = () => { const by = [...new Set(paths().map((p) => p.subject))].map((s) => ({ name: paths().find((p) => p.subject === s).subjectTitle, xp: formulaXP(s) })).filter((x) => x.xp).sort((a, b) => b.xp - a.xp); return by.length ? R.ui.card(`<div class="circle-members">${by.map((x) => `<div class="circle-member"><b>${esc(x.name)}</b><strong>${R.fmt(x.xp)} XP</strong></div>`).join("")}</div>`, { title: "Formula XP by subject", icon: "sigma" }) : ""; };
 
-  R.formulas = { readiness, analytics, suggest, schedule, forPastq, pastqHTML, slotHTML, readinessView, readinessOptions, analyticsHTML, base: () => `${R.library.index().mode === "preview" ? "/data/library-preview/" : "/data/library/"}`, topicLink, topicCard, promoHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
+  R.formulas = { beta, betaTag, checkOff, isOff: (id) => off.all || !live(id), readiness, analytics, suggest, schedule, forPastq, pastqHTML, slotHTML, readinessView, readinessOptions, analyticsHTML, base: () => `${R.library.index().mode === "preview" ? "/data/library-preview/" : "/data/library/"}`, topicLink, topicCard, promoHTML, weakHTML, memoryHTML, queueHTML, tiersHTML, load, bundle, ready: () => !!index, index: () => index, paths, path, pathFormulas, pathNodes, blocker, nodeDone, summary, evidence, progress, recall, group, rank, due, mistakes, weak, stats, streak, formulaXP, answer, finish, claim, saveVault, saveCard, inVault, inCards, bookmarked: (id) => !!Q().bookmarks[id], toggleBookmark, cardKey, state: Q, STATES, SKILL, next, recommendations, link, rules: X };
 
   /* ---------- Page: loads the rest of Formula Quest on first use ---------- */
   let ui = null;
@@ -437,11 +486,12 @@
     render(view, ctx) {
       let off = null, dead = false;
       const go = () => { if (!dead && view.isConnected) off = R.formulas.render(view, ctx) || null; };
+      checkOff().catch(() => {});
       if (index && R.formulas.render) { go(); return () => { dead = true; off?.(); }; }
       view.innerHTML = `<div class="fq-wait" role="status"><span class="sr-only">Loading Formula Quest</span><i></i><i></i><i></i></div>`;
       Promise.all([load(), ensureUI()]).then(([ix]) => {
         if (dead || !view.isConnected) return;
-        if (!ix) { view.innerHTML = R.ui.empty({ icon: "sigma", title: "Formula Quest isn't open yet", body: "Its formulas are still being checked by an academic. Until then, you can learn any formula in Learn or keep your own in the Knowledge Vault.", action: R.ui.link("Go to Learn", "learn") }); return; }
+        if (!ix) { view.innerHTML = R.ui.empty({ icon: "sigma", title: closed() ? "Formula Quest is closed for corrections" : "Formula Quest isn't open yet", body: closed() ? "We're fixing something and will open it again soon. Your progress is kept." : "Until then, you can learn any formula in Learn or keep your own in the Knowledge Vault.", action: R.ui.link("Go to Learn", "learn") }); return; }
         go();
       }).catch(() => { if (!dead && view.isConnected) { view.innerHTML = R.ui.empty({ icon: "info", title: "Formula Quest couldn't load", body: "Check your connection and try again. Your progress is safe.", action: R.ui.btn("Try again", { attrs: "data-fq-reload" }) }); view.querySelector("[data-fq-reload]").onclick = () => R.renderRoute(); } });
       return () => { dead = true; off?.(); };

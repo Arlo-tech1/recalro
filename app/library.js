@@ -235,11 +235,11 @@
     // A course is the hero when its code was typed, or when the course itself is the best match (e.g. "Mechanics of Machines").
     const course = r.results.find((x, i) => x.doc.kind === "course" && ((r.courseCode && x.doc.code === r.courseCode) || i === 0))?.doc || null;
     const order = ORDER[r.intents.find((i) => ORDER[i])] || ORDER.default;
-    const groups = order.map((kind) => ({ kind, ...KIND[kind], items: r.results.filter((x) => x.doc.kind === kind).slice(0, kind === "lesson" ? 6 : 5).map((x) => x.doc) })).filter((g) => g.items.length);
+    const groups = order.map((kind) => ({ kind, ...KIND[kind], items: r.results.filter((x) => x.doc.kind === kind && !(x.doc.quest && window.R.formulas?.isOff(x.doc.quest))).slice(0, kind === "lesson" ? 6 : 5).map((x) => x.doc) })).filter((g) => g.items.length);
     return { ...r, groups, best, course, total: r.results.length };
   }
 
-  const LIBRARY_STATES = { "ai-draft": "AI draft · not yet reviewed", "awaiting-review": "Awaiting academic review", "corrections-required": "Being corrected", "academically-verified": "Academically verified · not yet published", "approved-for-publication": "Approved · not yet published", published: "Reviewed" };
+  const LIBRARY_STATES = { "ai-draft": "AI draft · not yet reviewed", beta: "Beta · checked by AI, not yet reviewed by an academic", "awaiting-review": "Awaiting academic review", "corrections-required": "Being corrected", "academically-verified": "Academically verified · not yet published", "approved-for-publication": "Approved · not yet published", published: "Reviewed" };
   R.library = {
     load, topic, sources, search, books, chapter,
     state: () => lib.state,

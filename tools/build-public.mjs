@@ -76,7 +76,7 @@ if (files.includes("data/library/search.json")) {
     if (d.book && !sets.books.has(d.book)) problems.push(`search index: entry ${d.id} points at uncleared book ${d.book}`);
   }
 }
-// Formulas: only published ones, in the index, the path files and the count the app reads.
+// Formulas: only published or beta ones (beta exists for formulas only, never lessons or books), in the index, the path files and the count the app reads.
 let formulaCount = 0;
 const publishedFormulas = new Set();
 const BOOK = "data/library/formulas/book.json";
@@ -84,12 +84,20 @@ for (const rel of files.filter((f) => f.startsWith("data/library/formulas/") && 
   const doc = readJSON(rel);
   const list = !doc ? [] : Array.isArray(doc.formulas) ? doc.formulas : Object.values(doc.formulas || {});
   if (rel.endsWith("/index.json")) formulaCount = list.length;
-  for (const f of list) if (f.review?.state === "published") publishedFormulas.add(f.id); else problems.push(`${rel}: formula ${f.id} is "${f.review?.state}", not published`);
+  for (const f of list) if (["published", "beta"].includes(f.review?.state)) publishedFormulas.add(f.id); else problems.push(`${rel}: formula ${f.id} is "${f.review?.state}", not published or beta`);
 }
 // The Formula Book file is keyed by formula id and holds no review record, so check its ids against the published ones.
 if (files.includes(BOOK)) for (const id of Object.keys(readJSON(BOOK)?.formulas || {})) if (!publishedFormulas.has(id)) problems.push(`${BOOK}: formula ${id} is not published`);
 if (libIndex && (libIndex.formulas || 0) !== formulaCount) problems.push(`library index: says ${libIndex.formulas} formula(s), found ${formulaCount}`);
 if (files.includes("data/library/search.json")) for (const d of readJSON("data/library/search.json")?.docs || []) if (d.quest && !publishedFormulas.has(d.quest)) problems.push(`search index: entry ${d.id} points at unpublished formula ${d.quest}`);
+// The switch-off list: a broken file or a mistyped id must stop the release, not be ignored.
+const OFF = "data/formulas-off.json";
+if (!files.includes(OFF)) problems.push(`${OFF} is missing`);
+else {
+  const o = readJSON(OFF);
+  if (o && (typeof o.all !== "boolean" || !Array.isArray(o.off))) problems.push(`${OFF}: needs "all" (true or false) and "off" (a list)`);
+  else for (const x of o?.off || []) { const id = typeof x === "string" ? x : x?.id; if (!publishedFormulas.has(id)) problems.push(`${OFF}: no live formula is called "${id}"`); }
+}
 for (const rel of files.filter((f) => f.startsWith("data/library/books/") && f.split("/").length > 4)) {
   const book = rel.split("/")[3];
   if (!sets.books.has(book)) problems.push(`${rel}: book ${book} is not cleared for publication`);

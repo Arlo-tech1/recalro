@@ -1,0 +1,6 @@
+/* Writes every number the app marks as right, for the independent check in tests/formula-check.py:  node tests/e2e/answers-dump.mjs <file> */
+import fs from "node:fs"; import {createRequire} from "node:module"; const r=createRequire(new URL("../../app/x.js",import.meta.url)); const Z=r("./formula-quiz.js");
+const D=new URL("../../data/library-preview/formulas/",import.meta.url).pathname,out=[],seen=new Set();
+for(const file of fs.readdirSync(D).filter(f=>!["index.json","book.json"].includes(f))){const b=JSON.parse(fs.readFileSync(D+file)),map=new Map(b.formulas.map(f=>[f.id,f]));
+ for(const f of b.formulas)for(const kind of ["calcs","practice","exam","apply","mastery"])for(let s=1;s<=20;s++)for(const sp of Z.plan(kind,[f],s,{limit:8})){const q=Z.build(sp,map);if(q.kind!=="number")continue;const k=f.id+q.prompt;if(seen.has(k))continue;seen.add(k);out.push({f:f.id,prompt:q.prompt,answer:q.answer,unit:q.unit,q:{given:q.given,find:q.find,answer:q.answer}})}}
+fs.writeFileSync(process.argv[2],JSON.stringify(out));console.log(out.length,"numeric questions from",new Set(out.map(o=>o.f)).size,"formulas");

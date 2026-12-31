@@ -284,9 +284,9 @@
   R.subject = (id) => R.subjects().find((s) => s.id === id);
   R.subjectIndex = (id) => Math.max(0, R.subjects().findIndex((s) => s.id === id));
   R.module = (id) => { for (const s of R.subjects()) { const m = (s.modules || []).find((x) => x.id === id); if (m) return { ...m, subject: s }; } return null; };
-  R.cards = (subjectId) => [...R.state.customCards].filter((c) => !subjectId || c.subject === subjectId);
+  R.cards = (subjectId) => [...R.state.customCards].filter((c) => (!subjectId || c.subject === subjectId) && !(c.formula && R.formulas?.isOff(c.formula)));
   R.card = (id) => R.cards().find((c) => c.id === id);
-  R.vaultItems = () => [...R.state.savedVault];
+  R.vaultItems = () => [...R.state.savedVault].filter((v) => !(v.formula && R.formulas?.isOff(v.formula)));
   R.groups = () => R.state.customGroups.map((g) => ({ ...g, members: [], memberCount: 1, baseProgress: 0, icon: "users", custom: true }));
   R.displayName = () => R.state.profile.displayName || window.RecalroAuth?.currentUser()?.name || "Learner";
   R.firstName = () => R.displayName().split(/\s+/)[0];

@@ -5,23 +5,26 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
+// Build into temporary folders: data/library/ holds the files that ship.
+const TMP = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'recalro-lib-')), OUT = path.join(TMP, 'published'), DRAFT_OUT = path.join(TMP, 'preview');
+test.after(() => fs.rmSync(TMP, { recursive: true, force: true }));
 
 test('library content validates', () => {
   const out = execFileSync(process.execPath, ['tools/library/build.mjs', '--check'], { cwd: ROOT, encoding: 'utf8' });
   assert.match(out, /^Library OK/);
 });
 test('published build contains no unreviewed topics', () => {
-  execFileSync(process.execPath, ['tools/library/build.mjs'], { cwd: ROOT });
-  const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/index.json'), 'utf8'));
+  execFileSync(process.execPath, ['tools/library/build.mjs', '--out', OUT], { cwd: ROOT });
+  const ix = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'));
   assert.equal(ix.mode, 'published');
   for (const t of Object.values(ix.topics)) assert.equal(t.review.state, 'published');
-  const files = fs.readdirSync(path.join(ROOT, 'data/library/topics'));
-  for (const f of files) assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/topics', f), 'utf8')).review.state, 'published');
+  const files = fs.readdirSync(path.join(OUT, 'topics'));
+  for (const f of files) assert.equal(JSON.parse(fs.readFileSync(path.join(OUT, 'topics', f), 'utf8')).review.state, 'published');
 });
 test('published search docs carry no text from unpublished topics', () => {
-  execFileSync(process.execPath, ['tools/library/build.mjs'], { cwd: ROOT });
-  const docs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/search.json'), 'utf8'));
-  const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/index.json'), 'utf8'));
+  execFileSync(process.execPath, ['tools/library/build.mjs', '--out', OUT], { cwd: ROOT });
+  const docs = JSON.parse(fs.readFileSync(path.join(OUT, 'search.json'), 'utf8'));
+  const ix = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'));
   for (const d of docs.docs || docs) {
     if (d.kind === 'topic' || d.kind === 'concept') assert.ok(ix.topics[d.topic], `${d.id} points at an unpublished topic`);
     if (d.id.startsWith('chapter:') && !ix.topics[d.id.split(':')[2]]) {
@@ -47,17 +50,17 @@ test('answers in authored items are internally consistent', () => {
   }
 });
 test('published build includes only cleared textbooks', () => {
-  execFileSync(process.execPath, ['tools/library/build.mjs'], { cwd: ROOT });
+  execFileSync(process.execPath, ['tools/library/build.mjs', '--out', OUT], { cwd: ROOT });
   const pub = require('../lib/publication.js');
   const cleared = pub.clearedSets(pub.loadClearance()).books;
-  const dir = path.join(ROOT, 'data/library/books');
+  const dir = path.join(OUT, 'books');
   const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
   for (const b of index.books) assert.ok(cleared.has(b.id), `books index lists uncleared book ${b.id}`);
   for (const d of fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory())) assert.ok(cleared.has(d.name), `uncleared book folder ${d.name}`);
-  const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/index.json'), 'utf8'));
+  const ix = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'));
   for (const b of ix.books || []) assert.ok(cleared.has(b.id), `index lists uncleared book ${b.id}`);
   for (const links of Object.values(ix.topicBooks || {})) for (const l of links) assert.ok(cleared.has(l.book), `topic links uncleared book ${l.book}`);
-  const { docs } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/search.json'), 'utf8'));
+  const { docs } = JSON.parse(fs.readFileSync(path.join(OUT, 'search.json'), 'utf8'));
   for (const d of docs) if (d.kind === 'book' || d.book) assert.ok(cleared.has(d.book), `${d.id} points at uncleared book ${d.book}`);
 });
 test('hosted textbooks are verified for hosting and carry attribution and a statement of changes', () => {
@@ -74,8 +77,8 @@ test('hosted textbooks are verified for hosting and carry attribution and a stat
   }
 });
 test('preview build writes chapters with neighbours, sections and only valid lesson links', () => {
-  execFileSync(process.execPath, ['tools/library/build.mjs', '--drafts'], { cwd: ROOT });
-  const base = path.join(ROOT, 'data/library-preview');
+  execFileSync(process.execPath, ['tools/library/build.mjs', '--drafts', '--out', DRAFT_OUT], { cwd: ROOT });
+  const base = path.join(DRAFT_OUT);
   const ix = JSON.parse(fs.readFileSync(path.join(base, 'index.json'), 'utf8'));
   const { books } = JSON.parse(fs.readFileSync(path.join(base, 'books/index.json'), 'utf8'));
   for (const b of books) {
@@ -89,4 +92,12 @@ test('preview build writes chapters with neighbours, sections and only valid les
       for (const tid of ch.topics) assert.ok(ix.topics[tid], `${c.id} links missing lesson ${tid}`);
     });
   }
+});
+
+test('the committed library files are up to date with the content', () => {
+  execFileSync(process.execPath, ['tools/library/build.mjs', '--out', OUT], { cwd: ROOT });
+  const list = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? list(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]).sort();
+  const live = path.join(ROOT, 'data/library'), read = (d, f) => fs.readFileSync(path.join(d, f), 'utf8').replace(/"generatedAt":"[^"]*"/, '');
+  assert.deepEqual(list(live), list(OUT));
+  for (const f of list(OUT)) assert.equal(read(live, f), read(OUT, f), `${f} is out of date: run npm run library:build`);
 });

@@ -142,9 +142,9 @@
  "worked": {
   "q": "Find the potential of a cell with a standard potential of 1.5 V, $z = 2$ and $Q = 0.01$ at 298 K.",
   "steps": [
-   "Write down what you know: $E^\\circ = 1.5\\text{ V}$, $R = 8.314\\text{ J/(mol·K)}$, $T = 298\\text{ K}$, $z = 2$, $F = 96\\,490\\text{ C/mol}$ and $Q = 0.01$.",
+   "Write down what you know: $E^\\circ = 1.5\\text{ V}$, $R = 8.314\\text{ J/(mol·K)}$, $T = 298\\text{ K}$, $z = 2$, $F = 96\\,485\\text{ C/mol}$ and $Q = 0.01$.",
    "Use $E = E^\\circ - \\frac{RT}{zF}\\ln Q$.",
-   "Substitute the values: $E = {1.5} - \\frac{{8.314} \\times {298}}{{2} \\times {96\\,490}}\\,\\ln {0.01}$."
+   "Substitute the values: $E = {1.5} - \\frac{{8.314} \\times {298}}{{2} \\times {96\\,485}}\\,\\ln {0.01}$."
   ],
   "answer": "$E \\approx 1.559\\text{ V}$"
  },
@@ -212,7 +212,7 @@
  "topic": null,
  "concepts": [],
  "review": {
-  "state": "ai-draft",
+  "state": "beta",
   "drafted": "2026-12-30",
   "draftedBy": "AI-assisted draft for Recalro",
   "reviewedBy": null,
@@ -227,7 +227,29 @@
     "version": 1,
     "contentHash": "ed7df25d3d9dd62b",
     "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "cb8b8f83daf2a659",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
    }
-  ]
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "cb8b8f83daf2a659",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
  }
 }

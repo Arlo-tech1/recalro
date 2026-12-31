@@ -1,9 +1,10 @@
 /* Shared academic review rules for the Recalro library (used by build.mjs and review.mjs). */
 import crypto from "node:crypto";
 
-export const REVIEW_STATES = ["ai-draft", "awaiting-review", "corrections-required", "academically-verified", "approved-for-publication", "published", "archived"];
+export const REVIEW_STATES = ["ai-draft", "beta", "awaiting-review", "corrections-required", "academically-verified", "approved-for-publication", "published", "archived"];
 export const STATE_LABELS = {
   "ai-draft": "AI draft",
+  beta: "Beta (checked by AI, not reviewed by an academic)",
   "awaiting-review": "Awaiting review",
   "corrections-required": "Corrections required",
   "academically-verified": "Academically verified",
@@ -13,8 +14,10 @@ export const STATE_LABELS = {
 };
 /* Allowed moves. Publication is always a separate, deliberate step by the owner. */
 export const TRANSITIONS = {
-  "ai-draft": ["awaiting-review", "archived"],
-  "awaiting-review": ["corrections-required", "academically-verified", "archived"],
+  "ai-draft": ["beta", "awaiting-review", "archived"],
+  // Beta is public but is not a review. An academic can verify it while it is live, or send it back, which takes it down.
+  beta: ["awaiting-review", "corrections-required", "academically-verified", "archived"],
+  "awaiting-review": ["beta", "corrections-required", "academically-verified", "archived"],
   "corrections-required": ["awaiting-review", "archived"],
   "academically-verified": ["approved-for-publication", "corrections-required", "archived"],
   "approved-for-publication": ["published", "corrections-required", "archived"],
@@ -36,6 +39,15 @@ export const CHECK_KEYS = CHECKLIST.map(([k]) => k);
 export const NEEDS_REVIEWER = new Set(["academically-verified", "approved-for-publication", "published"]);
 export const NEEDS_APPROVER = new Set(["approved-for-publication", "published"]);
 
+/* What must have passed before a formula may go out as beta. These are AI and automated checks, never academic review. */
+export const BETA_CHECKS = {
+  structure: "Formula, units, rearrangements and distractors verified by the validator",
+  worked: "Worked example recomputed from its given numbers",
+  questions: "Generated questions checked for one right answer",
+  marking: "Right answers accepted and wrong ones refused by the marking code",
+  demonstration: "Demonstration run in a browser",
+  reading: "Statement, assumptions, comparisons, hints and mistakes read through by AI",
+};
 const stable = (v) => Array.isArray(v) ? v.map(stable) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, stable(v[k])])) : v;
 /* Hash of everything a reviewer judged: the whole topic except its review record. */
 export function contentHash(topic) {
@@ -51,12 +63,34 @@ export function lastVerification(topic) {
   }
   return null;
 }
+/* Problems with a formula's beta record: who allowed it, when, which checks passed, and for exactly which content. */
+export function betaProblems(f) {
+  const b = f.review?.beta, out = [];
+  if (!b) return ["state beta needs a review.beta record"];
+  if (f.schema !== "recalro.formula/1") out.push("only Formula Quest formulas can be released as beta");
+  if (!b.authorisedBy || !b.at) out.push("review.beta needs authorisedBy and at");
+  if (b.contentHash !== contentHash(f)) out.push("content changed after the beta checks: run them again, then release it again");
+  const missing = Object.keys(BETA_CHECKS).filter((k) => b.checks?.[k] !== "pass");
+  if (missing.length) out.push(`beta checks not passed: ${missing.join(", ")}`);
+  return out;
+}
+/* What students may see, and as what: "published" (academically reviewed), "beta", or null.
+   A beta formula stays live as beta while a finished review waits for the owner's approval. */
+export function liveAs(f) {
+  const s = f.review?.state;
+  if (s === "published") return "published";
+  return ["beta", "academically-verified", "approved-for-publication"].includes(s) && f.review.beta && !betaProblems(f).length ? "beta" : null;
+}
 /* Problems that make a topic's review record invalid. Empty array = valid. */
 export function reviewProblems(topic) {
   const r = topic.review || {}, out = [];
   if (!REVIEW_STATES.includes(r.state)) return [`review.state must be one of ${REVIEW_STATES.join(", ")}`];
   if (!Number.isInteger(r.version) || r.version < 1) out.push("review.version must be a positive whole number");
   if (!Array.isArray(r.history) || !r.history.length) out.push("review.history must record at least the draft");
+  if (r.state === "beta") {
+    out.push(...betaProblems(topic));
+    if (r.reviewedBy || r.reviewedAt || r.approvedBy) out.push("a beta formula must not carry an academic reviewer or approval");
+  }
   if (NEEDS_REVIEWER.has(r.state)) {
     const v = lastVerification(topic);
     if (!v) out.push(`state ${r.state} needs an academically-verified entry in review.history`);

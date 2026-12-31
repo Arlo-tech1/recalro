@@ -14,7 +14,7 @@
 (function () {
   "use strict";
   const R = window.R, F = R.formulas, Z = window.RecalroFormulaQuiz, M = window.RecalroFormulaMath, ui = R.ui, esc = R.esc, icon = R.icon, Q = F.state, S = F.summary;
-  const { t, tex, big, href, pill, draftNote, back, answerBox, start, newSeed } = F.kit;
+  const { t, tex, big, href, pill, draftNote, back, answerBox, start, newSeed, report, reportBtn } = F.kit;
   const subjects = () => [...new Map(F.paths().map((p) => [p.subject, p.subjectTitle]))];
   const pathsOf = (s) => F.paths().filter((p) => !s || p.subject === s);
   const idsOf = (s) => [...new Set(pathsOf(s).flatMap(F.pathFormulas))];
@@ -181,7 +181,14 @@
   }
   let runLive = null;
   function run(view, x) {
-    x.steps = x.steps.filter((s) => S(s.f)); if (!x.steps.length) { Q().exam = null; R.save(); return R.go("formulas/exam"); }
+    if (x.steps.some((s) => !S(s.f))) { // a formula was taken down: drop its questions and keep every other answer with its own question
+      const keep = x.steps.map((s, n) => n).filter((n) => S(x.steps[n].f));
+      x.answers = Object.fromEntries(keep.map((n, to) => [to, x.answers[n]]).filter(([, a]) => a != null));
+      x.flags = keep.map((n, to) => (x.flags.includes(n) ? to : -1)).filter((n) => n >= 0);
+      x.i = Math.max(0, keep.filter((n) => n < x.i).length); x.steps = keep.map((n) => x.steps[n]); R.save();
+      if (x.steps.length) R.toast("Some questions were removed because their formula is being corrected. Your other answers are safe.", { icon: "info" });
+    }
+    if (!x.steps.length) { Q().exam = null; R.save(); return R.go("formulas/exam"); }
     x.i = Math.min(x.i, x.steps.length - 1);
     view.innerHTML = '<div class="fq-wait" role="status"><span class="sr-only">Loading your exam</span><i></i><i></i><i></i></div>';
     let timer = 0, dead = false, box = null, keep = () => {};
@@ -197,7 +204,7 @@
       function draw() {
         const q = Z.build(x.steps[x.i], maps), flag = x.flags.includes(x.i);
         view.querySelector("[data-pos]").textContent = `Question ${x.i + 1} of ${N}`;
-        body.innerHTML = `<article class="fqs-card q-${q.kind}"><p class="fqx-top"><button type="button" class="btn btn-ghost btn-sm" data-flag aria-pressed="${flag}">${icon("flag")}<span>${flag ? "Flagged" : "Flag"}</span></button></p><h1 class="fqs-q">${t(q.prompt.replace("Take a good look, then hide it and build it from memory.", "Build it from memory."))}</h1>${q.show ? big(q.show) : ""}<div data-input></div></article>`;
+        body.innerHTML = `<article class="fqs-card q-${q.kind}"><p class="fqx-top"><button type="button" class="btn btn-ghost btn-sm" data-flag aria-pressed="${flag}">${icon("flag")}<span>${flag ? "Flagged" : "Flag"}</span></button></p><h1 class="fqs-q">${t(q.prompt.replace("Take a good look, then hide it and build it from memory.", "Build it from memory."))}</h1>${q.show ? big(q.show) : ""}<div data-input></div></article><p class="fq-report-row">${reportBtn()}</p>`;
         const saved = x.answers[x.i];
         box = null; box = answerBox(body.querySelector("[data-input]"), q, { draft: saved || null, change: () => { if (box) keep(); }, enter: () => next() });
         foot.innerHTML = `${ui.btn("Previous", { tone: "ghost", size: "lg", attrs: `data-prev ${x.i ? "" : "disabled"}` })}${x.i + 1 < N ? ui.btn("Next", { size: "lg", attrs: "data-nx", cls: "fqs-main", iconRight: "arrow-right" }) : ui.btn("Submit", { size: "lg", attrs: "data-submit", cls: "fqs-main" })}`;
@@ -230,6 +237,7 @@
       }
       view.addEventListener("click", (e) => {
         const b = (k) => e.target.closest(`[data-${k}]`);
+        if (b("report")) { keep(); const s = x.steps[x.i]; return report({ id: s.f, where: `exam question ${x.i + 1}`, prompt: Z.build(s, maps).prompt, ref: s }); }
         if (b("exit")) return R.go("formulas/exam"); if (b("map")) return map(); if (b("prev")) return go(x.i - 1); if (b("nx")) return next(); if (b("submit")) return submit();
         if (b("flag")) { const i = x.flags.indexOf(x.i), on = i < 0; on ? x.flags.push(x.i) : x.flags.splice(i, 1); R.save(); b("flag").setAttribute("aria-pressed", String(on)); b("flag").querySelector("span").textContent = on ? "Flagged" : "Flag"; }
       });
@@ -251,6 +259,7 @@
       ${fix.length ? `<section class="fq-sec"><h2>Learn these next</h2><ul class="fqt-fix">${fix.slice(0, 8).map(([id, b]) => S(id) ? `<li><span class="fq-row-tex">${tex(S(id).tex)}</span><span><b>${esc(S(id).name)}</b><small>${b.ok} of ${b.n} correct</small></span><span class="fqt-act"><a class="btn btn-soft btn-sm" href="${href(`formula/${encodeURIComponent(id)}`)}">Learn it</a><button type="button" class="btn btn-ghost btn-sm" data-focus="${esc(id)}">Practise</button></span></li>` : "").join("")}</ul></section>` : `<p class="fq-end">${icon("check-circle")}<span><b>Every answer was right.</b> These formulas will come back for revision.</span></p>`}
       <section class="fq-sec"><h2>Every question</h2><div class="fqt-review" data-review><div class="fq-wait"><i></i><i></i><i></i></div></div></section>
       <div class="fq-lead-act">${ui.link("New exam", "formulas/exam", { icon: "refresh" })}${ui.link("Exam readiness", "readiness?subject=formulas", { tone: "soft", icon: "gauge" })}</div></div>`;
+    view.addEventListener("click", (e) => { const r = e.target.closest("[data-report]"); if (r) { const s = x.steps[+r.dataset.n]; return report({ id: s.f, where: `exam results, question ${+r.dataset.n + 1}`, prompt: r.closest("details").querySelector("summary b").textContent, ref: s }); } });
     view.addEventListener("click", (e) => { const b = e.target.closest("[data-focus]"); if (b) start({ kind: "focus", formula: b.dataset.focus, formulas: [b.dataset.focus], title: `Practise: ${S(b.dataset.focus).name}`, back: "formulas/exam/result" }); });
     let dead = false;
     mapBundles([...new Set(x.steps.map((s) => s.f).filter(S))]).then((maps) => {
@@ -259,7 +268,7 @@
       host.addEventListener("toggle", (e) => {
         const d = e.target; if (!d.open || d.dataset.done) return; d.dataset.done = "1";
         const n = +d.dataset.n, q = Z.build(x.steps[n], maps), a = x.answers[n], r = x.results[n], el = d.querySelector("div");
-        el.innerHTML = `${q.show ? big(q.show) : ""}<div data-input></div>${!r.ok && r.why ? `<p>${t(r.why)}</p>` : ""}${q.answerTex ? `<div class="fqs-ans"><small>Correct answer</small>${tex(q.answerTex)}</div>` : ""}${q.steps?.length ? `<ol class="fqs-work">${q.steps.map((y) => `<li>${t(y)}</li>`).join("")}</ol>` : `<p>${t(q.explain)}</p>`}<p><a href="${href(`formula/${encodeURIComponent(q.f.id)}`)}">Open ${esc(q.f.name)}</a></p>`;
+        el.innerHTML = `${q.show ? big(q.show) : ""}<div data-input></div>${!r.ok && r.why ? `<p>${t(r.why)}</p>` : ""}${q.answerTex ? `<div class="fqs-ans"><small>Correct answer</small>${tex(q.answerTex)}</div>` : ""}${q.steps?.length ? `<ol class="fqs-work">${q.steps.map((y) => `<li>${t(y)}</li>`).join("")}</ol>` : `<p>${t(q.explain)}</p>`}<p><a href="${href(`formula/${encodeURIComponent(q.f.id)}`)}">Open ${esc(q.f.name)}</a></p>${reportBtn(`data-n="${n}"`)}`;
         if (a) { const b = answerBox(el.querySelector("[data-input]"), q, { draft: a, locked: () => true, review: true, uid: n }); b.paint(Z.grade(q, a.text ?? a.val)); }
       }, true);
     }).catch(() => { const h = view.querySelector("[data-review]"); if (h) h.innerHTML = `<p>The questions couldn't load. Check your connection.</p>`; });

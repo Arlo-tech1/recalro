@@ -103,3 +103,14 @@ test('production build: dist/ contains only published, cleared, allow-listed fil
   const probe = String(draft.summary).slice(0, 40);
   for (const f of out.filter((x) => x.startsWith('data/'))) assert.ok(!fs.readFileSync(path.join(ROOT, 'dist', f), 'utf8').includes(probe), `${f} contains draft lesson text`);
 });
+
+test('committed formula files match the content, and the switch-off list is valid', () => {
+  // Vercel deploys the committed files as they are, so a stale build would go live unnoticed.
+  const ix = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/formulas/index.json'), 'utf8')), lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library/index.json'), 'utf8'));
+  assert.equal(lib.formulas, Object.keys(ix.formulas).length);
+  for (const f of Object.values(ix.formulas)) assert.ok(['beta', 'published'].includes(f.review.state), f.id);
+  const off = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/formulas-off.json'), 'utf8'));
+  assert.equal(typeof off.all, 'boolean'); assert.ok(Array.isArray(off.off));
+  for (const x of off.off) assert.ok(ix.formulas[typeof x === 'string' ? x : x.id], JSON.stringify(x));
+  assert.ok(pub.isPublicPath('data/formulas-off.json')); assert.ok(!pub.isPublicPath('data/other.json'));
+});

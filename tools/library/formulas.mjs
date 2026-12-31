@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { reviewProblems } from "./review-lib.mjs";
+import { reviewProblems, liveAs } from "./review-lib.mjs";
 const katex = createRequire(import.meta.url)("../../vendor/katex/katex.min.js");
 
 /* Maths in the text that would show as an error, or lose its end, on the page. */
@@ -203,7 +203,8 @@ const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", varepsilon: "
 /* Greek letters a student might type, matched to this formula's own symbols. */
 const greekOf = (f) => { const o = {}; for (const v of f.vars) { const g = GREEK[(v.tex.match(/^\\(?:Delta ?\\)?([A-Za-z]+)(?:_\w+)?$/) || [])[1]]; if (g && !o[g]) o[g] = v.s; } return Object.keys(o).length ? { greek: o } : {}; };
 export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = {} } = {}) {
-  const show = (id) => { const s = formulas.get(id)?.review.state; return drafts ? s && s !== "archived" : s === "published"; };
+  const show = (id) => { const s = formulas.get(id)?.review.state; return drafts ? s && s !== "archived" : !!s && !!liveAs(formulas.get(id)); };
+  const shown = (f) => ({ state: drafts ? f.review.state : liveAs(f), version: f.review.version });
   const outPaths = [], index = {}, bundles = new Map(), book = {};
   for (const p of paths) {
     const units = p.units.map((u) => ({ ...u, formulas: u.formulas.filter(show) })).filter((u) => u.formulas.length).map((u) => ({ ...u, sim: u.formulas.includes(u.sim) ? u.sim : null }));
@@ -219,8 +220,8 @@ export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = 
       delete rest.uses;
       if (index[id]) index[id].also = [...(index[id].also || []), p.id];
       book[id] ||= { syms: f.vars.map((v) => v.s), solve: Object.fromEntries(Object.entries(f.solve || {})), forms: [`${f.lhs || ""}=${f.rhs}`, ...Object.entries(f.solve || {}).map(([s, e]) => `${s}=${e}`)], names: f.vars.map((v) => v.name).join(" "), ...greekOf(f) };
-      index[id] ||= { id, name: f.name, tex: full, cue: f.cue, category: f.category, kind: f.kind, subject: p.subject, path: p.id, unit: u.id, topic: f.topic, concepts: f.concepts, skills, related: (f.related || []).filter(show), what: f.what, review: { state: review.state, version: review.version } };
-      return { ...rest, tex: full, skills, related: (f.related || []).filter(show), review: { state: review.state, version: review.version } };
+      index[id] ||= { id, name: f.name, tex: full, cue: f.cue, category: f.category, kind: f.kind, subject: p.subject, path: p.id, unit: u.id, topic: f.topic, concepts: f.concepts, skills, related: (f.related || []).filter(show), what: f.what, review: shown(f) };
+      return { ...rest, tex: full, skills, related: (f.related || []).filter(show), review: shown(f) };
     }));
     bundles.set(p.id, { schema: "recalro.formula-path/1", id: p.id, formulas: list });
   }

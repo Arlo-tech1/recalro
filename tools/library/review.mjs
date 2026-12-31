@@ -11,17 +11,21 @@
    npm run review -- approve <topic-id> --by "Owner name"    academically-verified -> approved-for-publication
    npm run review -- publish <topic-id> --by "Owner name" --confirm
                                                              approved-for-publication -> published (then npm run library:build)
+   npm run review -- beta <formula-id|--all> --by "Owner" --checks structure,worked,questions,marking,demonstration,reading --confirm
+                                                             release formulas publicly as beta: checked by AI, NOT academically reviewed
    npm run review -- bump <topic-id> --by "Name" --note "What changed"
                                                              record an edit: version +1; a verified lesson goes back to awaiting-review
 
    Every step appends to review.history with who, when, the content version and a
    hash of the content, so a later edit can never ride on an earlier review. AI
    drafts are never published automatically: publishing needs a named academic
-   reviewer, a passed checklist and the owner's explicit --confirm. */
+   reviewer, a passed checklist and the owner's explicit --confirm. Beta is a separate
+   state for formulas only. It never names a reviewer, and the app labels it as unreviewed.
+   To take a formula down in a hurry, use tools/library/formula-off.mjs instead. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { REVIEW_STATES, STATE_LABELS, TRANSITIONS, CHECKLIST, CHECK_KEYS, contentHash, lastVerification, reviewProblems } from "./review-lib.mjs";
+import { REVIEW_STATES, STATE_LABELS, TRANSITIONS, CHECKLIST, CHECK_KEYS, contentHash, lastVerification, reviewProblems, BETA_CHECKS } from "./review-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const FOLDERS = ["content/library/topics", "content/library/formulas"].map((d) => path.join(ROOT, d));
@@ -62,6 +66,20 @@ if (cmd === "list") {
   const counts = Object.fromEntries(REVIEW_STATES.map((s) => [s, rows.filter((r) => r.state === s).length]).filter(([, n]) => n));
   for (const r of rows.sort((a, b) => a.id.localeCompare(b.id))) console.log(`${r.state.padEnd(26)} v${String(r.v).padEnd(3)} ${r.id}${r.edited ? "  (edited since verification)" : ""}`);
   console.log(`\n${rows.length} item(s): ${Object.entries(counts).map(([s, n]) => `${n} ${STATE_LABELS[s].toLowerCase()}`).join(", ")}`);
+  process.exit(0);
+}
+
+if (cmd === "beta") {
+  if (!flag("confirm")) die("This shows the formula to every student, labelled as not academically reviewed. Re-run with --confirm once the owner has approved it.");
+  const passed = (opt("checks") || "").split(",").map((x) => x.trim()), missing = Object.keys(BETA_CHECKS).filter((k) => !passed.includes(k));
+  if (missing.length) die(`Not every check is recorded as passed. Missing: ${missing.join(", ")}`);
+  const list = id === "--all" || flag("all") ? all().filter(({ t }) => t.schema === "recalro.formula/1" && ["ai-draft", "awaiting-review"].includes(t.review.state)) : [find(id)];
+  for (const h of list) {
+    if (h.t.schema !== "recalro.formula/1") die(`${h.t.id} is a lesson. Only formulas can be released as beta.`);
+    h.t.review.beta = { authorisedBy: opt("by"), at: today(), version: h.t.review.version, contentHash: contentHash(h.t), checks: Object.fromEntries(Object.keys(BETA_CHECKS).map((k) => [k, "pass"])) };
+    move(h, "beta", { by: opt("by"), note: opt("note") || "Released as beta after AI and automated checks. Not academically reviewed." });
+  }
+  console.log(`${list.length} formula(s) released as beta. Now run: npm run library:build`);
   process.exit(0);
 }
 
@@ -137,7 +155,7 @@ else if (cmd === "verify") {
 } else if (cmd === "bump") {
   if (!opt("by") || !opt("note")) die("Say who edited it (--by) and what changed (--note).");
   t.review.version += 1;
-  const verifiedish = ["academically-verified", "approved-for-publication", "published"].includes(t.review.state);
+  const verifiedish = ["beta", "academically-verified", "approved-for-publication", "published"].includes(t.review.state);
   t.review.history.push({ state: t.review.state, by: opt("by"), at: today(), version: t.review.version, contentHash: contentHash(t), note: `Edited: ${opt("note")}` });
   if (verifiedish) { t.review.state = "awaiting-review"; t.review.history.push({ state: "awaiting-review", by: opt("by"), at: today(), version: t.review.version, contentHash: contentHash(t), note: "Edited after verification: needs review again" }); }
   save(hit);

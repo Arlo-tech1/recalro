@@ -156,7 +156,7 @@
      DesktopNavigationRail (≥768px): grouped accordion, collapsible to an icon rail.
      MobileBottomNavigation (<768px): Home · Learn · Practice · AI Tutor · More.
      MobileNavigationHub: full-screen sheet opened by More. */
-  const navLink = (it) => `<a class="nav-link" href="#/app/${it.route}" data-route="${it.route}" data-label="${esc(it.label)}">${icon(it.icon)}<span class="nav-label">${it.label}</span>${it.badge ? `<span class="nav-badge" data-badge="${it.badge}" hidden></span>` : ""}</a>`;
+  const navLink = (it) => `<a class="nav-link" href="#/app/${it.route}" data-route="${it.route}" data-label="${esc(it.label)}">${icon(it.icon)}<span class="nav-label">${it.label}${it.tag ? ` <span class="fq-tag">${it.tag}</span>` : ""}</span>${it.badge ? `<span class="nav-badge" data-badge="${it.badge}" hidden></span>` : ""}</a>`;
   function navMarkup() {
     return R.NAV.map((g) => {
       if (g.id === "overview") return `<div class="nav-group nav-group-flat"><span class="nav-section-label">Workspace</span>${g.items.map(navLink).join("")}</div>`;

@@ -137,9 +137,9 @@
  "worked": {
   "q": "A 4 A current runs for 1800 s through a solution of Zn²⁺ ($z = 2$). Zinc's molar mass is 65.4 g/mol. Find the mass deposited.",
   "steps": [
-   "Write down what you know: $I = 4\\text{ A}$, $t = 1800\\text{ s}$, $M = 65.4\\text{ g/mol}$, $z = 2$ and $F = 96\\,490\\text{ C/mol}$.",
+   "Write down what you know: $I = 4\\text{ A}$, $t = 1800\\text{ s}$, $M = 65.4\\text{ g/mol}$, $z = 2$ and $F = 96\\,485\\text{ C/mol}$.",
    "Use $m = \\frac{ItM}{zF}$.",
-   "Substitute the values: $m = \\frac{{4} \\times {1800} \\times {65.4}}{{2} \\times {96\\,490}}$."
+   "Substitute the values: $m = \\frac{{4} \\times {1800} \\times {65.4}}{{2} \\times {96\\,485}}$."
   ],
   "answer": "$m \\approx 2.44\\text{ g}$"
  },
@@ -208,7 +208,7 @@
  "topic": null,
  "concepts": [],
  "review": {
-  "state": "ai-draft",
+  "state": "beta",
   "drafted": "2026-12-30",
   "draftedBy": "AI-assisted draft for Recalro",
   "reviewedBy": null,
@@ -223,7 +223,29 @@
     "version": 1,
     "contentHash": "bda03cd03068a35b",
     "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "bce3a52c0169fd10",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
    }
-  ]
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "bce3a52c0169fd10",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
  }
 }

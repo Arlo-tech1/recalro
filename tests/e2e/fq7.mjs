@@ -1,7 +1,9 @@
 import {browser,T,HELP,S} from "./fqlib.mjs";
 const t=T("gate"),b=await browser(9442);await b.viewport(390,844,true);
+/* A site with nothing published: the formula count is set to 0 on the way in. */
+await b.send("Page.addScriptToEvaluateOnNewDocument",{source:`(()=>{const f=window.fetch;window.fetch=async(u,o)=>{const r=await f(u,o);if(!/data\\/library\\/index\\.json/.test(String(u)))return r;return new Response(JSON.stringify({...await r.json(),formulas:0}),{status:200})}})()`});
 await b.boot({lib:"published",route:"dashboard"});await b.sleep(1500);
-t.ok(await b.eval(`!R.formulas.ready()&&!document.querySelector('a[href*="#/app/formulas"]')&&!R.content.achievements.some(a=>/^fq-/.test(a.id))&&!(R.content.extraQuests||[]).length`),"public site: no entry, badge or quest");
+t.ok(await b.eval(`!R.formulas.ready()&&!document.querySelector('a[href*="#/app/formulas"]')&&!R.content.achievements.some(a=>/^fq-/.test(a.id))&&!(R.content.extraQuests||[]).length`),"site with no formulas: no entry, badge or quest");
 await b.eval(`R.go("formulas")`);await b.sleep(900);const tx=await b.eval(`document.querySelector("#view").innerText`);t.ok(/isn't open yet/.test(tx),"direct link explains",tx);await b.shot(S+"i-gate.png");
 await b.eval(`R.go("help")`);await b.sleep(900);t.ok(await b.eval(`!/Formula Quest/.test(document.querySelector("#view").innerText)`),"help doesn't promise it");
 t.ok(!b.logs.some(l=>/library-preview/.test(l)),"no draft requested");

@@ -37,7 +37,8 @@ test('every formula passes the content checks and sits in a path', async () => {
 });
 test('unreviewed formulas are left out of the public build entirely', async () => {
   const { m, q } = await all, pub = m.buildFormulas(q);
-  const published = [...q.formulas.values()].filter((f) => f.review.state === 'published').map((f) => f.id);
+  const { liveAs } = await import('../tools/library/review-lib.mjs');
+  const published = [...q.formulas.values()].filter((f) => liveAs(f)).map((f) => f.id);
   assert.deepEqual(Object.keys(pub.index.formulas).sort(), published.sort());
   assert.equal(pub.docs.length, published.length);
   // One published formula: only that one appears, with no trace of its unpublished neighbours.

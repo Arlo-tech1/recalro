@@ -16,7 +16,9 @@
     "pastq:publish": "node tools/pastq/publish.mjs",
     "pastq:check": "node tools/pastq/publish.mjs --check",
     "build:public": "node tools/library/build.mjs && node tools/pastq/publish.mjs --check && node tools/build-public.mjs",
-    "review": "node tools/library/review.mjs"
+    "review": "node tools/library/review.mjs",
+    "formula:off": "node tools/library/formula-off.mjs off",
+    "formula:on": "node tools/library/formula-off.mjs on"
   },
   "keywords": [
     "learning",

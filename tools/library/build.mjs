@@ -22,7 +22,8 @@ const SRC = path.join(ROOT, "content/library");
 const args = new Set(process.argv.slice(2));
 const DRAFTS = args.has("--drafts");
 const CHECK = args.has("--check");
-const OUT = path.join(ROOT, DRAFTS ? "data/library-preview" : "data/library");
+const outAt = process.argv.indexOf("--out"); // tests build into a folder of their own; it is never cleared
+const OUT = outAt > 0 ? path.resolve(process.argv[outAt + 1]) : path.join(ROOT, DRAFTS ? "data/library-preview" : "data/library");
 
 import { REVIEW_STATES, reviewProblems } from "./review-lib.mjs";
 import { loadFormulas, buildFormulas } from "./formulas.mjs";
@@ -323,7 +324,7 @@ const index = {
   schema: "recalro.library-index/1",
   generatedAt: new Date().toISOString(),
   mode: DRAFTS ? "preview" : "published",
-  notice: DRAFTS ? "Preview build: includes AI-drafted lessons that have not been academically reviewed." : "Published build: academically reviewed content only.",
+  notice: DRAFTS ? "Preview build: includes AI-drafted lessons that have not been academically reviewed." : "Published build: academically reviewed lessons only. Formulas marked beta were checked by AI, not by an academic.",
   subjects: [...subjects.values()].map((s) => ({ id: s.id, title: s.title, description: s.description || "", icon: s.icon || "book", modules: (s.modules || []).map((m) => ({ id: m.id, title: m.title, topics: included.filter((t) => t.module === m.id).sort((a, b) => (a.order || 0) - (b.order || 0)).map((t) => t.id) })) })),
   topics: Object.fromEntries(included.map((t) => [t.id, summary(t)])),
   concepts: Object.fromEntries([...concepts.entries()].filter(([, c]) => includedIds.has(c.topic)).map(([id, c]) => [id, { topic: c.topic, title: c.title }])),
@@ -339,7 +340,7 @@ const sourcesOut = { schema: "recalro.sources/1", sources: [...sources.values()]
 
 const report = `${formulaCount} of ${quest.formulas.size} formula(s), ${included.length} topic(s) [${DRAFTS ? "preview" : "published only"}], ${docs.length} search docs, ${sources.size} sources, ${courses.length} course map(s), ${includedBooks.length} book(s). ${topics.size - included.length} topic(s) and ${books.length - includedBooks.length} book(s) withheld (not published or not cleared).`;
 if (CHECK) { console.log(`Library OK: ${report}`); process.exit(0); }
-if (!args.has("--keep")) fs.rmSync(OUT, { recursive: true, force: true });
+if (!args.has("--keep") && outAt < 0) fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "topics"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
 fs.writeFileSync(path.join(OUT, "search.json"), JSON.stringify({ schema: "recalro.search-docs/1", docs }));

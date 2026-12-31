@@ -1,6 +1,6 @@
 /* Launch rehearsal: do ordinary students get Formula Quest by themselves?
-   1. Make a throwaway copy, then: node tests/e2e/launch-fixture.mjs <copy> mechanics algebra
-   2. In the copy: node tools/dev/staging/start.mjs --port 5195 --confirm     3. E2E_URL=http://127.0.0.1:5195/ node tests/e2e/launch.mjs [debug port]
+   1. Export a clean copy (git archive), so no draft preview exists.  2. There: node tools/dev/staging/start.mjs --port 5195 --confirm
+   3. E2E_URL=http://127.0.0.1:5195/ node tests/e2e/launch.mjs [debug port]
    Uses the real sign-up and log-in screens. Local staging only. */
 const {browser,T,HELP,S,URL0}=await import("./fqlib.mjs");
 const U=new URL(URL0),API=`http://127.0.0.1:${+U.port+1}`,t=T("launch"),run=Date.now(),PW="Test-pass-9182!",dp=+(process.argv[2]||9861);
@@ -46,8 +46,13 @@ t.ok(a.mast!=="new"&&b2.mast==="new"&&c.mast==="new","mastery belongs to one stu
 t.ok(a.cards.every(k=>/speed/.test(k))&&b2.cards.every(k=>/gradient/.test(k))&&c.cards.every(k=>/newton2/.test(k)),"revision schedules belong to one student",[a.cards,b2.cards,c.cards]);
 for(const[b,x]of[[A,a],[B,b2],[C,c]]){const d=JSON.parse(await b.eval(`(async()=>{const {data}=await RecalroSupabase.client.from("user_app_state").select("user_id,state");return JSON.stringify([data.length,data[0].user_id,data[0].state.activity.reduce((n,a)=>n+(a.xp||0),0)])})()`));t.ok(d[0]===1&&d[1]===x.id&&d[2]===x.xp&&x.xp>0,"the database holds this student's own XP, and shows them no one else's",[d,x.xp])}
 await A.eval(`RecalroAuth.signOut()`);await A.sleep(900);await A.goto(URL0);await ready(A);t.ok(await logIn(A,"new-desktop"),"signs in again");await A.eval(`R.formulas.load().then(()=>1)`);const a2=await st(A);t.ok(a2.xp===a.xp&&a2.nodes.join()===a.nodes.join(),"progress is there after signing in again",[a,a2]);
-// Unpublished formulas can't be reached.
-await A.eval(`R.go("formulas/formula/chem.vault.moles")`);await A.sleep(700);t.ok(!await A.eval(`/molar mass/i.test(document.querySelector("#view").innerText)`),"an unpublished formula's address shows nothing of it");
-for(const u of["data/library/formulas/moles.json","data/library/formulas/thermodynamics.json"]){const x=await fetch(new URL(u,URL0));t.ok(x.status===404,`${u} isn't there`,x.status)}
-const raw=await(await fetch(new URL("data/library/formulas/statics.json",URL0))).text().catch(()=>"");t.ok(!/sine-rule|chem\.vault\.moles"|"ai-draft"/.test(raw.replace(/"related":\[[^\]]*\]/g,"")),"a partly open path carries only its published formulas");
+// Beta honesty, and a real report through the database.
+await A.eval(`R.go("formulas/formula/physics.vault.newton2")`);await until(A,`document.querySelector(".fq-check")`);
+t.ok(await A.eval(`/Not yet reviewed by an academic/.test(document.querySelector(".fq-check").innerText)&&!!document.querySelector('#sbNav a[href*="formulas"] .fq-tag')`),"labelled Beta, and as not reviewed by an academic");
+await A.eval(`document.querySelector("[data-report]").click()`);await A.sleep(500);await A.eval(`(()=>{const f=document.querySelector("dialog[open] .fq-rep");f.elements.more.value="Rehearsal report";f.requestSubmit()})()`);
+t.ok(await until(A,`/report was sent/.test(document.body.innerText)`),"the error report is accepted");
+const tickets=async b=>JSON.parse(await b.eval(`R.opsStudent("tickets").then(x=>JSON.stringify(x))`)),mine=await tickets(A),others=await tickets(B);
+t.ok(mine.length===1&&/Newton/.test(mine[0].title)&&/Rehearsal report/.test(mine[0].body)&&/physics\.vault\.newton2/.test(mine[0].body)&&others.length===0,"it is stored for staff, and only its sender can see it",[mine,others]);
+await A.eval(`R.go("learn/topic/physics.newtons-second-law")`);await A.sleep(900);t.ok(!await A.eval(`/net force|worked example/i.test(document.querySelector("#view").innerText)`),"a draft lesson's address shows nothing of it");
+for(const u of["content/library/formulas/physics/newton-second-law.json","content/library/topics/physics/newtons-second-law.json","data/library-preview/index.json","data/library/topics/physics.newtons-second-law.json","data/library/books/forallx-yyc/ch01.json","tools/dev/tester-panel.js"]){const x=await fetch(new URL(u,URL0));t.ok(x.status===404,`${u} is not served`,x.status)}
 console.log("exc",JSON.stringify([...A.exc(),...B.exc(),...C.exc()]).slice(0,600),"fails",t.end());await Promise.all([A.close(),B.close(),C.close()]);process.exit(0);

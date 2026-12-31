@@ -26,7 +26,8 @@
   const same = (f, a, b) => { try { return M.equivalent(parse(f, a), parse(f, b), { signed: ["x"] }); } catch { return false; } };
   const env = (f, given) => { const e = {}; for (const v of f.vars) { const k = v.s in given ? given[v.s] : v.const; if (k != null) e[v.s] = v.deg ? (k * Math.PI) / 180 : k; } return e; };
   const value = (f, given, find) => { const v = M.evaluate(parse(f, f.solve[find]), env(f, given)); return V(f, find).deg ? (v * 180) / Math.PI : v; };
-  const num = (n) => M.show(n, 4).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/\b(\d{2,3})(\d{3})\b/, "$1\\,$2");
+  const exact = (n) => num(n, 6); // constants are never rounded for display
+  const num = (n, places = 4) => M.show(n, places).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/\b(\d{2,3})(\d{3})\b/, "$1\\,$2");
   const unitTex = (u) => (u === "°" ? "°" : u === "%" ? "\\%" : u ? `\\text{ ${u}}` : "");
 
   const UNIT_POOLS = {
@@ -109,7 +110,7 @@
       if (f.kind === "rule" || !f.range) return TYPES.problem(f, r, spec);
       const given = {};
       for (const [k, [lo, hi, st]] of Object.entries(f.range)) given[k] = +(lo + Math.floor(r() * (Math.round((hi - lo) / st) + 1)) * st).toFixed(6);
-      const list = Object.keys(given).map((k) => { const v = V(f, k); return `$${v.tex} = ${num(given[k])}${unitTex(v.unit)}$`; }), c = f.vars.filter((v) => v.const != null).map((v) => `$${v.tex} = ${num(v.const)}${unitTex(v.unit)}$`);
+      const list = Object.keys(given).map((k) => { const v = V(f, k); return `$${v.tex} = ${num(given[k])}${unitTex(v.unit)}$`; }), c = f.vars.filter((v) => v.const != null).map((v) => `$${v.tex} = ${exact(v.const)}${unitTex(v.unit)}$`);
       const t = V(f, f.target);
       return numeric(f, `Find the ${t.name}, $${t.tex}$, when ${join([...list, ...c])}.`, given, f.target);
     },
@@ -147,8 +148,8 @@
   }
   function numeric(f, q, given, find) {
     const v = V(f, find), ans = value(f, given, find), sub = f.vars.filter((x) => x.s in given || x.const != null);
-    const plug = M.toTex(parse(f, f.solve[find]), (s) => { const k = given[s] ?? V(f, s)?.const; return k == null ? s : V(f, s).deg ? `${k}°` : k < 0 ? `(${num(k)})` : `{${num(k)}}`; });
-    const steps = [`Write down what you know: ${join(sub.map((x) => `$${x.tex} = ${num(given[x.s] ?? x.const)}${unitTex(x.unit)}$`))}.`, find === f.target ? `Use $${f.lhs === f.target ? f.tex : `${v.tex} = ${tex(f, f.solve[find])}`}$.` : `Rearrange for $${v.tex}$: $${v.tex} = ${tex(f, f.solve[find])}$.`, `Substitute the values: $${v.tex} = ${times(plug)}$.`];
+    const plug = M.toTex(parse(f, f.solve[find]), (s) => { const k = given[s] ?? V(f, s)?.const; return k == null ? s : !(s in given) ? `{${exact(k)}}` : V(f, s).deg ? `${k}°` : k < 0 ? `(${num(k)})` : `{${num(k)}}`; });
+    const steps = [`Write down what you know: ${join(sub.map((x) => `$${x.tex} = ${x.s in given ? num(given[x.s]) : exact(x.const)}${unitTex(x.unit)}$`))}.`, find === f.target ? `Use $${f.lhs === f.target ? f.tex : `${v.tex} = ${tex(f, f.solve[find])}`}$.` : `Rearrange for $${v.tex}$: $${v.tex} = ${tex(f, f.solve[find])}$.`, `Substitute the values: $${v.tex} = ${times(plug)}$.`];
     return { type: "numeric", kind: "number", skill: "apply", prompt: q, answer: ans, unit: v.unit, sym: v.tex, find, given, answerTex: `${v.tex} ${Math.abs(Number(ans.toPrecision(4)) - ans) > 1e-9 * Math.abs(ans) ? "\\approx" : "="} ${num(ans)}${unitTex(v.unit)}`, hint: `Start from $${f.tex}$${find === f.target ? "" : `, then make $${v.tex}$ the subject`}.`, explain: steps.join(" "), steps };
   }
   /* 3{5} would read as thirty-five, so put a times sign between substituted numbers. */

@@ -10,7 +10,42 @@
   const tutor = (ask) => `#/app/tutor?new=1&ask=${encodeURIComponent(ask)}`;
   const href = (r) => `#/app/formulas${r ? `/${r}` : ""}`;
   const pill = (m) => `<span class="fq-state is-${m.state}">${icon(F.STATES[m.state].icon)}${F.STATES[m.state].label}</span>`;
-  const draftNote = () => (R.library.mode() === "preview" ? `<p class="fq-draft">${icon("info")}<span><b>Preview.</b> These formulas are drafts that no academic has checked yet. Students can't see them.</span></p>` : "");
+  /* ---------------- Beta: what has and hasn't been checked, and reporting mistakes ---------------- */
+  const reviewed = (id) => S(id)?.review?.state === "published";
+  const checkedHTML = (id) => { const ok = reviewed(id); return `<p class="fq-check ${ok ? "is-ok" : ""}">${icon(ok ? "check-circle" : "info")}<span>${ok ? "Reviewed by an academic" : "Checked by AI. Not yet reviewed by an academic."}</span></p>`; };
+  const reportBtn = (attrs = "", label = "Report an error") => `<button type="button" class="fq-report" data-report ${attrs}>${icon("flag")}<span>${label}</span></button>`;
+  const betaNote = (long) => (F.beta() && R.library.mode() !== "preview" ? `<p class="fq-beta">${long ? "<b>Beta.</b> These formulas and questions were checked by AI, not yet by an academic. If your course materials say something different, follow them." : "Checked by AI, not yet reviewed by an academic."} <button type="button" data-fq-about>About this content</button></p>` : "");
+  function about() {
+    R.sheet({ title: "About Formula Quest Beta", cls: "fq-sheet", body: `<div class="fq-about">
+      <h3>What has been checked</h3><p>AI and automated tests checked every formula, unit, worked example, demonstration and answer.</p>
+      <h3>What hasn't</h3><p>No qualified academic has reviewed a formula unless its page says “Reviewed by an academic”. Until then, mistakes are possible.</p>
+      <h3>How to use it</h3><p>Use it to study and practise. If your lecturer, textbook or course guide says something different, follow them. Don't use it for real designs, safety, medical or laboratory decisions.</p>
+      <h3>If something looks wrong</h3><p>Choose “Report an error” on the formula or the question. We check reports and take wrong content down.</p></div>` });
+  }
+  const WRONG = [["formula", "The formula is wrong"], ["answer", "The answer or marking is wrong"], ["units", "A number or unit is wrong"], ["words", "The explanation is wrong or unclear"], ["other", "Something else"]];
+  /* Sends a support ticket, so it needs no new storage. where: what the student was looking at. ref: enough to rebuild the exact question. */
+  function report({ id, where, prompt = "", ref = null }) {
+    const s = S(id) || { name: "Formula Quest" };
+    R.sheet({ title: "Report an error", cls: "fq-sheet", body: `<form class="fq-rep"><p>${esc(s.name)}${where ? `, ${esc(where)}` : ""}</p>
+      <fieldset><legend>What's wrong?</legend>${WRONG.map(([v, l], i) => `<label class="fqt-check"><input type="radio" name="what" value="${v}" ${i ? "" : "checked"}><span>${l}</span></label>`).join("")}</fieldset>
+      <label class="fq-rep-t"><span>Tell us more (optional)</span><textarea name="more" rows="3" maxlength="800" placeholder="What did you expect to see?"></textarea></label>
+      <p class="fq-rep-err" role="alert" hidden></p><button type="submit" class="btn btn-primary btn-lg"><span>Send report</span></button></form>`,
+      onOpen(d, close) {
+        const form = d.querySelector("form"), err = d.querySelector(".fq-rep-err"), btn = form.querySelector("[type=submit]");
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault(); if (btn.disabled) return;
+          const v = Object.fromEntries(new FormData(form)), title = `Formula error: ${s.name}`.slice(0, 150);
+          const body = [`Problem: ${WRONG.find((w) => w[0] === v.what)?.[1]}`, `Formula: ${id} (version ${s.review?.version || "?"}, ${s.review?.state || "?"})`, `Where: ${where || "Formula page"}`, prompt && `Question: ${String(prompt).slice(0, 500)}`, ref && `Reference: ${JSON.stringify(ref).slice(0, 300)}`, v.more.trim() && `Student's note: ${v.more.trim()}`].filter(Boolean).join("\n").slice(0, 2000);
+          btn.disabled = true; err.hidden = true;
+          try { await R.opsStudent("ticket", { category: "bug", title, body }); close(); R.toast("Thank you. Your report was sent.", { icon: "check-circle" }); }
+          catch (x) {
+            btn.disabled = false; err.hidden = false;
+            err.innerHTML = `${/limit/i.test(x.message) ? "You've sent the most reports we can take from one account in a day." : "Your report couldn't be sent."} You can <a href="mailto:info@recalro.com?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}">email it to us</a> instead.`;
+          }
+        });
+      } });
+  }
+  const draftNote = () => (R.library.mode() === "preview" ? `<p class="fq-draft">${icon("info")}<span><b>Preview.</b> These formulas are drafts that no academic has checked yet. Students can't see them.</span></p>` : betaNote());
   const unitState = (u) => F.group(u.formulas);
   const returnTo = () => { try { return sessionStorage.getItem("fq-return") || ""; } catch { return ""; } };
   const wayBack = () => { const r = returnTo(); return /^#\/app\/pastq/.test(r) ? `<a class="btn btn-soft btn-sm fq-return" href="${esc(r.replace(/pastq\/run.*/, "pastq/continue"))}" data-fq-return>${icon("chevron-left")}<span>Back to your past questions</span></a>` : ""; };
@@ -164,9 +199,9 @@
     const tiles = started ? `<div class="fq-tiles">
         <button type="button" class="fq-tile" data-fq-daily ${daily || !canDaily() ? "disabled" : ""}><span class="fq-tile-ic is-orange">${icon("zap")}</span><span><b>Daily challenge</b><small>${daily ? `Done today: ${daily.score} of ${daily.total}` : canDaily() ? "5 questions, new every day" : "Opens after your first recall"}</small></span></button>
         <a class="fq-tile" href="${href("revision")}"><span class="fq-tile-ic">${icon("refresh")}</span><span><b>Revision</b><small>${due.length ? `${R.plural(due.length, "formula")} due now` : "Nothing due right now"}</small></span></a></div>` : "";
-    view.innerHTML = `<div class="fq fq-home">${ui.header({ title: "Formula Quest", desc: "Understand, rebuild and use the formulas behind your courses.",
+    view.innerHTML = `<div class="fq fq-home">${ui.header({ title: `Formula Quest${F.betaTag()}`, desc: "Understand, rebuild and use the formulas behind your courses.",
       actions: started ? `<ul class="fq-stats" aria-label="Your formula progress"><li>${icon("flame")}<b>${st.streak.current}</b><span>day streak</span></li><li>${icon("check")}<b>${st.understood}</b><span>understood</span></li><li>${icon("award")}<b>${st.mastered}</b><span>mastered</span></li></ul>` : "" })}
-      ${draftNote()}${lead}${tiles}
+      ${R.library.mode() === "preview" ? draftNote() : ""}${lead}${tiles}
       <nav class="fq-kit" aria-label="Formula tools">${[["book", "book", "Formula Book"], ["practice", "zap", "Practice"], ["exam", "clipboard", "Exam"], ["progress", "chart", "Progress"]].map(([r, ic, l]) => `<a href="${href(r)}">${icon(ic)}<span>${l}</span></a>`).join("")}</nav>
       ${picks.length ? `<section class="fq-sec"><h2>For you</h2><div class="fq-paths">${picks.map((x) => pathCard(x.p, x.why)).join("")}</div></section>` : ""}
       ${groups.map(([, title, list]) => `<section class="fq-sec"><h2>${groups.length > 1 ? esc(title) : "Paths"}</h2><div class="fq-paths">${list.map((p) => pathCard(p)).join("")}</div></section>`).join("")}
@@ -174,6 +209,7 @@
       ${recent.length ? `<section class="fq-sec"><h2>Recently mastered</h2><ul class="fq-list">${recent.map((x) => row(x.id, pill(x.m))).join("")}</ul></section>` : ""}
       ${saved.length ? `<section class="fq-sec"><h2>Bookmarked</h2><ul class="fq-list">${saved.slice(0, 6).map((id) => row(id, pill(F.progress(id)))).join("")}</ul></section>` : ""}
       ${xp.length || q.records.run ? `<section class="fq-sec"><h2>Your numbers</h2><dl class="fq-nums">${xp.map((x) => `<div><dt>${esc(x.title)} XP</dt><dd>${R.fmt(x.xp)}</dd></div>`).join("")}${q.records.run ? `<div><dt>Longest run of right answers</dt><dd>${q.records.run.value}</dd></div>` : ""}<div><dt>Best formula streak</dt><dd>${R.plural(st.streak.best, "day")}</dd></div></dl></section>` : ""}</div>`;
+    view.querySelector(".page-head").insertAdjacentHTML("afterend", betaNote(true));
     view.addEventListener("click", (e) => {
       if (e.target.closest("[data-fq-next]")) return startNode(nx.p, nx.current);
       if (e.target.closest("[data-fq-daily]")) return startDaily();
@@ -210,9 +246,9 @@
     const { nodes, current } = F.pathNodes(p), all = F.pathFormulas(p), g = F.group(all), due = F.due().filter((i) => all.includes(i)), st = F.streak();
     view.innerHTML = `<div class="fq fq-path"><div class="fq-main">
         <div class="fq-top">${back("", "Formula Quest")}<ul class="fq-mini"><li data-tip="Formula streak">${icon("flame")}<b>${st.current}</b><span class="sr-only">day formula streak</span></li><li data-tip="Formula XP in ${esc(p.subjectTitle)}">${icon("bolt")}<b>${R.fmt(F.formulaXP(p.subject))}</b><span class="sr-only">formula XP</span></li></ul></div>
-        <h1 class="sr-only">${esc(p.section)} path</h1>${draftNote()}
+        <h1 class="sr-only">${esc(p.section)} path</h1>${R.library.mode() === "preview" ? draftNote() : ""}
         ${p.units.map((u, i) => unitHTML(p, u, i, nodes)).join("")}
-        ${current ? "" : `<p class="fq-end">${icon("flag")}<span><b>You've reached the end of this path.</b> Keep it with revision when formulas fall due.</span></p>`}</div>
+        ${current ? "" : `<p class="fq-end">${icon("flag")}<span><b>You've reached the end of this path.</b> Keep it with revision when formulas fall due.</span></p>`}${betaNote()}</div>
       <aside class="fq-side" aria-label="Progress and revision">
         <section class="card"><div class="fq-side-ring">${ui.ring(g.pct, { size: 76, label: `${g.pct}%`, aria: `${p.section} ${g.pct}% complete` })}<div><h2>${esc(p.section)}</h2><p>${g.mastered} of ${g.total} mastered</p></div></div></section>
         ${due.length ? `<section class="card"><h2>Due for revision</h2><p>${due.slice(0, 3).map((i) => esc(S(i).name)).join(", ")}${due.length > 3 ? " and more" : ""}</p>${ui.btn(`Revise ${R.plural(Math.min(5, due.length), "formula")}`, { tone: "soft", icon: "refresh", attrs: "data-revise" })}</section>` : ""}
@@ -310,7 +346,7 @@
     const a = Q().active;
     if (!a) { view.innerHTML = ui.empty({ icon: "sigma", title: "No challenge in progress", body: "Pick a step on a path, or revise what's due.", action: ui.link("Formula Quest", "formulas") }); return; }
     const ids = [...new Set(a.steps.map((s) => s.f))];
-    if (ids.some((id) => !S(id))) { Q().active = null; R.save(); return R.go("formulas"); }
+    if (ids.some((id) => !S(id))) { Q().active = null; R.save(); if (ids.some(F.isOff)) R.toast("That challenge was closed because one of its formulas is being corrected. The answers you gave still count.", { icon: "info" }); return R.go("formulas"); }
     view.innerHTML = '<div class="fq-wait" role="status"><span class="sr-only">Loading your challenge</span><i></i><i></i><i></i></div>';
     let off = null, dead = false;
     Promise.all(homes(a.path, ids).map(F.bundle)).then((maps) => { if (dead) return; const m = new Map([...maps].reverse().flatMap((x) => [...x])); off = play(view, a, m); }).catch((e) => { console.error("Formula Quest: challenge failed to open", e); if (!dead) view.innerHTML = ui.empty({ icon: "info", title: "This challenge couldn't load", body: "Check your connection. Your progress is saved.", action: ui.link("Formula Quest", "formulas") }); });
@@ -318,7 +354,7 @@
   }
   function play(view, a, formulas) {
     const strict = a.kind === "mastery" || a.kind === "placement", timed = a.kind === "timed";
-    let q = null, box = null, sim = null, checked = null, timer = 0, blankTries = 0;
+    let seen = null, q = null, box = null, sim = null, checked = null, timer = 0, blankTries = 0;
     R.setFocusMode(true);
     view.innerHTML = `<div class="fqs ${timed ? "is-timed" : ""}">
       <header class="fqs-bar"><button type="button" class="icon-btn" data-exit aria-label="Save and leave">${icon("x")}</button><div class="fqs-prog" role="progressbar" aria-label="Challenge progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="fqs-count" data-count></span></header>
@@ -339,6 +375,8 @@
       if (!s) return results();
       const f = formulas.get(s.f);
       if (s.t === "discover") discover(f); else if (s.t === "understand") understand(f); else if (s.t === "sim") simulate(f); else question(s, first);
+      if (!timed) body.insertAdjacentHTML("beforeend", `<p class="fq-report-row">${reportBtn()}</p>`); // in a 90 second round it waits for the results
+      seen = { s, n: a.i };
       body.scrollTop = 0; window.scrollTo(0, 0);
       R.animate(body.firstElementChild, [{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }], { duration: 240 });
       if (!first) body.focus({ preventScroll: true });
@@ -429,6 +467,13 @@
       foot.querySelector("[data-next]").focus({ preventScroll: true });
       requestAnimationFrame(() => { const h = foot.offsetHeight; body.style.paddingBottom = `${h + 16}px`; });
     }
+    const KIND_WORD = { mastery: "mastery challenge", placement: "placement challenge", timed: "quick fire", revise: "revision", daily: "daily challenge", learn: "first look", sim: "experiment" };
+    function reportHere() {
+      const name = KIND_WORD[a.kind] || "challenge";
+      if (live?.finished || !seen) return report({ id: a.formula || a.steps[0].f, where: `results of a ${name}`, ref: { kind: a.kind, formulas: [...new Set(a.steps.map((s) => s.f))].slice(0, 5) } });
+      const { s, n } = seen;
+      report({ id: s.f, where: `${name}, step ${n + 1}`, prompt: q?.prompt || { discover: "Introduction", understand: "Symbols", sim: "Demonstration" }[s.t], ref: s });
+    }
     function reference() {
       const f = q ? q.f : formulas.get(step()?.f);
       R.sheet({ title: esc(f.name), cls: "fq-sheet", body: `<div class="fq-ref">${big(f.tex)}<p>${t(f.what)}</p><dl>${f.vars.map((v) => `<div><dt>${tex(v.tex)}</dt><dd>${esc(Z.cap(v.name))}${v.unit ? ` <small>${esc(v.unit)}</small>` : ""}</dd></div>`).join("")}</dl></div>` });
@@ -459,7 +504,7 @@
         ${gained.length ? `<h2>What changed</h2><ul class="fqs-moved">${gained.map((x) => `<li><span>${esc(S(x.id).name)}</span>${pill(x.m)}</li>`).join("")}</ul>` : ""}
         ${!passed && ids.length > 1 ? `<h2>Practise these</h2><ul class="fqs-moved">${[...new Set(main.filter((x) => !x.correct).map((x) => x.formula))].slice(0, 5).map((id) => `<li><a href="${href(`formula/${id}`)}">${esc(S(id).name)}</a></li>`).join("")}</ul>` : ""}
         ${sched ? `<p class="fqs-sched">${icon("clock")}<span>${esc(sched)}</span></p>` : ""}
-        ${explain ? `<div class="fqs-explain"><b>How mastery works</b><p>Finishing a step isn't mastery. A formula is mastered when you've shown every skill twice without hints and recalled it again on a later day. If you start to forget it, it comes back for revision.</p></div>` : ""}</article>`;
+        ${explain ? `<div class="fqs-explain"><b>How mastery works</b><p>Finishing a step isn't mastery. A formula is mastered when you've shown every skill twice without hints and recalled it again on a later day. If you start to forget it, it comes back for revision.</p></div>` : ""}</article><p class="fq-report-row">${reportBtn()}</p>`;
       foot.className = "fqs-foot";
       const cta = nextN ? ui.btn(nextN.formula === a.formula && nextN.formula ? NODE[nextN.kind].label : `Next: ${esc(nodeTitle(nextN, p))}`, { size: "lg", attrs: "data-nextnode", cls: "fqs-main", iconRight: "arrow-right" }) : !passed ? ui.btn("Try again", { size: "lg", attrs: "data-again", cls: "fqs-main" }) : ui.link("Done", a.back ? a.back : onPath ? `formulas/path/${p.id}` : a.kind === "focus" ? `formulas/formula/${a.formula}` : a.kind === "revise" ? "formulas/revision" : "formulas", { size: "lg", cls: "fqs-main" });
       actions(`${wayBack()}${onPath && (nextN || !passed) ? ui.link("Path", `formulas/path/${p.id}`, { tone: "ghost", size: "lg" }) : ""}${cta}`);
@@ -475,6 +520,7 @@
     /* ---------- Wiring ---------- */
     view.addEventListener("click", (e) => {
       if (e.target.closest("[data-exit]")) return R.go(a.node || a.kind === "placement" ? `formulas/path/${a.path}` : "formulas");
+      if (e.target.closest("[data-report]")) return reportHere();
       if (live?.finished) return;
       if (e.target.closest("[data-check]")) return check();
       if (e.target.closest("[data-hint]")) return showHint();
@@ -500,6 +546,7 @@
   /* ---------------- Formula page ---------------- */
   function formulaPage(view, id, query = {}) {
     const s = S(id);
+    if (!s && F.isOff(id)) { view.innerHTML = ui.empty({ icon: "sigma", title: "This formula is being corrected", body: "We've taken it down while we fix it. Your progress is kept.", action: ui.link("Formula Quest", "formulas") }); return; }
     if (!s) { view.innerHTML = ui.empty({ icon: "sigma", title: "This formula isn't available", action: ui.link("Formula Quest", "formulas") }); return; }
     let sim = null, dead = false;
     F.bundle(s.path).then((b) => { if (dead) return; const f = b.get(id), p = F.path(s.path); draw(f, p); }).catch(() => { if (!dead) view.innerHTML = ui.empty({ icon: "info", title: "This formula couldn't load", body: "Check your connection and try again.", action: ui.link("Formula Quest", "formulas") }); });
@@ -507,12 +554,13 @@
       const m = F.progress(id), rec = F.recall(id), c = R.state.cards[F.cardKey(id)], ret = R.retention(F.cardKey(id)), lesson = f.topic && R.library.topicSummary(f.topic);
       const solved = Object.entries(f.solve || {}).filter(([k]) => k !== f.target || f.lhs !== f.target);
       const maps = R.library.index()?.pastqConcepts || {}, pq = f.topic ? Object.entries(maps).find(([, v]) => v.topic === f.topic) : null;
-      view.innerHTML = `<div class="fq fq-detail"><div class="fq-top">${back(`path/${p.id}`, `${p.section} path`)}${wayBack() || `<a class="fq-top-link" href="${href("book")}">${icon("book")}<span>Formula Book</span></a>`}</div>${draftNote()}
+      view.innerHTML = `<div class="fq fq-detail"><div class="fq-top">${back(`path/${p.id}`, `${p.section} path`)}${wayBack() || `<a class="fq-top-link" href="${href("book")}">${icon("book")}<span>Formula Book</span></a>`}</div>${R.library.mode() === "preview" ? draftNote() : ""}
         <header class="fq-hero tone-${p.tone}"><p class="eyebrow">${esc(p.subjectTitle)} · ${esc(p.units.find((u) => u.formulas.includes(id)).title)}</p><h1>${esc(f.name)}</h1>${big(f.tex)}<p>${t(f.what)}</p>
           <div class="fq-hero-act">${m.state === "new" || m.state === "discovered" ? ui.btn("Start the challenge", { icon: "play", attrs: "data-learn" }) : ui.btn("Practise it", { icon: "zap", attrs: "data-practise" })}
             <button type="button" class="btn btn-ghost" data-vault ${F.inVault(id) ? "disabled" : ""}>${icon("archive")}<span>${F.inVault(id) ? "In your vault" : "Save to vault"}</span></button>
             <button type="button" class="btn btn-ghost" data-card ${F.inCards(id) ? "disabled" : ""}>${icon("cards")}<span>${F.inCards(id) ? "Flashcard made" : "Make a flashcard"}</span></button>
             <button type="button" class="icon-btn" data-mark aria-pressed="${F.bookmarked(id)}" aria-label="Bookmark">${icon(F.bookmarked(id) ? "bookmark-fill" : "bookmark")}</button></div></header>
+        <div class="fq-check-row">${checkedHTML(id)}${reportBtn()}</div>
         <div class="fq-cols"><div>
           <section class="card" id="fq-symbols" tabindex="-1"><h2>What each symbol means</h2><dl class="fq-vars">${f.vars.map((v) => `<div><dt>${tex(v.tex)}</dt><dd><b>${esc(Z.cap(v.name))}</b>${v.unit ? `<span>${esc(v.unit)}</span>` : ""}<p>${t(v.about)}</p></dd></div>`).join("")}</dl></section>
           <section class="card"><h2>See it work</h2><div data-sim></div></section>
@@ -535,6 +583,7 @@
     }
     view.addEventListener("click", (e) => {
       const b = (x) => e.target.closest(x);
+      if (b("[data-report]")) return report({ id });
       if (b("[data-practise]")) return startFocus(id);
       if (b("[data-learn]")) { const p = F.path(S(id).path); return start({ kind: "learn", node: `${id}/learn`, path: p.id, unit: p.units.find((u) => u.formulas.includes(id)).id, formula: id, title: `Learn it: ${S(id).name}` }); }
       if (b("[data-vault]")) { if (F.saveVault(id, b("[data-vault]"))) R.toast("Saved to your Knowledge Vault.", { icon: "archive" }); b("[data-vault]").disabled = true; b("[data-vault]").querySelector("span").textContent = "In your vault"; }
@@ -568,8 +617,8 @@
     loadTools().then(() => { if (!dead) off = F.tools[name](view, ctx); }).catch(() => { if (!dead) view.innerHTML = ui.empty({ icon: "info", title: "This page couldn't load", body: "Check your connection and try again.", action: ui.link("Formula Quest", "formulas") }); });
     return () => { dead = true; if (typeof off === "function") off(); };
   }
-  F.kit = { t, tex, big, href, pill, draftNote, back, answerBox, start, newSeed };
-  document.addEventListener("click", (e) => { if (e.target.closest?.("[data-fq-return]")) try { sessionStorage.removeItem("fq-return"); } catch { /* nothing stored */ } });
+  F.kit = { t, tex, big, href, pill, draftNote, back, answerBox, start, newSeed, report, reportBtn };
+  document.addEventListener("click", (e) => { if (e.target.closest?.("[data-fq-about]")) return about(); if (e.target.closest?.("[data-fq-return]")) try { sessionStorage.removeItem("fq-return"); } catch { /* nothing stored */ } });
 
   F.render = (view, ctx) => {
     const [a, b] = ctx.sub;

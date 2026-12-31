@@ -235,3 +235,16 @@ body:has(.fqs) .toast { top: calc(8px + env(safe-area-inset-top)); bottom: auto;
 .fs-beam { fill: none; stroke: var(--teal-600); } .fs-bar { fill: var(--orange); } .fs-half { fill: var(--teal); opacity: .5; } .fs-none { fill: var(--line-2); } .fs-ray { fill: none; stroke: var(--orange); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 .fe-up { font-style: normal; }
 #app .fqx-map + p, .fq-sheet .fqx-map + p { margin-bottom: 14px; }
+
+/* Beta label, content status and error reports */
+.fq-tag { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; font: 700 11.5px/1.4 Manrope, sans-serif; letter-spacing: 0; color: inherit; opacity: .85; }
+.nav-label .fq-tag { margin-left: 2px; padding: 0 6px; font-size: 10.5px; } #app .page-head h1 .fq-tag { margin-left: 4px; padding: 3px 10px; font-size: 13px; color: var(--teal-600); opacity: 1; }
+#app .fq .fq-beta { margin: 0 0 18px; font-size: 14px; line-height: 1.55; color: var(--text-2); max-width: 70ch; } .fq-main > .fq-beta { text-align: center; margin-inline: auto !important; }
+.fq-beta button, .fq-report { min-height: 32px; padding: 0; border: 0; background: none; color: var(--teal-600); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fq-report { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--text-2); text-decoration: none; } .fq-report:hover { color: var(--teal-600); text-decoration: underline; } .fq-report .ic { width: 16px; height: 16px; }
+.fq-report-row { display: flex; justify-content: center; margin: 10px 0 0 !important; }
+.fq-check-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 12px; padding-inline: 4px; } #app .fq .fq-check { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--text-2); } .fq-check .ic { width: 17px; height: 17px; flex: none; } .fq-check.is-ok .ic { color: var(--teal-600); }
+.fq-rep, .fq-about { display: grid; gap: 14px; } .fq-rep p, .fq-about p { margin: 0; line-height: 1.55; } .fq-about h3 { margin: 6px 0 -8px; font-size: 16px; }
+.fq-rep fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; } .fq-rep legend { padding: 0; margin-bottom: 10px; font-weight: 700; } .fq-rep .fqt-check span { width: 100%; }
+.fq-rep-t { display: grid; gap: 8px; font-weight: 700; } .fq-rep-t textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line-2); border-radius: 13px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; font-size: 16px; resize: vertical; }
+.fq-rep-err { color: var(--orange-ink); } .fq-rep-err a { color: inherit; font-weight: 700; }
