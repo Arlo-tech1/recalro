@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.solenoid",
+ "name": "Magnetic field in a solenoid",
+ "category": "formula",
+ "cue": "the magnetic field inside a long coil",
+ "target": "B",
+ "lhs": "B",
+ "rhs": "u*n*I",
+ "vars": [
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic field",
+   "unit": "T",
+   "about": "The even field inside the coil."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu_0",
+   "name": "permeability of free space",
+   "unit": "T·m/A",
+   "about": "1.26 × 10⁻⁶, which is 4π × 10⁻⁷ rounded.",
+   "const": 0.00000126
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "turns per metre",
+   "unit": "m⁻¹",
+   "about": "The number of turns divided by the length."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "The current in the wire."
+  }
+ ],
+ "what": "The field is the permeability times the turns per metre times the current.",
+ "why": "Packing turns closely makes a strong, even field that you can switch on and off.",
+ "where": [
+  "Hospital MRI scanners",
+  "Door locks",
+  "Relays"
+ ],
+ "solve": {
+  "B": "u*n*I",
+  "n": "B/(u*I)",
+  "I": "B/(u*n)"
+ },
+ "steps": {
+  "n": [
+   "Start with $B = \\mu_0nI$.",
+   "Divide both sides by $\\mu_0 I$: $n = \\frac{B}{\\mu_0I}$."
+  ],
+  "I": [
+   "Start with $B = \\mu_0nI$.",
+   "Divide both sides by $\\mu_0 n$: $I = \\frac{B}{\\mu_0n}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u*I/n",
+   "why": "More turns per metre make a stronger field, so multiply."
+  },
+  {
+   "e": "u*n/I",
+   "why": "More current makes a stronger field, so multiply."
+  },
+  {
+   "e": "u*n*I/(2*pi)",
+   "why": "Two pi belongs to the field around a straight wire."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A coil has 2000 turns per metre and carries 3 A. Find the field inside. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+   "given": {
+    "n": 2000,
+    "I": 3
+   },
+   "find": "B"
+  },
+  {
+   "q": "A coil with 5000 turns per metre must make a field of 0.05 T. Find the current. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+   "given": {
+    "n": 5000,
+    "B": 0.05
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "n": [
+   500,
+   5000,
+   500
+  ],
+  "I": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the field inside a coil with 1000 turns per metre carrying 2 A. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+  "steps": [
+   "Write down what you know: $\\mu_0 = 1.26 \\times 10^{-6}\\text{ T·m/A}$, $n = 1000\\text{ m⁻¹}$ and $I = 2\\text{ A}$.",
+   "Use $B = \\mu_0nI$.",
+   "Substitute the values: $B = {1.26 \\times 10^{-6}} \\times {1000} \\times {2}$."
+  ],
+  "answer": "$B = 0.00252\\text{ T}$"
+ },
+ "assume": [
+  "The coil is much longer than it is wide.",
+  "It has no iron core."
+ ],
+ "compare": {
+  "q": "You stretch a coil to twice its length, keeping the same number of turns and current. The field inside is…",
+  "options": [
+   "Halved",
+   "Doubled",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The turns per metre are halved."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "n": [
+    500,
+    5000,
+    500,
+    2000
+   ],
+   "I": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Pack the turns more closely. The field grows in step.",
+  "out": "B",
+  "tasks": [
+   {
+    "out": 0.0252
+   },
+   {
+    "out": 0.0063
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.field-wire",
+  "eng.vault.inductive-reactance"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Solenoid",
+   "url": "https://en.wikipedia.org/wiki/Solenoid"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "90394f19a14e39c7",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "90394f19a14e39c7",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "90394f19a14e39c7",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

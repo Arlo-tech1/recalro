@@ -1,0 +1,225 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.hoop-stress",
+ "name": "Hoop stress",
+ "category": "formula",
+ "cue": "the stress around the wall of a pipe under pressure",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "p*D/(2*t)",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "hoop stress",
+   "unit": "Pa",
+   "about": "The stress around the wall."
+  },
+  {
+   "s": "p",
+   "tex": "p",
+   "name": "pressure",
+   "unit": "Pa",
+   "about": "Inside, above the outside pressure."
+  },
+  {
+   "s": "D",
+   "tex": "D",
+   "name": "inside diameter",
+   "unit": "m",
+   "about": "Across the pipe."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "wall thickness",
+   "unit": "m",
+   "about": "Much smaller than the diameter."
+  }
+ ],
+ "what": "The stress is the pressure times the diameter, divided by twice the wall thickness.",
+ "why": "It explains why pressurised pipes and sausages split along their length.",
+ "where": [
+  "Gas cylinders",
+  "Water mains",
+  "Boilers"
+ ],
+ "solve": {
+  "s": "p*D/(2*t)",
+  "p": "2*t*s/D",
+  "t": "p*D/(2*s)"
+ },
+ "steps": {
+  "p": [
+   "Start with $\\sigma = \\frac{pD}{2t}$.",
+   "Multiply by $2t$, then divide by $D$: $p = \\frac{2t\\sigma}{D}$."
+  ],
+  "t": [
+   "Start with $\\sigma = \\frac{pD}{2t}$.",
+   "Swap $\\sigma$ and $t$: $t = \\frac{pD}{2\\sigma}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "p*D/(4*t)",
+   "why": "That is the stress along the pipe. Around it is twice as much."
+  },
+  {
+   "e": "p*D/t",
+   "why": "Two walls share the load, so divide by 2t."
+  },
+  {
+   "e": "2*p*t/D",
+   "why": "Upside down. A thicker wall lowers the stress."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A pipe 0.5 m across with a wall 0.01 m thick holds 2000000 Pa. Find the hoop stress.",
+   "given": {
+    "D": 0.5,
+    "t": 0.01,
+    "p": 2000000
+   },
+   "find": "s"
+  },
+  {
+   "q": "A tank 1.2 m across holds 1000000 Pa. The stress must not pass 100000000 Pa. Find the thinnest wall allowed.",
+   "given": {
+    "D": 1.2,
+    "p": 1000000,
+    "s": 100000000
+   },
+   "find": "t"
+  }
+ ],
+ "range": {
+  "t": [
+   0.005,
+   0.03,
+   0.001
+  ],
+  "D": [
+   0.5,
+   2,
+   0.1
+  ],
+  "p": [
+   500000,
+   3000000,
+   500000
+  ]
+ },
+ "worked": {
+  "q": "A pipe 0.3 m across with a wall 0.005 m thick holds 1000000 Pa. Find the hoop stress.",
+  "steps": [
+   "Write down what you know: $p = 1 \\times 10^{6}\\text{ Pa}$, $D = 0.3\\text{ m}$ and $t = 0.005\\text{ m}$.",
+   "Use $\\sigma = \\frac{pD}{2t}$.",
+   "Substitute the values: $\\sigma = \\frac{{1 \\times 10^{6}} \\times {0.3}}{2 \\times {0.005}}$."
+  ],
+  "answer": "$\\sigma = 3 \\times 10^{7}\\text{ Pa}$"
+ },
+ "assume": [
+  "The wall is thin: less than about a tenth of the radius.",
+  "The pipe is far from its ends and joints."
+ ],
+ "compare": {
+  "q": "At the same pressure and wall thickness, which pipe is under more stress?",
+  "options": [
+   "The wider pipe",
+   "The narrower pipe",
+   "Both the same"
+  ],
+  "answer": 0,
+  "why": "Stress grows with diameter."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "t": [
+    0.005,
+    0.03,
+    0.001,
+    0.014
+   ],
+   "D": [
+    0.5,
+    2,
+    0.1,
+    1
+   ],
+   "p": [
+    500000,
+    3000000,
+    500000,
+    1500000
+   ]
+  },
+  "look": "Halve the wall thickness. The stress doubles.",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 95000000
+   },
+   {
+    "out": 30000000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.stress",
+  "eng.vault.pressure"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Cylinder stress",
+   "url": "https://en.wikipedia.org/wiki/Cylinder_stress"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e702d3b0135a799d",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e702d3b0135a799d",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "e702d3b0135a799d",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

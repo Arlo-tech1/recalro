@@ -21,8 +21,8 @@ def ev(e, env):
     env = {("v_" + k if k in FN else k): v for k, v in env.items()}
     e = re.sub(r"[A-Za-z_]\w*", lambda m: "_" + m.group(0) if m.group(0) in ("lambda", "is", "in", "as") else m.group(0), e)
     return eval(e.replace("^", "**"), {"__builtins__": {}}, {**FN, **{("_" + k if k in ("lambda", "is", "in", "as") else k): v for k, v in env.items()}})
-# Base units, each with its own scale. Litres and grams are kept apart from m3 and kg so that mixing them shows up.
-BASE = ["m", "kg", "s", "A", "K", "mol", "L", "g"]
+# Base units, each with its own scale. Litres, grams, centimetres and kilojoules are kept apart from SI so that mixing them shows up.
+BASE = ["m", "kg", "s", "A", "K", "mol", "L", "g", "cm", "kJ"]
 D = {"N": "kg m s-2", "J": "kg m2 s-2", "W": "kg m2 s-3", "Pa": "kg m-1 s-2", "V": "kg m2 s-3 A-1", "C": "A s", "F": "A2 s4 kg-1 m-2", "Ω": "kg m2 s-3 A-2",
      "Wb": "kg m2 s-2 A-1", "T": "kg s-2 A-1", "H": "kg m2 s-2 A-2", "Hz": "s-1", "rad": "", "°": "", "%": "", "°C": "K"}
 SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
@@ -39,15 +39,18 @@ def dims(u):
         for tok in filter(None, re.split(r"[·\s]", part)): add(tok, sign)
     return out
 bad, n = [], dict(dims=0, solve=0, wrong=0, answers=0, calculus=0)
-close = lambda a, b, t=1e-7: abs(a - b) <= t * max(1e-300, abs(a), abs(b)) or abs(a - b) < 1e-12
+close = lambda a, b, t=1e-7: abs(a - b) <= t * max(1e-300, abs(a), abs(b))
 def implied(e): # 2x, 3sin(x), (x)(y): write the multiplication out
     e = re.sub(r"\be\^", "exp(1)^", e)
     return re.sub(r"(\d|\))\s*(?=[A-Za-z(])", r"\1*", re.sub(r"\bx(?=\()", "x*", e))
 def sample(f):
-    env = {}
+    env, seen = {}, {}
+    for p in f["problems"]: # quantities without a checked range are sampled near the sizes used in the questions
+        for k, g in (p.get("given") or {}).items():
+            if g and (abs(g) < 1e-3 or abs(g) > 1e6): seen.setdefault(k, abs(g))
     for v in f["vars"]:
         r = f.get("range", {}).get(v["s"])
-        x = v["const"] if "const" in v else random.uniform(r[0], r[1]) if r else random.uniform(20, 70) if v.get("deg") else random.uniform(1.2, 6)
+        x = v["const"] if "const" in v else random.uniform(r[0], r[1]) if r else seen[v["s"]] * random.uniform(1, 2) if v["s"] in seen else random.uniform(20, 70) if v.get("deg") else random.uniform(1.2, 6)
         env[v["s"]] = math.radians(x) if v.get("deg") else x
     return env
 for id, f in F.items():

@@ -1,0 +1,199 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.mole-fraction",
+ "name": "Mole fraction",
+ "category": "formula",
+ "cue": "the share of the moles that belong to one substance",
+ "target": "x",
+ "lhs": "x",
+ "rhs": "a/(a+b)",
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x_A",
+   "name": "mole fraction",
+   "unit": "",
+   "about": "Between 0 and 1."
+  },
+  {
+   "s": "a",
+   "tex": "n_A",
+   "name": "moles of A",
+   "unit": "mol",
+   "about": "The substance you're asking about."
+  },
+  {
+   "s": "b",
+   "tex": "n_B",
+   "name": "moles of B",
+   "unit": "mol",
+   "about": "Everything else."
+  }
+ ],
+ "what": "Divide the moles of one substance by the total moles.",
+ "why": "It gives each gas's share of the pressure, and each liquid's share of the vapour.",
+ "where": [
+  "Diving gases",
+  "Air pollution",
+  "Distilling"
+ ],
+ "solve": {
+  "x": "a/(a+b)",
+  "a": "x*b/(1-x)"
+ },
+ "steps": {
+  "a": [
+   "Start with $x_A = \\frac{n_A}{n_A + n_B}$.",
+   "Multiply by $n_A + n_B$, collect $n_A$, then divide by $1 - x_A$: $n_A = \\frac{x_An_B}{1 - x_A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a/b",
+   "why": "Divide by the total, not by the other substance."
+  },
+  {
+   "e": "(a+b)/a",
+   "why": "Upside down. A fraction can't be more than 1."
+  },
+  {
+   "e": "b/(a+b)",
+   "why": "That is the mole fraction of the other substance."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A tank holds 2 mol of oxygen and 6 mol of nitrogen. Find the mole fraction of oxygen.",
+   "given": {
+    "a": 2,
+    "b": 6
+   },
+   "find": "x"
+  },
+  {
+   "q": "A mixture has 3 mol of water and must have an ethanol mole fraction of 0.4. Find the moles of ethanol.",
+   "given": {
+    "b": 3,
+    "x": 0.4
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "a": [
+   0.5,
+   10,
+   0.5
+  ],
+  "b": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A mixture has 1 mol of helium and 4 mol of argon. Find the mole fraction of helium.",
+  "steps": [
+   "Write down what you know: $n_A = 1\\text{ mol}$ and $n_B = 4\\text{ mol}$.",
+   "Use $x_A = \\frac{n_A}{n_A + n_B}$.",
+   "Substitute the values: $x_A = \\frac{{1}}{{1} + {4}}$."
+  ],
+  "answer": "$x_A = 0.2$"
+ },
+ "assume": [
+  "There are two substances, or B stands for all the others together."
+ ],
+ "compare": {
+  "q": "All the mole fractions in a mixture add up to…",
+  "options": [
+   "1",
+   "100",
+   "The total moles"
+  ],
+  "answer": 0,
+  "why": "Together they make the whole mixture."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "a": [
+    0.5,
+    10,
+    0.5,
+    4
+   ],
+   "b": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Keep adding A. Its share climbs towards 1 but never reaches it.",
+  "out": "x",
+  "tasks": [
+   {
+    "out": 0.6
+   },
+   {
+    "out": 0.36
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.partial-pressure",
+  "chem.vault.moles"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Mole fraction",
+   "url": "https://en.wikipedia.org/wiki/Mole_fraction"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e2238a983f2e5b22",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e2238a983f2e5b22",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "e2238a983f2e5b22",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

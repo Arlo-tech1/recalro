@@ -1,0 +1,179 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.lens-power",
+ "name": "Power of a lens",
+ "category": "formula",
+ "cue": "how strongly a lens bends light",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "1/f",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "power",
+   "unit": "m⁻¹",
+   "about": "Opticians call this unit the dioptre."
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "focal length",
+   "unit": "m",
+   "about": "In metres, not centimetres."
+  }
+ ],
+ "what": "The power is one divided by the focal length in metres.",
+ "why": "Powers of thin lenses placed together simply add, so opticians use them for glasses.",
+ "where": [
+  "Glasses prescriptions",
+  "Contact lenses",
+  "Cameras"
+ ],
+ "solve": {
+  "P": "1/f",
+  "f": "1/P"
+ },
+ "steps": {
+  "f": [
+   "Start with $P = \\frac{1}{f}$.",
+   "Swap $P$ and $f$: $f = \\frac{1}{P}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "f",
+   "why": "A longer focal length means a weaker lens."
+  },
+  {
+   "e": "1/f^2",
+   "why": "The focal length isn't squared."
+  },
+  {
+   "e": "2/f",
+   "why": "That 2 belongs to curved mirrors and their radius."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A lens has a focal length of 0.25 m. Find its power.",
+   "given": {
+    "f": 0.25
+   },
+   "find": "P"
+  },
+  {
+   "q": "A reading lens has a power of 2.5 m⁻¹. Find its focal length.",
+   "given": {
+    "P": 2.5
+   },
+   "find": "f"
+  }
+ ],
+ "range": {
+  "f": [
+   0.05,
+   1,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "Find the power of a lens with a focal length of 0.5 m.",
+  "steps": [
+   "Write down what you know: $f = 0.5\\text{ m}$.",
+   "Use $P = \\frac{1}{f}$.",
+   "Substitute the values: $P = \\frac{1}{{0.5}}$."
+  ],
+  "answer": "$P = 2\\text{ m⁻¹}$"
+ },
+ "assume": [
+  "The lens is thin.",
+  "A lens that brings light together has positive power. One that spreads it has negative power."
+ ],
+ "compare": {
+  "q": "Which lens bends light more?",
+  "options": [
+   "Focal length 0.1 m",
+   "Focal length 0.5 m",
+   "They bend it equally"
+  ],
+  "answer": 0,
+  "why": "A shorter focal length means a more powerful lens."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    0.05,
+    1,
+    0.05,
+    0.4
+   ]
+  },
+  "look": "Shorten the focal length. The power shoots up.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 4
+   },
+   {
+    "out": 1.25
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.thin-lens"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Optical power",
+   "url": "https://en.wikipedia.org/wiki/Optical_power"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "075752dc160eb520",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "075752dc160eb520",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "075752dc160eb520",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

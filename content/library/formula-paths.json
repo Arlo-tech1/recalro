@@ -127,6 +127,28 @@
             "physics.vault.orbital-speed"
           ],
           "sim": "physics.vault.orbital-speed"
+        },
+        {
+          "id": "circular-gravitation.spin",
+          "title": "Spinning objects",
+          "goal": "Predict how things speed up, slow down and spin.",
+          "formulas": [
+            "physics.vault.disc-inertia",
+            "physics.vault.torque",
+            "physics.vault.angular-momentum"
+          ],
+          "sim": "physics.vault.torque"
+        },
+        {
+          "id": "circular-gravitation.space",
+          "title": "Planets and space",
+          "goal": "Work out gravity, orbit times and escape speeds.",
+          "formulas": [
+            "physics.vault.gravitational-field",
+            "physics.vault.orbital-period",
+            "physics.vault.escape-velocity"
+          ],
+          "sim": "physics.vault.orbital-period"
         }
       ]
     },
@@ -167,6 +189,26 @@
             "physics.vault.spring-period"
           ],
           "sim": "physics.vault.pendulum-period"
+        },
+        {
+          "id": "waves.vibrations",
+          "title": "Vibrations",
+          "goal": "Find how fast a string carries a wave and how fast it shakes.",
+          "formulas": [
+            "physics.vault.shm-speed",
+            "physics.vault.string-wave-speed"
+          ],
+          "sim": "physics.vault.string-wave-speed"
+        },
+        {
+          "id": "waves.sound",
+          "title": "Sound",
+          "goal": "Explain throbbing notes and passing sirens.",
+          "formulas": [
+            "physics.vault.beats",
+            "physics.vault.doppler"
+          ],
+          "sim": "physics.vault.doppler"
         }
       ]
     },
@@ -220,6 +262,27 @@
             "physics.vault.coulombs-law"
           ],
           "sim": "physics.vault.coulombs-law"
+        },
+        {
+          "id": "electricity.cells",
+          "title": "Batteries and heating",
+          "goal": "See what a battery loses inside and what a wire gives off.",
+          "formulas": [
+            "physics.vault.terminal-voltage",
+            "physics.vault.joule-heating"
+          ],
+          "sim": "physics.vault.terminal-voltage"
+        },
+        {
+          "id": "electricity.fields",
+          "title": "Fields and capacitors",
+          "goal": "Find the field near a charge and combine capacitors.",
+          "formulas": [
+            "physics.vault.electric-field",
+            "physics.vault.capacitors-parallel",
+            "physics.vault.capacitors-series"
+          ],
+          "sim": "physics.vault.electric-field"
         }
       ]
     },
@@ -259,6 +322,17 @@
             "physics.vault.faraday"
           ],
           "sim": "physics.vault.faraday"
+        },
+        {
+          "id": "magnetism.fields",
+          "title": "Making fields and voltage",
+          "goal": "Find the field from a current and the voltage from movement.",
+          "formulas": [
+            "physics.vault.field-wire",
+            "physics.vault.solenoid",
+            "physics.vault.motional-emf"
+          ],
+          "sim": "physics.vault.solenoid"
         }
       ]
     },
@@ -300,6 +374,16 @@
             "physics.vault.magnification"
           ],
           "sim": "physics.vault.thin-lens"
+        },
+        {
+          "id": "optics.light",
+          "title": "Interference and lens power",
+          "goal": "Measure light with two slits and compare lenses.",
+          "formulas": [
+            "physics.vault.fringe-spacing",
+            "physics.vault.lens-power"
+          ],
+          "sim": "physics.vault.fringe-spacing"
         }
       ]
     },
@@ -341,6 +425,58 @@
             "physics.vault.ideal-gas"
           ],
           "sim": "physics.vault.ideal-gas"
+        },
+        {
+          "id": "thermal.particles",
+          "title": "Particles in a gas",
+          "goal": "Link temperature to how gas particles move.",
+          "formulas": [
+            "physics.vault.mean-kinetic",
+            "physics.vault.rms-speed"
+          ],
+          "sim": "physics.vault.rms-speed"
+        }
+      ]
+    },
+    {
+      "id": "modern-physics",
+      "subject": "physics",
+      "subjectTitle": "Physics",
+      "section": "Modern physics",
+      "icon": "sparkles",
+      "tone": "orange",
+      "description": "Meet light in packets, particles as waves and energy from mass.",
+      "level": 3,
+      "for": [
+        "physics",
+        "electronic",
+        "radiography",
+        "imaging",
+        "astronomy",
+        "chemistry"
+      ],
+      "units": [
+        {
+          "id": "modern-physics.quanta",
+          "title": "Light and matter waves",
+          "goal": "Find the energy of light and the wavelength of a particle.",
+          "formulas": [
+            "physics.vault.photon-energy",
+            "physics.vault.photoelectric",
+            "physics.vault.de-broglie"
+          ],
+          "sim": "physics.vault.photoelectric"
+        },
+        {
+          "id": "modern-physics.nucleus",
+          "title": "Inside the nucleus",
+          "goal": "Turn mass into energy and count radioactive decays.",
+          "formulas": [
+            "physics.vault.mass-energy",
+            "physics.vault.activity",
+            "maths.vault.half-life"
+          ],
+          "sim": "physics.vault.activity"
         }
       ]
     },
@@ -401,6 +537,37 @@
             "maths.vault.line-equation"
           ],
           "sim": "maths.vault.line-equation"
+        },
+        {
+          "id": "algebra.powers-more",
+          "title": "More powers and logs",
+          "goal": "Handle negative powers and divide inside a log.",
+          "formulas": [
+            "maths.vault.negative-power",
+            "maths.vault.log-quotient"
+          ],
+          "sim": "maths.vault.log-quotient"
+        },
+        {
+          "id": "algebra.curves",
+          "title": "Turning points and right angles",
+          "goal": "Find where a curve turns and which lines meet at right angles.",
+          "formulas": [
+            "maths.vault.vertex",
+            "maths.vault.perpendicular-gradient"
+          ],
+          "sim": "maths.vault.vertex"
+        },
+        {
+          "id": "algebra.money",
+          "title": "Percentages and interest",
+          "goal": "Work out changes, loans and savings.",
+          "formulas": [
+            "maths.vault.percentage-change",
+            "maths.vault.simple-interest",
+            "maths.vault.compound-interest"
+          ],
+          "sim": "maths.vault.compound-interest"
         }
       ]
     },
@@ -460,6 +627,28 @@
             "maths.vault.sphere-volume"
           ],
           "sim": "maths.vault.cylinder-volume"
+        },
+        {
+          "id": "geometry.areas",
+          "title": "Areas",
+          "goal": "Find the area of triangles, trapeziums and slices of a circle.",
+          "formulas": [
+            "maths.vault.triangle-area",
+            "maths.vault.trapezium-area",
+            "maths.vault.sector-area"
+          ],
+          "sim": "maths.vault.trapezium-area"
+        },
+        {
+          "id": "geometry.solids-more",
+          "title": "Cones, balls and boxes",
+          "goal": "Find volumes, surfaces and the longest line in a box.",
+          "formulas": [
+            "maths.vault.cone-volume",
+            "maths.vault.sphere-surface",
+            "maths.vault.space-diagonal"
+          ],
+          "sim": "maths.vault.cone-volume"
         }
       ]
     },
@@ -519,6 +708,16 @@
             "maths.vault.double-angle-sine"
           ],
           "sim": "maths.vault.double-angle-sine"
+        },
+        {
+          "id": "trigonometry.identities-more",
+          "title": "More identities",
+          "goal": "Rewrite tangents and double angles.",
+          "formulas": [
+            "maths.vault.tangent-identity",
+            "maths.vault.double-angle-cos"
+          ],
+          "sim": "maths.vault.double-angle-cos"
         }
       ]
     },
@@ -586,6 +785,16 @@
             "maths.vault.derivative-ln"
           ],
           "sim": "maths.vault.derivative-exp"
+        },
+        {
+          "id": "differentiation.using",
+          "title": "Using derivatives",
+          "goal": "Find turning points and home in on roots.",
+          "formulas": [
+            "maths.vault.vertex",
+            "maths.vault.newton-method"
+          ],
+          "sim": "maths.vault.newton-method"
         }
       ]
     },
@@ -641,6 +850,16 @@
             "maths.vault.integration-by-parts"
           ],
           "sim": "maths.vault.definite-integral"
+        },
+        {
+          "id": "integration.averages",
+          "title": "Areas and averages",
+          "goal": "Estimate an area and find the average height of a curve.",
+          "formulas": [
+            "maths.vault.trapezium-area",
+            "maths.vault.mean-of-function"
+          ],
+          "sim": "maths.vault.mean-of-function"
         }
       ]
     },
@@ -676,6 +895,16 @@
             "maths.vault.dot-product"
           ],
           "sim": "maths.vault.determinant-2x2"
+        },
+        {
+          "id": "matrices.space",
+          "title": "Vectors in space",
+          "goal": "Measure lengths and areas in three dimensions.",
+          "formulas": [
+            "maths.vault.space-diagonal",
+            "maths.vault.cross-product"
+          ],
+          "sim": "maths.vault.cross-product"
         }
       ]
     },
@@ -725,6 +954,17 @@
             "maths.vault.sum-to-infinity"
           ],
           "sim": "maths.vault.geometric-term"
+        },
+        {
+          "id": "sequences.sums",
+          "title": "Famous sums",
+          "goal": "Add long lists of numbers in one step.",
+          "formulas": [
+            "maths.vault.sum-whole-numbers",
+            "maths.vault.pairs",
+            "maths.vault.sum-of-squares"
+          ],
+          "sim": "maths.vault.pairs"
         }
       ]
     },
@@ -779,6 +1019,16 @@
             "maths.vault.binomial-sd"
           ],
           "sim": "maths.vault.binomial-mean"
+        },
+        {
+          "id": "probability.independent",
+          "title": "Independent events and pairs",
+          "goal": "Combine unrelated chances and count pairs.",
+          "formulas": [
+            "maths.vault.independent-events",
+            "maths.vault.pairs"
+          ],
+          "sim": "maths.vault.independent-events"
         }
       ]
     },
@@ -837,6 +1087,16 @@
             "maths.vault.margin-of-error"
           ],
           "sim": "maths.vault.margin-of-error"
+        },
+        {
+          "id": "statistics.predict",
+          "title": "Comparing and predicting",
+          "goal": "Measure change and draw the best line through data.",
+          "formulas": [
+            "maths.vault.percentage-change",
+            "maths.vault.regression-slope"
+          ],
+          "sim": "maths.vault.regression-slope"
         }
       ]
     },
@@ -1042,6 +1302,17 @@
             "eng.vault.drag"
           ],
           "sim": "eng.vault.darcy-weisbach"
+        },
+        {
+          "id": "fluid-mechanics.jets",
+          "title": "Jets, pumps and oil",
+          "goal": "Find jet speeds, pump power and drag inside a fluid.",
+          "formulas": [
+            "eng.vault.torricelli",
+            "eng.vault.pump-power",
+            "eng.vault.viscous-shear"
+          ],
+          "sim": "eng.vault.torricelli"
         }
       ]
     },
@@ -1103,6 +1374,36 @@
             "physics.vault.linear-expansion"
           ],
           "sim": "eng.vault.torsion"
+        },
+        {
+          "id": "strength-of-materials.safety",
+          "title": "Safety and heat",
+          "goal": "Check that a part is strong enough, even when it gets hot.",
+          "formulas": [
+            "eng.vault.factor-of-safety",
+            "eng.vault.thermal-stress"
+          ],
+          "sim": "eng.vault.factor-of-safety"
+        },
+        {
+          "id": "strength-of-materials.beams",
+          "title": "Beams on two supports",
+          "goal": "Find the bending and the sag in the middle of a beam.",
+          "formulas": [
+            "eng.vault.simple-beam-moment",
+            "eng.vault.simple-beam-deflection"
+          ],
+          "sim": "eng.vault.simple-beam-deflection"
+        },
+        {
+          "id": "strength-of-materials.columns",
+          "title": "Pipes and columns",
+          "goal": "Stop pipes splitting and columns buckling.",
+          "formulas": [
+            "eng.vault.hoop-stress",
+            "eng.vault.euler-buckling"
+          ],
+          "sim": "eng.vault.euler-buckling"
         }
       ]
     },
@@ -1152,6 +1453,16 @@
             "eng.vault.cop"
           ],
           "sim": "eng.vault.carnot-efficiency"
+        },
+        {
+          "id": "thermodynamics.entropy",
+          "title": "Entropy and petrol engines",
+          "goal": "Measure entropy and the limits of an engine.",
+          "formulas": [
+            "eng.vault.entropy-change",
+            "eng.vault.otto-efficiency"
+          ],
+          "sim": "eng.vault.otto-efficiency"
         }
       ]
     },
@@ -1202,6 +1513,16 @@
             "maths.vault.newton-cooling"
           ],
           "sim": "maths.vault.newton-cooling"
+        },
+        {
+          "id": "heat-transfer.design",
+          "title": "Insulation and exchangers",
+          "goal": "Plan insulation and size a radiator.",
+          "formulas": [
+            "eng.vault.thermal-resistance",
+            "eng.vault.heat-exchanger"
+          ],
+          "sim": "eng.vault.thermal-resistance"
         }
       ]
     },
@@ -1248,6 +1569,16 @@
             "physics.vault.spring-period"
           ],
           "sim": "eng.vault.flywheel-energy"
+        },
+        {
+          "id": "machines.advantage",
+          "title": "Simple machines",
+          "goal": "See how much a machine helps, and what it wastes.",
+          "formulas": [
+            "eng.vault.mechanical-advantage",
+            "physics.vault.efficiency"
+          ],
+          "sim": "eng.vault.mechanical-advantage"
         }
       ]
     },
@@ -1308,6 +1639,26 @@
             "eng.vault.transformer"
           ],
           "sim": "eng.vault.transformer"
+        },
+        {
+          "id": "engineering-circuits.capacitors",
+          "title": "Capacitors at work",
+          "goal": "Time a circuit and see how capacitors treat AC.",
+          "formulas": [
+            "eng.vault.time-constant",
+            "eng.vault.capacitive-reactance"
+          ],
+          "sim": "eng.vault.capacitive-reactance"
+        },
+        {
+          "id": "engineering-circuits.power",
+          "title": "Dividers and AC power",
+          "goal": "Split a voltage and find the useful power.",
+          "formulas": [
+            "eng.vault.voltage-divider",
+            "eng.vault.ac-real-power"
+          ],
+          "sim": "eng.vault.ac-real-power"
         }
       ]
     },
@@ -1356,6 +1707,28 @@
             "chem.vault.dilution"
           ],
           "sim": "chem.vault.concentration"
+        },
+        {
+          "id": "moles.composition",
+          "title": "Inside a compound",
+          "goal": "Find what a compound is made of and count moles of gas.",
+          "formulas": [
+            "chem.vault.percent-composition",
+            "chem.vault.average-atomic-mass",
+            "chem.vault.gas-moles"
+          ],
+          "sim": "chem.vault.average-atomic-mass"
+        },
+        {
+          "id": "moles.effects",
+          "title": "Freezing and osmosis",
+          "goal": "See what dissolved particles do to a liquid.",
+          "formulas": [
+            "chem.vault.molality",
+            "chem.vault.freezing-point",
+            "chem.vault.osmotic-pressure"
+          ],
+          "sim": "chem.vault.freezing-point"
         }
       ]
     },
@@ -1405,6 +1778,17 @@
             "physics.vault.ideal-gas"
           ],
           "sim": "chem.vault.combined-gas-law"
+        },
+        {
+          "id": "gas-laws.mixtures",
+          "title": "Mixtures of gases",
+          "goal": "Share out pressure and compare how fast gases escape.",
+          "formulas": [
+            "chem.vault.mole-fraction",
+            "chem.vault.partial-pressure",
+            "chem.vault.graham"
+          ],
+          "sim": "chem.vault.mole-fraction"
         }
       ]
     },
@@ -1443,6 +1827,16 @@
             "chem.vault.gibbs-energy"
           ],
           "sim": "chem.vault.gibbs-energy"
+        },
+        {
+          "id": "thermochemistry.reactions",
+          "title": "Reactions and entropy",
+          "goal": "Find the energy change of a reaction from tables.",
+          "formulas": [
+            "chem.vault.reaction-enthalpy",
+            "eng.vault.entropy-change"
+          ],
+          "sim": "chem.vault.reaction-enthalpy"
         }
       ]
     },
@@ -1490,6 +1884,16 @@
             "chem.vault.buffer-ph"
           ],
           "sim": "chem.vault.ph"
+        },
+        {
+          "id": "equilibrium.weak",
+          "title": "pOH and weak acids",
+          "goal": "Move between pH and pOH, and handle weak acids.",
+          "formulas": [
+            "chem.vault.poh",
+            "chem.vault.weak-acid"
+          ],
+          "sim": "chem.vault.weak-acid"
         }
       ]
     },
@@ -1537,6 +1941,16 @@
             "maths.vault.half-life"
           ],
           "sim": "maths.vault.exponential-growth"
+        },
+        {
+          "id": "chemistry-rates.measure",
+          "title": "Measuring a reaction",
+          "goal": "Follow a reaction with colour and a clock.",
+          "formulas": [
+            "chem.vault.average-rate",
+            "chem.vault.beer-lambert"
+          ],
+          "sim": "chem.vault.beer-lambert"
         }
       ]
     },

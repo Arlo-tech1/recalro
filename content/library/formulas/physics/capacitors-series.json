@@ -1,0 +1,199 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.capacitors-series",
+ "name": "Capacitors in series",
+ "category": "formula",
+ "cue": "the total capacitance one after another",
+ "target": "C",
+ "lhs": "C",
+ "rhs": "C1*C2/(C1+C2)",
+ "vars": [
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "total capacitance",
+   "unit": "F",
+   "about": "The single capacitor that would do the same job."
+  },
+  {
+   "s": "C1",
+   "tex": "C_1",
+   "name": "first capacitance",
+   "unit": "F",
+   "about": "The first capacitor."
+  },
+  {
+   "s": "C2",
+   "tex": "C_2",
+   "name": "second capacitance",
+   "unit": "F",
+   "about": "The second capacitor."
+  }
+ ],
+ "what": "One after another, the total is the product of the two divided by their sum.",
+ "why": "Both hold the same charge but share the voltage, so together they store less for each volt.",
+ "where": [
+  "High voltage circuits",
+  "Tuning radios",
+  "Touch sensors"
+ ],
+ "solve": {
+  "C": "C1*C2/(C1+C2)",
+  "C1": "C*C2/(C2-C)"
+ },
+ "steps": {
+  "C1": [
+   "Start with $C = \\frac{C_1C_2}{C_1 + C_2}$.",
+   "Write it as $\\frac{1}{C_1} = \\frac{1}{C} - \\frac{1}{C_2}$, then combine the fractions: $C_1 = \\frac{CC_2}{C_2 - C}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "C1+C2",
+   "why": "That is for capacitors in parallel."
+  },
+  {
+   "e": "(C1+C2)/(C1*C2)",
+   "why": "Upside down. This gives one over the capacitance."
+  },
+  {
+   "e": "C1*C2",
+   "why": "Divide the product by the sum."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Capacitors of 0.006 F and 0.003 F are in series. Find the total capacitance.",
+   "given": {
+    "C1": 0.006,
+    "C2": 0.003
+   },
+   "find": "C"
+  },
+  {
+   "q": "Two capacitors in series give 0.002 F in total. One is 0.006 F. Find the other.",
+   "given": {
+    "C": 0.002,
+    "C2": 0.006
+   },
+   "find": "C1"
+  }
+ ],
+ "range": {
+  "C1": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "C2": [
+   0.001,
+   0.01,
+   0.001
+  ]
+ },
+ "worked": {
+  "q": "Find the total capacitance of 0.004 F and 0.004 F in series.",
+  "steps": [
+   "Write down what you know: $C_1 = 0.004\\text{ F}$ and $C_2 = 0.004\\text{ F}$.",
+   "Use $C = \\frac{C_1C_2}{C_1 + C_2}$.",
+   "Substitute the values: $C = \\frac{{0.004} \\times {0.004}}{{0.004} + {0.004}}$."
+  ],
+  "answer": "$C = 0.002\\text{ F}$"
+ },
+ "assume": [
+  "There are exactly two capacitors, joined end to end, and both start uncharged."
+ ],
+ "compare": {
+  "q": "Two capacitors are joined in series. The total capacitance is…",
+  "options": [
+   "Smaller than either",
+   "Between the two",
+   "Larger than either"
+  ],
+  "answer": 0,
+  "why": "They share the voltage, so the pair stores less charge for each volt."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "C1": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ],
+   "C2": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ]
+  },
+  "look": "However large you make one capacitor, the total never passes the smaller one.",
+  "out": "C",
+  "tasks": [
+   {
+    "out": 0.003
+   },
+   {
+    "out": 0.0015
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.capacitors-parallel",
+  "physics.vault.resistors-parallel"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Series and parallel circuits",
+   "url": "https://en.wikipedia.org/wiki/Series_and_parallel_circuits"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9f6eb874bf458cfc",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9f6eb874bf458cfc",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "9f6eb874bf458cfc",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

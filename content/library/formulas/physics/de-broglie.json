@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.de-broglie",
+ "name": "De Broglie wavelength",
+ "category": "formula",
+ "cue": "the wavelength of a moving particle",
+ "target": "l",
+ "lhs": "l",
+ "rhs": "h/(m*v)",
+ "vars": [
+  {
+   "s": "l",
+   "tex": "\\lambda",
+   "name": "wavelength",
+   "unit": "m",
+   "about": "The particle's wavelength."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "Planck constant",
+   "unit": "J·s",
+   "about": "6.63 × 10⁻³⁴.",
+   "const": 6.63e-34
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "The mass of the particle."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "How fast it moves."
+  }
+ ],
+ "what": "The wavelength is Planck's constant divided by the momentum.",
+ "why": "Everything that moves is also a wave. It only shows for very light things, like electrons.",
+ "where": [
+  "Electron microscopes",
+  "Studying crystals",
+  "Atomic models"
+ ],
+ "solve": {
+  "l": "h/(m*v)",
+  "m": "h/(l*v)",
+  "v": "h/(m*l)"
+ },
+ "steps": {
+  "m": [
+   "Start with $\\lambda = \\frac{h}{mv}$.",
+   "Swap $\\lambda$ and $m$: $m = \\frac{h}{\\lambda v}$."
+  ],
+  "v": [
+   "Start with $\\lambda = \\frac{h}{mv}$.",
+   "Swap $\\lambda$ and $v$: $v = \\frac{h}{m\\lambda}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "h*m*v",
+   "why": "More momentum means a shorter wavelength, so divide."
+  },
+  {
+   "e": "m*v/h",
+   "why": "Upside down."
+  },
+  {
+   "e": "h/(m*v^2)",
+   "why": "Divide by momentum. The speed isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the wavelength of an electron, mass 9.11 × 10⁻³¹ kg, moving at 2 × 10⁶ m/s. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "m": 9.11e-31,
+    "v": 2000000
+   },
+   "find": "l"
+  },
+  {
+   "q": "An electron, mass 9.11 × 10⁻³¹ kg, has a wavelength of 1 × 10⁻⁹ m. Find its speed. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "m": 9.11e-31,
+    "l": 1e-9
+   },
+   "find": "v"
+  }
+ ],
+ "worked": {
+  "q": "Find the wavelength of a proton, mass 1.67 × 10⁻²⁷ kg, moving at 1 × 10⁵ m/s. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+  "steps": [
+   "Write down what you know: $h = 6.63 \\times 10^{-34}\\text{ J·s}$, $m = 1.67 \\times 10^{-27}\\text{ kg}$ and $v = 100\\,000\\text{ m/s}$.",
+   "Use $\\lambda = \\frac{h}{mv}$.",
+   "Substitute the values: $\\lambda = \\frac{{6.63 \\times 10^{-34}}}{{1.67 \\times 10^{-27}} \\times {100\\,000}}$."
+  ],
+  "answer": "$\\lambda \\approx 3.97 \\times 10^{-12}\\text{ m}$"
+ },
+ "assume": [
+  "The particle is much slower than light."
+ ],
+ "compare": {
+  "q": "Why don't you notice the wavelength of a moving football?",
+  "options": [
+   "It has none",
+   "It is far too small",
+   "It moves too slowly"
+  ],
+  "answer": 1,
+  "why": "The mass is so large that the wavelength is tiny."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "v": [
+    1000000,
+    10000000,
+    1000000,
+    4000000
+   ]
+  },
+  "fixed": {
+   "m": 9.11e-31
+  },
+  "look": "Speed the particle up. Its wavelength shrinks.",
+  "out": "l",
+  "tasks": [
+   {
+    "out": 2.43e-10
+   },
+   {
+    "out": 9.1e-11
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.momentum",
+  "physics.vault.photon-energy"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Matter wave",
+   "url": "https://en.wikipedia.org/wiki/Matter_wave"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4e757750ac917e54",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4e757750ac917e54",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "4e757750ac917e54",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

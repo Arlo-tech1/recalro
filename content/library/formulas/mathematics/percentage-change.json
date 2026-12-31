@@ -1,0 +1,186 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.percentage-change",
+ "name": "Percentage change",
+ "category": "formula",
+ "cue": "how much something changed, as a percentage",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "100*(b-a)/a",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "percentage change",
+   "unit": "",
+   "about": "Positive for a rise, negative for a fall."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "old value",
+   "unit": "",
+   "about": "The value you started with."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "new value",
+   "unit": "",
+   "about": "The value you ended with."
+  }
+ ],
+ "what": "Take the old value from the new, divide by the old value, then multiply by 100.",
+ "why": "It compares changes fairly, however big or small the numbers are.",
+ "where": [
+  "Price rises",
+  "Population growth",
+  "Exam score improvements"
+ ],
+ "solve": {
+  "P": "100*(b-a)/a",
+  "b": "a*(1+P/100)"
+ },
+ "steps": {
+  "b": [
+   "Start with $P = \\frac{100\\left(b - a\\right)}{a}$.",
+   "Divide by 100, multiply by $a$, then add $a$: $b = a\\left(1 + \\frac{P}{100}\\right)$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "100*(b-a)/b",
+   "why": "Divide by the old value, not the new one."
+  },
+  {
+   "e": "100*b/a",
+   "why": "That is the new value as a percentage of the old, not the change."
+  },
+  {
+   "e": "100*(a-b)/a",
+   "why": "This gives a rise a minus sign. Take the old value from the new."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A price rises from 400 to 500 naira. Find the percentage change.",
+   "given": {
+    "a": 400,
+    "b": 500
+   },
+   "find": "P"
+  },
+  {
+   "q": "A town of 8000 people grows by 5 per cent. Find its new population.",
+   "given": {
+    "a": 8000,
+    "P": 5
+   },
+   "find": "b"
+  }
+ ],
+ "worked": {
+  "q": "A score goes from 50 to 65. Find the percentage change.",
+  "steps": [
+   "Write down what you know: $a = 50$ and $b = 65$.",
+   "Use $P = \\frac{100\\left(b - a\\right)}{a}$.",
+   "Substitute the values: $P = \\frac{100\\left({65} - {50}\\right)}{{50}}$."
+  ],
+  "answer": "$P = 30$"
+ },
+ "assume": [
+  "The old value is positive."
+ ],
+ "compare": {
+  "q": "A price goes up 10%, then down 10%. It is now…",
+  "options": [
+   "Back where it started",
+   "Slightly lower",
+   "Slightly higher"
+  ],
+  "answer": 1,
+  "why": "The fall is 10% of a bigger number, so it takes away more than was added."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "b": [
+    20,
+    200,
+    10,
+    100
+   ],
+   "a": [
+    50,
+    150,
+    10,
+    80
+   ]
+  },
+  "look": "Double the old value. The change is 100%, not 200%.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 60
+   },
+   {
+    "out": -40
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.compound-interest"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Relative change",
+   "url": "https://en.wikipedia.org/wiki/Relative_change"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "884080c7ed42deab",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "884080c7ed42deab",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "884080c7ed42deab",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

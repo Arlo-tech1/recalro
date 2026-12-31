@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.capacitive-reactance",
+ "name": "Capacitive reactance",
+ "category": "formula",
+ "cue": "how much a capacitor resists alternating current",
+ "target": "X",
+ "lhs": "X",
+ "rhs": "1/(2*pi*f*C)",
+ "vars": [
+  {
+   "s": "X",
+   "tex": "X_C",
+   "name": "reactance",
+   "unit": "Ω",
+   "about": "The capacitor's opposition to AC."
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency",
+   "unit": "Hz",
+   "about": "How fast the current changes direction."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "capacitance",
+   "unit": "F",
+   "about": "The size of the capacitor."
+  }
+ ],
+ "what": "One divided by two pi times the frequency times the capacitance.",
+ "why": "Capacitors pass fast signals and block slow ones, which is how filters work.",
+ "where": [
+  "Loudspeakers",
+  "Radio tuning",
+  "Power supplies"
+ ],
+ "solve": {
+  "X": "1/(2*pi*f*C)",
+  "f": "1/(2*pi*X*C)",
+  "C": "1/(2*pi*f*X)"
+ },
+ "steps": {
+  "f": [
+   "Start with $X_C = \\frac{1}{2\\pi fC}$.",
+   "Swap $X_C$ and $f$: $f = \\frac{1}{2\\pi X_CC}$."
+  ],
+  "C": [
+   "Start with $X_C = \\frac{1}{2\\pi fC}$.",
+   "Swap $X_C$ and $C$: $C = \\frac{1}{2\\pi fX_C}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*pi*f*C",
+   "why": "Upside down. Reactance falls as frequency rises."
+  },
+  {
+   "e": "2*pi*f/C",
+   "why": "That mixes it up with an inductor. Everything belongs underneath."
+  },
+  {
+   "e": "1/(f*C)",
+   "why": "Two pi is missing."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the reactance of a 0.0001 F capacitor at 50 Hz.",
+   "given": {
+    "C": 0.0001,
+    "f": 50
+   },
+   "find": "X"
+  },
+  {
+   "q": "A 0.00001 F capacitor has a reactance of 200 Ω. Find the frequency.",
+   "given": {
+    "C": 0.00001,
+    "X": 200
+   },
+   "find": "f"
+  }
+ ],
+ "range": {
+  "f": [
+   50,
+   1000,
+   50
+  ],
+  "C": [
+   0.00005,
+   0.0005,
+   0.00005
+  ]
+ },
+ "worked": {
+  "q": "Find the reactance of a 0.0002 F capacitor at 100 Hz.",
+  "steps": [
+   "Write down what you know: $f = 100\\text{ Hz}$ and $C = 2 \\times 10^{-4}\\text{ F}$.",
+   "Use $X_C = \\frac{1}{2\\pi fC}$.",
+   "Substitute the values: $X_C = \\frac{1}{2\\pi \\times {100} \\times {2 \\times 10^{-4}}}$."
+  ],
+  "answer": "$X_C \\approx 7.958\\text{ Ω}$"
+ },
+ "assume": [
+  "The current is a steady sine wave.",
+  "The capacitor is ideal, with no resistance."
+ ],
+ "compare": {
+  "q": "Direct current has a frequency of zero. A capacitor…",
+  "options": [
+   "Passes it easily",
+   "Blocks it",
+   "Heats it up"
+  ],
+  "answer": 1,
+  "why": "At zero frequency the reactance is infinitely large."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    50,
+    1000,
+    50,
+    400
+   ],
+   "C": [
+    0.00005,
+    0.0005,
+    0.00005,
+    0.0002
+   ]
+  },
+  "look": "Raise the frequency. The capacitor lets current through more easily.",
+  "out": "X",
+  "tasks": [
+   {
+    "out": 2.9
+   },
+   {
+    "out": 0.75
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.inductive-reactance",
+  "eng.vault.impedance"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Electrical reactance",
+   "url": "https://en.wikipedia.org/wiki/Electrical_reactance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e837e5a09067f7cd",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e837e5a09067f7cd",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "e837e5a09067f7cd",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

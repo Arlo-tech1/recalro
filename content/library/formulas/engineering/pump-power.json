@@ -1,0 +1,228 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.pump-power",
+ "name": "Pump power",
+ "category": "formula",
+ "cue": "the power needed to lift flowing water",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "rho*g*Q*h/e",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "input power",
+   "unit": "W",
+   "about": "What the pump draws."
+  },
+  {
+   "s": "rho",
+   "tex": "\\rho",
+   "name": "density",
+   "unit": "kg/m³",
+   "about": "1000 for water."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravity",
+   "unit": "m/s²",
+   "about": "9.8 on Earth.",
+   "const": 9.8
+  },
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "flow rate",
+   "unit": "m³/s",
+   "about": "Volume moved each second."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "head",
+   "unit": "m",
+   "about": "The height gained, with losses added."
+  },
+  {
+   "s": "e",
+   "tex": "\\eta",
+   "name": "efficiency",
+   "unit": "",
+   "about": "As a decimal: 70% is 0.7."
+  }
+ ],
+ "what": "Multiply density, gravity, flow and head, then divide by the efficiency.",
+ "why": "It sizes the motor and shows what the pump will cost to run.",
+ "where": [
+  "Boreholes",
+  "City water supply",
+  "Irrigation"
+ ],
+ "solve": {
+  "P": "rho*g*Q*h/e",
+  "Q": "P*e/(rho*g*h)",
+  "h": "P*e/(rho*g*Q)"
+ },
+ "steps": {
+  "Q": [
+   "Start with $P = \\frac{\\rho gQh}{\\eta}$.",
+   "Multiply by $\\eta$, then divide by $\\rho gh$: $Q = \\frac{P\\eta}{\\rho gh}$."
+  ],
+  "h": [
+   "Start with $P = \\frac{\\rho gQh}{\\eta}$.",
+   "Multiply by $\\eta$, then divide by $\\rho gQ$: $h = \\frac{P\\eta}{\\rho gQ}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "rho*g*Q*h*e",
+   "why": "A pump that wastes energy needs more power, so divide."
+  },
+  {
+   "e": "rho*Q*h/e",
+   "why": "Gravity is missing."
+  },
+  {
+   "e": "rho*g*h/e",
+   "why": "That uses pressure alone. The flow rate is needed too."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A pump lifts 0.02 m³/s of water through 15 m with an efficiency of 0.7. Use a density of 1000 kg/m³ and g = 9.8 m/s². Find the power it needs.",
+   "given": {
+    "Q": 0.02,
+    "h": 15,
+    "e": 0.7,
+    "rho": 1000
+   },
+   "find": "P"
+  },
+  {
+   "q": "A 5000 W pump with an efficiency of 0.6 lifts water through 20 m. Use a density of 1000 kg/m³ and g = 9.8 m/s². Find the flow rate.",
+   "given": {
+    "P": 5000,
+    "e": 0.6,
+    "h": 20,
+    "rho": 1000
+   },
+   "find": "Q"
+  }
+ ],
+ "worked": {
+  "q": "A pump lifts 0.01 m³/s of water through 30 m with an efficiency of 0.75. Use a density of 1000 kg/m³ and g = 9.8 m/s². Find the power it needs.",
+  "steps": [
+   "Write down what you know: $\\rho = 1000\\text{ kg/m³}$, $g = 9.8\\text{ m/s²}$, $Q = 0.01\\text{ m³/s}$, $h = 30\\text{ m}$ and $\\eta = 0.75$.",
+   "Use $P = \\frac{\\rho gQh}{\\eta}$.",
+   "Substitute the values: $P = \\frac{{1000} \\times {9.8} \\times {0.01} \\times {30}}{{0.75}}$."
+  ],
+  "answer": "$P = 3920\\text{ W}$"
+ },
+ "assume": [
+  "The flow is steady.",
+  "The head includes the friction losses in the pipe."
+ ],
+ "compare": {
+  "q": "Two pumps do the same job. One has half the efficiency. It draws…",
+  "options": [
+   "Half the power",
+   "The same power",
+   "Twice the power"
+  ],
+  "answer": 2,
+  "why": "Half the input is useful, so twice the input is needed."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "h": [
+    5,
+    50,
+    5,
+    20
+   ],
+   "Q": [
+    0.01,
+    0.1,
+    0.01,
+    0.04
+   ],
+   "e": [
+    0.5,
+    0.9,
+    0.05,
+    0.65
+   ]
+  },
+  "fixed": {
+   "rho": 1000
+  },
+  "look": "Lower the efficiency. The power bill climbs.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 28000
+   },
+   {
+    "out": 7000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.flow-rate",
+  "eng.vault.darcy-weisbach"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Pump",
+   "url": "https://en.wikipedia.org/wiki/Pump"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d5fc05d186dd5c6a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d5fc05d186dd5c6a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "d5fc05d186dd5c6a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

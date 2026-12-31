@@ -1,0 +1,226 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.cross-product",
+ "name": "Size of a cross product",
+ "category": "formula",
+ "cue": "the area made by two vectors",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "a*b*sin(q)",
+ "lhsTex": "|\\mathbf{a} \\times \\mathbf{b}|",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "size of the cross product",
+   "unit": "",
+   "about": "Also the area of the parallelogram they make."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "length of the first vector",
+   "unit": "",
+   "about": "Its size."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "length of the second vector",
+   "unit": "",
+   "about": "Its size."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle between them",
+   "unit": "°",
+   "about": "From 0° to 180°.",
+   "deg": true
+  }
+ ],
+ "what": "Multiply the two lengths and the sine of the angle between them.",
+ "why": "It measures how far two vectors are from being parallel, and gives turning effects and areas.",
+ "where": [
+  "Torque",
+  "Magnetic forces",
+  "Computer graphics"
+ ],
+ "solve": {
+  "P": "a*b*sin(q)",
+  "a": "P/(b*sin(q))",
+  "b": "P/(a*sin(q))"
+ },
+ "steps": {
+  "a": [
+   "Start with $|\\mathbf{a} \\times \\mathbf{b}| = ab\\,\\sin \\theta$.",
+   "Divide both sides by $b\\sin\\theta$: $a = \\frac{P}{b\\,\\sin \\theta}$."
+  ],
+  "b": [
+   "Start with $|\\mathbf{a} \\times \\mathbf{b}| = ab\\,\\sin \\theta$.",
+   "Divide both sides by $a\\sin\\theta$: $b = \\frac{P}{a\\,\\sin \\theta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*b*cos(q)",
+   "why": "That is the dot product."
+  },
+  {
+   "e": "a*b",
+   "why": "Only true at 90°. The sine is needed for other angles."
+  },
+  {
+   "e": "1/2*a*b*sin(q)",
+   "why": "That is the triangle, half of the parallelogram."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Two vectors of lengths 5 and 8 are 30° apart. Find the size of their cross product.",
+   "given": {
+    "a": 5,
+    "b": 8,
+    "q": 30
+   },
+   "find": "P"
+  },
+  {
+   "q": "A cross product has a size of 12. One vector has a length of 6, and the angle is 90°. Find the other length.",
+   "given": {
+    "P": 12,
+    "b": 6,
+    "q": 90
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "q": [
+   10,
+   170,
+   10
+  ],
+  "a": [
+   1,
+   8,
+   1
+  ],
+  "b": [
+   1,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Two vectors of lengths 4 and 3 are 90° apart. Find the size of their cross product.",
+  "steps": [
+   "Write down what you know: $a = 4$, $b = 3$ and $\\theta = 90°$.",
+   "Use $|\\mathbf{a} \\times \\mathbf{b}| = ab\\,\\sin \\theta$.",
+   "Substitute the values: $P = {4} \\times {3}\\,\\sin 90°$."
+  ],
+  "answer": "$P = 12$"
+ },
+ "assume": [
+  "The angle is between the two directions, with both vectors starting at the same point."
+ ],
+ "compare": {
+  "q": "Two vectors point the same way. The size of their cross product is…",
+  "options": [
+   "Zero",
+   "As large as possible",
+   "1"
+  ],
+  "answer": 0,
+  "why": "The sine of 0° is zero."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    10,
+    170,
+    10,
+    60
+   ],
+   "a": [
+    1,
+    8,
+    1,
+    3
+   ],
+   "b": [
+    1,
+    8,
+    1,
+    3
+   ]
+  },
+  "look": "The result is largest at 90° and shrinks on both sides.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 18
+   },
+   {
+    "out": 4
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.dot-product",
+  "maths.vault.triangle-area-sine"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Cross product",
+   "url": "https://en.wikipedia.org/wiki/Cross_product"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0e3f5aabe83887df",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0e3f5aabe83887df",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "0e3f5aabe83887df",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

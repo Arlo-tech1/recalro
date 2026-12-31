@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.factor-of-safety",
+ "name": "Factor of safety",
+ "category": "formula",
+ "cue": "how much stronger a part is than it needs to be",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "y/s",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "factor of safety",
+   "unit": "",
+   "about": "How many times over it is safe."
+  },
+  {
+   "s": "y",
+   "tex": "\\sigma_y",
+   "name": "strength",
+   "unit": "Pa",
+   "about": "The stress at which it fails."
+  },
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "working stress",
+   "unit": "Pa",
+   "about": "The stress in normal use."
+  }
+ ],
+ "what": "The factor of safety is the strength divided by the working stress.",
+ "why": "It leaves room for overloads, wear and mistakes.",
+ "where": [
+  "Lift cables",
+  "Bridges",
+  "Pressure tanks"
+ ],
+ "solve": {
+  "n": "y/s",
+  "s": "y/n",
+  "y": "n*s"
+ },
+ "steps": {
+  "s": [
+   "Start with $n = \\frac{\\sigma_y}{\\sigma}$.",
+   "Swap $n$ and $\\sigma$: $\\sigma = \\frac{\\sigma_y}{n}$."
+  ],
+  "y": [
+   "Start with $n = \\frac{\\sigma_y}{\\sigma}$.",
+   "Multiply both sides by $\\sigma$: $\\sigma_y = n\\sigma$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "s/y",
+   "why": "Upside down. A safe part has a factor above 1."
+  },
+  {
+   "e": "y-s",
+   "why": "That is the spare strength, not the factor."
+  },
+  {
+   "e": "(y-s)/s",
+   "why": "That is the margin of safety, one less than the factor."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Steel with a strength of 250000000 Pa works at 100000000 Pa. Find the factor of safety.",
+   "given": {
+    "y": 250000000,
+    "s": 100000000
+   },
+   "find": "n"
+  },
+  {
+   "q": "A cable has a strength of 1.5 × 10⁹ Pa and needs a factor of safety of 5. Find the greatest working stress.",
+   "given": {
+    "y": 1500000000,
+    "n": 5
+   },
+   "find": "s"
+  }
+ ],
+ "range": {
+  "s": [
+   20000000,
+   200000000,
+   10000000
+  ],
+  "y": [
+   200000000,
+   500000000,
+   50000000
+  ]
+ },
+ "worked": {
+  "q": "A part with a strength of 300000000 Pa works at 75000000 Pa. Find the factor of safety.",
+  "steps": [
+   "Write down what you know: $\\sigma_y = 3 \\times 10^{8}\\text{ Pa}$ and $\\sigma = 7.5 \\times 10^{7}\\text{ Pa}$.",
+   "Use $n = \\frac{\\sigma_y}{\\sigma}$.",
+   "Substitute the values: $n = \\frac{{3 \\times 10^{8}}}{{7.5 \\times 10^{7}}}$."
+  ],
+  "answer": "$n = 4$"
+ },
+ "assume": [
+  "Strength and stress are of the same kind, such as both in tension."
+ ],
+ "compare": {
+  "q": "A part has a factor of safety of 0.8. It will…",
+  "options": [
+   "Work safely",
+   "Fail",
+   "Last longer than needed"
+  ],
+  "answer": 1,
+  "why": "The working stress is above its strength."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "s": [
+    20000000,
+    200000000,
+    10000000,
+    80000000
+   ],
+   "y": [
+    200000000,
+    500000000,
+    50000000,
+    300000000
+   ]
+  },
+  "look": "Raise the working stress until the factor drops to 1. That is the point of failure.",
+  "out": "n",
+  "tasks": [
+   {
+    "out": 5
+   },
+   {
+    "out": 2
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.stress"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Factor of safety",
+   "url": "https://en.wikipedia.org/wiki/Factor_of_safety"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f0643b365b44a7d4",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f0643b365b44a7d4",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "f0643b365b44a7d4",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

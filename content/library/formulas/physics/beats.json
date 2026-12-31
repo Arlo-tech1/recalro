@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.beats",
+ "name": "Beat frequency",
+ "category": "formula",
+ "cue": "the throbbing when two close notes sound together",
+ "target": "b",
+ "lhs": "b",
+ "rhs": "f1-f2",
+ "vars": [
+  {
+   "s": "b",
+   "tex": "f_b",
+   "name": "beat frequency",
+   "unit": "Hz",
+   "about": "How many throbs you hear each second."
+  },
+  {
+   "s": "f1",
+   "tex": "f_1",
+   "name": "higher frequency",
+   "unit": "Hz",
+   "about": "The higher of the two notes."
+  },
+  {
+   "s": "f2",
+   "tex": "f_2",
+   "name": "lower frequency",
+   "unit": "Hz",
+   "about": "The lower of the two notes."
+  }
+ ],
+ "what": "The beat frequency is the difference between the two frequencies.",
+ "why": "The waves drift in and out of step, so the sound swells and fades.",
+ "where": [
+  "Tuning a guitar",
+  "Tuning pianos",
+  "Radar speed guns"
+ ],
+ "solve": {
+  "b": "f1-f2",
+  "f1": "b+f2",
+  "f2": "f1-b"
+ },
+ "steps": {
+  "f1": [
+   "Start with $f_b = f_1 - f_2$.",
+   "Add $f_2$ to both sides: $f_1 = f_b + f_2$."
+  ],
+  "f2": [
+   "Start with $f_b = f_1 - f_2$.",
+   "Add $f_2$ to both sides, then subtract $f_b$: $f_2 = f_1 - f_b$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "f1+f2",
+   "why": "Add them and you'd get a very high note. Beats come from the difference."
+  },
+  {
+   "e": "(f1+f2)/2",
+   "why": "That is the pitch you hear, not how often it throbs."
+  },
+  {
+   "e": "(f1-f2)/2",
+   "why": "You hear two loud moments in each cycle, so there is no half."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Notes of 442 Hz and 438 Hz sound together. Find the beat frequency.",
+   "given": {
+    "f1": 442,
+    "f2": 438
+   },
+   "find": "b"
+  },
+  {
+   "q": "A string gives 3 beats a second with a 256 Hz tuning fork, and the string is the higher note. Find its frequency.",
+   "given": {
+    "b": 3,
+    "f2": 256
+   },
+   "find": "f1"
+  }
+ ],
+ "range": {
+  "f1": [
+   445,
+   460,
+   1
+  ],
+  "f2": [
+   430,
+   440,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Two tuning forks of 330 Hz and 325 Hz sound together. Find the beat frequency.",
+  "steps": [
+   "Write down what you know: $f_1 = 330\\text{ Hz}$ and $f_2 = 325\\text{ Hz}$.",
+   "Use $f_b = f_1 - f_2$.",
+   "Substitute the values: $f_b = {330} - {325}$."
+  ],
+  "answer": "$f_b = 5\\text{ Hz}$"
+ },
+ "assume": [
+  "The two notes have similar loudness.",
+  "The frequencies are close together."
+ ],
+ "compare": {
+  "q": "You tune a string until the beats disappear. The two frequencies are now…",
+  "options": [
+   "Equal",
+   "One double the other",
+   "As far apart as possible"
+  ],
+  "answer": 0,
+  "why": "No beats means no difference in frequency."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f1": [
+    445,
+    460,
+    1,
+    450
+   ],
+   "f2": [
+    430,
+    440,
+    1,
+    433
+   ]
+  },
+  "look": "Bring the two notes together. The throbbing slows down.",
+  "out": "b",
+  "tasks": [
+   {
+    "out": 21
+   },
+   {
+    "out": 13
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.period-frequency"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Beat (acoustics)",
+   "url": "https://en.wikipedia.org/wiki/Beat_(acoustics)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "2b1e8a76a6eff13a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "2b1e8a76a6eff13a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "2b1e8a76a6eff13a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

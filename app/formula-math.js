@@ -20,7 +20,9 @@
   else root.RecalroFormulaMath = api;
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sec: (x) => 1 / Math.cos(x), asin: Math.asin, acos: Math.acos, atan: Math.atan, log: Math.log10, ln: Math.log, exp: Math.exp, sqrt: Math.sqrt };
+  /* sin 180° and cos 90° come out as about 1e-16: treat that as the zero it is, so really tiny physical values can be shown. */
+  const snap = (v) => (Math.abs(v) < 1e-15 ? 0 : v);
+  const FN = { sin: (x) => snap(Math.sin(x)), cos: (x) => snap(Math.cos(x)), tan: (x) => snap(Math.tan(x)), sec: (x) => 1 / Math.cos(x), asin: Math.asin, acos: Math.acos, atan: Math.atan, log: Math.log10, ln: Math.log, exp: Math.exp, sqrt: Math.sqrt };
   const TIDY = [[/[×·∙]/g, "*"], [/÷/g, "/"], [/[−–]/g, "-"], [/²/g, "^2"], [/³/g, "^3"], [/½/g, "(1/2)"], [/√/g, "sqrt"], [/π/g, "pi"]];
   const tidy = (s) => TIDY.reduce((t, [a, b]) => t.replace(a, b), String(s));
 
@@ -73,7 +75,8 @@
     if (e.neg) return -evaluate(e.neg, env);
     if (e.fn) return FN[e.fn](evaluate(e.a, env));
     const a = evaluate(e.a, env), b = evaluate(e.b, env);
-    return e.op === "+" ? a + b : e.op === "-" ? a - b : e.op === "*" ? a * b : e.op === "/" ? a / b : Math.pow(a, b);
+    if (e.op === "+" || e.op === "-") { const r = e.op === "+" ? a + b : a - b; return Math.abs(r) < 1e-14 * Math.max(Math.abs(a), Math.abs(b)) ? 0 : r; } // 0.3 − 0.2 − 0.1 is zero
+    return e.op === "*" ? a * b : e.op === "/" ? a / b : Math.pow(a, b);
   }
   const varsIn = (e, out = new Set()) => { if (e.v && e.v !== "pi") out.add(e.v); [e.a, e.b, e.neg].forEach((x) => x && varsIn(x, out)); return out; };
 
@@ -213,7 +216,7 @@
       if (!a || !b || !sameDims(a, b) || (unit === "°") !== (q.unit === "°") || (/°C/.test(q.unit) && !/°C/.test(unit) && !diff)) return { ok: false, reason: "unit" };
       v = (v * a.f) / b.f;
     }
-    const tol = Math.max(Math.abs(answer) * rel, abs, 1e-12);
+    const tol = Math.max(Math.abs(answer) * rel, abs, answer === 0 ? 1e-12 : 0);
     if (Math.abs(v - answer) <= tol * (1 + 1e-9)) return { ok: true, reason: "", value: v };
     if (answer !== 0 && Math.abs(v + answer) <= tol) return { ok: false, reason: "sign", value: v };
     const k = answer !== 0 && v !== 0 ? Math.log10(Math.abs(v / answer)) : NaN;
@@ -222,7 +225,7 @@
   /* Display: three significant figures, scientific notation for very large or small values. */
   function show(v, sf = 3) {
     if (!Number.isFinite(v)) return "—";
-    if (v === 0 || Math.abs(v) < 1e-12) return "0";
+    if (v === 0 || Math.abs(v) < 1e-60) return "0";
     const a = Math.abs(v), r = Number(v.toPrecision(sf));
     if (a >= 1e6 || a < 1e-3) { const [m, e] = r.toExponential().split("e"); return `${Number(m)} × 10^${Number(e)}`; }
     return a >= 1000 ? String(Math.round(Number(v.toPrecision(Math.max(sf, 4))))) : String(r);

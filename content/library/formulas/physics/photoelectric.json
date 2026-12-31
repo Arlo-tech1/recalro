@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.photoelectric",
+ "name": "Photoelectric effect",
+ "category": "formula",
+ "cue": "the greatest energy of electrons knocked out by light",
+ "target": "K",
+ "lhs": "K",
+ "rhs": "h*f-W",
+ "vars": [
+  {
+   "s": "K",
+   "tex": "K_{\\max}",
+   "name": "greatest kinetic energy",
+   "unit": "J",
+   "about": "Of the fastest electrons that escape."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "Planck constant",
+   "unit": "J·s",
+   "about": "6.63 × 10⁻³⁴.",
+   "const": 6.63e-34
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency of the light",
+   "unit": "Hz",
+   "about": "Must be high enough to free an electron."
+  },
+  {
+   "s": "W",
+   "tex": "\\Phi",
+   "name": "work function",
+   "unit": "J",
+   "about": "The least energy needed to leave the metal."
+  }
+ ],
+ "what": "The electron keeps the photon's energy minus what it needed to escape the metal.",
+ "why": "It proved that light comes in packets, and won Einstein the Nobel Prize.",
+ "where": [
+  "Light sensors",
+  "Night vision",
+  "Studying metal surfaces"
+ ],
+ "solve": {
+  "K": "h*f-W",
+  "W": "h*f-K",
+  "f": "(K+W)/h"
+ },
+ "steps": {
+  "W": [
+   "Start with $K_{\\max} = hf - \\Phi$.",
+   "Add $\\Phi$ to both sides, then subtract $K_{\\max}$: $\\Phi = hf - K_{\\max}$."
+  ],
+  "f": [
+   "Start with $K_{\\max} = hf - \\Phi$.",
+   "Add $\\Phi$ to both sides, then divide by $h$: $f = \\frac{K_{\\max} + \\Phi}{h}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "h*f+W",
+   "why": "Escaping costs energy, so subtract."
+  },
+  {
+   "e": "W-h*f",
+   "why": "The wrong way round. This would be negative."
+  },
+  {
+   "e": "h*f*W",
+   "why": "The work function is taken away, not multiplied."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Light of frequency 1 × 10¹⁵ Hz hits a metal with a work function of 4 × 10⁻¹⁹ J. Find the greatest kinetic energy of the electrons. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "f": 1000000000000000,
+    "W": 4e-19
+   },
+   "find": "K"
+  },
+  {
+   "q": "Light of frequency 8 × 10¹⁴ Hz frees electrons with up to 1.3 × 10⁻¹⁹ J. Find the metal's work function. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "f": 800000000000000,
+    "K": 1.3e-19
+   },
+   "find": "W"
+  }
+ ],
+ "worked": {
+  "q": "Light of frequency 1.2 × 10¹⁵ Hz hits a metal with a work function of 5 × 10⁻¹⁹ J. Find the greatest kinetic energy of the electrons. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+  "steps": [
+   "Write down what you know: $h = 6.63 \\times 10^{-34}\\text{ J·s}$, $f = 1.2 \\times 10^{15}\\text{ Hz}$ and $\\Phi = 5 \\times 10^{-19}\\text{ J}$.",
+   "Use $K_{\\max} = hf - \\Phi$.",
+   "Substitute the values: $K_{\\max} = {6.63 \\times 10^{-34}} \\times {1.2 \\times 10^{15}} - {5 \\times 10^{-19}}$."
+  ],
+  "answer": "$K_{\\max} = 2.956 \\times 10^{-19}\\text{ J}$"
+ },
+ "assume": [
+  "Each electron absorbs one photon.",
+  "The photon has at least as much energy as the work function. If not, no electron escapes."
+ ],
+ "compare": {
+  "q": "Light below the threshold frequency shines on a metal. You make it much brighter. Electrons are released…",
+  "options": [
+   "Slowly",
+   "Quickly",
+   "Not at all"
+  ],
+  "answer": 2,
+  "why": "Each photon is still too weak, however many there are."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    1000000000000000,
+    2000000000000000,
+    100000000000000,
+    1300000000000000
+   ]
+  },
+  "fixed": {
+   "W": 4e-19
+  },
+  "look": "Raise the frequency. The energy climbs in a straight line.",
+  "out": "K",
+  "tasks": [
+   {
+    "out": 9.26e-19
+   },
+   {
+    "out": 5.3e-19
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.photon-energy"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Photoelectric effect",
+   "url": "https://en.wikipedia.org/wiki/Photoelectric_effect"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8a93d8fd4082daa4",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8a93d8fd4082daa4",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "8a93d8fd4082daa4",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

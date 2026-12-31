@@ -1,0 +1,230 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.joule-heating",
+ "name": "Heating by a current",
+ "category": "formula",
+ "cue": "the heat a current makes in a resistor",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "I^2*R*t",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "heat",
+   "unit": "J",
+   "about": "The energy given out."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "The current through the resistor."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "resistance",
+   "unit": "Ω",
+   "about": "How strongly it opposes the current."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time",
+   "unit": "s",
+   "about": "How long the current flows."
+  }
+ ],
+ "what": "The heat is the current squared times the resistance times the time.",
+ "why": "It explains kettles and fuses, and why power lines use high voltage and low current.",
+ "where": [
+  "Electric kettles",
+  "Fuses",
+  "Losses in power lines"
+ ],
+ "solve": {
+  "Q": "I^2*R*t",
+  "R": "Q/(I^2*t)",
+  "t": "Q/(I^2*R)",
+  "I": "sqrt(Q/(R*t))"
+ },
+ "steps": {
+  "R": [
+   "Start with $Q = I^{2}Rt$.",
+   "Divide both sides by $I^{2}t$: $R = \\frac{Q}{I^{2}t}$."
+  ],
+  "t": [
+   "Start with $Q = I^{2}Rt$.",
+   "Divide both sides by $I^{2}R$: $t = \\frac{Q}{I^{2}R}$."
+  ],
+  "I": [
+   "Start with $Q = I^{2}Rt$.",
+   "Divide by $Rt$, then take the square root: $I = \\sqrt{\\frac{Q}{Rt}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I*R*t",
+   "why": "The current must be squared."
+  },
+  {
+   "e": "I^2*R/t",
+   "why": "Longer time means more heat, so multiply."
+  },
+  {
+   "e": "I*R^2*t",
+   "why": "The square is on the current, not the resistance."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A current of 3 A flows through a 20 Ω heater for 60 s. Find the heat produced.",
+   "given": {
+    "I": 3,
+    "R": 20,
+    "t": 60
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A 5 Ω resistor gives out 4000 J in 50 s. Find the current.",
+   "given": {
+    "Q": 4000,
+    "R": 5,
+    "t": 50
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "I": [
+   1,
+   6,
+   1
+  ],
+  "R": [
+   5,
+   50,
+   5
+  ],
+  "t": [
+   10,
+   60,
+   10
+  ]
+ },
+ "worked": {
+  "q": "Find the heat produced when 2 A flows through 10 Ω for 30 s.",
+  "steps": [
+   "Write down what you know: $I = 2\\text{ A}$, $R = 10\\text{ Ω}$ and $t = 30\\text{ s}$.",
+   "Use $Q = I^{2}Rt$.",
+   "Substitute the values: $Q = {2}^{2} \\times {10} \\times {30}$."
+  ],
+  "answer": "$Q = 1200\\text{ J}$"
+ },
+ "assume": [
+  "The resistance doesn't change as it warms.",
+  "All the electrical energy becomes heat."
+ ],
+ "compare": {
+  "q": "The current through a wire doubles. The heat produced each second is…",
+  "options": [
+   "Twice as much",
+   "Four times as much",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The current is squared."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "I": [
+    1,
+    6,
+    1,
+    3
+   ],
+   "R": [
+    5,
+    50,
+    5,
+    20
+   ],
+   "t": [
+    10,
+    60,
+    10,
+    30
+   ]
+  },
+  "look": "Double the current, then double the resistance instead. Compare the two.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 18000
+   },
+   {
+    "out": 2100
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.electrical-power",
+  "physics.vault.ohms-law"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Joule heating",
+   "url": "https://en.wikipedia.org/wiki/Joule_heating"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ea3a10a557c4282c",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ea3a10a557c4282c",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "ea3a10a557c4282c",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

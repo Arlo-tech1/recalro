@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.gas-moles",
+ "name": "Moles from a gas volume",
+ "category": "formula",
+ "cue": "the moles in a volume of gas at 0 °C and 1 atm",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "V/m",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount",
+   "unit": "mol",
+   "about": "How many moles of gas."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume",
+   "unit": "L",
+   "about": "Measured at 0 °C and 1 atm."
+  },
+  {
+   "s": "m",
+   "tex": "V_m",
+   "name": "molar volume",
+   "unit": "L/mol",
+   "about": "22.4 at 0 °C and 1 atm.",
+   "const": 22.4
+  }
+ ],
+ "what": "The moles are the volume divided by the molar volume.",
+ "why": "One mole of any gas takes up nearly the same space, whatever the gas is.",
+ "where": [
+  "Gas collected in the lab",
+  "Airbags",
+  "Balloons"
+ ],
+ "solve": {
+  "n": "V/m",
+  "V": "n*m"
+ },
+ "steps": {
+  "V": [
+   "Start with $n = \\frac{V}{V_m}$.",
+   "Multiply both sides by $V_m$: $V = nV_m$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V*m",
+   "why": "A mole fills 22.4 L, so divide to count the moles."
+  },
+  {
+   "e": "m/V",
+   "why": "Upside down."
+  },
+  {
+   "e": "1/(V*m)",
+   "why": "The volume goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the moles in 11.2 L of oxygen at 0 °C and 1 atm. Use 22.4 L/mol.",
+   "given": {
+    "V": 11.2
+   },
+   "find": "n"
+  },
+  {
+   "q": "Find the volume of 0.25 mol of carbon dioxide at 0 °C and 1 atm. Use 22.4 L/mol.",
+   "given": {
+    "n": 0.25
+   },
+   "find": "V"
+  }
+ ],
+ "range": {
+  "V": [
+   1,
+   60,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the moles in 5.6 L of nitrogen at 0 °C and 1 atm. Use 22.4 L/mol.",
+  "steps": [
+   "Write down what you know: $V = 5.6\\text{ L}$ and $V_m = 22.4\\text{ L/mol}$.",
+   "Use $n = \\frac{V}{V_m}$.",
+   "Substitute the values: $n = \\frac{{5.6}}{{22.4}}$."
+  ],
+  "answer": "$n = 0.25\\text{ mol}$"
+ },
+ "assume": [
+  "The gas is at 0 °C and 1 atm. At 25 °C the molar volume is about 24.5 L/mol.",
+  "The gas behaves ideally."
+ ],
+ "compare": {
+  "q": "At the same temperature and pressure, 1 mol of helium and 1 mol of carbon dioxide have…",
+  "options": [
+   "Nearly the same volume",
+   "Very different volumes",
+   "The same mass"
+  ],
+  "answer": 0,
+  "why": "The volume depends on the number of particles, not on their size or mass."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "V": [
+    1,
+    60,
+    1,
+    22
+   ]
+  },
+  "look": "Read off the moles at 44.8 L. It is exactly two.",
+  "out": "n",
+  "tasks": [
+   {
+    "out": 2.5
+   },
+   {
+    "out": 0.625
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles",
+  "physics.vault.ideal-gas"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Molar volume",
+   "url": "https://en.wikipedia.org/wiki/Molar_volume"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f5049f813e16322c",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f5049f813e16322c",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "f5049f813e16322c",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

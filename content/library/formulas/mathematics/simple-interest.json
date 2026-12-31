@@ -1,0 +1,229 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.simple-interest",
+ "name": "Simple interest",
+ "category": "formula",
+ "cue": "interest worked out on the starting amount only",
+ "target": "I",
+ "lhs": "I",
+ "rhs": "P*r*t",
+ "vars": [
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "interest",
+   "unit": "",
+   "about": "The extra money earned or owed."
+  },
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "starting amount",
+   "unit": "",
+   "about": "Also called the principal."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "rate each year",
+   "unit": "",
+   "about": "As a decimal: 5% is 0.05."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time in years",
+   "unit": "",
+   "about": "How long the money is left."
+  }
+ ],
+ "what": "The interest is the starting amount times the rate times the time.",
+ "why": "It is the simplest way to price a loan, and the first step towards compound interest.",
+ "where": [
+  "Short loans",
+  "Bonds",
+  "Cooperative savings"
+ ],
+ "solve": {
+  "I": "P*r*t",
+  "P": "I/(r*t)",
+  "r": "I/(P*t)",
+  "t": "I/(P*r)"
+ },
+ "steps": {
+  "P": [
+   "Start with $I = Prt$.",
+   "Divide both sides by $rt$: $P = \\frac{I}{rt}$."
+  ],
+  "r": [
+   "Start with $I = Prt$.",
+   "Divide both sides by $Pt$: $r = \\frac{I}{Pt}$."
+  ],
+  "t": [
+   "Start with $I = Prt$.",
+   "Divide both sides by $Pr$: $t = \\frac{I}{Pr}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P*(1+r*t)",
+   "why": "That is the total to pay back, not the interest alone."
+  },
+  {
+   "e": "P*(1+r)^t",
+   "why": "That is a compound interest total."
+  },
+  {
+   "e": "P*r/t",
+   "why": "More time earns more interest, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the simple interest on 20000 naira at a rate of 0.06 a year for 3 years.",
+   "given": {
+    "P": 20000,
+    "r": 0.06,
+    "t": 3
+   },
+   "find": "I"
+  },
+  {
+   "q": "A loan of 5000 naira earns 900 naira of simple interest in 2 years. Find the rate as a decimal.",
+   "given": {
+    "P": 5000,
+    "I": 900,
+    "t": 2
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "t": [
+   1,
+   10,
+   1
+  ],
+  "r": [
+   0.02,
+   0.2,
+   0.01
+  ],
+  "P": [
+   1000,
+   20000,
+   1000
+  ]
+ },
+ "worked": {
+  "q": "Find the simple interest on 10000 naira at a rate of 0.05 a year for 4 years.",
+  "steps": [
+   "Write down what you know: $P = 10\\,000$, $r = 0.05$ and $t = 4$.",
+   "Use $I = Prt$.",
+   "Substitute the values: $I = {10\\,000} \\times {0.05} \\times {4}$."
+  ],
+  "answer": "$I = 2000$"
+ },
+ "assume": [
+  "The rate is a decimal and doesn't change.",
+  "Interest isn't added to the starting amount."
+ ],
+ "compare": {
+  "q": "With simple interest, the interest earned each year…",
+  "options": [
+   "Grows",
+   "Stays the same",
+   "Shrinks"
+  ],
+  "answer": 1,
+  "why": "It is always worked out on the starting amount."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "t": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "r": [
+    0.02,
+    0.2,
+    0.01,
+    0.08
+   ],
+   "P": [
+    1000,
+    20000,
+    1000,
+    8000
+   ]
+  },
+  "look": "The line is straight. Each year adds the same amount.",
+  "out": "I",
+  "tasks": [
+   {
+    "out": 8100
+   },
+   {
+    "out": 1600
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.compound-interest"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Interest",
+   "url": "https://en.wikipedia.org/wiki/Interest"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "879068ae8d02022c",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "879068ae8d02022c",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "879068ae8d02022c",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

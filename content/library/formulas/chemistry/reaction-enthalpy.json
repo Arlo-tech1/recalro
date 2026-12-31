@@ -1,0 +1,193 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.reaction-enthalpy",
+ "name": "Enthalpy of reaction",
+ "category": "law",
+ "cue": "the energy change from enthalpies of formation",
+ "target": "H",
+ "lhs": "H",
+ "rhs": "P-r",
+ "vars": [
+  {
+   "s": "H",
+   "tex": "\\Delta H",
+   "name": "enthalpy of reaction",
+   "unit": "kJ/mol",
+   "about": "Negative means heat is given out."
+  },
+  {
+   "s": "P",
+   "tex": "H_{\\text{prod}}",
+   "name": "total for the products",
+   "unit": "kJ/mol",
+   "about": "Each formation enthalpy times its number of moles, added."
+  },
+  {
+   "s": "r",
+   "tex": "H_{\\text{react}}",
+   "name": "total for the reactants",
+   "unit": "kJ/mol",
+   "about": "Worked out in the same way. Elements count as zero."
+  }
+ ],
+ "what": "Take the reactants' total from the products' total.",
+ "why": "It finds the heat of reactions that are too slow or too dangerous to measure. It follows from Hess's law.",
+ "where": [
+  "Comparing fuels",
+  "Rocket design",
+  "Chemical plants"
+ ],
+ "solve": {
+  "H": "P-r",
+  "P": "H+r",
+  "r": "P-H"
+ },
+ "steps": {
+  "P": [
+   "Start with $\\Delta H = H_{\\text{prod}} - H_{\\text{react}}$.",
+   "Add the reactants' total to both sides: $H_{\\text{prod}} = \\Delta H + H_{\\text{react}}$."
+  ],
+  "r": [
+   "Start with $\\Delta H = H_{\\text{prod}} - H_{\\text{react}}$.",
+   "Add the reactants' total, then subtract $\\Delta H$: $H_{\\text{react}} = H_{\\text{prod}} - \\Delta H$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "r-P",
+   "why": "The wrong way round. It is products minus reactants for formation enthalpies."
+  },
+  {
+   "e": "P+r",
+   "why": "Take away the reactants. Don't add them."
+  },
+  {
+   "e": "(P-r)/2",
+   "why": "There is no half here."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Methane burns. The products' formation enthalpies total -965 kJ/mol and the reactants' total -75 kJ/mol. Find the enthalpy of reaction.",
+   "given": {
+    "P": -965,
+    "r": -75
+   },
+   "find": "H"
+  },
+  {
+   "q": "A reaction has an enthalpy change of 178 kJ/mol. Its reactants' formation enthalpies total -1207 kJ/mol. Find the products' total.",
+   "given": {
+    "H": 178,
+    "r": -1207
+   },
+   "find": "P"
+  }
+ ],
+ "worked": {
+  "q": "Two moles of hydrogen burn to make liquid water. The products' formation enthalpies total -572 kJ/mol and the reactants' total 0 kJ/mol. Find the enthalpy of reaction.",
+  "steps": [
+   "Write down what you know: $H_{\\text{prod}} = -572\\text{ kJ/mol}$ and $H_{\\text{react}} = 0\\text{ kJ/mol}$.",
+   "Use $\\Delta H = H_{\\text{prod}} - H_{\\text{react}}$.",
+   "Substitute the values: $\\Delta H = (-572) - {0}$."
+  ],
+  "answer": "$\\Delta H = -572\\text{ kJ/mol}$"
+ },
+ "assume": [
+  "All values are for the same conditions, usually 25 °C and 1 bar.",
+  "Each value is multiplied by the number of moles in the equation."
+ ],
+ "compare": {
+  "q": "The products' total is lower than the reactants' total. The reaction…",
+  "options": [
+   "Gives out heat",
+   "Takes in heat",
+   "Has no heat change"
+  ],
+  "answer": 0,
+  "why": "The enthalpy change is negative, which means exothermic."
+ },
+ "sim": {
+  "scene": "bars",
+  "inputs": {
+   "P": [
+    -1000,
+    200,
+    50,
+    -400
+   ],
+   "r": [
+    -500,
+    200,
+    50,
+    -100
+   ]
+  },
+  "look": "Lift the products above the reactants. The reaction changes from giving out heat to taking it in.",
+  "out": "H",
+  "tasks": [
+   {
+    "out": 50
+   },
+   {
+    "out": -600
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.molar-enthalpy",
+  "chem.vault.gibbs-energy"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Hess's law",
+   "url": "https://en.wikipedia.org/wiki/Hess%27s_law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ba776b618c02bb29",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ba776b618c02bb29",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "ba776b618c02bb29",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

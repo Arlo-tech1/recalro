@@ -142,7 +142,7 @@
   "steps": [
    "Write down what you know: $f = 0.025$, $L = 200\\text{ m}$, $D = 0.2\\text{ m}$, $v = 1\\text{ m/s}$ and $g = 9.81\\text{ m/s²}$.",
    "Use $h_f = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}$.",
-   "Substitute the values: $h_f = \\frac{\\frac{{0.025} \\times {200}}{{0.2}} \\times {1}^{2}} \\times {2 \\times {9.81}}$."
+   "Substitute the values: $h_f = \\frac{\\frac{{0.025} \\times {200}}{{0.2}} \\times {1}^{2}}{2 \\times {9.81}}$."
   ],
   "answer": "$h_f \\approx 1.274\\text{ m}$"
  },
@@ -218,7 +218,7 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
-  "version": 1,
+  "version": 2,
   "history": [
    {
     "state": "ai-draft",
@@ -235,13 +235,44 @@
     "version": 1,
     "contentHash": "5db1e868014d1d09",
     "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   },
+   {
+    "state": "corrections-required",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "a7807bc6a7de19a4",
+    "note": "Worked example displayed wrongly: a times sign or gap was in the wrong place. The answer was right."
+   },
+   {
+    "state": "corrections-required",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "a7807bc6a7de19a4",
+    "note": "Edited: Worked example's substitution step now displays correctly. No numbers changed."
+   },
+   {
+    "state": "awaiting-review",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "a7807bc6a7de19a4"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "a7807bc6a7de19a4",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
    }
   ],
   "beta": {
    "authorisedBy": "Recalro owner",
    "at": "2026-12-31",
-   "version": 1,
-   "contentHash": "5db1e868014d1d09",
+   "version": 2,
+   "contentHash": "a7807bc6a7de19a4",
    "checks": {
     "structure": "pass",
     "worked": "pass",

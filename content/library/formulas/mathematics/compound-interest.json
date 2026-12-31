@@ -1,0 +1,226 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.compound-interest",
+ "name": "Compound interest",
+ "category": "formula",
+ "cue": "the total when interest earns interest",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "P*(1+r)^n",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "final amount",
+   "unit": "",
+   "about": "The starting amount and all the interest."
+  },
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "starting amount",
+   "unit": "",
+   "about": "Also called the principal."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "rate each period",
+   "unit": "",
+   "about": "As a decimal: 5% is 0.05."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "number of periods",
+   "unit": "",
+   "about": "How many times interest is added."
+  }
+ ],
+ "what": "Multiply the starting amount by one plus the rate, once for every period.",
+ "why": "It shows why savings and debts both grow faster and faster.",
+ "where": [
+  "Savings accounts",
+  "Loans",
+  "Inflation and population"
+ ],
+ "solve": {
+  "A": "P*(1+r)^n",
+  "P": "A/(1+r)^n",
+  "r": "(A/P)^(1/n)-1"
+ },
+ "steps": {
+  "P": [
+   "Start with $A = P\\left(1 + r\\right)^{n}$.",
+   "Divide both sides by $(1 + r)^{n}$: $P = \\frac{A}{\\left(1 + r\\right)^{n}}$."
+  ],
+  "r": [
+   "Start with $A = P\\left(1 + r\\right)^{n}$.",
+   "Divide by $P$, take the nth root, then subtract 1: $r = \\left(\\frac{A}{P}\\right)^{\\frac{1}{n}} - 1$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P*(1+r*n)",
+   "why": "That is simple interest, where the interest earns nothing."
+  },
+  {
+   "e": "P*r^n",
+   "why": "Add 1 to the rate first, to keep the starting amount."
+  },
+  {
+   "e": "P*(1+r)^n-P",
+   "why": "That is only the interest, not the total."
+  }
+ ],
+ "problems": [
+  {
+   "q": "You save 50000 naira at a rate of 0.1 a year for 2 years, with interest added yearly. Find the total.",
+   "given": {
+    "P": 50000,
+    "r": 0.1,
+    "n": 2
+   },
+   "find": "A"
+  },
+  {
+   "q": "A sum grows to 12100 naira after 2 years at a rate of 0.1 a year, with interest added yearly. Find the starting amount.",
+   "given": {
+    "A": 12100,
+    "r": 0.1,
+    "n": 2
+   },
+   "find": "P"
+  }
+ ],
+ "range": {
+  "n": [
+   1,
+   20,
+   1
+  ],
+  "r": [
+   0.02,
+   0.2,
+   0.01
+  ],
+  "P": [
+   1000,
+   20000,
+   1000
+  ]
+ },
+ "worked": {
+  "q": "You save 10000 naira at a rate of 0.05 a year for 3 years, with interest added yearly. Find the total.",
+  "steps": [
+   "Write down what you know: $P = 10\\,000$, $r = 0.05$ and $n = 3$.",
+   "Use $A = P\\left(1 + r\\right)^{n}$.",
+   "Substitute the values: $A = {10\\,000}\\left(1 + {0.05}\\right)^{{3}}$."
+  ],
+  "answer": "$A \\approx 11\\,580$"
+ },
+ "assume": [
+  "The rate stays the same.",
+  "The rate matches the period: a monthly rate for months.",
+  "Nothing is added or taken out."
+ ],
+ "compare": {
+  "q": "At the same rate, over 10 years, which grows more?",
+  "options": [
+   "Simple interest",
+   "Compound interest",
+   "They grow equally"
+  ],
+  "answer": 1,
+  "why": "With compound interest, earlier interest also earns interest."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "n": [
+    1,
+    20,
+    1,
+    8
+   ],
+   "r": [
+    0.02,
+    0.2,
+    0.01,
+    0.08
+   ],
+   "P": [
+    1000,
+    20000,
+    1000,
+    8000
+   ]
+  },
+  "look": "Leave the money longer. The curve bends upwards.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 24000
+   },
+   {
+    "out": 12000
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.simple-interest",
+  "maths.vault.geometric-term"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Compound interest",
+   "url": "https://en.wikipedia.org/wiki/Compound_interest"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "672efe5350fc56f5",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "672efe5350fc56f5",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "672efe5350fc56f5",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

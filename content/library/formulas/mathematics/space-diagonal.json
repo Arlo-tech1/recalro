@@ -1,0 +1,219 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.space-diagonal",
+ "name": "Distance in three dimensions",
+ "category": "formula",
+ "cue": "the straight-line length across a box",
+ "target": "d",
+ "lhs": "d",
+ "rhs": "sqrt(x^2+y^2+z^2)",
+ "vars": [
+  {
+   "s": "d",
+   "tex": "d",
+   "name": "diagonal",
+   "unit": "m",
+   "about": "Corner to opposite corner."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "length",
+   "unit": "m",
+   "about": "Along the first direction."
+  },
+  {
+   "s": "y",
+   "tex": "y",
+   "name": "width",
+   "unit": "m",
+   "about": "Along the second direction."
+  },
+  {
+   "s": "z",
+   "tex": "z",
+   "name": "height",
+   "unit": "m",
+   "about": "Along the third direction."
+  }
+ ],
+ "what": "Square the three lengths, add them, then take the square root.",
+ "why": "It is Pythagoras used twice, and gives the size of a vector in space.",
+ "where": [
+  "Fitting a pole in a room",
+  "Drone distances",
+  "Size of a 3D force"
+ ],
+ "solve": {
+  "d": "sqrt(x^2+y^2+z^2)",
+  "x": "sqrt(d^2-y^2-z^2)"
+ },
+ "steps": {
+  "x": [
+   "Start with $d = \\sqrt{x^{2} + y^{2} + z^{2}}$.",
+   "Square both sides, subtract $y^{2} + z^{2}$, then take the square root: $x = \\sqrt{d^{2} - y^{2} - z^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "x+y+z",
+   "why": "That is the path along the edges, not the straight line."
+  },
+  {
+   "e": "x^2+y^2+z^2",
+   "why": "Take the square root to get a length."
+  },
+  {
+   "e": "sqrt(x^2+y^2)+z",
+   "why": "The height must be squared inside the root too."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the longest straight pole that fits corner to corner in a room 4 m long, 3 m wide and 2.5 m high.",
+   "given": {
+    "x": 4,
+    "y": 3,
+    "z": 2.5
+   },
+   "find": "d"
+  },
+  {
+   "q": "A box has a diagonal of 7 m, a width of 3 m and a height of 2 m. Find its length.",
+   "given": {
+    "d": 7,
+    "y": 3,
+    "z": 2
+   },
+   "find": "x"
+  }
+ ],
+ "range": {
+  "z": [
+   1,
+   10,
+   1
+  ],
+  "x": [
+   1,
+   10,
+   1
+  ],
+  "y": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the diagonal of a box 2 m long, 3 m wide and 6 m high.",
+  "steps": [
+   "Write down what you know: $x = 2\\text{ m}$, $y = 3\\text{ m}$ and $z = 6\\text{ m}$.",
+   "Use $d = \\sqrt{x^{2} + y^{2} + z^{2}}$.",
+   "Substitute the values: $d = \\sqrt{{2}^{2} + {3}^{2} + {6}^{2}}$."
+  ],
+  "answer": "$d = 7\\text{ m}$"
+ },
+ "assume": [
+  "The three lengths are at right angles to each other."
+ ],
+ "compare": {
+  "q": "The diagonal of a box is always…",
+  "options": [
+   "Shorter than its longest edge",
+   "Longer than its longest edge",
+   "Equal to the sum of its edges"
+  ],
+  "answer": 1,
+  "why": "Adding more squares always makes the total larger."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "z": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "x": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "y": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Shrink two of the lengths. The diagonal gets close to the third.",
+  "out": "d",
+  "tasks": [
+   {
+    "out": 12
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.pythagoras",
+  "maths.vault.distance-points"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Euclidean distance",
+   "url": "https://en.wikipedia.org/wiki/Euclidean_distance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e299823c986bb69a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e299823c986bb69a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "e299823c986bb69a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

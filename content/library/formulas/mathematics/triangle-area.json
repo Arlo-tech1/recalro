@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.triangle-area",
+ "name": "Area of a triangle",
+ "category": "formula",
+ "cue": "the area from the base and the height",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "1/2*b*h",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The space inside."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "base",
+   "unit": "m",
+   "about": "Any side you choose."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "height",
+   "unit": "m",
+   "about": "At right angles to the base."
+  }
+ ],
+ "what": "The area is half the base times the height.",
+ "why": "Any shape with straight sides can be cut into triangles.",
+ "where": [
+  "Roof ends",
+  "Sails",
+  "Land surveying"
+ ],
+ "solve": {
+  "A": "1/2*b*h",
+  "b": "2*A/h",
+  "h": "2*A/b"
+ },
+ "steps": {
+  "b": [
+   "Start with $A = \\frac{1}{2}bh$.",
+   "Multiply by 2, then divide by $h$: $b = \\frac{2A}{h}$."
+  ],
+  "h": [
+   "Start with $A = \\frac{1}{2}bh$.",
+   "Multiply by 2, then divide by $b$: $h = \\frac{2A}{b}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "b*h",
+   "why": "That is the whole rectangle. A triangle fills half of it."
+  },
+  {
+   "e": "1/2*(b+h)",
+   "why": "Multiply the base and the height."
+  },
+  {
+   "e": "b+h",
+   "why": "Adding lengths gives a length, not an area."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the area of a triangle with a base of 8 m and a height of 5 m.",
+   "given": {
+    "b": 8,
+    "h": 5
+   },
+   "find": "A"
+  },
+  {
+   "q": "A triangle has an area of 30 m² and a base of 12 m. Find its height.",
+   "given": {
+    "A": 30,
+    "b": 12
+   },
+   "find": "h"
+  }
+ ],
+ "range": {
+  "b": [
+   1,
+   20,
+   1
+  ],
+  "h": [
+   1,
+   15,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the area of a triangular sail with a base of 3 m and a height of 7 m.",
+  "steps": [
+   "Write down what you know: $b = 3\\text{ m}$ and $h = 7\\text{ m}$.",
+   "Use $A = \\frac{1}{2}bh$.",
+   "Substitute the values: $A = \\frac{1}{2} \\times {3} \\times {7}$."
+  ],
+  "answer": "$A = 10.5\\text{ m²}$"
+ },
+ "assume": [
+  "The height is at right angles to the base, not along a sloping side."
+ ],
+ "compare": {
+  "q": "You slide the top of a triangle sideways, keeping its height the same. The area…",
+  "options": [
+   "Grows",
+   "Shrinks",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "The base and height haven't changed."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "b": [
+    1,
+    20,
+    1,
+    8
+   ],
+   "h": [
+    1,
+    15,
+    1,
+    6
+   ]
+  },
+  "look": "Double the base and halve the height. The area doesn't change.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 60
+   },
+   {
+    "out": 14
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.triangle-area-sine",
+  "maths.vault.trapezium-area"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Area of a triangle",
+   "url": "https://en.wikipedia.org/wiki/Area_of_a_triangle"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "99cd6f3284a70f6f",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "99cd6f3284a70f6f",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "99cd6f3284a70f6f",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

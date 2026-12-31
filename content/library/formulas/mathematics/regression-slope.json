@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.regression-slope",
+ "name": "Slope of a best-fit line",
+ "category": "formula",
+ "cue": "the slope of the line through scattered data",
+ "target": "b",
+ "lhs": "b",
+ "rhs": "r*y/x",
+ "vars": [
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "slope",
+   "unit": "",
+   "about": "How much y changes for each unit of x."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "correlation",
+   "unit": "",
+   "about": "Between −1 and 1."
+  },
+  {
+   "s": "y",
+   "tex": "s_y",
+   "name": "spread of y",
+   "unit": "",
+   "about": "The standard deviation of y."
+  },
+  {
+   "s": "x",
+   "tex": "s_x",
+   "name": "spread of x",
+   "unit": "",
+   "about": "The standard deviation of x."
+  }
+ ],
+ "what": "Multiply the correlation by the spread of y over the spread of x.",
+ "why": "It turns a correlation into a prediction.",
+ "where": [
+  "Predicting exam scores",
+  "Economics",
+  "Medical studies"
+ ],
+ "solve": {
+  "b": "r*y/x",
+  "r": "b*x/y"
+ },
+ "steps": {
+  "r": [
+   "Start with $b = \\frac{rs_y}{s_x}$.",
+   "Multiply by $s_x$, then divide by $s_y$: $r = \\frac{bs_x}{s_y}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "r*x/y",
+   "why": "The spread of y goes on top, because the slope is y for each x."
+  },
+  {
+   "e": "y/x",
+   "why": "The correlation is needed too. This is only right when it is 1."
+  },
+  {
+   "e": "r*y*x",
+   "why": "Divide by the spread of x."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Two measures have a correlation of 0.8. The spread of y is 10 and the spread of x is 4. Find the slope of the best-fit line.",
+   "given": {
+    "r": 0.8,
+    "y": 10,
+    "x": 4
+   },
+   "find": "b"
+  },
+  {
+   "q": "A best-fit line has a slope of 1.5. The spread of x is 2 and the spread of y is 6. Find the correlation.",
+   "given": {
+    "b": 1.5,
+    "x": 2,
+    "y": 6
+   },
+   "find": "r"
+  }
+ ],
+ "worked": {
+  "q": "Study hours and scores have a correlation of 0.6. The spread of scores (y) is 15 and the spread of hours (x) is 3. Find the slope.",
+  "steps": [
+   "Write down what you know: $r = 0.6$, $s_y = 15$ and $s_x = 3$.",
+   "Use $b = \\frac{rs_y}{s_x}$.",
+   "Substitute the values: $b = \\frac{{0.6} \\times {15}}{{3}}$."
+  ],
+  "answer": "$b = 3$"
+ },
+ "assume": [
+  "The points lie roughly along a straight line.",
+  "The line predicts y from x."
+ ],
+ "compare": {
+  "q": "The correlation is zero. The best-fit line is…",
+  "options": [
+   "Steep",
+   "Flat",
+   "Vertical"
+  ],
+  "answer": 1,
+  "why": "The slope is zero, so x tells you nothing about y."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "r": [
+    -1,
+    1,
+    0.1,
+    0.5
+   ],
+   "y": [
+    2,
+    20,
+    2,
+    10
+   ],
+   "x": [
+    1,
+    10,
+    1,
+    5
+   ]
+  },
+  "look": "Take the correlation below zero. The line slopes downwards.",
+  "out": "b",
+  "tasks": [
+   {
+    "out": 0.8
+   },
+   {
+    "out": -1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.z-score",
+  "maths.vault.gradient"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Simple linear regression",
+   "url": "https://en.wikipedia.org/wiki/Simple_linear_regression"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b112d91ae3c9711e",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b112d91ae3c9711e",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "b112d91ae3c9711e",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

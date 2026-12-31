@@ -1,0 +1,197 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.newton-method",
+ "name": "Newton's method",
+ "category": "formula",
+ "cue": "improving a guess at a root",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "p-f/d",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "x_1",
+   "name": "better guess",
+   "unit": "",
+   "about": "The next guess at the root."
+  },
+  {
+   "s": "p",
+   "tex": "x_0",
+   "name": "first guess",
+   "unit": "",
+   "about": "Where you start."
+  },
+  {
+   "s": "f",
+   "tex": "f(x_0)",
+   "name": "value of the function",
+   "unit": "",
+   "about": "The height of the curve at your guess."
+  },
+  {
+   "s": "d",
+   "tex": "f'(x_0)",
+   "name": "slope of the curve",
+   "unit": "",
+   "about": "The gradient at your guess. It can't be zero."
+  }
+ ],
+ "what": "Take the function's value divided by its slope away from your guess.",
+ "why": "It slides down the tangent towards the root, and usually gets close in a few steps.",
+ "where": [
+  "Calculators finding roots",
+  "Engineering software",
+  "Fitting data"
+ ],
+ "solve": {
+  "n": "p-f/d"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "p+f/d",
+   "why": "Subtract. Adding usually moves away from the root."
+  },
+  {
+   "e": "p-d/f",
+   "why": "Divide the value by the slope, not the other way round."
+  },
+  {
+   "e": "p-f*d",
+   "why": "Divide by the slope. Don't multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "To solve $x^2 = 2$, start with a guess of 1.5. There the function $x^2 - 2$ is 0.25 and its slope is 3. Find the next guess.",
+   "given": {
+    "p": 1.5,
+    "f": 0.25,
+    "d": 3
+   },
+   "find": "n"
+  },
+  {
+   "q": "A guess of 4 gives a function value of -6 and a slope of 12. Find the next guess.",
+   "given": {
+    "p": 4,
+    "f": -6,
+    "d": 12
+   },
+   "find": "n"
+  }
+ ],
+ "worked": {
+  "q": "To solve $x^2 = 10$, start with a guess of 3. There the function $x^2 - 10$ is -1 and its slope is 6. Find the next guess.",
+  "steps": [
+   "Write down what you know: $x_0 = 3$, $f(x_0) = -1$ and $f'(x_0) = 6$.",
+   "Use $x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)}$.",
+   "Substitute the values: $x_1 = {3} - \\frac{(-1)}{{6}}$."
+  ],
+  "answer": "$x_1 \\approx 3.167$"
+ },
+ "assume": [
+  "The slope at the guess isn't zero.",
+  "The first guess is fairly close to the root."
+ ],
+ "compare": {
+  "q": "Your guess lands exactly on the root. The next guess is…",
+  "options": [
+   "The same",
+   "Further away",
+   "Impossible to find"
+  ],
+  "answer": 0,
+  "why": "The function is zero there, so nothing is taken away."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    -6,
+    6,
+    0.5,
+    3
+   ],
+   "p": [
+    1,
+    8,
+    1,
+    3
+   ],
+   "d": [
+    1,
+    10,
+    1,
+    2
+   ]
+  },
+  "look": "Set the function's value to zero. The guess stops moving.",
+  "out": "n",
+  "tasks": [
+   {
+    "out": 6.4
+   },
+   {
+    "out": 2.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.power-rule",
+  "maths.vault.gradient"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Newton's method",
+   "url": "https://en.wikipedia.org/wiki/Newton%27s_method"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "60cf70b4e2433077",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "60cf70b4e2433077",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "60cf70b4e2433077",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

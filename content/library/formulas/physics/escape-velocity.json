@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.escape-velocity",
+ "name": "Escape velocity",
+ "category": "formula",
+ "cue": "the speed needed to leave a planet for good",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "sqrt(2*G*M/r)",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "escape velocity",
+   "unit": "m/s",
+   "about": "The launch speed that just escapes."
+  },
+  {
+   "s": "G",
+   "tex": "G",
+   "name": "gravitational constant",
+   "unit": "N·m²/kg²",
+   "about": "6.67 × 10⁻¹¹.",
+   "const": 6.67e-11
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "mass of the planet",
+   "unit": "kg",
+   "about": "The body you are leaving."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "starting distance",
+   "unit": "m",
+   "about": "From the planet's centre."
+  }
+ ],
+ "what": "It is the square root of twice G times the mass, divided by the distance from the centre.",
+ "why": "It is the speed at which kinetic energy exactly covers the climb out of gravity.",
+ "where": [
+  "Space probes",
+  "Why the Moon has almost no air",
+  "Black holes"
+ ],
+ "solve": {
+  "v": "sqrt(2*G*M/r)",
+  "M": "v^2*r/(2*G)",
+  "r": "2*G*M/v^2"
+ },
+ "steps": {
+  "M": [
+   "Start with $v = \\sqrt{\\frac{2GM}{r}}$.",
+   "Square both sides, multiply by $r$, then divide by $2G$: $M = \\frac{v^{2}r}{2G}$."
+  ],
+  "r": [
+   "Start with $v = \\sqrt{\\frac{2GM}{r}}$.",
+   "Square both sides, then swap $v^{2}$ and $r$: $r = \\frac{2GM}{v^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "sqrt(G*M/r)",
+   "why": "That is the speed of a circular orbit. Escape needs the 2."
+  },
+  {
+   "e": "2*G*M/r",
+   "why": "Take the square root to get a speed."
+  },
+  {
+   "e": "sqrt(2*G*M*r)",
+   "why": "Escape is easier from further out, so divide by r."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the escape velocity from the Moon. Its mass is 7.3 × 10²² kg and its radius is 1.7 × 10⁶ m. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "M": 7.3e+22,
+    "r": 1700000
+   },
+   "find": "v"
+  },
+  {
+   "q": "The escape velocity from a planet with a radius of 6 × 10⁶ m is 10000 m/s. Find its mass. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "v": 10000,
+    "r": 6000000
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "M": [
+   1e+24,
+   9e+24,
+   1e+24
+  ],
+  "r": [
+   4000000,
+   12000000,
+   1000000
+  ]
+ },
+ "worked": {
+  "q": "Find the escape velocity from a planet with a mass of 6 × 10²⁴ kg and a radius of 6.4 × 10⁶ m. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+  "steps": [
+   "Write down what you know: $G = 6.67 \\times 10^{-11}\\text{ N·m²/kg²}$, $M = 6 \\times 10^{24}\\text{ kg}$ and $r = 6.4 \\times 10^{6}\\text{ m}$.",
+   "Use $v = \\sqrt{\\frac{2GM}{r}}$.",
+   "Substitute the values: $v = \\sqrt{\\frac{2 \\times {6.67 \\times 10^{-11}} \\times {6 \\times 10^{24}}}{{6.4 \\times 10^{6}}}}$."
+  ],
+  "answer": "$v \\approx 11\\,180\\text{ m/s}$"
+ },
+ "assume": [
+  "Air resistance is ignored.",
+  "The object isn't powered after launch."
+ ],
+ "compare": {
+  "q": "A probe has twice the mass of another. Its escape velocity from the same place is…",
+  "options": [
+   "Twice as large",
+   "The same",
+   "Half as large"
+  ],
+  "answer": 1,
+  "why": "The probe's own mass doesn't appear in the formula."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "M": [
+    1e+24,
+    9e+24,
+    1e+24,
+    4e+24
+   ],
+   "r": [
+    4000000,
+    12000000,
+    1000000,
+    7000000
+   ]
+  },
+  "look": "Shrink the planet without changing its mass. It becomes harder to leave.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 11000
+   },
+   {
+    "out": 7100
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.orbital-speed",
+  "physics.vault.gravitational-field"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Escape velocity",
+   "url": "https://en.wikipedia.org/wiki/Escape_velocity"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "839b1bbf49dbb06b",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "839b1bbf49dbb06b",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "839b1bbf49dbb06b",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

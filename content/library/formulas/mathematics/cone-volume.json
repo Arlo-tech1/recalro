@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.cone-volume",
+ "name": "Volume of a cone",
+ "category": "formula",
+ "cue": "how much a cone holds",
+ "target": "V",
+ "lhs": "V",
+ "rhs": "1/3*pi*r^2*h",
+ "vars": [
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "volume",
+   "unit": "m³",
+   "about": "The space inside."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "Of the round base."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "height",
+   "unit": "m",
+   "about": "Straight up from the base to the point."
+  }
+ ],
+ "what": "The volume is a third of pi times the radius squared times the height.",
+ "why": "Three cones fill one cylinder of the same width and height.",
+ "where": [
+  "Funnels",
+  "Piles of sand or grain",
+  "Ice cream cones"
+ ],
+ "solve": {
+  "V": "1/3*pi*r^2*h",
+  "h": "3*V/(pi*r^2)",
+  "r": "sqrt(3*V/(pi*h))"
+ },
+ "steps": {
+  "h": [
+   "Start with $V = \\frac{1}{3}\\pi r^{2}h$.",
+   "Multiply by 3, then divide by $\\pi r^{2}$: $h = \\frac{3V}{\\pi r^{2}}$."
+  ],
+  "r": [
+   "Start with $V = \\frac{1}{3}\\pi r^{2}h$.",
+   "Multiply by 3, divide by $\\pi h$, then take the square root: $r = \\sqrt{\\frac{3V}{\\pi h}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "pi*r^2*h",
+   "why": "That is a cylinder. A cone is a third of it."
+  },
+  {
+   "e": "1/2*pi*r^2*h",
+   "why": "The fraction is a third, not a half."
+  },
+  {
+   "e": "1/3*pi*r*h",
+   "why": "The radius must be squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the volume of a cone with a radius of 3 m and a height of 5 m.",
+   "given": {
+    "r": 3,
+    "h": 5
+   },
+   "find": "V"
+  },
+  {
+   "q": "A conical tank holds 20 m³ and has a radius of 2 m. Find its height.",
+   "given": {
+    "V": 20,
+    "r": 2
+   },
+   "find": "h"
+  }
+ ],
+ "range": {
+  "r": [
+   1,
+   6,
+   0.5
+  ],
+  "h": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A pile of sand is a cone with a radius of 2 m and a height of 1.5 m. Find its volume.",
+  "steps": [
+   "Write down what you know: $r = 2\\text{ m}$ and $h = 1.5\\text{ m}$.",
+   "Use $V = \\frac{1}{3}\\pi r^{2}h$.",
+   "Substitute the values: $V = \\frac{1}{3}\\pi \\times {2}^{2} \\times {1.5}$."
+  ],
+  "answer": "$V \\approx 6.283\\text{ m³}$"
+ },
+ "assume": [
+  "The height is straight up, not along the slope."
+ ],
+ "compare": {
+  "q": "A cone and a cylinder have the same radius and height. How many cones of water fill the cylinder?",
+  "options": [
+   "Two",
+   "Three",
+   "Four"
+  ],
+  "answer": 1,
+  "why": "The cone holds exactly a third."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "r": [
+    1,
+    6,
+    0.5,
+    2.5
+   ],
+   "h": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Double the height, then double the radius. The radius has the bigger effect.",
+  "out": "V",
+  "tasks": [
+   {
+    "out": 95
+   },
+   {
+    "out": 21
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.cylinder-volume",
+  "maths.vault.sphere-volume"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Cone",
+   "url": "https://en.wikipedia.org/wiki/Cone"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "49e003612087f69b",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "49e003612087f69b",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "49e003612087f69b",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

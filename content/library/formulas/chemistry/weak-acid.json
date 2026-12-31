@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.weak-acid",
+ "name": "Hydrogen ions from a weak acid",
+ "category": "formula",
+ "cue": "the acidity of an acid that only partly splits up",
+ "target": "H",
+ "lhs": "H",
+ "rhs": "sqrt(K*C)",
+ "vars": [
+  {
+   "s": "H",
+   "tex": "[\\text{H}^+]",
+   "name": "hydrogen ion concentration",
+   "unit": "mol/L",
+   "about": "What sets the pH."
+  },
+  {
+   "s": "K",
+   "tex": "K_a",
+   "name": "acid constant",
+   "unit": "mol/L",
+   "about": "Small for weak acids."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "acid concentration",
+   "unit": "mol/L",
+   "about": "How much acid was added."
+  }
+ ],
+ "what": "It is about the square root of the acid constant times the concentration.",
+ "why": "Most acids in food and living things are weak, so their pH can't be read straight from the concentration.",
+ "where": [
+  "Vinegar",
+  "Fruit juice",
+  "Medicines"
+ ],
+ "solve": {
+  "H": "sqrt(K*C)",
+  "K": "H^2/C",
+  "C": "H^2/K"
+ },
+ "steps": {
+  "K": [
+   "Start with $[\\text{H}^+] = \\sqrt{K_aC}$.",
+   "Square both sides, then divide by $C$: $K_a = \\frac{[\\text{H}^+]^{2}}{C}$."
+  ],
+  "C": [
+   "Start with $[\\text{H}^+] = \\sqrt{K_aC}$.",
+   "Square both sides, then divide by $K_a$: $C = \\frac{[\\text{H}^+]^{2}}{K_a}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "K*C",
+   "why": "Take the square root. Each acid that splits gives two ions."
+  },
+  {
+   "e": "sqrt(K/C)",
+   "why": "More acid gives more hydrogen ions, so multiply."
+  },
+  {
+   "e": "C",
+   "why": "That is a strong acid, which splits completely."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Ethanoic acid has an acid constant of 1.8 × 10⁻⁵ mol/L. Find the hydrogen ion concentration in a 0.1 mol/L solution.",
+   "given": {
+    "K": 0.000018,
+    "C": 0.1
+   },
+   "find": "H"
+  },
+  {
+   "q": "A 0.2 mol/L weak acid has a hydrogen ion concentration of 0.003 mol/L. Find its acid constant.",
+   "given": {
+    "C": 0.2,
+    "H": 0.003
+   },
+   "find": "K"
+  }
+ ],
+ "range": {
+  "C": [
+   0.1,
+   1,
+   0.05
+  ],
+  "K": [
+   0.00001,
+   0.0001,
+   0.00001
+  ]
+ },
+ "worked": {
+  "q": "A weak acid has an acid constant of 1 × 10⁻⁴ mol/L. Find the hydrogen ion concentration in a 0.25 mol/L solution.",
+  "steps": [
+   "Write down what you know: $K_a = 1 \\times 10^{-4}\\text{ mol/L}$ and $C = 0.25\\text{ mol/L}$.",
+   "Use $[\\text{H}^+] = \\sqrt{K_aC}$.",
+   "Substitute the values: $[\\text{H}^+] = \\sqrt{{1 \\times 10^{-4}} \\times {0.25}}$."
+  ],
+  "answer": "$[\\text{H}^+] = 0.005\\text{ mol/L}$"
+ },
+ "assume": [
+  "The acid is weak and not too dilute, so less than about 5% of it splits up.",
+  "The acid gives one hydrogen ion from each molecule."
+ ],
+ "compare": {
+  "q": "A strong acid and a weak acid have the same concentration. Which has the lower pH?",
+  "options": [
+   "The strong acid",
+   "The weak acid",
+   "They are equal"
+  ],
+  "answer": 0,
+  "why": "The strong acid splits completely, so it gives more hydrogen ions."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "C": [
+    0.1,
+    1,
+    0.05,
+    0.4
+   ],
+   "K": [
+    0.00001,
+    0.0001,
+    0.00001,
+    0.00004
+   ]
+  },
+  "look": "Make the acid four times stronger in concentration. The hydrogen ions only double.",
+  "out": "H",
+  "tasks": [
+   {
+    "out": 0.006
+   },
+   {
+    "out": 0.003
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.ph",
+  "chem.vault.buffer-ph"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Acid dissociation constant",
+   "url": "https://en.wikipedia.org/wiki/Acid_dissociation_constant"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "c4bfc8bf0092fe46",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "c4bfc8bf0092fe46",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "c4bfc8bf0092fe46",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

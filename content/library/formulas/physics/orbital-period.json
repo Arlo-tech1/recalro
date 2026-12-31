@@ -1,0 +1,208 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.orbital-period",
+ "name": "Orbital period",
+ "category": "formula",
+ "cue": "how long one orbit takes",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "2*pi*sqrt(r^3/(G*M))",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "orbital period",
+   "unit": "s",
+   "about": "The time for one full orbit."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "orbit radius",
+   "unit": "m",
+   "about": "From the centre of the body being orbited."
+  },
+  {
+   "s": "G",
+   "tex": "G",
+   "name": "gravitational constant",
+   "unit": "N·m²/kg²",
+   "about": "6.67 × 10⁻¹¹.",
+   "const": 6.67e-11
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "mass at the centre",
+   "unit": "kg",
+   "about": "The planet or star being orbited."
+  }
+ ],
+ "what": "The period is two pi times the square root of the radius cubed over G times the central mass.",
+ "why": "This is Kepler's third law. It lets us weigh stars by watching their planets.",
+ "where": [
+  "GPS and TV satellites",
+  "Finding the mass of the Sun",
+  "Planning space missions"
+ ],
+ "solve": {
+  "T": "2*pi*sqrt(r^3/(G*M))",
+  "M": "4*pi^2*r^3/(G*T^2)"
+ },
+ "steps": {
+  "M": [
+   "Start with $T = 2\\pi \\,\\sqrt{\\frac{r^{3}}{GM}}$.",
+   "Square both sides, then swap $T^{2}$ and $M$: $M = \\frac{4\\pi^{2}r^{3}}{GT^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*pi*sqrt(r^2/(G*M))",
+   "why": "The radius must be cubed."
+  },
+  {
+   "e": "2*pi*sqrt(G*M/r^3)",
+   "why": "The fraction is upside down. Wider orbits take longer."
+  },
+  {
+   "e": "2*pi*r^3/(G*M)",
+   "why": "Don't forget the square root."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the period of a satellite orbiting 7 × 10⁶ m from the centre of the Earth. The Earth's mass is 6 × 10²⁴ kg. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "r": 7000000,
+    "M": 6e+24
+   },
+   "find": "T"
+  },
+  {
+   "q": "A moon orbits a planet at a radius of 4 × 10⁸ m once every 1 × 10⁶ s. Find the planet's mass. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "r": 400000000,
+    "T": 1000000
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "r": [
+   7000000,
+   40000000,
+   1000000
+  ],
+  "M": [
+   2e+24,
+   9e+24,
+   1e+24
+  ]
+ },
+ "worked": {
+  "q": "Find the period of a satellite 1 × 10⁷ m from the centre of a planet with a mass of 5 × 10²⁴ kg. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+  "steps": [
+   "Write down what you know: $r = 1 \\times 10^{7}\\text{ m}$, $G = 6.67 \\times 10^{-11}\\text{ N·m²/kg²}$ and $M = 5 \\times 10^{24}\\text{ kg}$.",
+   "Use $T = 2\\pi \\,\\sqrt{\\frac{r^{3}}{GM}}$.",
+   "Substitute the values: $T = 2\\pi \\,\\sqrt{\\frac{\\left(1 \\times 10^{7}\\right)^{3}}{{6.67 \\times 10^{-11}} \\times {5 \\times 10^{24}}}}$."
+  ],
+  "answer": "$T \\approx 10\\,880\\text{ s}$"
+ },
+ "assume": [
+  "The orbit is a circle.",
+  "The orbiting body is much lighter than the one at the centre."
+ ],
+ "compare": {
+  "q": "A satellite moves to an orbit four times wider. Its period becomes…",
+  "options": [
+   "Four times longer",
+   "Eight times longer",
+   "Sixteen times longer"
+  ],
+  "answer": 1,
+  "why": "The square root of 4 cubed is the square root of 64, which is 8."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "r": [
+    7000000,
+    40000000,
+    1000000,
+    18000000
+   ],
+   "M": [
+    2e+24,
+    9e+24,
+    1e+24,
+    4e+24
+   ]
+  },
+  "look": "Widen the orbit. The period grows faster than the radius does.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 59000
+   },
+   {
+    "out": 20000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.orbital-speed",
+  "physics.vault.gravitation"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Kepler's laws of planetary motion",
+   "url": "https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "eca0e8bc883a6fcd",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "eca0e8bc883a6fcd",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "eca0e8bc883a6fcd",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

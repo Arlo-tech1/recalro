@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sector-area",
+ "name": "Area of a sector",
+ "category": "formula",
+ "cue": "the area of a slice of a circle",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "1/2*r^2*q",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The area of the slice."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "From the centre to the edge."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "rad",
+   "about": "In radians, not degrees."
+  }
+ ],
+ "what": "The area is half the radius squared times the angle in radians.",
+ "why": "It gives any slice of a circle, from a thin wedge to the full circle.",
+ "where": [
+  "Windscreen wipers",
+  "Sprinklers",
+  "Pie charts"
+ ],
+ "solve": {
+  "A": "1/2*r^2*q",
+  "q": "2*A/r^2",
+  "r": "sqrt(2*A/q)"
+ },
+ "steps": {
+  "q": [
+   "Start with $A = \\frac{1}{2}r^{2}\\theta$.",
+   "Multiply by 2, then divide by $r^{2}$: $\\theta = \\frac{2A}{r^{2}}$."
+  ],
+  "r": [
+   "Start with $A = \\frac{1}{2}r^{2}\\theta$.",
+   "Multiply by 2, divide by $\\theta$, then take the square root: $r = \\sqrt{\\frac{2A}{\\theta}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "r*q",
+   "why": "That is the length of the arc."
+  },
+  {
+   "e": "r^2*q",
+   "why": "Don't forget the half."
+  },
+  {
+   "e": "pi*r^2*q",
+   "why": "That multiplies the whole circle by the angle."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the area of a sector of radius 6 m with an angle of 1.5 rad.",
+   "given": {
+    "r": 6,
+    "q": 1.5
+   },
+   "find": "A"
+  },
+  {
+   "q": "A sector of radius 4 m has an area of 20 m². Find its angle in radians.",
+   "given": {
+    "r": 4,
+    "A": 20
+   },
+   "find": "q"
+  }
+ ],
+ "range": {
+  "q": [
+   0.25,
+   6,
+   0.25
+  ],
+  "r": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A sprinkler waters a sector of radius 10 m with an angle of 2 rad. Find the area watered.",
+  "steps": [
+   "Write down what you know: $r = 10\\text{ m}$ and $\\theta = 2\\text{ rad}$.",
+   "Use $A = \\frac{1}{2}r^{2}\\theta$.",
+   "Substitute the values: $A = \\frac{1}{2} \\times {10}^{2} \\times {2}$."
+  ],
+  "answer": "$A = 100\\text{ m²}$"
+ },
+ "assume": [
+  "The angle is in radians."
+ ],
+ "compare": {
+  "q": "You double the radius and keep the angle. The area becomes…",
+  "options": [
+   "Twice as large",
+   "Four times as large",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The radius is squared."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    0.25,
+    6,
+    0.25,
+    2.25
+   ],
+   "r": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "The area grows evenly with the angle, but faster and faster with the radius.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 81
+   },
+   {
+    "out": 9.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.arc-length",
+  "maths.vault.circle-area"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Circular sector",
+   "url": "https://en.wikipedia.org/wiki/Circular_sector"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9fca9d56b6fa3d00",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9fca9d56b6fa3d00",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "9fca9d56b6fa3d00",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

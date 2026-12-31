@@ -90,7 +90,7 @@
   "steps": [
    "Write down what you know: $a = 1$, $b = -5$ and $c = 6$.",
    "Use $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.",
-   "Substitute the values: $x = \\frac{-(-5) + \\sqrt{(-5)^{2} - 4 \\times {1} \\times {6}}} \\times {2 \\times {1}}$."
+   "Substitute the values: $x = \\frac{-(-5) + \\sqrt{(-5)^{2} - 4 \\times {1} \\times {6}}}{2 \\times {1}}$."
   ],
   "answer": "$x = 3$"
  },
@@ -158,7 +158,7 @@
   "reviewedBy": null,
   "reviewedAt": null,
   "notes": "Original wording and questions. Rearrangement steps derived by machine and checked against the formula. Further-reading links checked to exist only; their text was not read or adapted.",
-  "version": 1,
+  "version": 2,
   "history": [
    {
     "state": "ai-draft",
@@ -175,13 +175,44 @@
     "version": 1,
     "contentHash": "c75b862c783f3206",
     "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   },
+   {
+    "state": "corrections-required",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d5d2778417cfacae",
+    "note": "Worked example displayed wrongly: a times sign or gap was in the wrong place. The answer was right."
+   },
+   {
+    "state": "corrections-required",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "d5d2778417cfacae",
+    "note": "Edited: Worked example's substitution step now displays correctly. No numbers changed."
+   },
+   {
+    "state": "awaiting-review",
+    "by": "AI-assisted correction for Recalro",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "d5d2778417cfacae"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 2,
+    "contentHash": "d5d2778417cfacae",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
    }
   ],
   "beta": {
    "authorisedBy": "Recalro owner",
    "at": "2026-12-31",
-   "version": 1,
-   "contentHash": "c75b862c783f3206",
+   "version": 2,
+   "contentHash": "d5d2778417cfacae",
    "checks": {
     "structure": "pass",
     "worked": "pass",

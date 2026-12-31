@@ -86,6 +86,7 @@
     "magnetism.induction": '<path d="M8 44h14m76 0h14"/><path class="a3" d="M22 44c0-34 16-34 16 0s16 34 16 0 16-34 16 0 16 34 16 0 12-24 12 0"/><path class="a2" d="M40 8h40m-8-6 8 6-8 6"/>',
     "optics": '<path class="a1" d="M4 46h112v36H4z"/><path class="a2" d="M20 6l40 40 18 36"/><path d="M60 8v72" stroke-dasharray="5 7"/>',
     "optics.lenses": '<path class="a1" d="M60 6q18 38 0 76-18-38 0-76z"/><path class="a2" d="M6 24h54l50 40M6 64h54l50-40"/>',
+    "modern-physics": '<ellipse class="a2" cx="60" cy="44" rx="48" ry="17"/><ellipse class="a2" cx="60" cy="44" rx="48" ry="17" transform="rotate(60 60 44)"/><ellipse class="a2" cx="60" cy="44" rx="48" ry="17" transform="rotate(120 60 44)"/><circle class="a1" cx="60" cy="44" r="9"/>',
     "thermal": '<path class="a1" d="M34 52V18a10 10 0 0 1 20 0v34a18 18 0 1 1-20 0z"/><path class="a2" d="M44 66V34"/><path class="a3" d="M78 72c-8-10 8-16 0-28s8-14 0-26M98 72c-8-10 8-16 0-28s8-14 0-26"/>',
     "thermal.expansion": '<rect class="a1" x="22" y="30" width="60" height="28" rx="5"/><path class="a2" d="M88 44h24m-8-7 8 7-8 7"/><path d="M22 70h60M22 66v8M82 66v8"/>',
     "algebra": '<path d="M60 6v76M8 66h104"/><path class="a3" d="M26 10C36 86 84 86 94 10"/><circle class="a2" cx="47" cy="66" r="5"/><circle class="a2" cx="73" cy="66" r="5"/>',

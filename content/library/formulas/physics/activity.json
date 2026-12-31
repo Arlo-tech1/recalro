@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.activity",
+ "name": "Radioactive activity",
+ "category": "formula",
+ "cue": "how many nuclei decay each second",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "l*N",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "activity",
+   "unit": "s⁻¹",
+   "about": "Decays each second. One a second is a becquerel."
+  },
+  {
+   "s": "l",
+   "tex": "\\lambda",
+   "name": "decay constant",
+   "unit": "s⁻¹",
+   "about": "The chance that a nucleus decays in a second."
+  },
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "nuclei left",
+   "unit": "",
+   "about": " How many haven't decayed yet."
+  }
+ ],
+ "what": "The activity is the decay constant times the number of nuclei left.",
+ "why": "Each nucleus has the same chance of decaying, so more nuclei mean more decays.",
+ "where": [
+  "Smoke detectors",
+  "Medical tracers",
+  "Dating rocks"
+ ],
+ "solve": {
+  "A": "l*N",
+  "l": "A/N",
+  "N": "A/l"
+ },
+ "steps": {
+  "l": [
+   "Start with $A = \\lambda N$.",
+   "Divide both sides by $N$: $\\lambda = \\frac{A}{N}$."
+  ],
+  "N": [
+   "Start with $A = \\lambda N$.",
+   "Divide both sides by $\\lambda$: $N = \\frac{A}{\\lambda}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "N/l",
+   "why": "A larger chance of decay means more activity, so multiply."
+  },
+  {
+   "e": "l/N",
+   "why": "More nuclei mean more decays, so multiply."
+  },
+  {
+   "e": "l*N^2",
+   "why": "The number of nuclei isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A sample has 5 × 10¹² nuclei and a decay constant of 2 × 10⁻⁶ s⁻¹. Find its activity.",
+   "given": {
+    "N": 5000000000000,
+    "l": 0.000002
+   },
+   "find": "A"
+  },
+  {
+   "q": "A source with a decay constant of 4 × 10⁻⁵ s⁻¹ has an activity of 8000 s⁻¹. How many nuclei are left?",
+   "given": {
+    "l": 0.00004,
+    "A": 8000
+   },
+   "find": "N"
+  }
+ ],
+ "range": {
+  "l": [
+   0.000001,
+   0.00001,
+   0.000001
+  ],
+  "N": [
+   10000000000,
+   100000000000,
+   10000000000
+  ]
+ },
+ "worked": {
+  "q": "Find the activity of 3 × 10¹⁰ nuclei with a decay constant of 1 × 10⁻⁴ s⁻¹.",
+  "steps": [
+   "Write down what you know: $\\lambda = 1 \\times 10^{-4}\\text{ s⁻¹}$ and $N = 3 \\times 10^{10}$.",
+   "Use $A = \\lambda N$.",
+   "Substitute the values: $A = {1 \\times 10^{-4}} \\times {3 \\times 10^{10}}$."
+  ],
+  "answer": "$A = 3 \\times 10^{6}\\text{ s⁻¹}$"
+ },
+ "assume": [
+  "There are many nuclei, so chance averages out.",
+  "The products don't decay as well."
+ ],
+ "compare": {
+  "q": "Half of a sample's nuclei have decayed. Its activity is now…",
+  "options": [
+   "Unchanged",
+   "Half",
+   "Zero"
+  ],
+  "answer": 1,
+  "why": "Activity is proportional to the number of nuclei left."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "l": [
+    0.000001,
+    0.00001,
+    0.000001,
+    0.000004
+   ],
+   "N": [
+    10000000000,
+    100000000000,
+    10000000000,
+    40000000000
+   ]
+  },
+  "look": "Halve the number of nuclei left. The activity halves too.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 420000
+   },
+   {
+    "out": 100000
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.half-life",
+  "maths.vault.exponential-growth"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Radioactive decay",
+   "url": "https://en.wikipedia.org/wiki/Radioactive_decay"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "46deb0a6a2e120f2",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "46deb0a6a2e120f2",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "46deb0a6a2e120f2",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.double-angle-cos",
+ "name": "Double angle for cosine",
+ "category": "law",
+ "cue": "the cosine of twice an angle",
+ "target": "C",
+ "lhs": "C",
+ "rhs": "1-2*sin(q)^2",
+ "lhsTex": "\\cos 2\\theta",
+ "vars": [
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "cosine of the double angle",
+   "unit": "",
+   "about": "The value of cos 2θ."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "The single angle.",
+   "deg": true
+  }
+ ],
+ "what": "The cosine of twice an angle is one minus twice the sine squared.",
+ "why": "It swaps a square for a double angle, which makes many integrals possible.",
+ "where": [
+  "Integrating sin²",
+  "Signal processing",
+  "Power in AC circuits"
+ ],
+ "solve": {
+  "C": "1-2*sin(q)^2"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "1-sin(q)^2",
+   "why": "That is cos²θ. The double angle needs the 2."
+  },
+  {
+   "e": "2*cos(q)",
+   "why": "Doubling the angle doesn't double the cosine."
+  },
+  {
+   "e": "2*sin(q)^2-1",
+   "why": "The signs are swapped. With cosine it would be 2cos²θ − 1."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Use an angle of 30° to work out the cosine of 60°.",
+   "given": {
+    "q": 30
+   },
+   "find": "C"
+  },
+  {
+   "q": "Use an angle of 20° to work out the cosine of 40°.",
+   "given": {
+    "q": 20
+   },
+   "find": "C"
+  }
+ ],
+ "worked": {
+  "q": "Use an angle of 60° to find the cosine of 120°.",
+  "steps": [
+   "Write down what you know: $\\theta = 60°$.",
+   "Use $\\cos 2\\theta = 1 - 2\\sin^{2} \\theta$.",
+   "Substitute the values: $C = 1 - 2\\sin^{2} 60°$."
+  ],
+  "answer": "$C = -0.5$"
+ },
+ "assume": [
+  "It works for every angle.",
+  "It has two other forms: cos²θ − sin²θ and 2cos²θ − 1."
+ ],
+ "compare": {
+  "q": "Which one also equals $\\cos 2\\theta$?",
+  "options": [
+   "$\\cos^2\\theta + \\sin^2\\theta$",
+   "$\\cos^2\\theta - \\sin^2\\theta$",
+   "$2\\cos\\theta$"
+  ],
+  "answer": 1,
+  "why": "Replace the 1 with cos²θ + sin²θ and simplify."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    0,
+    90,
+    5,
+    10
+   ]
+  },
+  "look": "At 45° the answer is zero, because the cosine of 90° is zero.",
+  "out": "C",
+  "tasks": [
+   {
+    "out": 0.5
+   },
+   {
+    "out": -0.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.double-angle-sine",
+  "maths.vault.pythagorean-identity"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "List of trigonometric identities",
+   "url": "https://en.wikipedia.org/wiki/List_of_trigonometric_identities"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7a12f4ad179d910a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7a12f4ad179d910a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "7a12f4ad179d910a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

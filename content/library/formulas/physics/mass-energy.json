@@ -1,0 +1,187 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.mass-energy",
+ "name": "Mass and energy",
+ "category": "formula",
+ "cue": "the energy locked up in mass",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "m*c^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "energy",
+   "unit": "J",
+   "about": "The energy the mass is worth."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass",
+   "unit": "kg",
+   "about": "The mass that is converted."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "speed of light",
+   "unit": "m/s",
+   "about": "3 × 10⁸.",
+   "const": 300000000
+  }
+ ],
+ "what": "The energy is the mass times the speed of light squared.",
+ "why": "A tiny loss of mass gives a huge amount of energy, which powers the Sun.",
+ "where": [
+  "Nuclear power stations",
+  "The Sun",
+  "Hospital PET scans"
+ ],
+ "solve": {
+  "E": "m*c^2",
+  "m": "E/c^2"
+ },
+ "steps": {
+  "m": [
+   "Start with $E = mc^{2}$.",
+   "Divide both sides by $c^{2}$: $m = \\frac{E}{c^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "m*c",
+   "why": "The speed of light must be squared."
+  },
+  {
+   "e": "1/2*m*c^2",
+   "why": "The half belongs to kinetic energy at everyday speeds."
+  },
+  {
+   "e": "m^2*c",
+   "why": "The square is on c, not on m."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reaction converts 0.002 kg of mass into energy. Find the energy. Use $c = 3 \\times 10^8$ m/s.",
+   "given": {
+    "m": 0.002
+   },
+   "find": "E"
+  },
+  {
+   "q": "The Sun gives out about 3.6 × 10²⁶ J every second. Find the mass it loses each second. Use $c = 3 \\times 10^8$ m/s.",
+   "given": {
+    "E": 3.6e+26
+   },
+   "find": "m"
+  }
+ ],
+ "range": {
+  "m": [
+   0.001,
+   0.02,
+   0.001
+  ]
+ },
+ "worked": {
+  "q": "Find the energy released when 0.001 kg of mass is converted. Use $c = 3 \\times 10^8$ m/s.",
+  "steps": [
+   "Write down what you know: $m = 0.001\\text{ kg}$ and $c = 3 \\times 10^{8}\\text{ m/s}$.",
+   "Use $E = mc^{2}$.",
+   "Substitute the values: $E = {0.001} \\times \\left(3 \\times 10^{8}\\right)^{2}$."
+  ],
+  "answer": "$E = 9 \\times 10^{13}\\text{ J}$"
+ },
+ "assume": [
+  "m is the mass that disappears, not all the fuel."
+ ],
+ "compare": {
+  "q": "A nucleus splits and the pieces weigh slightly less in total. The missing mass…",
+  "options": [
+   "Was destroyed with no effect",
+   "Became energy",
+   "Was a weighing error"
+  ],
+  "answer": 1,
+  "why": "The lost mass appears as energy, by E = mc²."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "m": [
+    0.001,
+    0.02,
+    0.001,
+    0.008
+   ]
+  },
+  "look": "Even one gram gives about 90 trillion joules.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 1350000000000000
+   },
+   {
+    "out": 540000000000000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.kinetic-energy",
+  "physics.vault.activity"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Mass–energy equivalence",
+   "url": "https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "034dd3529fd950cd",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "034dd3529fd950cd",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "034dd3529fd950cd",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

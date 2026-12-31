@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.mean-kinetic",
+ "name": "Average energy of gas particles",
+ "category": "formula",
+ "cue": "the average kinetic energy of a gas particle",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "3/2*k*T",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "average kinetic energy",
+   "unit": "J",
+   "about": "For one particle, moving from place to place."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "Boltzmann constant",
+   "unit": "J/K",
+   "about": "1.38 × 10⁻²³.",
+   "const": 1.38e-23
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin."
+  }
+ ],
+ "what": "The average energy is three halves of Boltzmann's constant times the temperature.",
+ "why": "It says what temperature really is: how energetically the particles move.",
+ "where": [
+  "Why perfume spreads",
+  "Star temperatures",
+  "Cooling gases"
+ ],
+ "solve": {
+  "E": "3/2*k*T",
+  "T": "2*E/(3*k)"
+ },
+ "steps": {
+  "T": [
+   "Start with $E = \\frac{3}{2}kT$.",
+   "Multiply by 2, then divide by $3k$: $T = \\frac{2E}{3k}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/2*k*T",
+   "why": "That is for one direction only. Particles move in three."
+  },
+  {
+   "e": "3/2*k*T^2",
+   "why": "The temperature isn't squared."
+  },
+  {
+   "e": "3/2*k/T",
+   "why": "Hotter particles move faster, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the average kinetic energy of a gas particle at 300 K. Use $k = 1.38 \\times 10^{-23}$ J/K.",
+   "given": {
+    "T": 300
+   },
+   "find": "E"
+  },
+  {
+   "q": "Particles in a gas have an average kinetic energy of 8.28 × 10⁻²¹ J. Find the temperature. Use $k = 1.38 \\times 10^{-23}$ J/K.",
+   "given": {
+    "E": 8.28e-21
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "T": [
+   100,
+   1000,
+   50
+  ]
+ },
+ "worked": {
+  "q": "Find the average kinetic energy of a gas particle at 500 K. Use $k = 1.38 \\times 10^{-23}$ J/K.",
+  "steps": [
+   "Write down what you know: $k = 1.38 \\times 10^{-23}\\text{ J/K}$ and $T = 500\\text{ K}$.",
+   "Use $E = \\frac{3}{2}kT$.",
+   "Substitute the values: $E = \\frac{3}{2} \\times {1.38 \\times 10^{-23}} \\times {500}$."
+  ],
+  "answer": "$E = 1.035 \\times 10^{-20}\\text{ J}$"
+ },
+ "assume": [
+  "The gas is ideal.",
+  "It counts movement from place to place, not spinning or vibrating."
+ ],
+ "compare": {
+  "q": "Hydrogen and oxygen are at the same temperature. The average kinetic energy of their particles is…",
+  "options": [
+   "Larger for oxygen",
+   "Larger for hydrogen",
+   "The same"
+  ],
+  "answer": 2,
+  "why": "It depends only on temperature. The lighter hydrogen moves faster to make up for its mass."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    100,
+    1000,
+    50,
+    400
+   ]
+  },
+  "look": "Double the temperature in kelvin. The energy doubles.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 2.07e-20
+   },
+   {
+    "out": 6.21e-21
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ideal-gas",
+  "physics.vault.rms-speed"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Kinetic theory of gases",
+   "url": "https://en.wikipedia.org/wiki/Kinetic_theory_of_gases"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "fd730afb1fab16d3",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "fd730afb1fab16d3",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "fd730afb1fab16d3",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

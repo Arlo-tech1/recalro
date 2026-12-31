@@ -27,7 +27,7 @@
   const env = (f, given) => { const e = {}; for (const v of f.vars) { const k = v.s in given ? given[v.s] : v.const; if (k != null) e[v.s] = v.deg ? (k * Math.PI) / 180 : k; } return e; };
   const value = (f, given, find) => { const v = M.evaluate(parse(f, f.solve[find]), env(f, given)); return V(f, find).deg ? (v * 180) / Math.PI : v; };
   const exact = (n) => num(n, 6); // constants are never rounded for display
-  const num = (n, places = 4) => M.show(n, places).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/\b(\d{2,3})(\d{3})\b/, "$1\\,$2");
+  const num = (n, places = 4) => M.show(n, places).replace(/ × 10\^(-?\d+)/, (_, e) => ` \\times 10^{${e}}`).replace(/(?<![\d.])(\d{2,3})(\d{3})\b/, "$1\\,$2");
   const unitTex = (u) => (u === "°" ? "°" : u === "%" ? "\\%" : u ? `\\text{ ${u}}` : "");
 
   const UNIT_POOLS = {
@@ -152,8 +152,10 @@
     const steps = [`Write down what you know: ${join(sub.map((x) => `$${x.tex} = ${x.s in given ? num(given[x.s]) : exact(x.const)}${unitTex(x.unit)}$`))}.`, find === f.target ? `Use $${f.lhs === f.target ? f.tex : `${v.tex} = ${tex(f, f.solve[find])}`}$.` : `Rearrange for $${v.tex}$: $${v.tex} = ${tex(f, f.solve[find])}$.`, `Substitute the values: $${v.tex} = ${times(plug)}$.`];
     return { type: "numeric", kind: "number", skill: "apply", prompt: q, answer: ans, unit: v.unit, sym: v.tex, find, given, answerTex: `${v.tex} ${Math.abs(Number(ans.toPrecision(4)) - ans) > 1e-9 * Math.abs(ans) ? "\\approx" : "="} ${num(ans)}${unitTex(v.unit)}`, hint: `Start from $${f.tex}$${find === f.target ? "" : `, then make $${v.tex}$ the subject`}.`, explain: steps.join(" "), steps };
   }
+  /* A times sign can land between the two halves of a fraction: take it out again, however deep the top is. */
+  const closeFrac = (s) => { for (let at = s.indexOf("\\frac{"); at >= 0; at = s.indexOf("\\frac{", at + 1)) { let d = 0, i = at + 5; do { d += s[i] === "{" ? 1 : s[i] === "}" ? -1 : 0; i++; } while (d && i < s.length); if (s.startsWith(" \\times {", i)) s = s.slice(0, i) + s.slice(i + 8); } return s; };
   /* 3{5} would read as thirty-five, so put a times sign between substituted numbers. */
-  const times = (s) => { let t = s, p; do { p = t; t = t.replace(/(\}|\)|°|\d)(\\,)?(\{\d|\(|\\cos|\\sqrt)/g, (m, a, b, c) => `${a} \\times ${c}`).replace(/(\\right\))(\{\d)/g, "$1 \\times $2"); } while (t !== p); return t.replace(/\\frac(\{(?:[^{}]|\{[^{}]*\})*\}) \\times \{/g, "\\frac$1{").replace(/\\sqrt \\times/g, "\\sqrt").replace(/\^ \\times /g, "^"); };
+  const times = (s) => { let t = s, p; do { p = t; t = t.replace(/(\}|\)|°|\d)(\\,)?(\{\d|\(|\\cos|\\sqrt)/g, (m, a, b, c) => `${a} \\times ${c}`).replace(/(\\right\))(\{\d)/g, "$1 \\times $2"); } while (t !== p); return closeFrac(t).replace(/\\pi (?=\{\d)/g, "\\pi \\times ").replace(/\\sqrt \\times/g, "\\sqrt").replace(/\{([\d.\\,]+ \\times 10\^\{-?\d+\})\}\^/g, "\\left($1\\right)^").replace(/\^ \\times /g, "^"); };
 
   function build(spec, formulas) {
     const f = formulas.get(spec.f), r = M.rng(spec.seed), q = TYPES[spec.type](f, r, spec);
@@ -204,7 +206,7 @@
   /* Did the student use one of the known wrong formulas? Say which mistake it was. */
   function slip(f, q, v) {
     if (q.find !== f.target || f.lhs !== f.target) return "";
-    for (const w of f.wrong) { const x = M.evaluate(parse(f, w.e), env(f, q.given)); if (Number.isFinite(x) && Math.abs(x - v) <= Math.abs(x) * 0.01 + 1e-9) return w.why; }
+    for (const w of f.wrong) { const x = M.evaluate(parse(f, w.e), env(f, q.given)); if (Number.isFinite(x) && Math.abs(x - v) <= (Math.abs(x) * 0.01 || 1e-9)) return w.why; }
     return "";
   }
 

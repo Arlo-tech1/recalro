@@ -1,0 +1,179 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sphere-surface",
+ "name": "Surface area of a sphere",
+ "category": "formula",
+ "cue": "the area of the outside of a ball",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "4*pi*r^2",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "surface area",
+   "unit": "m²",
+   "about": "The whole outside."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "radius",
+   "unit": "m",
+   "about": "From the centre to the surface."
+  }
+ ],
+ "what": "The surface area is four pi times the radius squared.",
+ "why": "It equals exactly four flat circles of the same radius.",
+ "where": [
+  "Painting tanks",
+  "Heat lost by a planet",
+  "Bubbles and cells"
+ ],
+ "solve": {
+  "A": "4*pi*r^2",
+  "r": "sqrt(A/(4*pi))"
+ },
+ "steps": {
+  "r": [
+   "Start with $A = 4\\pi r^{2}$.",
+   "Divide by $4\\pi$, then take the square root: $r = \\sqrt{\\frac{A}{4\\pi}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "4/3*pi*r^3",
+   "why": "That is the volume."
+  },
+  {
+   "e": "pi*r^2",
+   "why": "That is one flat circle. A sphere has four times as much."
+  },
+  {
+   "e": "4*pi*r",
+   "why": "The radius must be squared to give an area."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the surface area of a ball with a radius of 0.5 m.",
+   "given": {
+    "r": 0.5
+   },
+   "find": "A"
+  },
+  {
+   "q": "A spherical tank has a surface area of 50 m². Find its radius.",
+   "given": {
+    "A": 50
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "r": [
+   0.5,
+   8,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "Find the surface area of a sphere with a radius of 2 m.",
+  "steps": [
+   "Write down what you know: $r = 2\\text{ m}$.",
+   "Use $A = 4\\pi r^{2}$.",
+   "Substitute the values: $A = 4\\pi \\times {2}^{2}$."
+  ],
+  "answer": "$A \\approx 50.27\\text{ m²}$"
+ },
+ "assume": [
+  "The shape is a full sphere."
+ ],
+ "compare": {
+  "q": "A balloon's radius doubles. Its surface area becomes…",
+  "options": [
+   "Twice as large",
+   "Four times as large",
+   "Eight times as large"
+  ],
+  "answer": 1,
+  "why": "The radius is squared."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "r": [
+    0.5,
+    8,
+    0.5,
+    3
+   ]
+  },
+  "look": "Double the radius. The surface becomes four times as large.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 530
+   },
+   {
+    "out": 78.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sphere-volume",
+  "maths.vault.circle-area"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Sphere",
+   "url": "https://en.wikipedia.org/wiki/Sphere"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6c7eead6ffeba460",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6c7eead6ffeba460",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "6c7eead6ffeba460",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

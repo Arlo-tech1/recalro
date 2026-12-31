@@ -43,7 +43,7 @@ export function envOf(f, given) {
   for (const k of Object.keys(given)) if (!(k in env)) env[k] = given[k];
   return env;
 }
-export const taskMet = (task, value, inputs) => (task.out == null || (Array.isArray(task.out) ? value >= task.out[0] - 1e-9 && value <= task.out[1] + 1e-9 : Math.abs(value - task.out) <= Math.max(Math.abs(task.out) * 0.01, 1e-6)))
+export const taskMet = (task, value, inputs) => (task.out == null || (Array.isArray(task.out) ? value >= task.out[0] - 1e-9 && value <= task.out[1] + 1e-9 : Math.abs(value - task.out) <= (Math.abs(task.out) * 0.01 || 1e-6)))
   && Object.entries(task.need || {}).every(([k, [lo, hi]]) => inputs[k] >= lo - 1e-9 && inputs[k] <= hi + 1e-9);
 
 export function checkFormula(f, { sources, topics } = {}) {
@@ -115,7 +115,7 @@ function relation(f, rhs, parse, bad) {
     const digits = p.q.replace(/(\d)[\s,\u202f](?=\d{3}\b)/g, "$1");
     const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", powers = [...p.q.matchAll(/(\d+\.?\d*) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g)].map((m) => Number(`${m[1]}e${[...m[2]].map((c) => (c === "⁻" ? "-" : SUP.indexOf(c))).join("")}`));
     for (const [k, g] of Object.entries(p.given)) if (g !== 0 && g !== 1 && !digits.includes(String(g)) && !powers.some((x) => Math.abs(x - g) <= Math.abs(g) * 1e-9)) bad(`problem "${p.q.slice(0, 40)}": ${k} = ${g} isn't in the question`);
-    if (v === 0 || (Math.abs(v) < 1e-12 && Object.values(p.given).every((g) => !g || Math.abs(g) > 1e-9))) bad(`problem "${p.q.slice(0, 40)}": answer is zero`);
+    if (v === 0 || (Math.abs(v) < 1e-12 && [...Object.values(p.given), ...f.vars.map((x) => x.const)].every((g) => !g || Math.abs(g) > 1e-9))) bad(`problem "${p.q.slice(0, 40)}": answer is zero`);
   }
   if (f.range) {
     const t = parse(f.solve[f.target], "solve"), at = (pick) => M.evaluate(t, envOf(f, Object.fromEntries(Object.entries(f.range).map(([k, v]) => [k, pick(range(v))]))));
@@ -199,7 +199,7 @@ export function loadFormulas(SRC, refs = {}) {
 }
 
 /* Output for the browser. Only published formulas unless drafts are asked for. */
-const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", varepsilon: "ε", eta: "η", theta: "θ", lambda: "λ", mu: "μ", rho: "ρ", sigma: "σ", tau: "τ", omega: "ω", Phi: "Φ" };
+const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", varepsilon: "ε", eta: "η", theta: "θ", lambda: "λ", mu: "μ", rho: "ρ", sigma: "σ", tau: "τ", omega: "ω", Phi: "Φ", phi: "φ", Pi: "Π" };
 /* Greek letters a student might type, matched to this formula's own symbols. */
 const greekOf = (f) => { const o = {}; for (const v of f.vars) { const g = GREEK[(v.tex.match(/^\\(?:Delta ?\\)?([A-Za-z]+)(?:_\w+)?$/) || [])[1]]; if (g && !o[g]) o[g] = v.s; } return Object.keys(o).length ? { greek: o } : {}; };
 export function buildFormulas({ formulas, paths }, { drafts = false, pastqMap = {} } = {}) {

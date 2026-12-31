@@ -1,0 +1,192 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.vertex",
+ "name": "Turning point of a parabola",
+ "category": "formula",
+ "cue": "where a quadratic curve turns",
+ "target": "x",
+ "lhs": "x",
+ "rhs": "-b/(2*a)",
+ "vars": [
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "turning point",
+   "unit": "",
+   "about": "The x value at the top or bottom of the curve."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "number in front of x²",
+   "unit": "",
+   "about": "It can't be zero."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "number in front of x",
+   "unit": "",
+   "about": "Keep its sign."
+  }
+ ],
+ "what": "The curve turns where x is minus b over 2a.",
+ "why": "It finds the largest or smallest value without drawing the graph.",
+ "where": [
+  "Greatest profit",
+  "Highest point of a throw",
+  "Best use of materials"
+ ],
+ "solve": {
+  "x": "-b/(2*a)",
+  "b": "-2*a*x",
+  "a": "-b/(2*x)"
+ },
+ "steps": {
+  "b": [
+   "Start with $x = \\frac{-b}{2a}$.",
+   "Multiply both sides by $2a$, then change the signs: $b = -2ax$."
+  ],
+  "a": [
+   "Start with $x = \\frac{-b}{2a}$.",
+   "Swap $x$ and $a$: $a = \\frac{-b}{2x}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "b/(2*a)",
+   "why": "Don't lose the minus sign."
+  },
+  {
+   "e": "-b/a",
+   "why": "Divide by 2a, not a. This is the sum of the two roots."
+  },
+  {
+   "e": "-2*a/b",
+   "why": "Upside down."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find x at the turning point of $y = 2x^2 - 12x + 5$, where a = 2 and b = -12.",
+   "given": {
+    "a": 2,
+    "b": -12
+   },
+   "find": "x"
+  },
+  {
+   "q": "Find x at the turning point of $y = x^2 + 8x$, where a = 1 and b = 8.",
+   "given": {
+    "a": 1,
+    "b": 8
+   },
+   "find": "x"
+  }
+ ],
+ "worked": {
+  "q": "Find x at the turning point of $y = 3x^2 - 6x + 1$, where a = 3 and b = -6.",
+  "steps": [
+   "Write down what you know: $a = 3$ and $b = -6$.",
+   "Use $x = \\frac{-b}{2a}$.",
+   "Substitute the values: $x = \\frac{-(-6)}{2 \\times {3}}$."
+  ],
+  "answer": "$x = 1$"
+ },
+ "assume": [
+  "The curve is a quadratic, so a isn't zero."
+ ],
+ "compare": {
+  "q": "For $y = ax^2 + bx + c$ with a positive, the turning point is the…",
+  "options": [
+   "Highest point",
+   "Lowest point",
+   "Point where the curve crosses the y-axis"
+  ],
+  "answer": 1,
+  "why": "A positive a makes the curve open upwards, so it turns at the bottom."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "b": [
+    -12,
+    12,
+    2,
+    -4
+   ],
+   "a": [
+    1,
+    4,
+    1,
+    1
+   ]
+  },
+  "look": "Change b from negative to positive. The turning point moves from right to left.",
+  "out": "x",
+  "tasks": [
+   {
+    "out": 1.5
+   },
+   {
+    "out": -1.5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.quadratic-formula",
+  "maths.vault.discriminant"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Quadratic function",
+   "url": "https://en.wikipedia.org/wiki/Quadratic_function"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0fd9c201f51cdef8",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0fd9c201f51cdef8",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "0fd9c201f51cdef8",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

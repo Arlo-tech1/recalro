@@ -1,0 +1,225 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.thermal-resistance",
+ "name": "Thermal resistance",
+ "category": "formula",
+ "cue": "how well a wall blocks heat",
+ "target": "R",
+ "lhs": "R",
+ "rhs": "L/(k*A)",
+ "vars": [
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "thermal resistance",
+   "unit": "K/W",
+   "about": "Kelvin of difference for each watt."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "thickness",
+   "unit": "m",
+   "about": "How far heat has to travel."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "conductivity",
+   "unit": "W/(m·K)",
+   "about": "Low for insulators."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "Of the wall."
+  }
+ ],
+ "what": "The resistance is the thickness divided by the conductivity and the area.",
+ "why": "Layers of a wall add like resistors in series, which makes insulation easy to plan.",
+ "where": [
+  "House insulation",
+  "Computer heat sinks",
+  "Cold stores"
+ ],
+ "solve": {
+  "R": "L/(k*A)",
+  "L": "R*k*A",
+  "k": "L/(R*A)"
+ },
+ "steps": {
+  "L": [
+   "Start with $R = \\frac{L}{kA}$.",
+   "Multiply both sides by $kA$: $L = RkA$."
+  ],
+  "k": [
+   "Start with $R = \\frac{L}{kA}$.",
+   "Swap $R$ and $k$: $k = \\frac{L}{RA}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*A/L",
+   "why": "Upside down. That is how easily heat gets through."
+  },
+  {
+   "e": "L*A/k",
+   "why": "A bigger wall lets more heat through, so divide by the area."
+  },
+  {
+   "e": "L*k/A",
+   "why": "Good conductors resist less, so divide by the conductivity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 10 m² wall is 0.1 m thick with a conductivity of 0.04 W/(m·K). Find its thermal resistance.",
+   "given": {
+    "A": 10,
+    "L": 0.1,
+    "k": 0.04
+   },
+   "find": "R"
+  },
+  {
+   "q": "A 2 m² panel with a conductivity of 0.05 W/(m·K) needs a thermal resistance of 1.5 K/W. How thick must it be?",
+   "given": {
+    "A": 2,
+    "k": 0.05,
+    "R": 1.5
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "L": [
+   0.05,
+   0.5,
+   0.05
+  ],
+  "k": [
+   0.05,
+   1,
+   0.05
+  ],
+  "A": [
+   2,
+   20,
+   2
+  ]
+ },
+ "worked": {
+  "q": "A 5 m² wall is 0.2 m thick with a conductivity of 0.8 W/(m·K). Find its thermal resistance.",
+  "steps": [
+   "Write down what you know: $L = 0.2\\text{ m}$, $k = 0.8\\text{ W/(m·K)}$ and $A = 5\\text{ m²}$.",
+   "Use $R = \\frac{L}{kA}$.",
+   "Substitute the values: $R = \\frac{{0.2}}{{0.8} \\times {5}}$."
+  ],
+  "answer": "$R = 0.05\\text{ K/W}$"
+ },
+ "assume": [
+  "Heat flows straight through a flat wall.",
+  "The temperatures are steady."
+ ],
+ "compare": {
+  "q": "You double the thickness of the insulation. The heat flowing through it…",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "Double the resistance lets through half the heat, for the same temperature difference."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "L": [
+    0.05,
+    0.5,
+    0.05,
+    0.2
+   ],
+   "k": [
+    0.05,
+    1,
+    0.05,
+    0.4
+   ],
+   "A": [
+    2,
+    20,
+    2,
+    8
+   ]
+  },
+  "look": "Compare a thin insulator with a thick conductor. The insulator often wins.",
+  "out": "R",
+  "tasks": [
+   {
+    "out": 0.12
+   },
+   {
+    "out": 0.025
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.conduction",
+  "physics.vault.resistors-series"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Thermal resistance",
+   "url": "https://en.wikipedia.org/wiki/Thermal_resistance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "a5f7e42922216f14",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "a5f7e42922216f14",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "a5f7e42922216f14",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

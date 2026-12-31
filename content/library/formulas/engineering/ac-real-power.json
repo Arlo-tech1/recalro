@@ -1,0 +1,226 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.ac-real-power",
+ "name": "Real power in an AC circuit",
+ "category": "formula",
+ "cue": "the useful power when voltage and current are out of step",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "V*I*cos(q)",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "real power",
+   "unit": "W",
+   "about": "The power that does work."
+  },
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "r.m.s. voltage",
+   "unit": "V",
+   "about": "The voltage a meter shows."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "r.m.s. current",
+   "unit": "A",
+   "about": "The current a meter shows."
+  },
+  {
+   "s": "q",
+   "tex": "\\phi",
+   "name": "phase angle",
+   "unit": "°",
+   "about": "How far the current is out of step.",
+   "deg": true
+  }
+ ],
+ "what": "Multiply the voltage, the current and the cosine of the phase angle.",
+ "why": "Motors draw current that does no work, and power companies charge factories for it.",
+ "where": [
+  "Electric motors",
+  "Factory electricity bills",
+  "Power lines"
+ ],
+ "solve": {
+  "P": "V*I*cos(q)",
+  "I": "P/(V*cos(q))",
+  "V": "P/(I*cos(q))"
+ },
+ "steps": {
+  "I": [
+   "Start with $P = VI\\,\\cos \\phi$.",
+   "Divide both sides by $V\\cos\\phi$: $I = \\frac{P}{V\\,\\cos \\phi}$."
+  ],
+  "V": [
+   "Start with $P = VI\\,\\cos \\phi$.",
+   "Divide both sides by $I\\cos\\phi$: $V = \\frac{P}{I\\,\\cos \\phi}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "V*I",
+   "why": "That is the apparent power. It is only right when they are in step."
+  },
+  {
+   "e": "V*I*sin(q)",
+   "why": "That is the reactive power, which does no work."
+  },
+  {
+   "e": "V*I/cos(q)",
+   "why": "The real power can't be more than voltage times current."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A motor draws 10 A at 230 V with a phase angle of 30°. Find the real power.",
+   "given": {
+    "I": 10,
+    "V": 230,
+    "q": 30
+   },
+   "find": "P"
+  },
+  {
+   "q": "A machine uses 2000 W at 240 V with a phase angle of 40°. Find the current.",
+   "given": {
+    "P": 2000,
+    "V": 240,
+    "q": 40
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "q": [
+   0,
+   80,
+   5
+  ],
+  "V": [
+   110,
+   240,
+   10
+  ],
+  "I": [
+   1,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A motor draws 5 A at 220 V with a phase angle of 60°. Find the real power.",
+  "steps": [
+   "Write down what you know: $V = 220\\text{ V}$, $I = 5\\text{ A}$ and $\\phi = 60°$.",
+   "Use $P = VI\\,\\cos \\phi$.",
+   "Substitute the values: $P = {220} \\times {5} \\times \\cos 60°$."
+  ],
+  "answer": "$P = 550\\text{ W}$"
+ },
+ "assume": [
+  "The supply is single phase and a smooth sine wave.",
+  "Voltage and current are r.m.s. values."
+ ],
+ "compare": {
+  "q": "The phase angle is 90°. The real power is…",
+  "options": [
+   "At its largest",
+   "Zero",
+   "Half its largest"
+  ],
+  "answer": 1,
+  "why": "The cosine of 90° is zero. Energy flows in and straight back out."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    0,
+    80,
+    5,
+    25
+   ],
+   "V": [
+    110,
+    240,
+    10,
+    150
+   ],
+   "I": [
+    1,
+    20,
+    1,
+    8
+   ]
+  },
+  "look": "Move the phase angle away from zero. The same current does less work.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 1800
+   },
+   {
+    "out": 490
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.electrical-power",
+  "eng.vault.impedance"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Power factor",
+   "url": "https://en.wikipedia.org/wiki/Power_factor"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b43e0ca11f2a83ef",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b43e0ca11f2a83ef",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "b43e0ca11f2a83ef",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

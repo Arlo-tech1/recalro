@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.angular-momentum",
+ "name": "Angular momentum",
+ "category": "formula",
+ "cue": "how much spin an object carries",
+ "target": "L",
+ "lhs": "L",
+ "rhs": "I*w",
+ "vars": [
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "angular momentum",
+   "unit": "kg·m²/s",
+   "about": "The amount of spin."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "moment of inertia",
+   "unit": "kg·m²",
+   "about": "How the mass is spread about the axis."
+  },
+  {
+   "s": "w",
+   "tex": "\\omega",
+   "name": "angular speed",
+   "unit": "rad/s",
+   "about": "How fast it turns."
+  }
+ ],
+ "what": "Angular momentum is the moment of inertia times the angular speed.",
+ "why": "With no outside torque it stays the same, which is why a skater spins faster with arms pulled in.",
+ "where": [
+  "Ice skaters",
+  "Gyroscopes",
+  "Collapsing stars"
+ ],
+ "solve": {
+  "L": "I*w",
+  "I": "L/w",
+  "w": "L/I"
+ },
+ "steps": {
+  "I": [
+   "Start with $L = I\\omega$.",
+   "Divide both sides by $\\omega$: $I = \\frac{L}{\\omega}$."
+  ],
+  "w": [
+   "Start with $L = I\\omega$.",
+   "Divide both sides by $I$: $\\omega = \\frac{L}{I}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I*w^2",
+   "why": "The angular speed isn't squared here. That belongs to kinetic energy."
+  },
+  {
+   "e": "I/w",
+   "why": "Faster spin means more angular momentum, so multiply."
+  },
+  {
+   "e": "1/2*I*w",
+   "why": "There is no half here."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A wheel with a moment of inertia of 2 kg·m² turns at 15 rad/s. Find its angular momentum.",
+   "given": {
+    "I": 2,
+    "w": 15
+   },
+   "find": "L"
+  },
+  {
+   "q": "A skater has an angular momentum of 12 kg·m²/s and a moment of inertia of 1.5 kg·m². Find the angular speed.",
+   "given": {
+    "L": 12,
+    "I": 1.5
+   },
+   "find": "w"
+  }
+ ],
+ "range": {
+  "I": [
+   1,
+   6,
+   0.5
+  ],
+  "w": [
+   2,
+   20,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find the angular momentum of a 0.2 kg·m² disc turning at 30 rad/s.",
+  "steps": [
+   "Write down what you know: $I = 0.2\\text{ kg·m²}$ and $\\omega = 30\\text{ rad/s}$.",
+   "Use $L = I\\omega$.",
+   "Substitute the values: $L = {0.2} \\times {30}$."
+  ],
+  "answer": "$L = 6\\text{ kg·m²/s}$"
+ },
+ "assume": [
+  "The object is rigid and turns about a fixed axis."
+ ],
+ "compare": {
+  "q": "A spinning skater pulls in their arms, halving their moment of inertia. No outside torque acts. Their angular speed…",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "Angular momentum is conserved, so halving I doubles the angular speed."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "I": [
+    1,
+    6,
+    0.5,
+    2.5
+   ],
+   "w": [
+    2,
+    20,
+    2,
+    8
+   ]
+  },
+  "look": "Find two different settings with the same angular momentum. A skater moves between them.",
+  "out": "L",
+  "tasks": [
+   {
+    "out": 54
+   },
+   {
+    "out": 16
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.momentum",
+  "physics.vault.torque"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Angular momentum",
+   "url": "https://en.wikipedia.org/wiki/Angular_momentum"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "40f77c77489abccc",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "40f77c77489abccc",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "40f77c77489abccc",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

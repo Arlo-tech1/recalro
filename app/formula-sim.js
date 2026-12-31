@@ -185,7 +185,7 @@
     const outV = curve ? { tex: area ? "\\text{area}" : "\\text{slope}", name: area ? "area" : "slope", unit: "" } : V(s.out);
     const calc = () => { const y = M.evaluate(tree, curve ? val : Z.env(f, { ...(s.fixed || {}), ...val })); return !curve && V(s.out).deg ? (y * 180) / Math.PI : y; };
     const goal = (t) => t.label || `Make the ${outV.name} ${Array.isArray(t.out) ? `between ${show(t.out[0])} and ${show(t.out[1])}` : `${show(t.out, 6)}${outV.unit ? ` ${outV.unit}` : ""}`}`;
-    const hit = (t, o) => (t.out == null || (Array.isArray(t.out) ? o >= t.out[0] - 1e-9 && o <= t.out[1] + 1e-9 : Math.abs(o - t.out) <= Math.max(Math.abs(t.out) * 0.01, 1e-6))) && Object.entries(t.need || {}).every(([k, [a, b]]) => val[k] >= a - 1e-9 && val[k] <= b + 1e-9);
+    const hit = (t, o) => (t.out == null || (Array.isArray(t.out) ? o >= t.out[0] - 1e-9 && o <= t.out[1] + 1e-9 : Math.abs(o - t.out) <= (Math.abs(t.out) * 0.01 || 1e-6))) && Object.entries(t.need || {}).every(([k, [a, b]]) => val[k] >= a - 1e-9 && val[k] <= b + 1e-9);
     const fixed = Object.entries(s.fixed || {}).filter(([, v]) => v).map(([k, v]) => `${V(k).name} ${show(v, 6)} ${V(k).unit}`);
     host.innerHTML = `<div class="fs">
       <div class="fs-stage"><svg viewBox="0 0 340 170" role="img" aria-label="Demonstration: ${esc(f.name)}"></svg></div>

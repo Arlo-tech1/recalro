@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.shm-speed",
+ "name": "Greatest speed of an oscillation",
+ "category": "formula",
+ "cue": "the top speed of something swinging or bouncing",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "A*w",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v_{\\max}",
+   "name": "greatest speed",
+   "unit": "m/s",
+   "about": "Reached as it passes the middle."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "amplitude",
+   "unit": "m",
+   "about": "The furthest distance from the middle."
+  },
+  {
+   "s": "w",
+   "tex": "\\omega",
+   "name": "angular frequency",
+   "unit": "rad/s",
+   "about": "Two pi divided by the period."
+  }
+ ],
+ "what": "The greatest speed is the amplitude times the angular frequency.",
+ "why": "A wide swing or a fast rhythm both mean more ground covered in each cycle.",
+ "where": [
+  "Loudspeaker cones",
+  "Engine pistons",
+  "Buildings in earthquakes"
+ ],
+ "solve": {
+  "v": "A*w",
+  "A": "v/w",
+  "w": "v/A"
+ },
+ "steps": {
+  "A": [
+   "Start with $v_{\\max} = A\\omega$.",
+   "Divide both sides by $\\omega$: $A = \\frac{v_{\\max}}{\\omega}$."
+  ],
+  "w": [
+   "Start with $v_{\\max} = A\\omega$.",
+   "Divide both sides by $A$: $\\omega = \\frac{v_{\\max}}{A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A*w^2",
+   "why": "That is the greatest acceleration."
+  },
+  {
+   "e": "A/w",
+   "why": "A faster rhythm means a higher speed, so multiply."
+  },
+  {
+   "e": "1/2*A*w",
+   "why": "There is no half here."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A mass on a spring moves with an amplitude of 0.1 m and an angular frequency of 12 rad/s. Find its greatest speed.",
+   "given": {
+    "A": 0.1,
+    "w": 12
+   },
+   "find": "v"
+  },
+  {
+   "q": "A cone vibrates with a greatest speed of 1.5 m/s and an angular frequency of 500 rad/s. Find its amplitude.",
+   "given": {
+    "v": 1.5,
+    "w": 500
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "A": [
+   0.05,
+   0.5,
+   0.05
+  ],
+  "w": [
+   2,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the greatest speed of an oscillation with an amplitude of 0.05 m and an angular frequency of 20 rad/s.",
+  "steps": [
+   "Write down what you know: $A = 0.05\\text{ m}$ and $\\omega = 20\\text{ rad/s}$.",
+   "Use $v_{\\max} = A\\omega$.",
+   "Substitute the values: $v_{\\max} = {0.05} \\times {20}$."
+  ],
+  "answer": "$v_{\\max} = 1\\text{ m/s}$"
+ },
+ "assume": [
+  "The motion is simple harmonic.",
+  "No energy is lost."
+ ],
+ "compare": {
+  "q": "Where is a swinging pendulum fastest?",
+  "options": [
+   "At the ends",
+   "In the middle",
+   "It has the same speed everywhere"
+  ],
+  "answer": 1,
+  "why": "It stops for an instant at each end and is fastest in the middle."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "A": [
+    0.05,
+    0.5,
+    0.05,
+    0.2
+   ],
+   "w": [
+    2,
+    20,
+    1,
+    8
+   ]
+  },
+  "look": "Keep the rhythm the same and double the amplitude. The top speed doubles.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 4.2
+   },
+   {
+    "out": 1.1
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.spring-period",
+  "physics.vault.pendulum-period"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Simple harmonic motion",
+   "url": "https://en.wikipedia.org/wiki/Simple_harmonic_motion"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "02916e2b41b21302",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "02916e2b41b21302",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "02916e2b41b21302",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

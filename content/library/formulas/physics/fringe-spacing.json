@@ -1,0 +1,209 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.fringe-spacing",
+ "name": "Double-slit fringe spacing",
+ "category": "formula",
+ "cue": "the gap between bright lines from two slits",
+ "target": "w",
+ "lhs": "w",
+ "rhs": "l*D/a",
+ "vars": [
+  {
+   "s": "w",
+   "tex": "w",
+   "name": "fringe spacing",
+   "unit": "m",
+   "about": "From one bright line to the next."
+  },
+  {
+   "s": "l",
+   "tex": "\\lambda",
+   "name": "wavelength",
+   "unit": "m",
+   "about": "The colour of the light."
+  },
+  {
+   "s": "D",
+   "tex": "D",
+   "name": "distance to the screen",
+   "unit": "m",
+   "about": "From the slits to the screen."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "slit separation",
+   "unit": "m",
+   "about": "Between the centres of the slits."
+  }
+ ],
+ "what": "The spacing is the wavelength times the distance to the screen, divided by the slit separation.",
+ "why": "This experiment showed that light is a wave, and it measures wavelengths too small to see.",
+ "where": [
+  "Measuring the colour of a laser",
+  "Testing lenses",
+  "X-ray studies of crystals"
+ ],
+ "solve": {
+  "w": "l*D/a",
+  "l": "w*a/D",
+  "D": "w*a/l",
+  "a": "l*D/w"
+ },
+ "steps": {
+  "l": [
+   "Start with $w = \\frac{\\lambda D}{a}$.",
+   "Multiply by $a$, then divide by $D$: $\\lambda = \\frac{wa}{D}$."
+  ],
+  "D": [
+   "Start with $w = \\frac{\\lambda D}{a}$.",
+   "Multiply by $a$, then divide by $\\lambda$: $D = \\frac{wa}{\\lambda}$."
+  ],
+  "a": [
+   "Start with $w = \\frac{\\lambda D}{a}$.",
+   "Swap $w$ and $a$: $a = \\frac{\\lambda D}{w}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "l*a/D",
+   "why": "Slits further apart push the lines closer together, so divide by a."
+  },
+  {
+   "e": "D/(l*a)",
+   "why": "A longer wavelength spreads the lines, so multiply by it."
+  },
+  {
+   "e": "a*D/l",
+   "why": "Upside down for the wavelength and the slits."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Light of wavelength 6 × 10⁻⁷ m passes through slits 0.0003 m apart. The screen is 2 m away. Find the fringe spacing.",
+   "given": {
+    "l": 6e-7,
+    "a": 0.0003,
+    "D": 2
+   },
+   "find": "w"
+  },
+  {
+   "q": "Fringes are 0.004 m apart on a screen 2 m from slits 0.00025 m apart. Find the wavelength.",
+   "given": {
+    "w": 0.004,
+    "D": 2,
+    "a": 0.00025
+   },
+   "find": "l"
+  }
+ ],
+ "worked": {
+  "q": "Find the fringe spacing for light of wavelength 5 × 10⁻⁷ m, slits 0.0005 m apart and a screen 1.5 m away.",
+  "steps": [
+   "Write down what you know: $\\lambda = 5 \\times 10^{-7}\\text{ m}$, $D = 1.5\\text{ m}$ and $a = 5 \\times 10^{-4}\\text{ m}$.",
+   "Use $w = \\frac{\\lambda D}{a}$.",
+   "Substitute the values: $w = \\frac{{5 \\times 10^{-7}} \\times {1.5}}{{5 \\times 10^{-4}}}$."
+  ],
+  "answer": "$w = 0.0015\\text{ m}$"
+ },
+ "assume": [
+  "The screen is much further away than the slits are apart.",
+  "The slits are lit by the same single-colour source."
+ ],
+ "compare": {
+  "q": "You swap red light for blue, which has a shorter wavelength. The bright lines…",
+  "options": [
+   "Move closer together",
+   "Move further apart",
+   "Stay where they are"
+  ],
+  "answer": 0,
+  "why": "The spacing is proportional to the wavelength."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "a": [
+    0.0002,
+    0.001,
+    0.0001,
+    0.0005
+   ],
+   "D": [
+    1,
+    4,
+    0.5,
+    2
+   ]
+  },
+  "fixed": {
+   "l": 6e-7
+  },
+  "look": "Move the slits closer together. The lines spread out.",
+  "out": "w",
+  "tasks": [
+   {
+    "out": 0.004
+   },
+   {
+    "out": 0.0015
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.wave-speed"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Double-slit experiment",
+   "url": "https://en.wikipedia.org/wiki/Double-slit_experiment"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "55157726b22e14b2",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "55157726b22e14b2",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "55157726b22e14b2",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.gravitational-field",
+ "name": "Gravitational field strength",
+ "category": "formula",
+ "cue": "the strength of gravity near a planet",
+ "target": "g",
+ "lhs": "g",
+ "rhs": "G*M/r^2",
+ "vars": [
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "field strength",
+   "unit": "N/kg",
+   "about": "The pull on each kilogram."
+  },
+  {
+   "s": "G",
+   "tex": "G",
+   "name": "gravitational constant",
+   "unit": "N·m²/kg²",
+   "about": "6.67 × 10⁻¹¹ everywhere.",
+   "const": 6.67e-11
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "mass of the planet",
+   "unit": "kg",
+   "about": "The body doing the pulling."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance from its centre",
+   "unit": "m",
+   "about": "Measured from the centre, not the surface."
+  }
+ ],
+ "what": "The field strength is G times the planet's mass, divided by the distance squared.",
+ "why": "It explains why gravity is weaker on the Moon and fades as you climb.",
+ "where": [
+  "Weight on other planets",
+  "Satellite planning",
+  "Weighing the Earth"
+ ],
+ "solve": {
+  "g": "G*M/r^2",
+  "M": "g*r^2/G",
+  "r": "sqrt(G*M/g)"
+ },
+ "steps": {
+  "M": [
+   "Start with $g = \\frac{GM}{r^{2}}$.",
+   "Multiply by $r^{2}$, then divide by $G$: $M = \\frac{gr^{2}}{G}$."
+  ],
+  "r": [
+   "Start with $g = \\frac{GM}{r^{2}}$.",
+   "Swap $g$ and $r^{2}$, then take the square root: $r = \\sqrt{\\frac{GM}{g}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "G*M/r",
+   "why": "The distance must be squared."
+  },
+  {
+   "e": "G*M*r^2",
+   "why": "Gravity gets weaker with distance, so divide."
+  },
+  {
+   "e": "G*M^2/r^2",
+   "why": "Only the planet's mass appears, and it isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the field strength at the surface of Mars. Its mass is 6.4 × 10²³ kg and its radius is 3.4 × 10⁶ m. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "M": 6.4e+23,
+    "r": 3400000
+   },
+   "find": "g"
+  },
+  {
+   "q": "The field strength is 5 N/kg at 9 × 10⁶ m from a planet's centre. Find the planet's mass. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+   "given": {
+    "g": 5,
+    "r": 9000000
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "M": [
+   1e+24,
+   9e+24,
+   1e+24
+  ],
+  "r": [
+   6000000,
+   20000000,
+   1000000
+  ]
+ },
+ "worked": {
+  "q": "Find the field strength 7 × 10⁶ m from the centre of the Earth, which has a mass of 6 × 10²⁴ kg. Use $G = 6.67 \\times 10^{-11}$ N·m²/kg².",
+  "steps": [
+   "Write down what you know: $G = 6.67 \\times 10^{-11}\\text{ N·m²/kg²}$, $M = 6 \\times 10^{24}\\text{ kg}$ and $r = 7 \\times 10^{6}\\text{ m}$.",
+   "Use $g = \\frac{GM}{r^{2}}$.",
+   "Substitute the values: $g = \\frac{{6.67 \\times 10^{-11}} \\times {6 \\times 10^{24}}}{\\left(7 \\times 10^{6}\\right)^{2}}$."
+  ],
+  "answer": "$g \\approx 8.167\\text{ N/kg}$"
+ },
+ "assume": [
+  "The planet is a sphere, or far enough away to act like a point.",
+  "You are outside the planet."
+ ],
+ "compare": {
+  "q": "You move to twice the distance from a planet's centre. The field strength is…",
+  "options": [
+   "Half",
+   "A quarter",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The distance is squared, so doubling it divides the field by four."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "M": [
+    1e+24,
+    9e+24,
+    1e+24,
+    4e+24
+   ],
+   "r": [
+    6000000,
+    20000000,
+    1000000,
+    11000000
+   ]
+  },
+  "look": "Double the distance. The field drops to a quarter.",
+  "out": "g",
+  "tasks": [
+   {
+    "out": 3.3
+   },
+   {
+    "out": 0.667
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.gravitation",
+  "physics.vault.weight"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Gravitational field",
+   "url": "https://en.wikipedia.org/wiki/Gravitational_field"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4c80f4c87e226167",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4c80f4c87e226167",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "4c80f4c87e226167",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

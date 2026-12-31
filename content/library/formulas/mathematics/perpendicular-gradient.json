@@ -1,0 +1,179 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.perpendicular-gradient",
+ "name": "Gradient of a perpendicular line",
+ "category": "formula",
+ "cue": "the slope of a line at right angles to another",
+ "target": "n",
+ "lhs": "n",
+ "rhs": "-1/m",
+ "vars": [
+  {
+   "s": "n",
+   "tex": "m_2",
+   "name": "gradient of the perpendicular line",
+   "unit": "",
+   "about": "The slope you want."
+  },
+  {
+   "s": "m",
+   "tex": "m_1",
+   "name": "gradient of the first line",
+   "unit": "",
+   "about": "The slope you know. It can't be zero."
+  }
+ ],
+ "what": "Turn the gradient upside down and change its sign.",
+ "why": "It finds right angles in coordinates, such as the normal to a curve.",
+ "where": [
+  "Normals to curves",
+  "Computer graphics",
+  "Surveying"
+ ],
+ "solve": {
+  "n": "-1/m",
+  "m": "-1/n"
+ },
+ "steps": {
+  "m": [
+   "Start with $m_2 = \\frac{-1}{m_1}$.",
+   "Swap $m_1$ and $m_2$: $m_1 = \\frac{-1}{m_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1/m",
+   "why": "Change the sign as well."
+  },
+  {
+   "e": "-m",
+   "why": "Turn it upside down as well."
+  },
+  {
+   "e": "m",
+   "why": "Equal gradients mean the lines are parallel."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A line has a gradient of 4. Find the gradient of a line at right angles to it.",
+   "given": {
+    "m": 4
+   },
+   "find": "n"
+  },
+  {
+   "q": "A line has a gradient of -0.5. Find the gradient of a line at right angles to it.",
+   "given": {
+    "m": -0.5
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "m": [
+   0.5,
+   8,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A line has a gradient of 5. Find the gradient of a line at right angles to it.",
+  "steps": [
+   "Write down what you know: $m_1 = 5$.",
+   "Use $m_2 = \\frac{-1}{m_1}$.",
+   "Substitute the values: $m_2 = \\frac{-1}{{5}}$."
+  ],
+  "answer": "$m_2 = -0.2$"
+ },
+ "assume": [
+  "Neither line is horizontal or vertical."
+ ],
+ "compare": {
+  "q": "Two lines have gradients 2 and −0.5. They are…",
+  "options": [
+   "Parallel",
+   "At right angles",
+   "Neither"
+  ],
+  "answer": 1,
+  "why": "The gradients multiply to give −1."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "m": [
+    0.5,
+    8,
+    0.5,
+    3
+   ]
+  },
+  "look": "Make the first line steeper. The perpendicular line gets flatter.",
+  "out": "n",
+  "tasks": [
+   {
+    "out": -0.2
+   },
+   {
+    "out": -0.4
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.gradient",
+  "maths.vault.line-equation"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Perpendicular",
+   "url": "https://en.wikipedia.org/wiki/Perpendicular"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4f3fc35997066982",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4f3fc35997066982",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "4f3fc35997066982",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

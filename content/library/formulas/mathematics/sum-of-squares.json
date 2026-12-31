@@ -1,0 +1,172 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.sum-of-squares",
+ "name": "Sum of the first n squares",
+ "category": "formula",
+ "cue": "adding 1 + 4 + 9 and so on",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "n*(n+1)*(2*n+1)/6",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "S",
+   "name": "sum",
+   "unit": "",
+   "about": "The total of the squares."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "last number",
+   "unit": "",
+   "about": "The last number to be squared."
+  }
+ ],
+ "what": "Multiply n, n plus one and twice n plus one, then divide by six.",
+ "why": "It is used to build integration from first principles and appears in rank statistics.",
+ "where": [
+  "Area under a curve",
+  "Rank correlation",
+  "Stacked square layers"
+ ],
+ "solve": {
+  "S": "n*(n+1)*(2*n+1)/6"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "(n*(n+1)/2)^2",
+   "why": "That is the sum of the cubes."
+  },
+  {
+   "e": "n*(n+1)/2",
+   "why": "That adds the numbers without squaring them."
+  },
+  {
+   "e": "n*(n+1)*(2*n+1)/2",
+   "why": "Divide by 6, not 2."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Add the squares of the whole numbers from 1 to 10.",
+   "given": {
+    "n": 10
+   },
+   "find": "S"
+  },
+  {
+   "q": "Oranges are stacked in square layers of 1, 4, 9 and so on, down to a layer 6 wide. How many oranges are there?",
+   "given": {
+    "n": 6
+   },
+   "find": "S"
+  }
+ ],
+ "range": {
+  "n": [
+   2,
+   30,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Add the squares of the whole numbers from 1 to 4.",
+  "steps": [
+   "Write down what you know: $n = 4$.",
+   "Use $S = \\frac{n\\left(n + 1\\right)\\left(2n + 1\\right)}{6}$.",
+   "Substitute the values: $S = \\frac{{4}\\left({4} + 1\\right)\\left(2 \\times {4} + 1\\right)}{6}$."
+  ],
+  "answer": "$S = 30$"
+ },
+ "assume": [
+  "You start at 1 and use every whole number up to n."
+ ],
+ "compare": {
+  "q": "Is the sum of the squares the same as the square of the sum?",
+  "options": [
+   "Yes, always",
+   "No, except when n is 1",
+   "Only for even n"
+  ],
+  "answer": 1,
+  "why": "For example, 1 + 4 = 5, but (1 + 2)² = 9."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "n": [
+    2,
+    30,
+    1,
+    12
+   ]
+  },
+  "look": "This curve climbs much faster than the plain sum.",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 4900
+   },
+   {
+    "out": 140
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sum-whole-numbers"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Square pyramidal number",
+   "url": "https://en.wikipedia.org/wiki/Square_pyramidal_number"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "df889db83bab6bc7",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "df889db83bab6bc7",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "df889db83bab6bc7",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

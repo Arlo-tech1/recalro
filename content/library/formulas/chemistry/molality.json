@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.molality",
+ "name": "Molality",
+ "category": "formula",
+ "cue": "the moles of solute in each kilogram of solvent",
+ "target": "b",
+ "lhs": "b",
+ "rhs": "n/m",
+ "vars": [
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "molality",
+   "unit": "mol/kg",
+   "about": "Moles for each kilogram of solvent."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "amount of solute",
+   "unit": "mol",
+   "about": "What is dissolved."
+  },
+  {
+   "s": "m",
+   "tex": "m",
+   "name": "mass of solvent",
+   "unit": "kg",
+   "about": "The liquid alone, not the whole solution."
+  }
+ ],
+ "what": "The molality is the moles of solute divided by the kilograms of solvent.",
+ "why": "Unlike concentration, it doesn't change when the liquid warms and expands.",
+ "where": [
+  "Antifreeze",
+  "Freezing point problems",
+  "Seawater studies"
+ ],
+ "solve": {
+  "b": "n/m",
+  "n": "b*m",
+  "m": "n/b"
+ },
+ "steps": {
+  "n": [
+   "Start with $b = \\frac{n}{m}$.",
+   "Multiply both sides by $m$: $n = bm$."
+  ],
+  "m": [
+   "Start with $b = \\frac{n}{m}$.",
+   "Swap $b$ and $m$: $m = \\frac{n}{b}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "n*m",
+   "why": "More solvent makes a weaker solution, so divide."
+  },
+  {
+   "e": "m/n",
+   "why": "Upside down."
+  },
+  {
+   "e": "1/(n*m)",
+   "why": "The moles go on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "0.5 mol of sugar is dissolved in 2 kg of water. Find the molality.",
+   "given": {
+    "n": 0.5,
+    "m": 2
+   },
+   "find": "b"
+  },
+  {
+   "q": "A solution needs a molality of 1.5 mol/kg using 0.4 kg of water. Find the moles of solute.",
+   "given": {
+    "b": 1.5,
+    "m": 0.4
+   },
+   "find": "n"
+  }
+ ],
+ "range": {
+  "n": [
+   0.1,
+   5,
+   0.1
+  ],
+  "m": [
+   0.5,
+   5,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "0.3 mol of salt is dissolved in 0.5 kg of water. Find the molality.",
+  "steps": [
+   "Write down what you know: $n = 0.3\\text{ mol}$ and $m = 0.5\\text{ kg}$.",
+   "Use $b = \\frac{n}{m}$.",
+   "Substitute the values: $b = \\frac{{0.3}}{{0.5}}$."
+  ],
+  "answer": "$b = 0.6\\text{ mol/kg}$"
+ },
+ "assume": [
+  "The mass is of the solvent only."
+ ],
+ "compare": {
+  "q": "You warm a solution without losing any liquid. Its molality…",
+  "options": [
+   "Rises",
+   "Falls",
+   "Stays the same"
+  ],
+  "answer": 2,
+  "why": "Mass doesn't change with temperature, although volume does."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "n": [
+    0.1,
+    5,
+    0.1,
+    1.8
+   ],
+   "m": [
+    0.5,
+    5,
+    0.5,
+    2
+   ]
+  },
+  "look": "Double the solvent. The molality halves.",
+  "out": "b",
+  "tasks": [
+   {
+    "out": 1.6
+   },
+   {
+    "out": 0.48
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.concentration",
+  "chem.vault.freezing-point"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Molality",
+   "url": "https://en.wikipedia.org/wiki/Molality"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d464993889ede7cb",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d464993889ede7cb",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "d464993889ede7cb",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

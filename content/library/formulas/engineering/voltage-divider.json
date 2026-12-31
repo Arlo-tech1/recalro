@@ -1,0 +1,224 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.voltage-divider",
+ "name": "Voltage divider",
+ "category": "formula",
+ "cue": "the voltage across one of two resistors in a row",
+ "target": "V",
+ "lhs": "V",
+ "rhs": "U*R2/(R1+R2)",
+ "vars": [
+  {
+   "s": "V",
+   "tex": "V_2",
+   "name": "output voltage",
+   "unit": "V",
+   "about": "Across the second resistor."
+  },
+  {
+   "s": "U",
+   "tex": "V_s",
+   "name": "supply voltage",
+   "unit": "V",
+   "about": "Across both resistors."
+  },
+  {
+   "s": "R1",
+   "tex": "R_1",
+   "name": "first resistor",
+   "unit": "Ω",
+   "about": "The other resistor."
+  },
+  {
+   "s": "R2",
+   "tex": "R_2",
+   "name": "second resistor",
+   "unit": "Ω",
+   "about": "The one you measure across."
+  }
+ ],
+ "what": "The output is the supply times the second resistor over the total resistance.",
+ "why": "The same current flows through both, so the larger resistor takes more of the voltage.",
+ "where": [
+  "Volume controls",
+  "Sensors",
+  "Reading batteries with a microcontroller"
+ ],
+ "solve": {
+  "V": "U*R2/(R1+R2)",
+  "U": "V*(R1+R2)/R2",
+  "R1": "R2*(U-V)/V"
+ },
+ "steps": {
+  "U": [
+   "Start with $V_2 = \\frac{V_sR_2}{R_1 + R_2}$.",
+   "Multiply by $R_1 + R_2$, then divide by $R_2$: $V_s = \\frac{V_2\\left(R_1 + R_2\\right)}{R_2}$."
+  ],
+  "R1": [
+   "Start with $V_2 = \\frac{V_sR_2}{R_1 + R_2}$.",
+   "Multiply by $R_1 + R_2$, divide by $V_2$, then subtract $R_2$: $R_1 = \\frac{R_2\\left(V_s - V_2\\right)}{V_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "U*R1/(R1+R2)",
+   "why": "That is the voltage across the other resistor."
+  },
+  {
+   "e": "U*R2/R1",
+   "why": "Divide by the total resistance, not just the other resistor."
+  },
+  {
+   "e": "U*(R1+R2)/R2",
+   "why": "Upside down. The output can't be larger than the supply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 12 V supply feeds 1000 Ω and then 3000 Ω in series. Find the voltage across the 3000 Ω resistor.",
+   "given": {
+    "U": 12,
+    "R1": 1000,
+    "R2": 3000
+   },
+   "find": "V"
+  },
+  {
+   "q": "A 9 V supply must give 3 V across a 2000 Ω resistor. Find the other resistor.",
+   "given": {
+    "U": 9,
+    "V": 3,
+    "R2": 2000
+   },
+   "find": "R1"
+  }
+ ],
+ "range": {
+  "R2": [
+   500,
+   5000,
+   500
+  ],
+  "R1": [
+   500,
+   5000,
+   500
+  ],
+  "U": [
+   5,
+   20,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A 10 V supply feeds 400 Ω and then 600 Ω in series. Find the voltage across the 600 Ω resistor.",
+  "steps": [
+   "Write down what you know: $V_s = 10\\text{ V}$, $R_1 = 400\\text{ Ω}$ and $R_2 = 600\\text{ Ω}$.",
+   "Use $V_2 = \\frac{V_sR_2}{R_1 + R_2}$.",
+   "Substitute the values: $V_2 = \\frac{{10} \\times {600}}{{400} + {600}}$."
+  ],
+  "answer": "$V_2 = 6\\text{ V}$"
+ },
+ "assume": [
+  "Nothing else draws noticeable current from the output."
+ ],
+ "compare": {
+  "q": "The two resistors are equal. The output is…",
+  "options": [
+   "Half the supply",
+   "All of the supply",
+   "Zero"
+  ],
+  "answer": 0,
+  "why": "They share the voltage equally."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "R2": [
+    500,
+    5000,
+    500,
+    2000
+   ],
+   "R1": [
+    500,
+    5000,
+    500,
+    2000
+   ],
+   "U": [
+    5,
+    20,
+    1,
+    10
+   ]
+  },
+  "look": "Make the second resistor much larger. The output gets close to the supply.",
+  "out": "V",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 3.5
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ohms-law",
+  "physics.vault.resistors-series"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Voltage divider",
+   "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "3335c87cc21082e1",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "3335c87cc21082e1",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "3335c87cc21082e1",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

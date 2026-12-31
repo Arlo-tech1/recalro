@@ -1,0 +1,187 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.photon-energy",
+ "name": "Energy of a photon",
+ "category": "formula",
+ "cue": "the energy carried by one packet of light",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "h*f",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "photon energy",
+   "unit": "J",
+   "about": "The energy of one photon."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "Planck constant",
+   "unit": "J·s",
+   "about": "6.63 × 10⁻³⁴.",
+   "const": 6.63e-34
+  },
+  {
+   "s": "f",
+   "tex": "f",
+   "name": "frequency",
+   "unit": "Hz",
+   "about": "The colour of the light."
+  }
+ ],
+ "what": "The energy is Planck's constant times the frequency.",
+ "why": "Light arrives in packets, and bluer light has bigger ones. This began quantum physics.",
+ "where": [
+  "Solar cells",
+  "LED colours",
+  "Why ultraviolet burns skin"
+ ],
+ "solve": {
+  "E": "h*f",
+  "f": "E/h"
+ },
+ "steps": {
+  "f": [
+   "Start with $E = hf$.",
+   "Divide both sides by $h$: $f = \\frac{E}{h}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "h/f",
+   "why": "Higher frequency means more energy, so multiply."
+  },
+  {
+   "e": "h*f^2",
+   "why": "The frequency isn't squared."
+  },
+  {
+   "e": "1/2*h*f",
+   "why": "There is no half here."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the energy of a photon with a frequency of 5 × 10¹⁴ Hz. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "f": 500000000000000
+   },
+   "find": "E"
+  },
+  {
+   "q": "A photon carries 1.326 × 10⁻¹⁸ J. Find its frequency. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+   "given": {
+    "E": 1.326e-18
+   },
+   "find": "f"
+  }
+ ],
+ "range": {
+  "f": [
+   100000000000000,
+   2000000000000000,
+   100000000000000
+  ]
+ },
+ "worked": {
+  "q": "Find the energy of a photon with a frequency of 6 × 10¹⁴ Hz. Use $h = 6.63 \\times 10^{-34}$ J·s.",
+  "steps": [
+   "Write down what you know: $h = 6.63 \\times 10^{-34}\\text{ J·s}$ and $f = 6 \\times 10^{14}\\text{ Hz}$.",
+   "Use $E = hf$.",
+   "Substitute the values: $E = {6.63 \\times 10^{-34}} \\times {6 \\times 10^{14}}$."
+  ],
+  "answer": "$E = 3.978 \\times 10^{-19}\\text{ J}$"
+ },
+ "assume": [
+  "This is the energy of a single photon, not of the whole beam."
+ ],
+ "compare": {
+  "q": "You make a red lamp brighter without changing its colour. Each photon now carries…",
+  "options": [
+   "More energy",
+   "The same energy",
+   "Less energy"
+  ],
+  "answer": 1,
+  "why": "Brighter means more photons. Each one's energy depends only on frequency."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    100000000000000,
+    2000000000000000,
+    100000000000000,
+    800000000000000
+   ]
+  },
+  "look": "Move from red light, near 4 × 10¹⁴ Hz, to ultraviolet, above 8 × 10¹⁴ Hz.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 9.3e-19
+   },
+   {
+    "out": 6.63e-19
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.wave-speed",
+  "physics.vault.photoelectric"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Photon energy",
+   "url": "https://en.wikipedia.org/wiki/Photon_energy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "02950807c23121f7",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "02950807c23121f7",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "02950807c23121f7",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

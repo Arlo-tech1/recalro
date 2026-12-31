@@ -1,0 +1,175 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.tangent-identity",
+ "name": "Tangent from sine and cosine",
+ "category": "law",
+ "cue": "how tan is made from sin and cos",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "sin(q)/cos(q)",
+ "lhsTex": "\\tan\\theta",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "tangent",
+   "unit": "",
+   "about": "The value of tan θ."
+  },
+  {
+   "s": "q",
+   "tex": "\\theta",
+   "name": "angle",
+   "unit": "°",
+   "about": "Not 90°, where the tangent doesn't exist.",
+   "deg": true
+  }
+ ],
+ "what": "The tangent is the sine divided by the cosine.",
+ "why": "It turns equations with three functions into equations with two.",
+ "where": [
+  "Solving trig equations",
+  "Slopes and gradients",
+  "Simplifying integrals"
+ ],
+ "solve": {
+  "T": "sin(q)/cos(q)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "cos(q)/sin(q)",
+   "why": "Upside down. That is the cotangent."
+  },
+  {
+   "e": "sin(q)*cos(q)",
+   "why": "Divide. Don't multiply."
+  },
+  {
+   "e": "1/cos(q)",
+   "why": "That is the secant."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Use sine and cosine to find the tangent of 30°.",
+   "given": {
+    "q": 30
+   },
+   "find": "T"
+  },
+  {
+   "q": "Use sine and cosine to find the tangent of 60°.",
+   "given": {
+    "q": 60
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "q": [
+   5,
+   80,
+   5
+  ]
+ },
+ "worked": {
+  "q": "Use sine and cosine to find the tangent of 45°.",
+  "steps": [
+   "Write down what you know: $\\theta = 45°$.",
+   "Use $\\tan\\theta = \\frac{\\sin \\theta}{\\cos \\theta}$.",
+   "Substitute the values: $T = \\frac{\\sin 45°}{\\cos 45°}$."
+  ],
+  "answer": "$T = 1$"
+ },
+ "assume": [
+  "The cosine isn't zero, so the angle can't be 90°."
+ ],
+ "compare": {
+  "q": "For which angle are sine and cosine equal?",
+  "options": [
+   "30°",
+   "45°",
+   "60°"
+  ],
+  "answer": 1,
+  "why": "The tangent is then 1."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    5,
+    80,
+    5,
+    30
+   ]
+  },
+  "look": "Move the angle towards 90°. The tangent shoots up as the cosine shrinks.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 1
+   },
+   {
+    "out": 0.466
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.tangent-ratio",
+  "maths.vault.pythagorean-identity"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "List of trigonometric identities",
+   "url": "https://en.wikipedia.org/wiki/List_of_trigonometric_identities"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "901df6c06b89cb1c",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "901df6c06b89cb1c",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "901df6c06b89cb1c",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

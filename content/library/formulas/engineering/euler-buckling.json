@@ -1,0 +1,200 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.euler-buckling",
+ "name": "Euler buckling load",
+ "category": "formula",
+ "cue": "the load that makes a slim column bend sideways",
+ "target": "F",
+ "lhs": "F",
+ "rhs": "pi^2*E*I/L^2",
+ "vars": [
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "buckling load",
+   "unit": "N",
+   "about": "The load at which it suddenly bows."
+  },
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "Young's modulus",
+   "unit": "Pa",
+   "about": "How stiff the material is."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "second moment of area",
+   "unit": "m⁴",
+   "about": "For bending the weakest way."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "length",
+   "unit": "m",
+   "about": "Between the two pinned ends."
+  }
+ ],
+ "what": "The load is pi squared times the stiffness times the second moment of area, over the length squared.",
+ "why": "Long slim columns fail by bending long before the material is crushed.",
+ "where": [
+  "Scaffolding",
+  "Building columns",
+  "Bicycle spokes and struts"
+ ],
+ "solve": {
+  "F": "pi^2*E*I/L^2",
+  "I": "F*L^2/(pi^2*E)",
+  "L": "sqrt(pi^2*E*I/F)"
+ },
+ "steps": {
+  "I": [
+   "Start with $F = \\frac{\\pi^{2}EI}{L^{2}}$.",
+   "Multiply by $L^{2}$, then divide by $\\pi^{2}E$: $I = \\frac{FL^{2}}{\\pi^{2}E}$."
+  ],
+  "L": [
+   "Start with $F = \\frac{\\pi^{2}EI}{L^{2}}$.",
+   "Swap $F$ and $L^{2}$, then take the square root: $L = \\sqrt{\\frac{\\pi^{2}EI}{F}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "pi^2*E*I/L",
+   "why": "The length must be squared."
+  },
+  {
+   "e": "pi*E*I/L^2",
+   "why": "Pi must be squared too."
+  },
+  {
+   "e": "pi^2*E*I*L^2",
+   "why": "Longer columns buckle more easily, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A steel column 3 m long has E = 2 × 10¹¹ Pa and I = 1 × 10⁻⁶ m⁴, with pinned ends. Find its buckling load.",
+   "given": {
+    "L": 3,
+    "E": 200000000000,
+    "I": 0.000001
+   },
+   "find": "F"
+  },
+  {
+   "q": "A pinned column 4 m long with E = 2 × 10¹¹ Pa must not buckle below 500000 N. Find the smallest second moment of area.",
+   "given": {
+    "L": 4,
+    "E": 200000000000,
+    "F": 500000
+   },
+   "find": "I"
+  }
+ ],
+ "worked": {
+  "q": "A pinned column 2 m long has E = 7 × 10¹⁰ Pa and I = 5 × 10⁻⁷ m⁴. Find its buckling load.",
+  "steps": [
+   "Write down what you know: $E = 7 \\times 10^{10}\\text{ Pa}$, $I = 5 \\times 10^{-7}\\text{ m⁴}$ and $L = 2\\text{ m}$.",
+   "Use $F = \\frac{\\pi^{2}EI}{L^{2}}$.",
+   "Substitute the values: $F = \\frac{\\pi^{2} \\times {7 \\times 10^{10}} \\times {5 \\times 10^{-7}}}{{2}^{2}}$."
+  ],
+  "answer": "$F \\approx 86\\,360\\text{ N}$"
+ },
+ "assume": [
+  "Both ends are pinned, so they can turn but not move sideways.",
+  "The column is straight, slim and loaded through its centre."
+ ],
+ "compare": {
+  "q": "You make a column twice as long. Its buckling load becomes…",
+  "options": [
+   "Half",
+   "A quarter",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The length is squared."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "L": [
+    1,
+    8,
+    0.5,
+    3.5
+   ]
+  },
+  "fixed": {
+   "E": 200000000000,
+   "I": 0.000001
+  },
+  "look": "Double the length. The column can carry only a quarter of the load.",
+  "out": "F",
+  "tasks": [
+   {
+    "out": 220000
+   },
+   {
+    "out": 55000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.second-moment-rectangle",
+  "eng.vault.cantilever-deflection"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Euler's critical load",
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_critical_load"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "597ada9ace377289",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "597ada9ace377289",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "597ada9ace377289",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

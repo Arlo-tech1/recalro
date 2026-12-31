@@ -1,0 +1,224 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.trapezium-area",
+ "name": "Area of a trapezium",
+ "category": "formula",
+ "cue": "the area between two parallel sides",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "1/2*(a+b)*h",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "The space inside."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "first parallel side",
+   "unit": "m",
+   "about": "One of the two parallel sides."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "second parallel side",
+   "unit": "m",
+   "about": "The other parallel side."
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "height",
+   "unit": "m",
+   "about": "The distance straight between them."
+  }
+ ],
+ "what": "Add the parallel sides, halve the total, then multiply by the height.",
+ "why": "It is the average width times the height, and it is also used to estimate areas under curves.",
+ "where": [
+  "Canal cross-sections",
+  "Plots of land",
+  "Areas under graphs"
+ ],
+ "solve": {
+  "A": "1/2*(a+b)*h",
+  "h": "2*A/(a+b)",
+  "a": "2*A/h-b"
+ },
+ "steps": {
+  "h": [
+   "Start with $A = \\frac{1}{2}\\left(a + b\\right)h$.",
+   "Multiply by 2, then divide by $a + b$: $h = \\frac{2A}{a + b}$."
+  ],
+  "a": [
+   "Start with $A = \\frac{1}{2}\\left(a + b\\right)h$.",
+   "Multiply by 2, divide by $h$, then subtract $b$: $a = \\frac{2A}{h} - b$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(a+b)*h",
+   "why": "Halve it. You want the average width."
+  },
+  {
+   "e": "1/2*a*b*h",
+   "why": "Add the parallel sides. Don't multiply them."
+  },
+  {
+   "e": "a*h+b",
+   "why": "Only the total of the two sides is multiplied by the height."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A trapezium has parallel sides of 6 m and 10 m and a height of 4 m. Find its area.",
+   "given": {
+    "a": 6,
+    "b": 10,
+    "h": 4
+   },
+   "find": "A"
+  },
+  {
+   "q": "A trapezium has an area of 45 m² and parallel sides of 7 m and 8 m. Find its height.",
+   "given": {
+    "A": 45,
+    "a": 7,
+    "b": 8
+   },
+   "find": "h"
+  }
+ ],
+ "range": {
+  "h": [
+   1,
+   10,
+   1
+  ],
+  "a": [
+   2,
+   12,
+   1
+  ],
+  "b": [
+   2,
+   12,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the area of a trapezium with parallel sides of 3 m and 5 m and a height of 2 m.",
+  "steps": [
+   "Write down what you know: $a = 3\\text{ m}$, $b = 5\\text{ m}$ and $h = 2\\text{ m}$.",
+   "Use $A = \\frac{1}{2}\\left(a + b\\right)h$.",
+   "Substitute the values: $A = \\frac{1}{2}\\left({3} + {5}\\right) \\times {2}$."
+  ],
+  "answer": "$A = 8\\text{ m²}$"
+ },
+ "assume": [
+  "The two sides you add are parallel.",
+  "The height is at right angles to them."
+ ],
+ "compare": {
+  "q": "If the two parallel sides are equal, the shape is a…",
+  "options": [
+   "Triangle",
+   "Parallelogram",
+   "Circle"
+  ],
+  "answer": 1,
+  "why": "The formula then becomes base times height."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "h": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "a": [
+    2,
+    12,
+    1,
+    5
+   ],
+   "b": [
+    2,
+    12,
+    1,
+    5
+   ]
+  },
+  "look": "Make both parallel sides equal. The formula becomes width times height.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 52
+   },
+   {
+    "out": 18
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.triangle-area"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Trapezoid",
+   "url": "https://en.wikipedia.org/wiki/Trapezoid"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8a4d20d5530558f2",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8a4d20d5530558f2",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "8a4d20d5530558f2",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

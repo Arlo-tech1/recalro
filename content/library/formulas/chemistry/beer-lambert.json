@@ -1,0 +1,224 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.beer-lambert",
+ "name": "Beer–Lambert law",
+ "category": "law",
+ "cue": "how much light a coloured solution absorbs",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "e*c*l",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "absorbance",
+   "unit": "",
+   "about": "How much light is taken out. No unit."
+  },
+  {
+   "s": "e",
+   "tex": "\\varepsilon",
+   "name": "molar absorptivity",
+   "unit": "L/(mol·cm)",
+   "about": "How strongly the substance absorbs."
+  },
+  {
+   "s": "c",
+   "tex": "c",
+   "name": "concentration",
+   "unit": "mol/L",
+   "about": "How strong the solution is."
+  },
+  {
+   "s": "l",
+   "tex": "l",
+   "name": "path length",
+   "unit": "cm",
+   "about": "The width of the container, usually 1 cm."
+  }
+ ],
+ "what": "The absorbance is the molar absorptivity times the concentration times the path length.",
+ "why": "It lets you measure a concentration just by shining light through it.",
+ "where": [
+  "Blood tests",
+  "Water testing",
+  "Measuring DNA"
+ ],
+ "solve": {
+  "A": "e*c*l",
+  "c": "A/(e*l)",
+  "e": "A/(c*l)"
+ },
+ "steps": {
+  "c": [
+   "Start with $A = \\varepsilon cl$.",
+   "Divide both sides by $\\varepsilon l$: $c = \\frac{A}{\\varepsilon l}$."
+  ],
+  "e": [
+   "Start with $A = \\varepsilon cl$.",
+   "Divide both sides by $cl$: $\\varepsilon = \\frac{A}{cl}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "e*c/l",
+   "why": "A longer path absorbs more light, so multiply."
+  },
+  {
+   "e": "e*l/c",
+   "why": "A stronger solution absorbs more, so multiply."
+  },
+  {
+   "e": "c*l/e",
+   "why": "A stronger absorber gives more absorbance, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A dye with a molar absorptivity of 5000 L/(mol·cm) has a concentration of 0.0001 mol/L in a 1 cm cell. Find the absorbance.",
+   "given": {
+    "e": 5000,
+    "c": 0.0001,
+    "l": 1
+   },
+   "find": "A"
+  },
+  {
+   "q": "A sample in a 1 cm cell has an absorbance of 0.6. Its molar absorptivity is 12000 L/(mol·cm). Find its concentration.",
+   "given": {
+    "l": 1,
+    "A": 0.6,
+    "e": 12000
+   },
+   "find": "c"
+  }
+ ],
+ "range": {
+  "c": [
+   0.0001,
+   0.001,
+   0.0001
+  ],
+  "e": [
+   200,
+   2000,
+   200
+  ],
+  "l": [
+   1,
+   5,
+   1
+  ]
+ },
+ "worked": {
+  "q": "A solution of 0.002 mol/L with a molar absorptivity of 200 L/(mol·cm) is in a 2 cm cell. Find the absorbance.",
+  "steps": [
+   "Write down what you know: $\\varepsilon = 200\\text{ L/(mol·cm)}$, $c = 0.002\\text{ mol/L}$ and $l = 2\\text{ cm}$.",
+   "Use $A = \\varepsilon cl$.",
+   "Substitute the values: $A = {200} \\times {0.002} \\times {2}$."
+  ],
+  "answer": "$A = 0.8$"
+ },
+ "assume": [
+  "The light is a single colour.",
+  "The solution is clear and dilute."
+ ],
+ "compare": {
+  "q": "You double the concentration of a dilute dye. Its absorbance…",
+  "options": [
+   "Doubles",
+   "Halves",
+   "Becomes four times as large"
+  ],
+  "answer": 0,
+  "why": "Absorbance is proportional to concentration."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "c": [
+    0.0001,
+    0.001,
+    0.0001,
+    0.0004
+   ],
+   "e": [
+    200,
+    2000,
+    200,
+    800
+   ],
+   "l": [
+    1,
+    5,
+    1,
+    2
+   ]
+  },
+  "look": "The line is straight, which is why labs use it to measure concentration.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 2.4
+   },
+   {
+    "out": 0.5
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.concentration"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Beer–Lambert law",
+   "url": "https://en.wikipedia.org/wiki/Beer%E2%80%93Lambert_law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9b96a23c8c0d6529",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9b96a23c8c0d6529",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "9b96a23c8c0d6529",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

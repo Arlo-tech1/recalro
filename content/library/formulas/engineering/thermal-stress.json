@@ -1,0 +1,201 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.thermal-stress",
+ "name": "Thermal stress",
+ "category": "formula",
+ "cue": "the stress when a hot bar can't expand",
+ "target": "s",
+ "lhs": "s",
+ "rhs": "E*a*T",
+ "vars": [
+  {
+   "s": "s",
+   "tex": "\\sigma",
+   "name": "thermal stress",
+   "unit": "Pa",
+   "about": "The stress from being held."
+  },
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "Young's modulus",
+   "unit": "Pa",
+   "about": "How stiff the material is."
+  },
+  {
+   "s": "a",
+   "tex": "\\alpha",
+   "name": "expansion coefficient",
+   "unit": "K⁻¹",
+   "about": "How much it grows for each kelvin."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "temperature change",
+   "unit": "K",
+   "about": "How much hotter it gets.",
+   "diff": true
+  }
+ ],
+ "what": "The stress is the stiffness times the expansion coefficient times the temperature change.",
+ "why": "A bar that is held at both ends turns its expansion into stress, which can buckle rails.",
+ "where": [
+  "Railway tracks",
+  "Bridges",
+  "Pipework"
+ ],
+ "solve": {
+  "s": "E*a*T",
+  "T": "s/(E*a)",
+  "E": "s/(a*T)"
+ },
+ "steps": {
+  "T": [
+   "Start with $\\sigma = E\\alpha \\Delta T$.",
+   "Divide both sides by $E\\alpha$: $\\Delta T = \\frac{\\sigma}{E\\alpha}$."
+  ],
+  "E": [
+   "Start with $\\sigma = E\\alpha \\Delta T$.",
+   "Divide both sides by $\\alpha\\,\\Delta T$: $E = \\frac{\\sigma}{\\alpha \\Delta T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "a*T",
+   "why": "That is the strain. Multiply by E to get stress."
+  },
+  {
+   "e": "E*T/a",
+   "why": "A material that expands more is stressed more, so multiply."
+  },
+  {
+   "e": "E*a/T",
+   "why": "A bigger temperature change gives more stress."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A steel rail with E = 2 × 10¹¹ Pa and α = 1.2 × 10⁻⁵ K⁻¹ is held at both ends and warms by 30 K. Find the stress.",
+   "given": {
+    "E": 200000000000,
+    "a": 0.000012,
+    "T": 30
+   },
+   "find": "s"
+  },
+  {
+   "q": "An aluminium bar held at both ends may carry 5 × 10⁷ Pa. E = 7 × 10¹⁰ Pa and α = 2.3 × 10⁻⁵ K⁻¹. Find the largest safe temperature change.",
+   "given": {
+    "s": 50000000,
+    "E": 70000000000,
+    "a": 0.000023
+   },
+   "find": "T"
+  }
+ ],
+ "worked": {
+  "q": "A bar with E = 1 × 10¹¹ Pa and α = 2 × 10⁻⁵ K⁻¹ is held at both ends and warms by 40 K. Find the stress.",
+  "steps": [
+   "Write down what you know: $E = 1 \\times 10^{11}\\text{ Pa}$, $\\alpha = 2 \\times 10^{-5}\\text{ K⁻¹}$ and $\\Delta T = 40\\text{ K}$.",
+   "Use $\\sigma = E\\alpha \\Delta T$.",
+   "Substitute the values: $\\sigma = {1 \\times 10^{11}} \\times {2 \\times 10^{-5}} \\times {40}$."
+  ],
+  "answer": "$\\sigma = 8 \\times 10^{7}\\text{ Pa}$"
+ },
+ "assume": [
+  "The bar can't move at either end.",
+  "It started with no stress and stays elastic."
+ ],
+ "compare": {
+  "q": "You use a bar twice as long, held at both ends, with the same warming. The stress is…",
+  "options": [
+   "Doubled",
+   "The same",
+   "Halved"
+  ],
+  "answer": 1,
+  "why": "Length doesn't appear in the formula."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    5,
+    80,
+    5,
+    30
+   ]
+  },
+  "fixed": {
+   "E": 200000000000,
+   "a": 0.000012
+  },
+  "look": "Find the temperature change that doubles the stress.",
+  "out": "s",
+  "tasks": [
+   {
+    "out": 156000000
+   },
+   {
+    "out": 60000000
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.linear-expansion",
+  "eng.vault.stress"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Thermal stress",
+   "url": "https://en.wikipedia.org/wiki/Thermal_stress"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "bea66de264cf207b",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "bea66de264cf207b",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "bea66de264cf207b",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

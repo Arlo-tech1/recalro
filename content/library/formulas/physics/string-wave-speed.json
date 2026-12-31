@@ -1,0 +1,203 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.string-wave-speed",
+ "name": "Wave speed on a string",
+ "category": "formula",
+ "cue": "how fast a wave runs along a stretched string",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "sqrt(T/u)",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "wave speed",
+   "unit": "m/s",
+   "about": "How fast the pulse travels."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "tension",
+   "unit": "N",
+   "about": "How hard the string is pulled."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu",
+   "name": "mass per metre",
+   "unit": "kg/m",
+   "about": "How heavy each metre of string is."
+  }
+ ],
+ "what": "It is the square root of the tension divided by the mass per metre.",
+ "why": "Tight, light strings carry waves quickly, which is how instruments are tuned.",
+ "where": [
+  "Guitar and violin strings",
+  "Bridge cables",
+  "Power lines in wind"
+ ],
+ "solve": {
+  "v": "sqrt(T/u)",
+  "T": "u*v^2",
+  "u": "T/v^2"
+ },
+ "steps": {
+  "T": [
+   "Start with $v = \\sqrt{\\frac{T}{\\mu}}$.",
+   "Square both sides, then multiply by $\\mu$: $T = \\mu v^{2}$."
+  ],
+  "u": [
+   "Start with $v = \\sqrt{\\frac{T}{\\mu}}$.",
+   "Square both sides, then swap $v^{2}$ and $\\mu$: $\\mu = \\frac{T}{v^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "sqrt(u/T)",
+   "why": "Upside down. More tension makes the wave faster."
+  },
+  {
+   "e": "T/u",
+   "why": "Take the square root to get a speed."
+  },
+  {
+   "e": "sqrt(T*u)",
+   "why": "A heavier string is slower, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A string has a tension of 80 N and a mass per metre of 0.005 kg/m. Find the wave speed.",
+   "given": {
+    "T": 80,
+    "u": 0.005
+   },
+   "find": "v"
+  },
+  {
+   "q": "Waves travel at 50 m/s along a rope of 0.04 kg/m. Find the tension.",
+   "given": {
+    "v": 50,
+    "u": 0.04
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "T": [
+   20,
+   200,
+   10
+  ],
+  "u": [
+   0.005,
+   0.05,
+   0.005
+  ]
+ },
+ "worked": {
+  "q": "Find the wave speed on a string of 0.01 kg/m pulled with 100 N.",
+  "steps": [
+   "Write down what you know: $T = 100\\text{ N}$ and $\\mu = 0.01\\text{ kg/m}$.",
+   "Use $v = \\sqrt{\\frac{T}{\\mu}}$.",
+   "Substitute the values: $v = \\sqrt{\\frac{{100}}{{0.01}}}$."
+  ],
+  "answer": "$v = 100\\text{ m/s}$"
+ },
+ "assume": [
+  "The string is flexible and the waves are small."
+ ],
+ "compare": {
+  "q": "You make the tension in a string four times larger. The wave speed becomes…",
+  "options": [
+   "Four times larger",
+   "Twice as large",
+   "Half as large"
+  ],
+  "answer": 1,
+  "why": "The square root of 4 is 2."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    20,
+    200,
+    10,
+    80
+   ],
+   "u": [
+    0.005,
+    0.05,
+    0.005,
+    0.02
+   ]
+  },
+  "look": "Raise the tension from 20 N to 80 N. The speed only doubles.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 80
+   },
+   {
+    "out": 50
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.wave-speed"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "String vibration",
+   "url": "https://en.wikipedia.org/wiki/String_vibration"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "2d57aef0a1fe8981",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "2d57aef0a1fe8981",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "2d57aef0a1fe8981",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

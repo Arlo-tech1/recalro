@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.field-wire",
+ "name": "Magnetic field around a wire",
+ "category": "formula",
+ "cue": "the magnetic field near a long straight wire",
+ "target": "B",
+ "lhs": "B",
+ "rhs": "u*I/(2*pi*r)",
+ "vars": [
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic field",
+   "unit": "T",
+   "about": "The field at that distance."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu_0",
+   "name": "permeability of free space",
+   "unit": "T·m/A",
+   "about": "1.26 × 10⁻⁶, which is 4π × 10⁻⁷ rounded.",
+   "const": 0.00000126
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "The current in the wire."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance",
+   "unit": "m",
+   "about": "From the wire."
+  }
+ ],
+ "what": "The field is the permeability times the current, divided by two pi times the distance.",
+ "why": "It shows that every current makes its own magnetic field.",
+ "where": [
+  "Clamp meters",
+  "Power line surveys",
+  "Electromagnets"
+ ],
+ "solve": {
+  "B": "u*I/(2*pi*r)",
+  "I": "2*pi*r*B/u",
+  "r": "u*I/(2*pi*B)"
+ },
+ "steps": {
+  "I": [
+   "Start with $B = \\frac{\\mu_0I}{2\\pi r}$.",
+   "Multiply by $2\\pi r$, then divide by $\\mu_0$: $I = \\frac{2\\pi rB}{\\mu_0}$."
+  ],
+  "r": [
+   "Start with $B = \\frac{\\mu_0I}{2\\pi r}$.",
+   "Swap $B$ and $r$: $r = \\frac{\\mu_0I}{2\\pi B}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u*I/(2*pi*r^2)",
+   "why": "The field falls with distance, not with distance squared."
+  },
+  {
+   "e": "u*I/r",
+   "why": "Divide by two pi as well. The field runs in a circle around the wire."
+  },
+  {
+   "e": "u*I*2*pi*r",
+   "why": "The field is weaker further away, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the field 0.05 m from a wire carrying 10 A. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+   "given": {
+    "I": 10,
+    "r": 0.05
+   },
+   "find": "B"
+  },
+  {
+   "q": "The field is 2 × 10⁻⁵ T at 0.1 m from a wire. Find the current. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+   "given": {
+    "B": 0.00002,
+    "r": 0.1
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "I": [
+   1,
+   20,
+   1
+  ],
+  "r": [
+   0.01,
+   0.1,
+   0.01
+  ]
+ },
+ "worked": {
+  "q": "Find the field 0.02 m from a wire carrying 5 A. Use $\\mu_0 = 1.26 \\times 10^{-6}$ T·m/A.",
+  "steps": [
+   "Write down what you know: $\\mu_0 = 1.26 \\times 10^{-6}\\text{ T·m/A}$, $I = 5\\text{ A}$ and $r = 0.02\\text{ m}$.",
+   "Use $B = \\frac{\\mu_0I}{2\\pi r}$.",
+   "Substitute the values: $B = \\frac{{1.26 \\times 10^{-6}} \\times {5}}{2\\pi \\times {0.02}}$."
+  ],
+  "answer": "$B \\approx 5.013 \\times 10^{-5}\\text{ T}$"
+ },
+ "assume": [
+  "The wire is long and straight.",
+  "It is in air or a vacuum."
+ ],
+ "compare": {
+  "q": "You move twice as far from the wire. The field is…",
+  "options": [
+   "Half",
+   "A quarter",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "The distance isn't squared for a long wire."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "I": [
+    1,
+    20,
+    1,
+    8
+   ],
+   "r": [
+    0.01,
+    0.1,
+    0.01,
+    0.04
+   ]
+  },
+  "look": "Double the distance. The field halves.",
+  "out": "B",
+  "tasks": [
+   {
+    "out": 0.000064
+   },
+   {
+    "out": 0.00002
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.force-on-wire",
+  "physics.vault.solenoid"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Ampère's circuital law",
+   "url": "https://en.wikipedia.org/wiki/Amp%C3%A8re%27s_circuital_law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ca00f43b2e47b056",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "ca00f43b2e47b056",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "ca00f43b2e47b056",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

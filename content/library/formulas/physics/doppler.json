@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.doppler",
+ "name": "Doppler effect",
+ "category": "formula",
+ "cue": "the pitch you hear from something coming towards you",
+ "target": "o",
+ "lhs": "o",
+ "rhs": "f*v/(v-u)",
+ "vars": [
+  {
+   "s": "o",
+   "tex": "f_o",
+   "name": "frequency heard",
+   "unit": "Hz",
+   "about": "What the listener hears."
+  },
+  {
+   "s": "f",
+   "tex": "f_s",
+   "name": "frequency sent out",
+   "unit": "Hz",
+   "about": "What the source really makes."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed of sound",
+   "unit": "m/s",
+   "about": "About 340 m/s in air."
+  },
+  {
+   "s": "u",
+   "tex": "v_s",
+   "name": "speed of the source",
+   "unit": "m/s",
+   "about": "How fast it comes towards you."
+  }
+ ],
+ "what": "Multiply the source's frequency by the speed of sound over the speed of sound minus the source's speed.",
+ "why": "An approaching source squeezes its waves together, so you hear a higher pitch.",
+ "where": [
+  "Ambulance sirens",
+  "Speed cameras",
+  "Blood flow scans"
+ ],
+ "solve": {
+  "o": "f*v/(v-u)",
+  "f": "o*(v-u)/v",
+  "u": "v-f*v/o"
+ },
+ "steps": {
+  "f": [
+   "Start with $f_o = \\frac{f_sv}{v - v_s}$.",
+   "Multiply by $v - v_s$, then divide by $v$: $f_s = \\frac{f_o\\left(v - v_s\\right)}{v}$."
+  ],
+  "u": [
+   "Start with $f_o = \\frac{f_sv}{v - v_s}$.",
+   "Multiply by $v - v_s$, divide by $f_o$, then move $v_s$ to one side: $v_s = v - \\frac{f_sv}{f_o}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "f*v/(v+u)",
+   "why": "That is for a source moving away. Coming closer raises the pitch."
+  },
+  {
+   "e": "f*(v-u)/v",
+   "why": "Upside down. This would lower the pitch."
+  },
+  {
+   "e": "f*u/v",
+   "why": "Compare the speed of sound with the difference of the two speeds."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An ambulance drives towards you at 20 m/s with a 700 Hz siren. Sound travels at 340 m/s. Find the frequency you hear.",
+   "given": {
+    "f": 700,
+    "u": 20,
+    "v": 340
+   },
+   "find": "o"
+  },
+  {
+   "q": "A train approaches at 40 m/s and you hear 510 Hz. Sound travels at 340 m/s. Find the frequency its horn sends out.",
+   "given": {
+    "o": 510,
+    "u": 40,
+    "v": 340
+   },
+   "find": "f"
+  }
+ ],
+ "worked": {
+  "q": "A car sounding a 400 Hz horn drives towards you at 30 m/s. Take the speed of sound as 340 m/s. Find the frequency you hear.",
+  "steps": [
+   "Write down what you know: $f_s = 400\\text{ Hz}$, $v = 340\\text{ m/s}$ and $v_s = 30\\text{ m/s}$.",
+   "Use $f_o = \\frac{f_sv}{v - v_s}$.",
+   "Substitute the values: $f_o = \\frac{{400} \\times {340}}{{340} - {30}}$."
+  ],
+  "answer": "$f_o \\approx 438.7\\text{ Hz}$"
+ },
+ "assume": [
+  "The source moves straight towards a listener who is standing still.",
+  "The source is slower than sound."
+ ],
+ "compare": {
+  "q": "The siren has passed and is moving away. Compared with its true pitch, you hear a pitch that is…",
+  "options": [
+   "Higher",
+   "Lower",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "Moving away stretches the waves, so fewer reach you each second."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "f": [
+    200,
+    1000,
+    100,
+    500
+   ],
+   "u": [
+    5,
+    60,
+    5,
+    25
+   ]
+  },
+  "fixed": {
+   "v": 340
+  },
+  "look": "Speed up the source. The pitch you hear climbs above the pitch it makes.",
+  "out": "o",
+  "tasks": [
+   {
+    "out": 850
+   },
+   {
+    "out": 340
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.wave-speed",
+  "physics.vault.beats"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Doppler effect",
+   "url": "https://en.wikipedia.org/wiki/Doppler_effect"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b18eb20e4c30a176",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b18eb20e4c30a176",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "b18eb20e4c30a176",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

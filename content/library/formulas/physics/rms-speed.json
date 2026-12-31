@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.rms-speed",
+ "name": "Speed of gas particles",
+ "category": "formula",
+ "cue": "the typical speed of particles in a gas",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "sqrt(3*R*T/M)",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v_{\\text{rms}}",
+   "name": "r.m.s. speed",
+   "unit": "m/s",
+   "about": "A kind of average speed."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "gas constant",
+   "unit": "J/(mol·K)",
+   "about": "8.314.",
+   "const": 8.314
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin."
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "molar mass",
+   "unit": "kg/mol",
+   "about": "In kilograms: 0.028 for nitrogen, not 28."
+  }
+ ],
+ "what": "It is the square root of three times the gas constant times the temperature, divided by the molar mass.",
+ "why": "It explains why light gases leak away faster and why hot gases spread quickly.",
+ "where": [
+  "Helium balloons going flat",
+  "Separating uranium",
+  "Planet atmospheres"
+ ],
+ "solve": {
+  "v": "sqrt(3*R*T/M)",
+  "T": "M*v^2/(3*R)",
+  "M": "3*R*T/v^2"
+ },
+ "steps": {
+  "T": [
+   "Start with $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$.",
+   "Square both sides, multiply by $M$, then divide by $3R$: $T = \\frac{Mv_{\\text{rms}}^{2}}{3R}$."
+  ],
+  "M": [
+   "Start with $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$.",
+   "Square both sides, then swap $v^{2}$ and $M$: $M = \\frac{3RT}{v_{\\text{rms}}^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "3*R*T/M",
+   "why": "Take the square root to get a speed."
+  },
+  {
+   "e": "sqrt(3*R*T*M)",
+   "why": "Heavier particles are slower, so divide by M."
+  },
+  {
+   "e": "sqrt(3*R*M/T)",
+   "why": "Hotter particles are faster, so T goes on top."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the r.m.s. speed of nitrogen at 300 K. Its molar mass is 0.028 kg/mol. Use $R = 8.314$ J/(mol·K).",
+   "given": {
+    "T": 300,
+    "M": 0.028
+   },
+   "find": "v"
+  },
+  {
+   "q": "Helium atoms, with a molar mass of 0.004 kg/mol, have an r.m.s. speed of 1500 m/s. Find the temperature. Use $R = 8.314$ J/(mol·K).",
+   "given": {
+    "M": 0.004,
+    "v": 1500
+   },
+   "find": "T"
+  }
+ ],
+ "range": {
+  "T": [
+   200,
+   1000,
+   50
+  ],
+  "M": [
+   0.004,
+   0.044,
+   0.004
+  ]
+ },
+ "worked": {
+  "q": "Find the r.m.s. speed of oxygen at 280 K. Its molar mass is 0.032 kg/mol. Use $R = 8.314$ J/(mol·K).",
+  "steps": [
+   "Write down what you know: $R = 8.314\\text{ J/(mol·K)}$, $T = 280\\text{ K}$ and $M = 0.032\\text{ kg/mol}$.",
+   "Use $v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$.",
+   "Substitute the values: $v_{\\text{rms}} = \\sqrt{\\frac{3 \\times {8.314} \\times {280}}{{0.032}}}$."
+  ],
+  "answer": "$v_{\\text{rms}} \\approx 467.2\\text{ m/s}$"
+ },
+ "assume": [
+  "The gas is ideal.",
+  "The molar mass is in kilograms per mole."
+ ],
+ "compare": {
+  "q": "The temperature in kelvin becomes four times larger. The r.m.s. speed becomes…",
+  "options": [
+   "Four times larger",
+   "Twice as large",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The square root of 4 is 2."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    200,
+    1000,
+    50,
+    450
+   ],
+   "M": [
+    0.004,
+    0.044,
+    0.004,
+    0.016
+   ]
+  },
+  "look": "Compare the lightest gas with the heaviest at the same temperature.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 1000
+   },
+   {
+    "out": 630
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.mean-kinetic",
+  "chem.vault.graham"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Root mean square speed",
+   "url": "https://en.wikipedia.org/wiki/Root-mean-square_speed"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f8fa6c7c4c0a6657",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f8fa6c7c4c0a6657",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "f8fa6c7c4c0a6657",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

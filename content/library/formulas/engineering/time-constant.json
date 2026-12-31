@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.time-constant",
+ "name": "RC time constant",
+ "category": "formula",
+ "cue": "how quickly a capacitor charges through a resistor",
+ "target": "t",
+ "lhs": "t",
+ "rhs": "R*C",
+ "vars": [
+  {
+   "s": "t",
+   "tex": "\\tau",
+   "name": "time constant",
+   "unit": "s",
+   "about": "The time to reach about 63% of full charge."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "resistance",
+   "unit": "Ω",
+   "about": "In the charging path."
+  },
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "capacitance",
+   "unit": "F",
+   "about": "The size of the capacitor."
+  }
+ ],
+ "what": "The time constant is the resistance times the capacitance.",
+ "why": "It sets the pace of timers, filters and flashing lights.",
+ "where": [
+  "Indicator lights",
+  "Camera flashes",
+  "Heart pacemakers"
+ ],
+ "solve": {
+  "t": "R*C",
+  "R": "t/C",
+  "C": "t/R"
+ },
+ "steps": {
+  "R": [
+   "Start with $\\tau = RC$.",
+   "Divide both sides by $C$: $R = \\frac{\\tau}{C}$."
+  ],
+  "C": [
+   "Start with $\\tau = RC$.",
+   "Divide both sides by $R$: $C = \\frac{\\tau}{R}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "R/C",
+   "why": "A larger capacitor takes longer to fill, so multiply."
+  },
+  {
+   "e": "C/R",
+   "why": "More resistance slows the charging, so multiply."
+  },
+  {
+   "e": "1/(R*C)",
+   "why": "That is the rate, not the time."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 10000 Ω resistor charges a 0.0002 F capacitor. Find the time constant.",
+   "given": {
+    "R": 10000,
+    "C": 0.0002
+   },
+   "find": "t"
+  },
+  {
+   "q": "A timer needs a time constant of 3 s with a 0.0001 F capacitor. Find the resistance.",
+   "given": {
+    "t": 3,
+    "C": 0.0001
+   },
+   "find": "R"
+  }
+ ],
+ "range": {
+  "R": [
+   1000,
+   20000,
+   1000
+  ],
+  "C": [
+   0.0001,
+   0.001,
+   0.0001
+  ]
+ },
+ "worked": {
+  "q": "A 5000 Ω resistor charges a 0.001 F capacitor. Find the time constant.",
+  "steps": [
+   "Write down what you know: $R = 5000\\text{ Ω}$ and $C = 0.001\\text{ F}$.",
+   "Use $\\tau = RC$.",
+   "Substitute the values: $\\tau = {5000} \\times {0.001}$."
+  ],
+  "answer": "$\\tau = 5\\text{ s}$"
+ },
+ "assume": [
+  "The supply voltage is steady.",
+  "There is one resistor and one capacitor, or they've been combined."
+ ],
+ "compare": {
+  "q": "About how long does a capacitor take to charge almost fully?",
+  "options": [
+   "1 time constant",
+   "5 time constants",
+   "100 time constants"
+  ],
+  "answer": 1,
+  "why": "After 5 time constants it is over 99% charged."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "R": [
+    1000,
+    20000,
+    1000,
+    8000
+   ],
+   "C": [
+    0.0001,
+    0.001,
+    0.0001,
+    0.0004
+   ]
+  },
+  "look": "Double the resistance and halve the capacitance. The timing doesn't change.",
+  "out": "t",
+  "tasks": [
+   {
+    "out": 8
+   },
+   {
+    "out": 1.9
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.first-order-response",
+  "physics.vault.capacitor-charge"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "RC time constant",
+   "url": "https://en.wikipedia.org/wiki/RC_time_constant"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0e538fd1f1d4368a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "0e538fd1f1d4368a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "0e538fd1f1d4368a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

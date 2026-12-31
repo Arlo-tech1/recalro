@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.partial-pressure",
+ "name": "Partial pressure",
+ "category": "law",
+ "cue": "one gas's share of the total pressure",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "x*P",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "p_A",
+   "name": "partial pressure",
+   "unit": "Pa",
+   "about": "The pressure from gas A alone."
+  },
+  {
+   "s": "x",
+   "tex": "x_A",
+   "name": "mole fraction",
+   "unit": "",
+   "about": "Gas A's share of the moles."
+  },
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "total pressure",
+   "unit": "Pa",
+   "about": "Of the whole mixture."
+  }
+ ],
+ "what": "The partial pressure is the mole fraction times the total pressure.",
+ "why": "Your lungs respond to the partial pressure of oxygen, not to its percentage.",
+ "where": [
+  "Climbing high mountains",
+  "Scuba diving",
+  "Anaesthetics"
+ ],
+ "solve": {
+  "p": "x*P",
+  "x": "p/P",
+  "P": "p/x"
+ },
+ "steps": {
+  "x": [
+   "Start with $p_A = x_AP$.",
+   "Divide both sides by $P$: $x_A = \\frac{p_A}{P}$."
+  ],
+  "P": [
+   "Start with $p_A = x_AP$.",
+   "Divide both sides by $x_A$: $P = \\frac{p_A}{x_A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "P/x",
+   "why": "A gas can't have more pressure than the whole mixture."
+  },
+  {
+   "e": "x/P",
+   "why": "Multiply the share by the total."
+  },
+  {
+   "e": "(1-x)*P",
+   "why": "That is the pressure of all the other gases."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Air at 100000 Pa has an oxygen mole fraction of 0.21. Find the partial pressure of oxygen.",
+   "given": {
+    "P": 100000,
+    "x": 0.21
+   },
+   "find": "p"
+  },
+  {
+   "q": "A gas has a partial pressure of 30000 Pa in a mixture at 150000 Pa. Find its mole fraction.",
+   "given": {
+    "p": 30000,
+    "P": 150000
+   },
+   "find": "x"
+  }
+ ],
+ "range": {
+  "x": [
+   0.05,
+   1,
+   0.05
+  ],
+  "P": [
+   50000,
+   300000,
+   10000
+  ]
+ },
+ "worked": {
+  "q": "A mixture at 200000 Pa has a helium mole fraction of 0.3. Find the partial pressure of helium.",
+  "steps": [
+   "Write down what you know: $x_A = 0.3$ and $P = 200\\,000\\text{ Pa}$.",
+   "Use $p_A = x_AP$.",
+   "Substitute the values: $p_A = {0.3} \\times {200\\,000}$."
+  ],
+  "answer": "$p_A = 60\\,000\\text{ Pa}$"
+ },
+ "assume": [
+  "The gases don't react with each other.",
+  "They behave ideally."
+ ],
+ "compare": {
+  "q": "On a high mountain the air is still about 21% oxygen. Breathing is harder because…",
+  "options": [
+   "Oxygen's partial pressure is lower",
+   "There is more nitrogen",
+   "The oxygen is heavier"
+  ],
+  "answer": 0,
+  "why": "The total pressure is lower, so every gas's share is lower too."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "x": [
+    0.05,
+    1,
+    0.05,
+    0.4
+   ],
+   "P": [
+    50000,
+    300000,
+    10000,
+    140000
+   ]
+  },
+  "look": "Halve the total pressure with the same share. The partial pressure halves.",
+  "out": "p",
+  "tasks": [
+   {
+    "out": 130000
+   },
+   {
+    "out": 38000
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.mole-fraction",
+  "chem.vault.combined-gas-law"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Partial pressure",
+   "url": "https://en.wikipedia.org/wiki/Partial_pressure"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "eb1b52278017e99e",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "eb1b52278017e99e",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "eb1b52278017e99e",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

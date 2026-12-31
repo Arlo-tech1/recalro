@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.simple-beam-moment",
+ "name": "Bending moment in a simple beam",
+ "category": "formula",
+ "cue": "the bending in the middle of a beam with a central load",
+ "target": "M",
+ "lhs": "M",
+ "rhs": "F*L/4",
+ "vars": [
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "greatest bending moment",
+   "unit": "N·m",
+   "about": "In the middle of the beam."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "central load",
+   "unit": "N",
+   "about": "Pushing down in the middle."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "span",
+   "unit": "m",
+   "about": "Between the two supports."
+  }
+ ],
+ "what": "The moment is the load times the span, divided by four.",
+ "why": "Each support carries half the load at half the span, which gives a quarter.",
+ "where": [
+  "Floor beams",
+  "Shelves",
+  "Small bridges"
+ ],
+ "solve": {
+  "M": "F*L/4",
+  "F": "4*M/L",
+  "L": "4*M/F"
+ },
+ "steps": {
+  "F": [
+   "Start with $M = \\frac{FL}{4}$.",
+   "Multiply by 4, then divide by $L$: $F = \\frac{4M}{L}$."
+  ],
+  "L": [
+   "Start with $M = \\frac{FL}{4}$.",
+   "Multiply by 4, then divide by $F$: $L = \\frac{4M}{F}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*L",
+   "why": "That is a cantilever with the load at its tip."
+  },
+  {
+   "e": "F*L/8",
+   "why": "That is for a load spread evenly along the beam."
+  },
+  {
+   "e": "F*L/2",
+   "why": "Each support carries half the load, but over half the span."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A beam spans 6 m with a 10000 N load in the middle. Find the greatest bending moment.",
+   "given": {
+    "L": 6,
+    "F": 10000
+   },
+   "find": "M"
+  },
+  {
+   "q": "A beam spanning 4 m can take a bending moment of 8000 N·m. Find the greatest central load.",
+   "given": {
+    "L": 4,
+    "M": 8000
+   },
+   "find": "F"
+  }
+ ],
+ "range": {
+  "L": [
+   1,
+   10,
+   1
+  ],
+  "F": [
+   1000,
+   20000,
+   1000
+  ]
+ },
+ "worked": {
+  "q": "A shelf spans 2 m with a 600 N load in the middle. Find the greatest bending moment.",
+  "steps": [
+   "Write down what you know: $F = 600\\text{ N}$ and $L = 2\\text{ m}$.",
+   "Use $M = \\frac{FL}{4}$.",
+   "Substitute the values: $M = \\frac{{600} \\times {2}}{4}$."
+  ],
+  "answer": "$M = 300\\text{ N·m}$"
+ },
+ "assume": [
+  "The beam rests on a support at each end.",
+  "The load is exactly in the middle, and the beam's own weight is ignored."
+ ],
+ "compare": {
+  "q": "Where does a beam like this bend the hardest?",
+  "options": [
+   "At the supports",
+   "In the middle",
+   "Everywhere equally"
+  ],
+  "answer": 1,
+  "why": "The moment is zero at the supports and grows towards the load."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "L": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "F": [
+    1000,
+    20000,
+    1000,
+    8000
+   ]
+  },
+  "look": "Double the span with the same load. The bending moment doubles.",
+  "out": "M",
+  "tasks": [
+   {
+    "out": 20000
+   },
+   {
+    "out": 4500
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.bending-stress",
+  "physics.vault.moment"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Bending moment",
+   "url": "https://en.wikipedia.org/wiki/Bending_moment"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7f19c1a85bd9c13e",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7f19c1a85bd9c13e",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "7f19c1a85bd9c13e",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

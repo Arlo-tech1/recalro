@@ -1,0 +1,213 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.electric-field",
+ "name": "Electric field of a point charge",
+ "category": "formula",
+ "cue": "the electric field near a small charge",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "k*Q/r^2",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "electric field",
+   "unit": "N/C",
+   "about": "The force on each coulomb placed there."
+  },
+  {
+   "s": "k",
+   "tex": "k",
+   "name": "Coulomb constant",
+   "unit": "N·m²/C²",
+   "about": "8.99 × 10⁹.",
+   "const": 8990000000
+  },
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "charge",
+   "unit": "C",
+   "about": "The charge making the field."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "distance",
+   "unit": "m",
+   "about": "From the charge."
+  }
+ ],
+ "what": "The field is Coulomb's constant times the charge, divided by the distance squared.",
+ "why": "It tells you the force any charge would feel at that spot.",
+ "where": [
+  "Lightning rods",
+  "Photocopiers",
+  "Dust filters in chimneys"
+ ],
+ "solve": {
+  "E": "k*Q/r^2",
+  "Q": "E*r^2/k",
+  "r": "sqrt(k*Q/E)"
+ },
+ "steps": {
+  "Q": [
+   "Start with $E = \\frac{kQ}{r^{2}}$.",
+   "Multiply by $r^{2}$, then divide by $k$: $Q = \\frac{Er^{2}}{k}$."
+  ],
+  "r": [
+   "Start with $E = \\frac{kQ}{r^{2}}$.",
+   "Swap $E$ and $r^{2}$, then take the square root: $r = \\sqrt{\\frac{kQ}{E}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "k*Q/r",
+   "why": "The distance must be squared."
+  },
+  {
+   "e": "k*Q^2/r^2",
+   "why": "Only one charge makes the field, and it isn't squared."
+  },
+  {
+   "e": "k*Q*r^2",
+   "why": "The field weakens with distance, so divide."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the field 0.3 m from a 4 × 10⁻⁶ C charge. Use $k = 8.99 \\times 10^9$ N·m²/C².",
+   "given": {
+    "Q": 0.000004,
+    "r": 0.3
+   },
+   "find": "E"
+  },
+  {
+   "q": "The field 2 m from a charge is 9000 N/C. Find the charge. Use $k = 8.99 \\times 10^9$ N·m²/C².",
+   "given": {
+    "E": 9000,
+    "r": 2
+   },
+   "find": "Q"
+  }
+ ],
+ "range": {
+  "Q": [
+   0.000001,
+   0.00001,
+   0.000001
+  ],
+  "r": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Find the field 0.5 m from a 2 × 10⁻⁶ C charge. Use $k = 8.99 \\times 10^9$ N·m²/C².",
+  "steps": [
+   "Write down what you know: $k = 8.99 \\times 10^{9}\\text{ N·m²/C²}$, $Q = 2 \\times 10^{-6}\\text{ C}$ and $r = 0.5\\text{ m}$.",
+   "Use $E = \\frac{kQ}{r^{2}}$.",
+   "Substitute the values: $E = \\frac{{8.99 \\times 10^{9}} \\times {2 \\times 10^{-6}}}{{0.5}^{2}}$."
+  ],
+  "answer": "$E = 71\\,920\\text{ N/C}$"
+ },
+ "assume": [
+  "The charge is small enough to treat as a point.",
+  "It is in air or a vacuum.",
+  "The charge is positive. A negative charge has a field of the same size pointing inwards."
+ ],
+ "compare": {
+  "q": "You move three times further from a point charge. The field is…",
+  "options": [
+   "A third",
+   "A sixth",
+   "A ninth"
+  ],
+  "answer": 2,
+  "why": "The distance is squared, and three squared is nine."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "Q": [
+    0.000001,
+    0.00001,
+    0.000001,
+    0.000004
+   ],
+   "r": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "Move from 0.1 m to 0.2 m. The field falls to a quarter.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 899000
+   },
+   {
+    "out": 89900
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.coulombs-law"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Electric field",
+   "url": "https://en.wikipedia.org/wiki/Electric_field"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "bddcddf354dc8aa1",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "bddcddf354dc8aa1",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "bddcddf354dc8aa1",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

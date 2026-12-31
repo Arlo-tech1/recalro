@@ -1,0 +1,194 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.negative-power",
+ "name": "Negative powers",
+ "category": "law",
+ "cue": "what a negative power means",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "1/a^n",
+ "lhsTex": "a^{-n}",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "result",
+   "unit": "",
+   "about": "The value of the power."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "base",
+   "unit": "",
+   "about": "The number being raised. It can't be zero."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "size of the power",
+   "unit": "",
+   "about": "The power without its minus sign."
+  }
+ ],
+ "what": "A negative power means one divided by the same positive power.",
+ "why": "It lets the index rules work for division, and keeps very small numbers tidy.",
+ "where": [
+  "Scientific notation",
+  "Units such as m/s²",
+  "Differentiating fractions"
+ ],
+ "solve": {
+  "P": "1/a^n"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "-a^n",
+   "why": "The minus sign in the power doesn't make the answer negative."
+  },
+  {
+   "e": "a^(1/n)",
+   "why": "A fraction in the power means a root."
+  },
+  {
+   "e": "n/a",
+   "why": "The power tells you how many times to divide by the base."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Work out $2^{-3}$ (base 2, power -3).",
+   "given": {
+    "a": 2,
+    "n": 3
+   },
+   "find": "P"
+  },
+  {
+   "q": "Work out $10^{-2}$ (base 10, power -2).",
+   "given": {
+    "a": 10,
+    "n": 2
+   },
+   "find": "P"
+  }
+ ],
+ "range": {
+  "a": [
+   2,
+   10,
+   1
+  ],
+  "n": [
+   1,
+   4,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Work out $4^{-2}$ (base 4, power -2).",
+  "steps": [
+   "Write down what you know: $a = 4$ and $n = 2$.",
+   "Use $a^{-n} = \\frac{1}{a^{n}}$.",
+   "Substitute the values: $P = \\frac{1}{{4}^{{2}}}$."
+  ],
+  "answer": "$P = 0.0625$"
+ },
+ "assume": [
+  "The base isn't zero."
+ ],
+ "compare": {
+  "q": "Which is the same as $5^{-1}$?",
+  "options": [
+   "$-5$",
+   "$\\frac{1}{5}$",
+   "$\\sqrt{5}$"
+  ],
+  "answer": 1,
+  "why": "A power of −1 means one over the number."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "a": [
+    2,
+    10,
+    1,
+    5
+   ],
+   "n": [
+    1,
+    4,
+    1,
+    2
+   ]
+  },
+  "look": "Raise the size of the power. The answer shrinks but never becomes negative.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 0.1
+   },
+   {
+    "out": 0.0016
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.index-product",
+  "maths.vault.power-of-power"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Exponentiation",
+   "url": "https://en.wikipedia.org/wiki/Exponentiation"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d4e5147c09254a67",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d4e5147c09254a67",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "d4e5147c09254a67",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

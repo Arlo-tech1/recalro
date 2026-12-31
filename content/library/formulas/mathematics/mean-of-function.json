@@ -1,0 +1,225 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.mean-of-function",
+ "name": "Average value of a function",
+ "category": "formula",
+ "cue": "the average height of a curve",
+ "target": "m",
+ "lhs": "m",
+ "rhs": "I/(b-a)",
+ "vars": [
+  {
+   "s": "m",
+   "tex": "\\bar f",
+   "name": "average value",
+   "unit": "",
+   "about": "The height of a rectangle with the same area."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "area under the curve",
+   "unit": "",
+   "about": "The definite integral from a to b."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "start",
+   "unit": "",
+   "about": "The lower limit."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "end",
+   "unit": "",
+   "about": "The upper limit."
+  }
+ ],
+ "what": "Divide the area under the curve by the width.",
+ "why": "It averages something that changes all the time, such as temperature or voltage.",
+ "where": [
+  "Average temperature in a day",
+  "Average power",
+  "Average speed from a graph"
+ ],
+ "solve": {
+  "m": "I/(b-a)",
+  "I": "m*(b-a)",
+  "b": "a+I/m"
+ },
+ "steps": {
+  "I": [
+   "Start with $\\bar f = \\frac{I}{b - a}$.",
+   "Multiply both sides by $b - a$: $I = \\bar f\\left(b - a\\right)$."
+  ],
+  "b": [
+   "Start with $\\bar f = \\frac{I}{b - a}$.",
+   "Multiply by $b - a$, divide by the average, then add $a$: $b = a + \\frac{I}{\\bar f}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I*(b-a)",
+   "why": "Divide by the width to get a height."
+  },
+  {
+   "e": "I/(b+a)",
+   "why": "The width is the difference between the limits."
+  },
+  {
+   "e": "I/2",
+   "why": "Halving only works when the width is 2."
+  }
+ ],
+ "problems": [
+  {
+   "q": "The integral of a function from 2 to 8 is 30. Find its average value.",
+   "given": {
+    "I": 30,
+    "a": 2,
+    "b": 8
+   },
+   "find": "m"
+  },
+  {
+   "q": "A function has an average value of 5 between 1 and 4. Find its integral over that range.",
+   "given": {
+    "m": 5,
+    "a": 1,
+    "b": 4
+   },
+   "find": "I"
+  }
+ ],
+ "range": {
+  "I": [
+   10,
+   100,
+   5
+  ],
+  "b": [
+   6,
+   12,
+   1
+  ],
+  "a": [
+   1,
+   5,
+   1
+  ]
+ },
+ "worked": {
+  "q": "The integral of a function from 1 to 5 is 24. Find its average value.",
+  "steps": [
+   "Write down what you know: $I = 24$, $a = 1$ and $b = 5$.",
+   "Use $\\bar f = \\frac{I}{b - a}$.",
+   "Substitute the values: $\\bar f = \\frac{{24}}{{5} - {1}}$."
+  ],
+  "answer": "$\\bar f = 6$"
+ },
+ "assume": [
+  "The function is continuous between a and b.",
+  "The end is greater than the start."
+ ],
+ "compare": {
+  "q": "A curve is above the axis for half its width and equally far below it for the other half. Its average value is…",
+  "options": [
+   "Zero",
+   "Its highest value",
+   "Half its highest value"
+  ],
+  "answer": 0,
+  "why": "The areas above and below cancel out."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "I": [
+    10,
+    100,
+    5,
+    40
+   ],
+   "b": [
+    6,
+    12,
+    1,
+    8
+   ],
+   "a": [
+    1,
+    5,
+    1,
+    2
+   ]
+  },
+  "look": "Widen the range with the same area. The average height falls.",
+  "out": "m",
+  "tasks": [
+   {
+    "out": 14
+   },
+   {
+    "out": 5
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.definite-integral",
+  "maths.vault.mean-value"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Mean of a function",
+   "url": "https://en.wikipedia.org/wiki/Mean_of_a_function"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "cdb502d0e33d9bcf",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "cdb502d0e33d9bcf",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "cdb502d0e33d9bcf",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

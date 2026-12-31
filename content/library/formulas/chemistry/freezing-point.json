@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.freezing-point",
+ "name": "Freezing point depression",
+ "category": "formula",
+ "cue": "how much dissolved salt lowers the freezing point",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "i*K*b",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "\\Delta T_f",
+   "name": "drop in freezing point",
+   "unit": "K",
+   "about": "How much colder it must get.",
+   "diff": true
+  },
+  {
+   "s": "i",
+   "tex": "i",
+   "name": "particles from each unit",
+   "unit": "",
+   "about": "1 for sugar, about 2 for table salt."
+  },
+  {
+   "s": "K",
+   "tex": "K_f",
+   "name": "freezing constant",
+   "unit": "K·kg/mol",
+   "about": "1.86 for water."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "molality",
+   "unit": "mol/kg",
+   "about": "Moles for each kilogram of solvent."
+  }
+ ],
+ "what": "Multiply the number of particles, the solvent's constant and the molality.",
+ "why": "It explains salt on icy roads, and antifreeze in engines.",
+ "where": [
+  "Salting icy roads",
+  "Antifreeze",
+  "Making ice cream"
+ ],
+ "solve": {
+  "T": "i*K*b",
+  "b": "T/(i*K)",
+  "i": "T/(K*b)"
+ },
+ "steps": {
+  "b": [
+   "Start with $\\Delta T_f = iK_fb$.",
+   "Divide both sides by $iK_f$: $b = \\frac{\\Delta T_f}{iK_f}$."
+  ],
+  "i": [
+   "Start with $\\Delta T_f = iK_fb$.",
+   "Divide both sides by $K_f b$: $i = \\frac{\\Delta T_f}{K_fb}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "K*b/i",
+   "why": "More particles have a bigger effect, so multiply."
+  },
+  {
+   "e": "i*b/K",
+   "why": "Multiply by the constant."
+  },
+  {
+   "e": "K*b",
+   "why": "This misses the number of particles. Salt splits into two."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A salt solution has a molality of 0.5 mol/kg. Each unit gives 2 particles and the constant is 1.86 K·kg/mol. Find the drop in freezing point.",
+   "given": {
+    "b": 0.5,
+    "i": 2,
+    "K": 1.86
+   },
+   "find": "T"
+  },
+  {
+   "q": "A sugar solution, with 1 particle from each unit, freezes 0.93 K lower than water. The constant is 1.86 K·kg/mol. Find its molality.",
+   "given": {
+    "i": 1,
+    "T": 0.93,
+    "K": 1.86
+   },
+   "find": "b"
+  }
+ ],
+ "worked": {
+  "q": "A solution has a molality of 2 mol/kg. Each unit gives 1 particle and the constant is 1.86 K·kg/mol. Find the drop in freezing point.",
+  "steps": [
+   "Write down what you know: $i = 1$, $K_f = 1.86\\text{ K·kg/mol}$ and $b = 2\\text{ mol/kg}$.",
+   "Use $\\Delta T_f = iK_fb$.",
+   "Substitute the values: $\\Delta T_f = {1} \\times {1.86} \\times {2}$."
+  ],
+  "answer": "$\\Delta T_f = 3.72\\text{ K}$"
+ },
+ "assume": [
+  "The solution is dilute.",
+  "The solute doesn't evaporate or freeze with the solvent."
+ ],
+ "compare": {
+  "q": "At the same molality, which lowers the freezing point of water the most?",
+  "options": [
+   "Sugar, 1 particle",
+   "Table salt, 2 particles",
+   "Calcium chloride, 3 particles"
+  ],
+  "answer": 2,
+  "why": "The effect depends on how many particles there are, not on what they are."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "b": [
+    0.1,
+    4,
+    0.1,
+    1.5
+   ],
+   "i": [
+    1,
+    3,
+    1,
+    2
+   ]
+  },
+  "fixed": {
+   "K": 1.86
+  },
+  "look": "Switch from 1 particle to 3 at the same molality. The drop is three times larger.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 9.3
+   },
+   {
+    "out": 2.79
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.molality",
+  "chem.vault.osmotic-pressure"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Freezing-point depression",
+   "url": "https://en.wikipedia.org/wiki/Freezing-point_depression"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "31b3011c6cbe2afe",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "31b3011c6cbe2afe",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "31b3011c6cbe2afe",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

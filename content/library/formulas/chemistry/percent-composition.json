@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.percent-composition",
+ "name": "Percentage by mass",
+ "category": "formula",
+ "cue": "how much of a compound is one element",
+ "target": "P",
+ "lhs": "P",
+ "rhs": "100*m/M",
+ "vars": [
+  {
+   "s": "P",
+   "tex": "P",
+   "name": "percentage by mass",
+   "unit": "",
+   "about": "The share made of that element."
+  },
+  {
+   "s": "m",
+   "tex": "m_e",
+   "name": "mass of the element",
+   "unit": "g/mol",
+   "about": "In one mole: count all its atoms."
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "molar mass of the compound",
+   "unit": "g/mol",
+   "about": "Everything added up."
+  }
+ ],
+ "what": "Divide the element's mass in one mole by the compound's molar mass, then multiply by 100.",
+ "why": "It compares fertilisers and ores, and checks how pure a sample is.",
+ "where": [
+  "Fertilisers",
+  "Mining",
+  "Identifying unknown compounds"
+ ],
+ "solve": {
+  "P": "100*m/M",
+  "m": "P*M/100",
+  "M": "100*m/P"
+ },
+ "steps": {
+  "m": [
+   "Start with $P = \\frac{100m_e}{M}$.",
+   "Multiply by $M$, then divide by 100: $m_e = \\frac{PM}{100}$."
+  ],
+  "M": [
+   "Start with $P = \\frac{100m_e}{M}$.",
+   "Swap $P$ and $M$: $M = \\frac{100m_e}{P}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "100*M/m",
+   "why": "Upside down. This would be over 100%."
+  },
+  {
+   "e": "m/M",
+   "why": "Multiply by 100 to make it a percentage."
+  },
+  {
+   "e": "100*m/(m+M)",
+   "why": "The compound's mass already includes the element."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Water has a molar mass of 18 g/mol, and 16 g/mol of that is oxygen. Find the percentage of oxygen by mass.",
+   "given": {
+    "M": 18,
+    "m": 16
+   },
+   "find": "P"
+  },
+  {
+   "q": "Ammonia has a molar mass of 17 g/mol, and 14 g/mol of that is nitrogen. Find the percentage of nitrogen by mass.",
+   "given": {
+    "M": 17,
+    "m": 14
+   },
+   "find": "P"
+  }
+ ],
+ "range": {
+  "m": [
+   2,
+   40,
+   2
+  ],
+  "M": [
+   44,
+   200,
+   4
+  ]
+ },
+ "worked": {
+  "q": "Carbon dioxide has a molar mass of 44 g/mol, and 12 g/mol of that is carbon. Find the percentage of carbon by mass.",
+  "steps": [
+   "Write down what you know: $m_e = 12\\text{ g/mol}$ and $M = 44\\text{ g/mol}$.",
+   "Use $P = \\frac{100m_e}{M}$.",
+   "Substitute the values: $P = \\frac{100 \\times {12}}{{44}}$."
+  ],
+  "answer": "$P \\approx 27.27$"
+ },
+ "assume": [
+  "The compound is pure.",
+  "You've counted every atom of the element in the formula."
+ ],
+ "compare": {
+  "q": "Water has twice as many hydrogen atoms as oxygen atoms. By mass, water is mostly…",
+  "options": [
+   "Hydrogen",
+   "Oxygen",
+   "Half of each"
+  ],
+  "answer": 1,
+  "why": "One oxygen atom has 16 times the mass of a hydrogen atom."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "m": [
+    2,
+    40,
+    2,
+    16
+   ],
+   "M": [
+    44,
+    200,
+    4,
+    100
+   ]
+  },
+  "look": "Keep the element's mass fixed and make the compound heavier. Its share falls.",
+  "out": "P",
+  "tasks": [
+   {
+    "out": 25
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles",
+  "chem.vault.percent-yield"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Mass fraction (chemistry)",
+   "url": "https://en.wikipedia.org/wiki/Mass_fraction_(chemistry)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b8992dfd1858fb29",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "b8992dfd1858fb29",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "b8992dfd1858fb29",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

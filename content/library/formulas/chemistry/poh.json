@@ -1,0 +1,174 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.poh",
+ "name": "pH and pOH",
+ "category": "formula",
+ "cue": "finding the pH from the pOH",
+ "target": "p",
+ "lhs": "p",
+ "rhs": "14-q",
+ "lhsTex": "\\text{pH}",
+ "rhsTex": "14 - \\text{pOH}",
+ "vars": [
+  {
+   "s": "p",
+   "tex": "\\text{pH}",
+   "name": "pH",
+   "unit": "",
+   "about": "How acidic it is."
+  },
+  {
+   "s": "q",
+   "tex": "\\text{pOH}",
+   "name": "pOH",
+   "unit": "",
+   "about": "Minus the log of the hydroxide concentration."
+  }
+ ],
+ "what": "At 25 °C, the pH is 14 minus the pOH.",
+ "why": "Water always balances the two ions, so knowing one gives you the other.",
+ "where": [
+  "Soap and cleaning products",
+  "Swimming pools",
+  "Titrations"
+ ],
+ "solve": {
+  "p": "14-q",
+  "q": "14-p"
+ },
+ "steps": {
+  "q": [
+   "Start with $\\text{pH} = 14 - \\text{pOH}$.",
+   "Add $\\text{pOH}$ to both sides, then subtract $\\text{pH}$: $\\text{pOH} = 14 - \\text{pH}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "14+q",
+   "why": "The two add up to 14, so subtract."
+  },
+  {
+   "e": "7-q",
+   "why": "They add up to 14, not 7. Seven is the neutral point."
+  },
+  {
+   "e": "14/q",
+   "why": "It is a difference, because logs turn multiplying into adding."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A solution at 25 °C has a pOH of 3. Find its pH.",
+   "given": {
+    "q": 3
+   },
+   "find": "p"
+  },
+  {
+   "q": "A solution at 25 °C has a pH of 4.5. Find its pOH.",
+   "given": {
+    "p": 4.5
+   },
+   "find": "q"
+  }
+ ],
+ "worked": {
+  "q": "Limewater at 25 °C has a pOH of 1.6. Find its pH.",
+  "steps": [
+   "Write down what you know: $\\text{pOH} = 1.6$.",
+   "Use $\\text{pH} = 14 - \\text{pOH}$.",
+   "Substitute the values: $\\text{pH} = 14 - {1.6}$."
+  ],
+  "answer": "$\\text{pH} = 12.4$"
+ },
+ "assume": [
+  "The solution is in water at 25 °C. The 14 changes with temperature."
+ ],
+ "compare": {
+  "q": "A solution at 25 °C has a pOH of 2. It is…",
+  "options": [
+   "Acidic",
+   "Neutral",
+   "Alkaline"
+  ],
+  "answer": 2,
+  "why": "Its pH is 12, well above 7."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "q": [
+    0,
+    14,
+    0.5,
+    3
+   ]
+  },
+  "look": "Find the point where the pH and pOH are equal. That is neutral.",
+  "out": "p",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 4
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.ph",
+  "chem.vault.weak-acid"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "PH",
+   "url": "https://en.wikipedia.org/wiki/PH"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9a05b63be374f82b",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "9a05b63be374f82b",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "9a05b63be374f82b",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

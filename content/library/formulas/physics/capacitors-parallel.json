@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.capacitors-parallel",
+ "name": "Capacitors in parallel",
+ "category": "formula",
+ "cue": "the total capacitance side by side",
+ "target": "C",
+ "lhs": "C",
+ "rhs": "C1+C2",
+ "vars": [
+  {
+   "s": "C",
+   "tex": "C",
+   "name": "total capacitance",
+   "unit": "F",
+   "about": "The single capacitor that would do the same job."
+  },
+  {
+   "s": "C1",
+   "tex": "C_1",
+   "name": "first capacitance",
+   "unit": "F",
+   "about": "The first capacitor."
+  },
+  {
+   "s": "C2",
+   "tex": "C_2",
+   "name": "second capacitance",
+   "unit": "F",
+   "about": "The second capacitor."
+  }
+ ],
+ "what": "Side by side, the capacitances add.",
+ "why": "Each capacitor stores its own charge at the same voltage, so the charges add up.",
+ "where": [
+  "Smoothing power supplies",
+  "Camera flashes",
+  "Car audio"
+ ],
+ "solve": {
+  "C": "C1+C2",
+  "C1": "C-C2",
+  "C2": "C-C1"
+ },
+ "steps": {
+  "C1": [
+   "Start with $C = C_1 + C_2$.",
+   "Subtract $C_2$ from both sides: $C_1 = C - C_2$."
+  ],
+  "C2": [
+   "Start with $C = C_1 + C_2$.",
+   "Subtract $C_1$ from both sides: $C_2 = C - C_1$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "C1*C2/(C1+C2)",
+   "why": "That is for capacitors in series. Resistors follow the opposite pattern."
+  },
+  {
+   "e": "C1-C2",
+   "why": "Both store charge, so add."
+  },
+  {
+   "e": "(C1+C2)/2",
+   "why": "The total is the sum, not the average."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Capacitors of 0.002 F and 0.003 F are in parallel. Find the total capacitance.",
+   "given": {
+    "C1": 0.002,
+    "C2": 0.003
+   },
+   "find": "C"
+  },
+  {
+   "q": "Two capacitors in parallel give 0.01 F in total. One is 0.004 F. Find the other.",
+   "given": {
+    "C": 0.01,
+    "C1": 0.004
+   },
+   "find": "C2"
+  }
+ ],
+ "range": {
+  "C1": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "C2": [
+   0.001,
+   0.01,
+   0.001
+  ]
+ },
+ "worked": {
+  "q": "Find the total capacitance of 0.005 F and 0.001 F in parallel.",
+  "steps": [
+   "Write down what you know: $C_1 = 0.005\\text{ F}$ and $C_2 = 0.001\\text{ F}$.",
+   "Use $C = C_1 + C_2$.",
+   "Substitute the values: $C = {0.005} + {0.001}$."
+  ],
+  "answer": "$C = 0.006\\text{ F}$"
+ },
+ "assume": [
+  "Both capacitors are connected across the same two points."
+ ],
+ "compare": {
+  "q": "You add a second capacitor in parallel. The total capacitance…",
+  "options": [
+   "Goes up",
+   "Goes down",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "More capacitors side by side store more charge at the same voltage."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "C1": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ],
+   "C2": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ]
+  },
+  "look": "The total is always larger than either one alone.",
+  "out": "C",
+  "tasks": [
+   {
+    "out": 0.014
+   },
+   {
+    "out": 0.009
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.capacitor-charge",
+  "physics.vault.capacitors-series"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Series and parallel circuits",
+   "url": "https://en.wikipedia.org/wiki/Series_and_parallel_circuits"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f7c32dc8f3cc97b7",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f7c32dc8f3cc97b7",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "f7c32dc8f3cc97b7",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

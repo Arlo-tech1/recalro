@@ -1,0 +1,184 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.otto-efficiency",
+ "name": "Efficiency of a petrol engine cycle",
+ "category": "formula",
+ "cue": "the best efficiency of an ideal petrol engine",
+ "target": "e",
+ "lhs": "e",
+ "rhs": "1-1/r^(g-1)",
+ "vars": [
+  {
+   "s": "e",
+   "tex": "\\eta",
+   "name": "efficiency",
+   "unit": "",
+   "about": "As a decimal."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "compression ratio",
+   "unit": "",
+   "about": "Largest volume over smallest volume."
+  },
+  {
+   "s": "g",
+   "tex": "\\gamma",
+   "name": "heat capacity ratio",
+   "unit": "",
+   "about": "1.4 for air."
+  }
+ ],
+ "what": "One minus one over the compression ratio raised to gamma minus one.",
+ "why": "It shows why engines squeeze the fuel and air so hard before burning it.",
+ "where": [
+  "Car engines",
+  "Generators",
+  "Motorcycles"
+ ],
+ "solve": {
+  "e": "1-1/r^(g-1)",
+  "r": "(1/(1-e))^(1/(g-1))"
+ },
+ "steps": {
+  "r": [
+   "Start with $\\eta = 1 - \\frac{1}{r^{\\gamma - 1}}$.",
+   "Rearrange to $r^{\\gamma - 1} = \\frac{1}{1 - \\eta}$, then take the power $\\frac{1}{\\gamma - 1}$: $r = \\left(\\frac{1}{1 - \\eta}\\right)^{\\frac{1}{\\gamma - 1}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "1-1/r^g",
+   "why": "The power is gamma minus one."
+  },
+  {
+   "e": "1/r^(g-1)",
+   "why": "That is the fraction wasted. Take it away from 1."
+  },
+  {
+   "e": "1-r^(g-1)",
+   "why": "This would be negative. Use one over the ratio."
+  }
+ ],
+ "problems": [
+  {
+   "q": "An ideal petrol engine has a compression ratio of 9. Take gamma as 1.4. Find its efficiency.",
+   "given": {
+    "r": 9,
+    "g": 1.4
+   },
+   "find": "e"
+  },
+  {
+   "q": "An ideal petrol engine has an efficiency of 0.5. Take gamma as 1.4. Find its compression ratio.",
+   "given": {
+    "e": 0.5,
+    "g": 1.4
+   },
+   "find": "r"
+  }
+ ],
+ "worked": {
+  "q": "An ideal petrol engine has a compression ratio of 8. Take gamma as 1.4. Find its efficiency.",
+  "steps": [
+   "Write down what you know: $r = 8$ and $\\gamma = 1.4$.",
+   "Use $\\eta = 1 - \\frac{1}{r^{\\gamma - 1}}$.",
+   "Substitute the values: $\\eta = 1 - \\frac{1}{{8}^{{1.4} - 1}}$."
+  ],
+  "answer": "$\\eta \\approx 0.5647$"
+ },
+ "assume": [
+  "The cycle is ideal, with no friction or heat loss.",
+  "Real engines reach much less than this."
+ ],
+ "compare": {
+  "q": "Why can't petrol engines use a very high compression ratio?",
+  "options": [
+   "The fuel would ignite too early",
+   "The efficiency would fall",
+   "The engine would run cold"
+  ],
+  "answer": 0,
+  "why": "Squeezing heats the mixture, and too much makes it knock."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "r": [
+    4,
+    14,
+    1,
+    7
+   ]
+  },
+  "fixed": {
+   "g": 1.4
+  },
+  "look": "Raise the compression. The gains get smaller each time.",
+  "out": "e",
+  "tasks": [
+   {
+    "out": 0.63
+   },
+   {
+    "out": 0.475
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.carnot-efficiency"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Otto cycle",
+   "url": "https://en.wikipedia.org/wiki/Otto_cycle"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "203dcb1a2c7d9b84",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "203dcb1a2c7d9b84",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "203dcb1a2c7d9b84",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

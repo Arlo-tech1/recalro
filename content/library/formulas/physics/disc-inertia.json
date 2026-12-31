@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.disc-inertia",
+ "name": "Moment of inertia of a disc",
+ "category": "formula",
+ "cue": "how hard a solid disc is to spin",
+ "target": "I",
+ "lhs": "I",
+ "rhs": "1/2*M*R^2",
+ "vars": [
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "moment of inertia",
+   "unit": "kg·m²",
+   "about": "Resistance to a change in spin."
+  },
+  {
+   "s": "M",
+   "tex": "M",
+   "name": "mass",
+   "unit": "kg",
+   "about": "The mass of the disc."
+  },
+  {
+   "s": "R",
+   "tex": "R",
+   "name": "radius",
+   "unit": "m",
+   "about": "From the axis to the rim."
+  }
+ ],
+ "what": "For a solid disc turning about its centre, it is half the mass times the radius squared.",
+ "why": "Mass far from the axis counts for more, so radius matters more than mass.",
+ "where": [
+  "Flywheels",
+  "Grinding wheels",
+  "Pulleys with mass"
+ ],
+ "solve": {
+  "I": "1/2*M*R^2",
+  "M": "2*I/R^2",
+  "R": "sqrt(2*I/M)"
+ },
+ "steps": {
+  "M": [
+   "Start with $I = \\frac{1}{2}MR^{2}$.",
+   "Multiply by 2, then divide by $R^{2}$: $M = \\frac{2I}{R^{2}}$."
+  ],
+  "R": [
+   "Start with $I = \\frac{1}{2}MR^{2}$.",
+   "Multiply by 2, divide by $M$, then take the square root: $R = \\sqrt{\\frac{2I}{M}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "M*R^2",
+   "why": "That is a thin ring, with all its mass at the rim. A solid disc needs the half."
+  },
+  {
+   "e": "1/2*M*R",
+   "why": "The radius must be squared."
+  },
+  {
+   "e": "1/2*M^2*R",
+   "why": "The square is on the radius, not the mass."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Find the moment of inertia of a solid 10 kg disc with a radius of 0.4 m.",
+   "given": {
+    "M": 10,
+    "R": 0.4
+   },
+   "find": "I"
+  },
+  {
+   "q": "A solid disc with a radius of 0.5 m has a moment of inertia of 2.5 kg·m². Find its mass.",
+   "given": {
+    "R": 0.5,
+    "I": 2.5
+   },
+   "find": "M"
+  }
+ ],
+ "range": {
+  "M": [
+   2,
+   20,
+   1
+  ],
+  "R": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Find the moment of inertia of a solid 6 kg grinding wheel with a radius of 0.2 m.",
+  "steps": [
+   "Write down what you know: $M = 6\\text{ kg}$ and $R = 0.2\\text{ m}$.",
+   "Use $I = \\frac{1}{2}MR^{2}$.",
+   "Substitute the values: $I = \\frac{1}{2} \\times {6} \\times {0.2}^{2}$."
+  ],
+  "answer": "$I = 0.12\\text{ kg·m²}$"
+ },
+ "assume": [
+  "The disc is solid and even all through.",
+  "It turns about the axis through its centre, at right angles to its face."
+ ],
+ "compare": {
+  "q": "Two solid discs have the same mass. One has twice the radius. Its moment of inertia is…",
+  "options": [
+   "Twice as large",
+   "Four times as large",
+   "The same"
+  ],
+  "answer": 1,
+  "why": "The radius is squared."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "M": [
+    2,
+    20,
+    1,
+    8
+   ],
+   "R": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "Double the radius, then double the mass instead. The radius makes the bigger difference.",
+  "out": "I",
+  "tasks": [
+   {
+    "out": 3
+   },
+   {
+    "out": 0.36
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.torque",
+  "eng.vault.flywheel-energy"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Moment of inertia",
+   "url": "https://en.wikipedia.org/wiki/Moment_of_inertia"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8c66caea11df4f55",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "8c66caea11df4f55",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "8c66caea11df4f55",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

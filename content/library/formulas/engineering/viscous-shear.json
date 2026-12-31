@@ -1,0 +1,225 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.viscous-shear",
+ "name": "Shear stress in a fluid",
+ "category": "law",
+ "cue": "the drag between sliding layers of a fluid",
+ "target": "t",
+ "lhs": "t",
+ "rhs": "u*v/y",
+ "vars": [
+  {
+   "s": "t",
+   "tex": "\\tau",
+   "name": "shear stress",
+   "unit": "Pa",
+   "about": "The sideways force on each square metre."
+  },
+  {
+   "s": "u",
+   "tex": "\\mu",
+   "name": "viscosity",
+   "unit": "Pa·s",
+   "about": "How thick the fluid is."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "plate speed",
+   "unit": "m/s",
+   "about": "The speed of the moving surface."
+  },
+  {
+   "s": "y",
+   "tex": "y",
+   "name": "gap",
+   "unit": "m",
+   "about": "Between the two surfaces."
+  }
+ ],
+ "what": "The stress is the viscosity times the speed, divided by the gap.",
+ "why": "It explains why oil in a bearing resists, and more so when the gap is thin.",
+ "where": [
+  "Bearings",
+  "Paint and printing",
+  "Blood flow"
+ ],
+ "solve": {
+  "t": "u*v/y",
+  "u": "t*y/v",
+  "v": "t*y/u"
+ },
+ "steps": {
+  "u": [
+   "Start with $\\tau = \\frac{\\mu v}{y}$.",
+   "Multiply by $y$, then divide by $v$: $\\mu = \\frac{\\tau y}{v}$."
+  ],
+  "v": [
+   "Start with $\\tau = \\frac{\\mu v}{y}$.",
+   "Multiply by $y$, then divide by $\\mu$: $v = \\frac{\\tau y}{\\mu}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "u*v*y",
+   "why": "A wider gap gives less stress, so divide."
+  },
+  {
+   "e": "u*y/v",
+   "why": "Faster sliding gives more stress, so multiply by the speed."
+  },
+  {
+   "e": "v/(u*y)",
+   "why": "Thicker fluid gives more stress, so multiply by the viscosity."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Oil with a viscosity of 0.1 Pa·s fills a 0.002 m gap. The top plate moves at 0.5 m/s. Find the shear stress.",
+   "given": {
+    "u": 0.1,
+    "y": 0.002,
+    "v": 0.5
+   },
+   "find": "t"
+  },
+  {
+   "q": "A plate moves at 2 m/s over a 0.001 m film and feels a shear stress of 60 Pa. Find the viscosity.",
+   "given": {
+    "v": 2,
+    "y": 0.001,
+    "t": 60
+   },
+   "find": "u"
+  }
+ ],
+ "range": {
+  "y": [
+   0.001,
+   0.01,
+   0.001
+  ],
+  "v": [
+   0.5,
+   5,
+   0.5
+  ],
+  "u": [
+   0.05,
+   0.5,
+   0.05
+  ]
+ },
+ "worked": {
+  "q": "Oil with a viscosity of 0.2 Pa·s fills a 0.004 m gap. The top plate moves at 1 m/s. Find the shear stress.",
+  "steps": [
+   "Write down what you know: $\\mu = 0.2\\text{ Pa·s}$, $v = 1\\text{ m/s}$ and $y = 0.004\\text{ m}$.",
+   "Use $\\tau = \\frac{\\mu v}{y}$.",
+   "Substitute the values: $\\tau = \\frac{{0.2} \\times {1}}{{0.004}}$."
+  ],
+  "answer": "$\\tau = 50\\text{ Pa}$"
+ },
+ "assume": [
+  "The fluid is Newtonian, like water or oil. Ketchup isn't.",
+  "The gap is thin, so the speed changes evenly across it."
+ ],
+ "compare": {
+  "q": "You halve the thickness of an oil film. The shear stress…",
+  "options": [
+   "Halves",
+   "Doubles",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "The speed changes over half the distance."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "y": [
+    0.001,
+    0.01,
+    0.001,
+    0.004
+   ],
+   "v": [
+    0.5,
+    5,
+    0.5,
+    2
+   ],
+   "u": [
+    0.05,
+    0.5,
+    0.05,
+    0.2
+   ]
+  },
+  "look": "Thin the film. The stress climbs faster and faster.",
+  "out": "t",
+  "tasks": [
+   {
+    "out": 240
+   },
+   {
+    "out": 50
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.reynolds",
+  "eng.vault.stress"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Viscosity",
+   "url": "https://en.wikipedia.org/wiki/Viscosity"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "481bb00749ef544a",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "481bb00749ef544a",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "481bb00749ef544a",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.entropy-change",
+ "name": "Entropy change",
+ "category": "formula",
+ "cue": "the entropy gained when heat flows in at a steady temperature",
+ "target": "S",
+ "lhs": "S",
+ "rhs": "Q/T",
+ "lhsTex": "\\Delta S",
+ "vars": [
+  {
+   "s": "S",
+   "tex": "\\Delta S",
+   "name": "entropy change",
+   "unit": "J/K",
+   "about": "How much the disorder rises."
+  },
+  {
+   "s": "Q",
+   "tex": "Q",
+   "name": "heat added",
+   "unit": "J",
+   "about": "Heat flowing in."
+  },
+  {
+   "s": "T",
+   "tex": "T",
+   "name": "temperature",
+   "unit": "K",
+   "about": "In kelvin, and steady."
+  }
+ ],
+ "what": "The entropy change is the heat added divided by the temperature.",
+ "why": "It shows which processes can happen by themselves, and the limits of every engine.",
+ "where": [
+  "Melting and boiling",
+  "Engine design",
+  "Refrigeration"
+ ],
+ "solve": {
+  "S": "Q/T",
+  "Q": "S*T",
+  "T": "Q/S"
+ },
+ "steps": {
+  "Q": [
+   "Start with $\\Delta S = \\frac{Q}{T}$.",
+   "Multiply both sides by $T$: $Q = \\Delta ST$."
+  ],
+  "T": [
+   "Start with $\\Delta S = \\frac{Q}{T}$.",
+   "Swap $\\Delta S$ and $T$: $T = \\frac{Q}{\\Delta S}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "Q*T",
+   "why": "Heat has more effect on entropy when it is cold, so divide."
+  },
+  {
+   "e": "T/Q",
+   "why": "Upside down."
+  },
+  {
+   "e": "Q/T^2",
+   "why": "The temperature isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Ice melting at 273 K takes in 33400 J. Find its entropy change.",
+   "given": {
+    "T": 273,
+    "Q": 33400
+   },
+   "find": "S"
+  },
+  {
+   "q": "A system at 400 K gains 50 J/K of entropy at a steady temperature. Find the heat added.",
+   "given": {
+    "T": 400,
+    "S": 50
+   },
+   "find": "Q"
+  }
+ ],
+ "range": {
+  "T": [
+   200,
+   800,
+   50
+  ],
+  "Q": [
+   1000,
+   20000,
+   1000
+  ]
+ },
+ "worked": {
+  "q": "A large tank at 300 K takes in 6000 J with no change in temperature. Find its entropy change.",
+  "steps": [
+   "Write down what you know: $Q = 6000\\text{ J}$ and $T = 300\\text{ K}$.",
+   "Use $\\Delta S = \\frac{Q}{T}$.",
+   "Substitute the values: $\\Delta S = \\frac{{6000}}{{300}}$."
+  ],
+  "answer": "$\\Delta S = 20\\text{ J/K}$"
+ },
+ "assume": [
+  "The temperature stays constant.",
+  "The heat is transferred reversibly."
+ ],
+ "compare": {
+  "q": "The same heat flows out of a hot body and into a cold one. The total entropy…",
+  "options": [
+   "Rises",
+   "Falls",
+   "Stays the same"
+  ],
+  "answer": 0,
+  "why": "The cold body gains more entropy than the hot body loses."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    200,
+    800,
+    50,
+    400
+   ],
+   "Q": [
+    1000,
+    20000,
+    1000,
+    8000
+   ]
+  },
+  "look": "Add the same heat at a lower temperature. The entropy change is larger.",
+  "out": "S",
+  "tasks": [
+   {
+    "out": 32
+   },
+   {
+    "out": 10
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.carnot-efficiency",
+  "chem.vault.gibbs-energy"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Entropy",
+   "url": "https://en.wikipedia.org/wiki/Entropy"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "5adbea2c7f19a323",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "5adbea2c7f19a323",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "5adbea2c7f19a323",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

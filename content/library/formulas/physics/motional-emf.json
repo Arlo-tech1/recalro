@@ -1,0 +1,229 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.motional-emf",
+ "name": "Voltage in a moving wire",
+ "category": "formula",
+ "cue": "the voltage made by moving a wire through a magnetic field",
+ "target": "E",
+ "lhs": "E",
+ "rhs": "B*L*v",
+ "vars": [
+  {
+   "s": "E",
+   "tex": "\\varepsilon",
+   "name": "voltage made",
+   "unit": "V",
+   "about": "The induced e.m.f."
+  },
+  {
+   "s": "B",
+   "tex": "B",
+   "name": "magnetic field",
+   "unit": "T",
+   "about": "The field the wire cuts through."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "length in the field",
+   "unit": "m",
+   "about": "Only the part inside the field counts."
+  },
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "speed",
+   "unit": "m/s",
+   "about": "How fast the wire moves."
+  }
+ ],
+ "what": "The voltage is the field times the length times the speed.",
+ "why": "It is how generators turn movement into electricity.",
+ "where": [
+  "Generators",
+  "Bicycle dynamos",
+  "Flow meters for liquids"
+ ],
+ "solve": {
+  "E": "B*L*v",
+  "B": "E/(L*v)",
+  "L": "E/(B*v)",
+  "v": "E/(B*L)"
+ },
+ "steps": {
+  "B": [
+   "Start with $\\varepsilon = BLv$.",
+   "Divide both sides by $Lv$: $B = \\frac{\\varepsilon}{Lv}$."
+  ],
+  "L": [
+   "Start with $\\varepsilon = BLv$.",
+   "Divide both sides by $Bv$: $L = \\frac{\\varepsilon}{Bv}$."
+  ],
+  "v": [
+   "Start with $\\varepsilon = BLv$.",
+   "Divide both sides by $BL$: $v = \\frac{\\varepsilon}{BL}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "B*L/v",
+   "why": "Faster movement makes more voltage, so multiply."
+  },
+  {
+   "e": "B*v/L",
+   "why": "A longer wire makes more voltage, so multiply."
+  },
+  {
+   "e": "B*L*v^2",
+   "why": "The speed isn't squared."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 0.4 m wire moves at 5 m/s at right angles to a 0.2 T field. Find the voltage made.",
+   "given": {
+    "L": 0.4,
+    "v": 5,
+    "B": 0.2
+   },
+   "find": "E"
+  },
+  {
+   "q": "A 2 m rod in a 0.5 T field must make 6 V. How fast must it move?",
+   "given": {
+    "L": 2,
+    "B": 0.5,
+    "E": 6
+   },
+   "find": "v"
+  }
+ ],
+ "range": {
+  "B": [
+   0.1,
+   1,
+   0.1
+  ],
+  "L": [
+   0.2,
+   2,
+   0.2
+  ],
+  "v": [
+   1,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the voltage made by a 0.5 m wire moving at 8 m/s at right angles to a 0.1 T field.",
+  "steps": [
+   "Write down what you know: $B = 0.1\\text{ T}$, $L = 0.5\\text{ m}$ and $v = 8\\text{ m/s}$.",
+   "Use $\\varepsilon = BLv$.",
+   "Substitute the values: $\\varepsilon = {0.1} \\times {0.5} \\times {8}$."
+  ],
+  "answer": "$\\varepsilon = 0.4\\text{ V}$"
+ },
+ "assume": [
+  "The wire, the field and the direction of movement are all at right angles."
+ ],
+ "compare": {
+  "q": "A wire moves along the direction of the field lines. The voltage made is…",
+  "options": [
+   "Zero",
+   "At its largest",
+   "Half its largest"
+  ],
+  "answer": 0,
+  "why": "It doesn't cut across any field lines."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "B": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ],
+   "L": [
+    0.2,
+    2,
+    0.2,
+    0.8
+   ],
+   "v": [
+    1,
+    10,
+    1,
+    4
+   ]
+  },
+  "look": "Set the voltage with speed alone, then with field alone. Both work the same way.",
+  "out": "E",
+  "tasks": [
+   {
+    "out": 4.2
+   },
+   {
+    "out": 0.84
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.faraday",
+  "physics.vault.force-on-wire"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Faraday's law of induction",
+   "url": "https://en.wikipedia.org/wiki/Faraday%27s_law_of_induction"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6660cc176aa689ec",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6660cc176aa689ec",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "6660cc176aa689ec",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

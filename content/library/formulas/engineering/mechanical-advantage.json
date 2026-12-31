@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.mechanical-advantage",
+ "name": "Mechanical advantage",
+ "category": "formula",
+ "cue": "how many times a machine multiplies your force",
+ "target": "M",
+ "lhs": "M",
+ "rhs": "L/e",
+ "vars": [
+  {
+   "s": "M",
+   "tex": "M_A",
+   "name": "mechanical advantage",
+   "unit": "",
+   "about": "How many times larger the output force is."
+  },
+  {
+   "s": "L",
+   "tex": "F_L",
+   "name": "load",
+   "unit": "N",
+   "about": "The force the machine moves."
+  },
+  {
+   "s": "e",
+   "tex": "F_E",
+   "name": "effort",
+   "unit": "N",
+   "about": "The force you put in."
+  }
+ ],
+ "what": "It is the load divided by the effort.",
+ "why": "It tells you how much a lever, pulley or jack helps.",
+ "where": [
+  "Car jacks",
+  "Pulleys",
+  "Wheelbarrows"
+ ],
+ "solve": {
+  "M": "L/e",
+  "L": "M*e",
+  "e": "L/M"
+ },
+ "steps": {
+  "L": [
+   "Start with $M_A = \\frac{F_L}{F_E}$.",
+   "Multiply both sides by $F_E$: $F_L = M_AF_E$."
+  ],
+  "e": [
+   "Start with $M_A = \\frac{F_L}{F_E}$.",
+   "Swap $M_A$ and $F_E$: $F_E = \\frac{F_L}{M_A}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "e/L",
+   "why": "Upside down. A helpful machine gives more than 1."
+  },
+  {
+   "e": "L*e",
+   "why": "Compare the forces by dividing."
+  },
+  {
+   "e": "L-e",
+   "why": "It is a ratio, not a difference."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A pulley lifts 600 N with an effort of 150 N. Find its mechanical advantage.",
+   "given": {
+    "L": 600,
+    "e": 150
+   },
+   "find": "M"
+  },
+  {
+   "q": "A jack with a mechanical advantage of 40 lifts 12000 N. Find the effort.",
+   "given": {
+    "M": 40,
+    "L": 12000
+   },
+   "find": "e"
+  }
+ ],
+ "range": {
+  "e": [
+   50,
+   500,
+   50
+  ],
+  "L": [
+   200,
+   3000,
+   100
+  ]
+ },
+ "worked": {
+  "q": "A lever lifts 900 N with an effort of 300 N. Find its mechanical advantage.",
+  "steps": [
+   "Write down what you know: $F_L = 900\\text{ N}$ and $F_E = 300\\text{ N}$.",
+   "Use $M_A = \\frac{F_L}{F_E}$.",
+   "Substitute the values: $M_A = \\frac{{900}}{{300}}$."
+  ],
+  "answer": "$M_A = 3$"
+ },
+ "assume": [
+  "Both forces are measured while the load moves steadily."
+ ],
+ "compare": {
+  "q": "A machine multiplies your force by 5. The load moves…",
+  "options": [
+   "5 times as far as your hand",
+   "The same distance as your hand",
+   "At most a fifth as far as your hand"
+  ],
+  "answer": 2,
+  "why": "Energy isn't created, so more force means less distance."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "e": [
+    50,
+    500,
+    50,
+    200
+   ],
+   "L": [
+    200,
+    3000,
+    100,
+    1200
+   ]
+  },
+  "look": "Find the setting where the machine gives no help at all: an advantage of 1.",
+  "out": "M",
+  "tasks": [
+   {
+    "out": 10
+   },
+   {
+    "out": 3.2
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.moment",
+  "physics.vault.efficiency"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Mechanical advantage",
+   "url": "https://en.wikipedia.org/wiki/Mechanical_advantage"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7f30440100fde9a5",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7f30440100fde9a5",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "7f30440100fde9a5",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

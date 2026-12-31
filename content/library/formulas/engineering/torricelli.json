@@ -1,0 +1,188 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.torricelli",
+ "name": "Speed of a jet from a tank",
+ "category": "law",
+ "cue": "how fast water leaves a hole in a tank",
+ "target": "v",
+ "lhs": "v",
+ "rhs": "sqrt(2*g*h)",
+ "vars": [
+  {
+   "s": "v",
+   "tex": "v",
+   "name": "jet speed",
+   "unit": "m/s",
+   "about": "As the water leaves the hole."
+  },
+  {
+   "s": "g",
+   "tex": "g",
+   "name": "gravity",
+   "unit": "m/s²",
+   "about": "9.8 on Earth.",
+   "const": 9.8
+  },
+  {
+   "s": "h",
+   "tex": "h",
+   "name": "depth of the hole",
+   "unit": "m",
+   "about": "From the water surface down to the hole."
+  }
+ ],
+ "what": "The speed is the square root of twice g times the depth.",
+ "why": "The water leaves as fast as if it had fallen from the surface.",
+ "where": [
+  "Water tanks",
+  "Dam outlets",
+  "Draining pools"
+ ],
+ "solve": {
+  "v": "sqrt(2*g*h)",
+  "h": "v^2/(2*g)"
+ },
+ "steps": {
+  "h": [
+   "Start with $v = \\sqrt{2gh}$.",
+   "Square both sides, then divide by $2g$: $h = \\frac{v^{2}}{2g}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "2*g*h",
+   "why": "Take the square root to get a speed."
+  },
+  {
+   "e": "sqrt(g*h)",
+   "why": "Don't forget the 2."
+  },
+  {
+   "e": "sqrt(2*g/h)",
+   "why": "Deeper water comes out faster, so multiply."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A tank has a small hole 5 m below the surface. Find the speed of the jet. Take g = 9.8 m/s².",
+   "given": {
+    "h": 5
+   },
+   "find": "v"
+  },
+  {
+   "q": "Water must leave a tank at 7 m/s. How far below the surface should the hole be? Take g = 9.8 m/s².",
+   "given": {
+    "v": 7
+   },
+   "find": "h"
+  }
+ ],
+ "range": {
+  "h": [
+   0.5,
+   20,
+   0.5
+  ]
+ },
+ "worked": {
+  "q": "A small hole is 2.5 m below the surface of a tank. Find the speed of the jet. Take g = 9.8 m/s².",
+  "steps": [
+   "Write down what you know: $g = 9.8\\text{ m/s²}$ and $h = 2.5\\text{ m}$.",
+   "Use $v = \\sqrt{2gh}$.",
+   "Substitute the values: $v = \\sqrt{2 \\times {9.8} \\times {2.5}}$."
+  ],
+  "answer": "$v = 7\\text{ m/s}$"
+ },
+ "assume": [
+  "The tank is open and wide, so its surface hardly moves.",
+  "Friction is ignored, so a real jet is a little slower."
+ ],
+ "compare": {
+  "q": "You make the water four times deeper above the hole. The jet is…",
+  "options": [
+   "Twice as fast",
+   "Four times as fast",
+   "The same speed"
+  ],
+  "answer": 0,
+  "why": "The square root of 4 is 2."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "h": [
+    0.5,
+    20,
+    0.5,
+    7.5
+   ]
+  },
+  "look": "The curve flattens. Each extra metre of depth adds less speed than the last.",
+  "out": "v",
+  "tasks": [
+   {
+    "out": 14
+   },
+   {
+    "out": 7
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.bernoulli",
+  "eng.vault.hydrostatic-pressure"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Torricelli's law",
+   "url": "https://en.wikipedia.org/wiki/Torricelli%27s_law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7c174df52febc26f",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7c174df52febc26f",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "7c174df52febc26f",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.log-quotient",
+ "name": "Log of a quotient",
+ "category": "law",
+ "cue": "the log of one number divided by another",
+ "target": "L",
+ "lhs": "L",
+ "rhs": "ln(a)-ln(b)",
+ "lhsTex": "\\ln\\left(\\frac{a}{b}\\right)",
+ "vars": [
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "the log of the quotient",
+   "unit": "",
+   "about": "The result."
+  },
+  {
+   "s": "a",
+   "tex": "a",
+   "name": "top number",
+   "unit": "",
+   "about": "The number being divided. Must be positive."
+  },
+  {
+   "s": "b",
+   "tex": "b",
+   "name": "bottom number",
+   "unit": "",
+   "about": "The number you divide by. Must be positive."
+  }
+ ],
+ "what": "The log of a quotient is the log of the top minus the log of the bottom.",
+ "why": "Logs turn division into subtraction, which makes hard equations easier.",
+ "where": [
+  "Solving exponential equations",
+  "Comparing sound levels",
+  "Simplifying before differentiating"
+ ],
+ "solve": {
+  "L": "ln(a)-ln(b)"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "ln(a)/ln(b)",
+   "why": "Dividing two logs changes the base. It isn't the log of a quotient."
+  },
+  {
+   "e": "ln(a)+ln(b)",
+   "why": "Adding logs matches multiplying the numbers."
+  },
+  {
+   "e": "ln(a-b)",
+   "why": "The log of a difference can't be split up like this."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Use natural logs to find $\\ln(12 \\div 4)$, the log of 12 divided by 4.",
+   "given": {
+    "a": 12,
+    "b": 4
+   },
+   "find": "L"
+  },
+  {
+   "q": "Use natural logs to find $\\ln(50 \\div 2)$, the log of 50 divided by 2.",
+   "given": {
+    "a": 50,
+    "b": 2
+   },
+   "find": "L"
+  }
+ ],
+ "range": {
+  "a": [
+   12,
+   40,
+   1
+  ],
+  "b": [
+   2,
+   10,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find $\\ln(20 \\div 5)$, the log of 20 divided by 5.",
+  "steps": [
+   "Write down what you know: $a = 20$ and $b = 5$.",
+   "Use $\\ln\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b$.",
+   "Substitute the values: $L = \\ln {20} - \\ln {5}$."
+  ],
+  "answer": "$L \\approx 1.386$"
+ },
+ "assume": [
+  "Both numbers are positive.",
+  "Both logs use the same base."
+ ],
+ "compare": {
+  "q": "Which one equals $\\ln 6 - \\ln 2$?",
+  "options": [
+   "$\\ln 3$",
+   "$\\ln 4$",
+   "$\\ln 12$"
+  ],
+  "answer": 0,
+  "why": "Subtracting logs divides the numbers, and 6 ÷ 2 = 3."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "a": [
+    2,
+    40,
+    1,
+    15
+   ],
+   "b": [
+    2,
+    10,
+    1,
+    5
+   ]
+  },
+  "look": "Set both numbers equal. The log of 1 is zero.",
+  "out": "L",
+  "tasks": [
+   {
+    "out": 1.7
+   },
+   {
+    "out": 0.74
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.log-product",
+  "maths.vault.log-power"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "List of logarithmic identities",
+   "url": "https://en.wikipedia.org/wiki/List_of_logarithmic_identities"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "99bfec3f129d2d61",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "99bfec3f129d2d61",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "99bfec3f129d2d61",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

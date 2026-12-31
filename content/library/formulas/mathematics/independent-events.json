@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.independent-events",
+ "name": "Independent events",
+ "category": "law",
+ "cue": "the chance of two unrelated things both happening",
+ "target": "J",
+ "lhs": "J",
+ "rhs": "A*B",
+ "lhsTex": "P(A \\cap B)",
+ "vars": [
+  {
+   "s": "J",
+   "tex": "P(A \\cap B)",
+   "name": "chance of both",
+   "unit": "",
+   "about": "Both events happen."
+  },
+  {
+   "s": "A",
+   "tex": "P(A)",
+   "name": "chance of the first",
+   "unit": "",
+   "about": "Between 0 and 1."
+  },
+  {
+   "s": "B",
+   "tex": "P(B)",
+   "name": "chance of the second",
+   "unit": "",
+   "about": "Between 0 and 1."
+  }
+ ],
+ "what": "Multiply the two chances.",
+ "why": "If one event doesn't affect the other, only that share of the first chance also gets the second.",
+ "where": [
+  "Coins and dice",
+  "Backup systems",
+  "Genetics"
+ ],
+ "solve": {
+  "J": "A*B",
+  "A": "J/B",
+  "B": "J/A"
+ },
+ "steps": {
+  "A": [
+   "Start with $P(A \\cap B) = P(A)P(B)$.",
+   "Divide both sides by $P(B)$: $P(A) = \\frac{P(A \\cap B)}{P(B)}$."
+  ],
+  "B": [
+   "Start with $P(A \\cap B) = P(A)P(B)$.",
+   "Divide both sides by $P(A)$: $P(B) = \\frac{P(A \\cap B)}{P(A)}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "A+B",
+   "why": "Adding is for either event, when they can't both happen."
+  },
+  {
+   "e": "A+B-A*B",
+   "why": "That is the chance of at least one."
+  },
+  {
+   "e": "A/B",
+   "why": "Multiply. Both happening is less likely than either alone."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A machine works with a chance of 0.9 and its backup with a chance of 0.8, independently. Find the chance that both work.",
+   "given": {
+    "A": 0.9,
+    "B": 0.8
+   },
+   "find": "J"
+  },
+  {
+   "q": "Two independent events both happen with a chance of 0.12. The first has a chance of 0.3. Find the chance of the second.",
+   "given": {
+    "J": 0.12,
+    "A": 0.3
+   },
+   "find": "B"
+  }
+ ],
+ "range": {
+  "A": [
+   0.1,
+   1,
+   0.1
+  ],
+  "B": [
+   0.1,
+   0.9,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "Rain today has a chance of 0.4 and a late bus has a chance of 0.5. They are independent. Find the chance of both.",
+  "steps": [
+   "Write down what you know: $P(A) = 0.4$ and $P(B) = 0.5$.",
+   "Use $P(A \\cap B) = P(A)P(B)$.",
+   "Substitute the values: $P(A \\cap B) = {0.4} \\times {0.5}$."
+  ],
+  "answer": "$P(A \\cap B) = 0.2$"
+ },
+ "assume": [
+  "Neither event changes the chance of the other."
+ ],
+ "compare": {
+  "q": "A fair coin lands heads five times in a row. The chance of heads next is…",
+  "options": [
+   "Less than a half",
+   "A half",
+   "More than a half"
+  ],
+  "answer": 1,
+  "why": "Each toss is independent. The coin has no memory."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "A": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ],
+   "B": [
+    0.1,
+    0.9,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "The chance of both is never larger than either one alone.",
+  "out": "J",
+  "tasks": [
+   {
+    "out": 0.4
+   },
+   {
+    "out": 0.1
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.conditional-probability",
+  "maths.vault.probability-or"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Independence (probability theory)",
+   "url": "https://en.wikipedia.org/wiki/Independence_(probability_theory)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e2f9ef3e752bbbc5",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "e2f9ef3e752bbbc5",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "e2f9ef3e752bbbc5",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

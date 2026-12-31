@@ -1,0 +1,229 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.terminal-voltage",
+ "name": "Internal resistance",
+ "category": "formula",
+ "cue": "the voltage a battery gives while it is working",
+ "target": "V",
+ "lhs": "V",
+ "rhs": "E-I*r",
+ "vars": [
+  {
+   "s": "V",
+   "tex": "V",
+   "name": "terminal voltage",
+   "unit": "V",
+   "about": "What the circuit actually gets."
+  },
+  {
+   "s": "E",
+   "tex": "\\varepsilon",
+   "name": "e.m.f.",
+   "unit": "V",
+   "about": "The battery's voltage with no current."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "current",
+   "unit": "A",
+   "about": "The current being drawn."
+  },
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "internal resistance",
+   "unit": "Ω",
+   "about": "Resistance inside the battery."
+  }
+ ],
+ "what": "The terminal voltage is the e.m.f. minus the current times the internal resistance.",
+ "why": "Every battery wastes some voltage inside itself, and more when it works harder.",
+ "where": [
+  "Car lights dimming at start-up",
+  "Testing old batteries",
+  "Phone batteries in the cold"
+ ],
+ "solve": {
+  "V": "E-I*r",
+  "E": "V+I*r",
+  "r": "(E-V)/I",
+  "I": "(E-V)/r"
+ },
+ "steps": {
+  "E": [
+   "Start with $V = \\varepsilon - Ir$.",
+   "Add $Ir$ to both sides: $\\varepsilon = V + Ir$."
+  ],
+  "r": [
+   "Start with $V = \\varepsilon - Ir$.",
+   "Subtract $V$, add $Ir$, then divide by $I$: $r = \\frac{\\varepsilon - V}{I}$."
+  ],
+  "I": [
+   "Start with $V = \\varepsilon - Ir$.",
+   "Subtract $V$, add $Ir$, then divide by $r$: $I = \\frac{\\varepsilon - V}{r}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "E+I*r",
+   "why": "The internal resistance uses up voltage, so subtract."
+  },
+  {
+   "e": "E-I/r",
+   "why": "The lost voltage is current times resistance."
+  },
+  {
+   "e": "E*I*r",
+   "why": "The lost voltage is taken away, not multiplied in."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A 12 V battery with an internal resistance of 0.5 Ω supplies 4 A. Find its terminal voltage.",
+   "given": {
+    "E": 12,
+    "r": 0.5,
+    "I": 4
+   },
+   "find": "V"
+  },
+  {
+   "q": "A cell with an e.m.f. of 1.5 V gives 1.2 V when it supplies 0.6 A. Find its internal resistance.",
+   "given": {
+    "E": 1.5,
+    "V": 1.2,
+    "I": 0.6
+   },
+   "find": "r"
+  }
+ ],
+ "range": {
+  "E": [
+   6,
+   12,
+   1
+  ],
+  "I": [
+   0.5,
+   4,
+   0.5
+  ],
+  "r": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "A 9 V battery has an internal resistance of 2 Ω. Find its terminal voltage when it supplies 0.5 A.",
+  "steps": [
+   "Write down what you know: $\\varepsilon = 9\\text{ V}$, $I = 0.5\\text{ A}$ and $r = 2\\text{ Ω}$.",
+   "Use $V = \\varepsilon - Ir$.",
+   "Substitute the values: $V = {9} - {0.5} \\times {2}$."
+  ],
+  "answer": "$V = 8\\text{ V}$"
+ },
+ "assume": [
+  "The battery is supplying current, not being charged.",
+  "The internal resistance stays constant."
+ ],
+ "compare": {
+  "q": "Nothing is connected to a battery. Its terminal voltage is…",
+  "options": [
+   "Zero",
+   "Equal to its e.m.f.",
+   "Less than its e.m.f."
+  ],
+  "answer": 1,
+  "why": "With no current, no voltage is lost inside."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "E": [
+    6,
+    12,
+    1,
+    8
+   ],
+   "I": [
+    0.5,
+    4,
+    0.5,
+    1.5
+   ],
+   "r": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "Draw more current. The voltage left for the circuit falls.",
+  "out": "V",
+  "tasks": [
+   {
+    "out": 9.4
+   },
+   {
+    "out": 6
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.ohms-law"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Internal resistance",
+   "url": "https://en.wikipedia.org/wiki/Internal_resistance"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6aa0f8e785771033",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "6aa0f8e785771033",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "6aa0f8e785771033",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.simple-beam-deflection",
+ "name": "Sag of a simple beam",
+ "category": "formula",
+ "cue": "how far a beam sags under a central load",
+ "target": "d",
+ "lhs": "d",
+ "rhs": "F*L^3/(48*E*I)",
+ "vars": [
+  {
+   "s": "d",
+   "tex": "\\delta",
+   "name": "greatest sag",
+   "unit": "m",
+   "about": "In the middle of the beam."
+  },
+  {
+   "s": "F",
+   "tex": "F",
+   "name": "central load",
+   "unit": "N",
+   "about": "Pushing down in the middle."
+  },
+  {
+   "s": "L",
+   "tex": "L",
+   "name": "span",
+   "unit": "m",
+   "about": "Between the two supports."
+  },
+  {
+   "s": "E",
+   "tex": "E",
+   "name": "Young's modulus",
+   "unit": "Pa",
+   "about": "How stiff the material is."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "second moment of area",
+   "unit": "m⁴",
+   "about": "From the shape of the section."
+  }
+ ],
+ "what": "The sag is the load times the span cubed, divided by 48 times the stiffness and the second moment of area.",
+ "why": "A floor can be strong enough and still feel bouncy, so sag has to be checked too.",
+ "where": [
+  "Floors",
+  "Bookshelves",
+  "Crane rails"
+ ],
+ "solve": {
+  "d": "F*L^3/(48*E*I)",
+  "F": "48*E*I*d/L^3",
+  "I": "F*L^3/(48*E*d)"
+ },
+ "steps": {
+  "F": [
+   "Start with $\\delta = \\frac{FL^{3}}{48EI}$.",
+   "Multiply by $48EI$, then divide by $L^{3}$: $F = \\frac{48EI\\delta}{L^{3}}$."
+  ],
+  "I": [
+   "Start with $\\delta = \\frac{FL^{3}}{48EI}$.",
+   "Swap $\\delta$ and $I$: $I = \\frac{FL^{3}}{48E\\delta}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "F*L^3/(3*E*I)",
+   "why": "That is a cantilever, which sags 16 times more."
+  },
+  {
+   "e": "F*L^2/(48*E*I)",
+   "why": "The span must be cubed."
+  },
+  {
+   "e": "F*L^3/(4*E*I)",
+   "why": "The number is 48. The 4 belongs to the bending moment."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A beam spans 4 m with a 6000 N load in the middle. E = 2 × 10¹¹ Pa and I = 8 × 10⁻⁶ m⁴. Find the sag.",
+   "given": {
+    "L": 4,
+    "F": 6000,
+    "E": 200000000000,
+    "I": 0.000008
+   },
+   "find": "d"
+  },
+  {
+   "q": "A beam spanning 3 m may sag 0.005 m. E = 2 × 10¹¹ Pa and I = 5 × 10⁻⁶ m⁴. Find the greatest central load.",
+   "given": {
+    "L": 3,
+    "d": 0.005,
+    "E": 200000000000,
+    "I": 0.000005
+   },
+   "find": "F"
+  }
+ ],
+ "worked": {
+  "q": "A beam spans 2 m with a 3000 N load in the middle. E = 1 × 10¹⁰ Pa and I = 1 × 10⁻⁵ m⁴. Find the sag.",
+  "steps": [
+   "Write down what you know: $F = 3000\\text{ N}$, $L = 2\\text{ m}$, $E = 1 \\times 10^{10}\\text{ Pa}$ and $I = 1 \\times 10^{-5}\\text{ m⁴}$.",
+   "Use $\\delta = \\frac{FL^{3}}{48EI}$.",
+   "Substitute the values: $\\delta = \\frac{{3000} \\times {2}^{3}}{48 \\times {1 \\times 10^{10}} \\times {1 \\times 10^{-5}}}$."
+  ],
+  "answer": "$\\delta = 0.005\\text{ m}$"
+ },
+ "assume": [
+  "The beam rests on a support at each end and bends only slightly.",
+  "The load is in the middle, and the beam's own weight is ignored."
+ ],
+ "compare": {
+  "q": "You double the span of a beam. With the same load, it sags…",
+  "options": [
+   "Twice as much",
+   "Four times as much",
+   "Eight times as much"
+  ],
+  "answer": 2,
+  "why": "The span is cubed, and 2 cubed is 8."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "L": [
+    1,
+    8,
+    0.5,
+    3.5
+   ],
+   "F": [
+    1000,
+    10000,
+    1000,
+    4000
+   ]
+  },
+  "fixed": {
+   "E": 200000000000,
+   "I": 0.000008
+  },
+  "look": "Double the span. The sag becomes eight times as large.",
+  "out": "d",
+  "tasks": [
+   {
+    "out": 0.02
+   },
+   {
+    "out": 0.0025
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.cantilever-deflection",
+  "eng.vault.simple-beam-moment"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Deflection (engineering)",
+   "url": "https://en.wikipedia.org/wiki/Deflection_(engineering)"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d4c23ecd66a38dc2",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "d4c23ecd66a38dc2",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "d4c23ecd66a38dc2",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

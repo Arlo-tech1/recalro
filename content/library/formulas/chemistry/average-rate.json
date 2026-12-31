@@ -1,0 +1,229 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.average-rate",
+ "name": "Average rate of reaction",
+ "category": "formula",
+ "cue": "how fast a reactant is used up",
+ "target": "r",
+ "lhs": "r",
+ "rhs": "(a-b)/t",
+ "vars": [
+  {
+   "s": "r",
+   "tex": "r",
+   "name": "average rate",
+   "unit": "mol/(L·s)",
+   "about": "Concentration lost each second."
+  },
+  {
+   "s": "a",
+   "tex": "c_1",
+   "name": "starting concentration",
+   "unit": "mol/L",
+   "about": "Of the reactant."
+  },
+  {
+   "s": "b",
+   "tex": "c_2",
+   "name": "later concentration",
+   "unit": "mol/L",
+   "about": "Of the same reactant."
+  },
+  {
+   "s": "t",
+   "tex": "t",
+   "name": "time taken",
+   "unit": "s",
+   "about": "Between the two readings."
+  }
+ ],
+ "what": "Divide the drop in concentration by the time.",
+ "why": "It turns two simple readings into a speed you can compare.",
+ "where": [
+  "Lab experiments",
+  "Food going off",
+  "How fast medicines break down"
+ ],
+ "solve": {
+  "r": "(a-b)/t",
+  "t": "(a-b)/r",
+  "b": "a-r*t",
+  "a": "b+r*t"
+ },
+ "steps": {
+  "t": [
+   "Start with $r = \\frac{c_1 - c_2}{t}$.",
+   "Swap $r$ and $t$: $t = \\frac{c_1 - c_2}{r}$."
+  ],
+  "b": [
+   "Start with $r = \\frac{c_1 - c_2}{t}$.",
+   "Multiply by $t$, then take the result from $c_1$: $c_2 = c_1 - rt$."
+  ],
+  "a": [
+   "Start with $r = \\frac{c_1 - c_2}{t}$.",
+   "Multiply by $t$, then add $c_2$: $c_1 = c_2 + rt$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(b-a)/t",
+   "why": "This is negative for a reactant. A rate is given as a positive number."
+  },
+  {
+   "e": "(a-b)*t",
+   "why": "A faster reaction takes less time, so divide."
+  },
+  {
+   "e": "a/t",
+   "why": "Use the change in concentration, not the starting value."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A reactant falls from 0.8 to 0.5 mol/L in 60 s. Find the average rate.",
+   "given": {
+    "a": 0.8,
+    "b": 0.5,
+    "t": 60
+   },
+   "find": "r"
+  },
+  {
+   "q": "A reactant starts at 2 mol/L and is used at an average rate of 0.01 mol/(L·s). Find its concentration after 50 s.",
+   "given": {
+    "a": 2,
+    "r": 0.01,
+    "t": 50
+   },
+   "find": "b"
+  }
+ ],
+ "range": {
+  "t": [
+   10,
+   120,
+   10
+  ],
+  "a": [
+   1.1,
+   2,
+   0.1
+  ],
+  "b": [
+   0.1,
+   1,
+   0.1
+  ]
+ },
+ "worked": {
+  "q": "A reactant falls from 1.2 to 0.4 mol/L in 40 s. Find the average rate.",
+  "steps": [
+   "Write down what you know: $c_1 = 1.2\\text{ mol/L}$, $c_2 = 0.4\\text{ mol/L}$ and $t = 40\\text{ s}$.",
+   "Use $r = \\frac{c_1 - c_2}{t}$.",
+   "Substitute the values: $r = \\frac{{1.2} - {0.4}}{{40}}$."
+  ],
+  "answer": "$r = 0.02\\text{ mol/(L·s)}$"
+ },
+ "assume": [
+  "One mole of the reactant is used in the balanced equation. Otherwise divide by that number.",
+  "It is an average. The rate usually falls as the reactant runs out."
+ ],
+ "compare": {
+  "q": "When is a reaction usually fastest?",
+  "options": [
+   "At the start",
+   "Half way through",
+   "At the end"
+  ],
+  "answer": 0,
+  "why": "There is the most reactant at the start, so collisions are most frequent."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "t": [
+    10,
+    120,
+    10,
+    50
+   ],
+   "a": [
+    1.1,
+    2,
+    0.1,
+    1.4
+   ],
+   "b": [
+    0.1,
+    1,
+    0.1,
+    0.4
+   ]
+  },
+  "look": "The same drop in a shorter time means a higher rate.",
+  "out": "r",
+  "tasks": [
+   {
+    "out": 0.026
+   },
+   {
+    "out": 0.01
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.rate-law"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Reaction rate",
+   "url": "https://en.wikipedia.org/wiki/Reaction_rate"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "c78aa5bf6e072333",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "c78aa5bf6e072333",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "c78aa5bf6e072333",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

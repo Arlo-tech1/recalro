@@ -1,0 +1,227 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "engineering",
+ "id": "eng.vault.heat-exchanger",
+ "name": "Overall heat transfer",
+ "category": "formula",
+ "cue": "the heat passing between two fluids through a wall",
+ "target": "Q",
+ "lhs": "Q",
+ "rhs": "U*A*T",
+ "rhsTex": "UA\\,\\Delta T",
+ "vars": [
+  {
+   "s": "Q",
+   "tex": "\\dot Q",
+   "name": "heat flow",
+   "unit": "W",
+   "about": "Heat passed each second."
+  },
+  {
+   "s": "U",
+   "tex": "U",
+   "name": "overall coefficient",
+   "unit": "W/(m²·K)",
+   "about": "Covers both fluids and the wall."
+  },
+  {
+   "s": "A",
+   "tex": "A",
+   "name": "area",
+   "unit": "m²",
+   "about": "Where heat can pass."
+  },
+  {
+   "s": "T",
+   "tex": "\\Delta T",
+   "name": "mean temperature difference",
+   "unit": "K",
+   "about": "Between the two fluids.",
+   "diff": true
+  }
+ ],
+ "what": "The heat flow is the overall coefficient times the area times the temperature difference.",
+ "why": "It sizes radiators, coolers and boilers from one simple number.",
+ "where": [
+  "Car radiators",
+  "Air conditioners",
+  "Power stations"
+ ],
+ "solve": {
+  "Q": "U*A*T",
+  "A": "Q/(U*T)",
+  "U": "Q/(A*T)"
+ },
+ "steps": {
+  "A": [
+   "Start with $\\dot Q = UA\\,\\Delta T$.",
+   "Divide both sides by $U\\,\\Delta T$: $A = \\frac{\\dot Q}{U\\Delta T}$."
+  ],
+  "U": [
+   "Start with $\\dot Q = UA\\,\\Delta T$.",
+   "Divide both sides by $A\\,\\Delta T$: $U = \\frac{\\dot Q}{A\\Delta T}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "U*A/T",
+   "why": "A larger difference drives more heat, so multiply."
+  },
+  {
+   "e": "U*T/A",
+   "why": "A larger area passes more heat, so multiply."
+  },
+  {
+   "e": "U*A*T^4",
+   "why": "The fourth power belongs to radiation."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A cooler has U = 500 W/(m²·K), an area of 4 m² and a mean temperature difference of 25 K. Find the heat flow.",
+   "given": {
+    "U": 500,
+    "A": 4,
+    "T": 25
+   },
+   "find": "Q"
+  },
+  {
+   "q": "A heater must pass 60000 W with U = 800 W/(m²·K) and a mean temperature difference of 30 K. Find the area.",
+   "given": {
+    "Q": 60000,
+    "U": 800,
+    "T": 30
+   },
+   "find": "A"
+  }
+ ],
+ "range": {
+  "T": [
+   5,
+   80,
+   5
+  ],
+  "A": [
+   1,
+   20,
+   1
+  ],
+  "U": [
+   100,
+   1000,
+   100
+  ]
+ },
+ "worked": {
+  "q": "A radiator has U = 50 W/(m²·K), an area of 2 m² and a mean temperature difference of 60 K. Find the heat flow.",
+  "steps": [
+   "Write down what you know: $U = 50\\text{ W/(m²·K)}$, $A = 2\\text{ m²}$ and $\\Delta T = 60\\text{ K}$.",
+   "Use $\\dot Q = UA\\,\\Delta T$.",
+   "Substitute the values: $\\dot Q = {50} \\times {2} \\times {60}$."
+  ],
+  "answer": "$\\dot Q = 6000\\text{ W}$"
+ },
+ "assume": [
+  "Temperatures are steady.",
+  "The temperature difference is a proper average along the exchanger."
+ ],
+ "compare": {
+  "q": "Scale builds up inside a boiler tube. The overall coefficient…",
+  "options": [
+   "Goes up",
+   "Goes down",
+   "Stays the same"
+  ],
+  "answer": 1,
+  "why": "The extra layer adds resistance, so less heat passes."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "T": [
+    5,
+    80,
+    5,
+    30
+   ],
+   "A": [
+    1,
+    20,
+    1,
+    8
+   ],
+   "U": [
+    100,
+    1000,
+    100,
+    400
+   ]
+  },
+  "look": "Halve the coefficient, then find the area that restores the same heat flow.",
+  "out": "Q",
+  "tasks": [
+   {
+    "out": 320000
+   },
+   {
+    "out": 56000
+   }
+  ]
+ },
+ "related": [
+  "eng.vault.convection",
+  "eng.vault.thermal-resistance"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Heat exchanger",
+   "url": "https://en.wikipedia.org/wiki/Heat_exchanger"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4f2550dc9f82e227",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4f2550dc9f82e227",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "4f2550dc9f82e227",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

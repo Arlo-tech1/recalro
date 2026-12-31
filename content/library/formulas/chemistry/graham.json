@@ -1,0 +1,204 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.graham",
+ "name": "Graham's law",
+ "category": "law",
+ "cue": "how much faster a light gas escapes",
+ "target": "q",
+ "lhs": "q",
+ "rhs": "sqrt(b/a)",
+ "vars": [
+  {
+   "s": "q",
+   "tex": "\\frac{r_1}{r_2}",
+   "name": "rate of gas 1 compared with gas 2",
+   "unit": "",
+   "about": "Above 1 means gas 1 is faster."
+  },
+  {
+   "s": "a",
+   "tex": "M_1",
+   "name": "molar mass of gas 1",
+   "unit": "g/mol",
+   "about": "The gas whose speed you want."
+  },
+  {
+   "s": "b",
+   "tex": "M_2",
+   "name": "molar mass of gas 2",
+   "unit": "g/mol",
+   "about": "The gas you compare it with."
+  }
+ ],
+ "what": "The ratio of the rates is the square root of the masses, turned upside down.",
+ "why": "At the same temperature, lighter particles move faster, so they escape sooner.",
+ "where": [
+  "Helium balloons",
+  "Separating isotopes",
+  "Gas leaks"
+ ],
+ "solve": {
+  "q": "sqrt(b/a)",
+  "b": "q^2*a",
+  "a": "b/q^2"
+ },
+ "steps": {
+  "b": [
+   "Start with $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$.",
+   "Square both sides, then multiply by $M_1$: $M_2 = \\left(\\frac{r_1}{r_2}\\right)^{2}M_1$."
+  ],
+  "a": [
+   "Start with $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$.",
+   "Square both sides, then swap the ratio and $M_1$: $M_1 = \\frac{M_2}{\\left(\\frac{r_1}{r_2}\\right)^{2}}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "sqrt(a/b)",
+   "why": "Upside down. The lighter gas is the faster one."
+  },
+  {
+   "e": "b/a",
+   "why": "Take the square root."
+  },
+  {
+   "e": "a/b",
+   "why": "The heavier gas isn't faster, and the square root is missing."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Compare how fast hydrogen (2 g/mol) and oxygen (32 g/mol) escape through a tiny hole. Find the rate of hydrogen compared with oxygen.",
+   "given": {
+    "a": 2,
+    "b": 32
+   },
+   "find": "q"
+  },
+  {
+   "q": "A gas escapes 2 times as fast as sulfur dioxide (64 g/mol). Find its molar mass.",
+   "given": {
+    "q": 2,
+    "b": 64
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "b": [
+   4,
+   100,
+   4
+  ],
+  "a": [
+   2,
+   44,
+   2
+  ]
+ },
+ "worked": {
+  "q": "Find how fast helium (4 g/mol) escapes compared with methane (16 g/mol).",
+  "steps": [
+   "Write down what you know: $M_1 = 4\\text{ g/mol}$ and $M_2 = 16\\text{ g/mol}$.",
+   "Use $\\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$.",
+   "Substitute the values: $\\frac{r_1}{r_2} = \\sqrt{\\frac{{16}}{{4}}}$."
+  ],
+  "answer": "$\\frac{r_1}{r_2} = 2$"
+ },
+ "assume": [
+  "Both gases are at the same temperature and pressure.",
+  "The hole is very small."
+ ],
+ "compare": {
+  "q": "Balloons of helium and of air have the same tiny leak. Which goes down first?",
+  "options": [
+   "The helium balloon",
+   "The air balloon",
+   "Both together"
+  ],
+  "answer": 0,
+  "why": "Helium is lighter, so its atoms move faster and escape sooner."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "b": [
+    4,
+    100,
+    4,
+    36
+   ],
+   "a": [
+    2,
+    44,
+    2,
+    16
+   ]
+  },
+  "look": "Make gas 2 four times heavier. The ratio only doubles.",
+  "out": "q",
+  "tasks": [
+   {
+    "out": 2
+   },
+   {
+    "out": 1
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.rms-speed"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Graham's law",
+   "url": "https://en.wikipedia.org/wiki/Graham%27s_law"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7d95e80b446b2a57",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "7d95e80b446b2a57",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "7d95e80b446b2a57",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

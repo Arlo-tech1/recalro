@@ -1,0 +1,174 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "mathematics",
+ "id": "maths.vault.pairs",
+ "name": "Number of pairs",
+ "category": "formula",
+ "cue": "how many pairs you can make from a group",
+ "target": "N",
+ "lhs": "N",
+ "rhs": "n*(n-1)/2",
+ "vars": [
+  {
+   "s": "N",
+   "tex": "N",
+   "name": "number of pairs",
+   "unit": "",
+   "about": "How many different pairs."
+  },
+  {
+   "s": "n",
+   "tex": "n",
+   "name": "size of the group",
+   "unit": "",
+   "about": "How many things there are."
+  }
+ ],
+ "what": "Multiply the size by one less, then halve it.",
+ "why": "It counts handshakes, matches and links without listing them.",
+ "where": [
+  "League fixtures",
+  "Network links",
+  "Comparing groups in statistics"
+ ],
+ "solve": {
+  "N": "n*(n-1)/2"
+ },
+ "steps": {},
+ "wrong": [
+  {
+   "e": "n*(n-1)",
+   "why": "This counts every pair twice, once in each order."
+  },
+  {
+   "e": "n^2/2",
+   "why": "Nothing can be paired with itself, so use n − 1."
+  },
+  {
+   "e": "n*(n+1)/2",
+   "why": "That adds the whole numbers up to n. Use n − 1 for pairs."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Ten people each shake hands once with everyone else. With n = 10, how many handshakes are there?",
+   "given": {
+    "n": 10
+   },
+   "find": "N"
+  },
+  {
+   "q": "Each of 6 teams plays every other team once. How many matches are there?",
+   "given": {
+    "n": 6
+   },
+   "find": "N"
+  }
+ ],
+ "range": {
+  "n": [
+   2,
+   30,
+   1
+  ]
+ },
+ "worked": {
+  "q": "How many pairs can you make from 5 students?",
+  "steps": [
+   "Write down what you know: $n = 5$.",
+   "Use $N = \\frac{n\\left(n - 1\\right)}{2}$.",
+   "Substitute the values: $N = \\frac{{5}\\left({5} - 1\\right)}{2}$."
+  ],
+  "answer": "$N = 10$"
+ },
+ "assume": [
+  "Order doesn't matter: A with B is the same pair as B with A.",
+  "Nothing is paired with itself."
+ ],
+ "compare": {
+  "q": "One more person joins a group of 10. How many more handshakes are needed?",
+  "options": [
+   "1",
+   "10",
+   "11"
+  ],
+  "answer": 1,
+  "why": "The new person shakes hands with each of the other 10."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "n": [
+    2,
+    30,
+    1,
+    12
+   ]
+  },
+  "look": "Double the size of the group. The number of pairs grows about four times.",
+  "out": "N",
+  "tasks": [
+   {
+    "out": 210
+   },
+   {
+    "out": 36
+   }
+  ]
+ },
+ "related": [
+  "maths.vault.sum-whole-numbers",
+  "maths.vault.arithmetic-sum"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Combination",
+   "url": "https://en.wikipedia.org/wiki/Combination"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "742d9c245d410fc0",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "742d9c245d410fc0",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "742d9c245d410fc0",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

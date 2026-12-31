@@ -1,0 +1,205 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "physics",
+ "id": "physics.vault.torque",
+ "name": "Torque and angular acceleration",
+ "category": "formula",
+ "cue": "the torque needed to speed up a spinning object",
+ "target": "T",
+ "lhs": "T",
+ "rhs": "I*a",
+ "vars": [
+  {
+   "s": "T",
+   "tex": "\\tau",
+   "name": "torque",
+   "unit": "N·m",
+   "about": "The turning effect of the forces."
+  },
+  {
+   "s": "I",
+   "tex": "I",
+   "name": "moment of inertia",
+   "unit": "kg·m²",
+   "about": "How hard the object is to spin up."
+  },
+  {
+   "s": "a",
+   "tex": "\\alpha",
+   "name": "angular acceleration",
+   "unit": "rad/s²",
+   "about": "How quickly the spin rate changes."
+  }
+ ],
+ "what": "The net torque is the moment of inertia times the angular acceleration.",
+ "why": "It is Newton's second law for things that turn.",
+ "where": [
+  "Starting an engine",
+  "Spinning up a hard drive",
+  "Cranes and winches"
+ ],
+ "solve": {
+  "T": "I*a",
+  "I": "T/a",
+  "a": "T/I"
+ },
+ "steps": {
+  "I": [
+   "Start with $\\tau = I\\alpha$.",
+   "Divide both sides by $\\alpha$: $I = \\frac{\\tau}{\\alpha}$."
+  ],
+  "a": [
+   "Start with $\\tau = I\\alpha$.",
+   "Divide both sides by $I$: $\\alpha = \\frac{\\tau}{I}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "I/a",
+   "why": "More acceleration needs more torque, so multiply."
+  },
+  {
+   "e": "a/I",
+   "why": "A larger moment of inertia needs more torque, so multiply."
+  },
+  {
+   "e": "1/2*I*a^2",
+   "why": "That shape belongs to energy, not torque."
+  }
+ ],
+ "problems": [
+  {
+   "q": "A wheel has a moment of inertia of 4 kg·m². Find the torque that gives it 3 rad/s².",
+   "given": {
+    "I": 4,
+    "a": 3
+   },
+   "find": "T"
+  },
+  {
+   "q": "A torque of 20 N·m acts on a drum with a moment of inertia of 5 kg·m². Find its angular acceleration.",
+   "given": {
+    "T": 20,
+    "I": 5
+   },
+   "find": "a"
+  }
+ ],
+ "range": {
+  "I": [
+   1,
+   10,
+   1
+  ],
+  "a": [
+   1,
+   8,
+   1
+  ]
+ },
+ "worked": {
+  "q": "Find the torque needed to give a 0.5 kg·m² flywheel an angular acceleration of 8 rad/s².",
+  "steps": [
+   "Write down what you know: $I = 0.5\\text{ kg·m²}$ and $\\alpha = 8\\text{ rad/s²}$.",
+   "Use $\\tau = I\\alpha$.",
+   "Substitute the values: $\\tau = {0.5} \\times {8}$."
+  ],
+  "answer": "$\\tau = 4\\text{ N·m}$"
+ },
+ "assume": [
+  "The object is rigid and turns about a fixed axis.",
+  "The torque is the net torque."
+ ],
+ "compare": {
+  "q": "You apply the same torque to a disc with twice the moment of inertia. Its angular acceleration is…",
+  "options": [
+   "Halved",
+   "Doubled",
+   "The same"
+  ],
+  "answer": 0,
+  "why": "Torque is fixed, so doubling I halves the angular acceleration."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "I": [
+    1,
+    10,
+    1,
+    4
+   ],
+   "a": [
+    1,
+    8,
+    1,
+    3
+   ]
+  },
+  "look": "Keep the angular acceleration fixed and double the moment of inertia. The torque doubles.",
+  "out": "T",
+  "tasks": [
+   {
+    "out": 35
+   },
+   {
+    "out": 9
+   }
+  ]
+ },
+ "related": [
+  "physics.vault.newton2",
+  "physics.vault.moment"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Torque",
+   "url": "https://en.wikipedia.org/wiki/Torque"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f84bf623e826addf",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "f84bf623e826addf",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "f84bf623e826addf",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}

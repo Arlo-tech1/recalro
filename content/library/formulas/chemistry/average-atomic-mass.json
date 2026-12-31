@@ -1,0 +1,212 @@
+{
+ "schema": "recalro.formula/1",
+ "kind": "relation",
+ "subject": "chemistry",
+ "id": "chem.vault.average-atomic-mass",
+ "name": "Average atomic mass",
+ "category": "formula",
+ "cue": "the atomic mass of an element with two isotopes",
+ "target": "A",
+ "lhs": "A",
+ "rhs": "x*a+(1-x)*b",
+ "vars": [
+  {
+   "s": "A",
+   "tex": "A_r",
+   "name": "average atomic mass",
+   "unit": "",
+   "about": "The number on the periodic table."
+  },
+  {
+   "s": "x",
+   "tex": "x",
+   "name": "share of the first isotope",
+   "unit": "",
+   "about": "As a decimal: 75% is 0.75."
+  },
+  {
+   "s": "a",
+   "tex": "m_1",
+   "name": "mass of the first isotope",
+   "unit": "",
+   "about": "Its mass number, or a more exact mass."
+  },
+  {
+   "s": "b",
+   "tex": "m_2",
+   "name": "mass of the second isotope",
+   "unit": "",
+   "about": "The other isotope."
+  }
+ ],
+ "what": "Multiply each isotope's mass by its share, then add.",
+ "why": "It explains why chlorine is 35.5 and not a whole number.",
+ "where": [
+  "The periodic table",
+  "Mass spectrometry",
+  "Dating with isotopes"
+ ],
+ "solve": {
+  "A": "x*a+(1-x)*b",
+  "x": "(A-b)/(a-b)"
+ },
+ "steps": {
+  "x": [
+   "Start with $A_r = xm_1 + \\left(1 - x\\right)m_2$.",
+   "Expand, subtract $m_2$, then divide by $m_1 - m_2$: $x = \\frac{A_r - m_2}{m_1 - m_2}$."
+  ]
+ },
+ "wrong": [
+  {
+   "e": "(a+b)/2",
+   "why": "That is only right when the isotopes are equally common."
+  },
+  {
+   "e": "(1-x)*a+x*b",
+   "why": "The shares are swapped."
+  },
+  {
+   "e": "x*a+x*b",
+   "why": "The second isotope's share is one minus x."
+  }
+ ],
+ "problems": [
+  {
+   "q": "Chlorine is 0.75 chlorine-35 and the rest is chlorine-37. Find its average atomic mass.",
+   "given": {
+    "x": 0.75,
+    "a": 35,
+    "b": 37
+   },
+   "find": "A"
+  },
+  {
+   "q": "Copper has an average atomic mass of 63.6. Its isotopes have masses 63 and 65. Find the share of the isotope with mass 63.",
+   "given": {
+    "A": 63.6,
+    "a": 63,
+    "b": 65
+   },
+   "find": "x"
+  }
+ ],
+ "range": {
+  "x": [
+   0.05,
+   0.95,
+   0.05
+  ],
+  "a": [
+   20,
+   40,
+   1
+  ],
+  "b": [
+   21,
+   42,
+   1
+  ]
+ },
+ "worked": {
+  "q": "An element is 0.8 mass 11 and the rest is mass 10. Find its average atomic mass.",
+  "steps": [
+   "Write down what you know: $x = 0.8$, $m_1 = 11$ and $m_2 = 10$.",
+   "Use $A_r = xm_1 + \\left(1 - x\\right)m_2$.",
+   "Substitute the values: $A_r = {0.8} \\times {11} + \\left(1 - {0.8}\\right) \\times {10}$."
+  ],
+  "answer": "$A_r = 10.8$"
+ },
+ "assume": [
+  "There are only two isotopes.",
+  "The shares count atoms, not mass."
+ ],
+ "compare": {
+  "q": "An element's isotopes have masses 10 and 11. Its average is 10.8. Which isotope is more common?",
+  "options": [
+   "Mass 10",
+   "Mass 11",
+   "They are equal"
+  ],
+  "answer": 1,
+  "why": "The average is closer to the more common one."
+ },
+ "sim": {
+  "scene": "graph",
+  "inputs": {
+   "x": [
+    0,
+    1,
+    0.05,
+    0.5
+   ]
+  },
+  "fixed": {
+   "a": 35,
+   "b": 37
+  },
+  "look": "Slide the share from 0 to 1. The average moves from one isotope to the other.",
+  "out": "A",
+  "tasks": [
+   {
+    "out": 36.7
+   },
+   {
+    "out": 35.3
+   }
+  ]
+ },
+ "related": [
+  "chem.vault.moles",
+  "maths.vault.mean-value"
+ ],
+ "further": [
+  {
+   "source": "wikipedia.en",
+   "title": "Relative atomic mass",
+   "url": "https://en.wikipedia.org/wiki/Relative_atomic_mass"
+  }
+ ],
+ "topic": null,
+ "concepts": [],
+ "review": {
+  "state": "beta",
+  "drafted": "2026-12-31",
+  "draftedBy": "AI-assisted draft for Recalro",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "notes": "Original wording and questions. Further-reading links checked to exist only; their text was not read or adapted.",
+  "version": 1,
+  "history": [
+   {
+    "state": "ai-draft",
+    "by": "AI-assisted draft for Recalro",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4b17f5af6e0333bf",
+    "note": "First draft"
+   },
+   {
+    "state": "beta",
+    "by": "Recalro owner",
+    "at": "2026-12-31",
+    "version": 1,
+    "contentHash": "4b17f5af6e0333bf",
+    "note": "Released as beta after AI and automated checks. Not academically reviewed."
+   }
+  ],
+  "beta": {
+   "authorisedBy": "Recalro owner",
+   "at": "2026-12-31",
+   "version": 1,
+   "contentHash": "4b17f5af6e0333bf",
+   "checks": {
+    "structure": "pass",
+    "worked": "pass",
+    "questions": "pass",
+    "marking": "pass",
+    "demonstration": "pass",
+    "reading": "pass"
+   }
+  }
+ }
+}
