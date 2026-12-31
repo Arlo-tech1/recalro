@@ -1,6 +1,6 @@
--- LEADERBOARD. Not applied to the live database yet: the owner applies it.
--- Kept outside supabase/migrations until then, so no tool can apply it by accident.
--- Try it locally:  node tools/dev/staging/start.mjs docs/learning/proposals/leaderboard.sql
+-- LEADERBOARD. Applied live on 2026-12-31 as migration 20261231083354.
+-- This proposal is retained for reference; the schema is now in supabase/migrations.
+-- Do not rerun this schema on Recalro's existing database.
 -- It only adds things: three private tables and three functions. No existing table is changed.
 -- Every point is marked by the database. Nothing is read from user_app_state, which a student's browser writes.
 

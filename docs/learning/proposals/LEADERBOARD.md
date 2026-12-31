@@ -1,6 +1,6 @@
 # Weekly leaderboard
 
-**Status:** built and tested on local staging. It is not on the live database yet. The app shows nothing about a leaderboard until the database part is there, so the code is safe to deploy first.
+**Status:** live on Recalro's Supabase project since 2026-12-31. The deployed app already includes the leaderboard. The database migration is `20261231083354_recalro_ranked_leaderboard_20261231`; the question bank has 110 active questions each in chemistry, engineering, mathematics and physics.
 
 ## How it works
 
@@ -14,23 +14,21 @@
 
 XP, streaks and formula progress are saved by the student's own browser, so a student could edit them. That is fine for personal progress but not for a ranking. Here the database picks the questions, keeps the answers back, runs the clock and does the marking.
 
-## Turn it on
+## Deployment record
 
-1. Open the project in Supabase, then **SQL Editor**, then **New query**.
-2. Paste the whole of `leaderboards-setup.sql` and choose **Run**. It should finish with a table of four subjects, 110 questions each.
-3. Open Recalro, sign in and go to **Community > Leaderboard**.
+The schema is tracked in [the applied migration](../../../supabase/migrations/20261231083354_recalro_ranked_leaderboard_20261231.sql). It adds three private tables and three functions. The live database was seeded separately with 440 questions. Answers are not committed to this public repository.
 
-The setup file holds the answers, so it is kept outside this repository. Make it again with:
+For a **new database**, apply the tracked migrations first, then generate a private question seed outside the repository and run it once in the new project's SQL Editor:
 
 ```
-node tools/library/leaderboard-bank.mjs --with-setup --out ../leaderboards-setup.sql
+node tools/library/leaderboard-bank.mjs --out ../leaderboards-questions.sql
 ```
 
-It adds three private tables and three functions, and changes no existing table. It runs as one step: if any part fails, nothing is added. Running it a second time shows an error and changes nothing. After it is applied, copy [leaderboard.sql](leaderboard.sql) into `supabase/migrations` so the record matches the database.
+Do not run the combined `--with-setup` file on the existing Recalro project: its schema is already installed. In the app, sign in and go to **Community > Leaderboard**.
 
 ## Look after it
 
-- **Change the questions:** make a new file without `--with-setup` and run it. It updates questions and retires old ones. Results are never changed.
+- **Change the questions:** generate a new private question seed using the command above and run it. It updates questions and retires old ones. Past results are never changed.
 - **A formula is wrong:** `npm run formula:off` prints the one line to run so the leaderboard stops asking about it.
 - **Turn it off:** `drop function public.recalro_ranked(text,jsonb);` The app goes back to showing only learning tiers. The commands to remove everything are at the end of [leaderboard.sql](leaderboard.sql).
 
@@ -52,7 +50,7 @@ They are made from the formulas that are live, and carry the same Beta label. Th
 | The app with real sign-in, on phone and desktop, light and dark (`tests/e2e/leaderboard.mjs`) | 49 of 49 |
 | Every question worked out again by separate code (`tests/leaderboard-check.py`) | 440 questions, 0 problems |
 
-These ran on a local copy of the database, not on Supabase itself. After turning it on, take one challenge to confirm it.
+The challenge tests ran on a local copy of the database, not on production. After activation, production checks confirmed 110 active questions in each subject, row-level security on all three private tables, authenticated access to the RPC, and no anonymous or direct table access. A real signed-in student challenge has not yet been run on production.
 
 ## Known limits
 
