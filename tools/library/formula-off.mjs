@@ -30,3 +30,5 @@ else {
 }
 fs.writeFileSync(FILE, `${JSON.stringify(doc, null, 1)}\n`);
 console.log(`${id === "all" ? "Formula Quest" : id} is now switched ${mode}. Commit and push data/formulas-off.json to make it live.`);
+if (mode === "off") console.log(`If the leaderboard is running, also stop it asking about ${id === "all" ? "formulas" : "this formula"}. In the Supabase SQL Editor run:\n  update recalro_private.ranked_bank set active=false${id === "all" ? "" : ` where formula_id='${id}'`};`);
+else console.log("If the leaderboard is running, bring its questions back by making and running a new question file: node tools/library/leaderboard-bank.mjs --out ../leaderboards-questions.sql");

@@ -11,7 +11,7 @@ for(const [q,want,exact] of [["F = ma","Newton's second law",1],["a = F/m","Newt
 await type("zzqx");t.ok(await b.eval(`!!document.querySelector("[data-list] a[href*='tutor']")`),"no match offers the AI Tutor");
 await type("");await b.eval(`document.querySelector('[data-subj=chemistry]').click()`);await b.sleep(100);
 t.ok(await b.eval(`document.querySelectorAll(".fqt-topic").length===6`),"filter by subject shows 6 chemistry topics");
-await b.eval(`document.querySelector(".fqt-topic summary").click()`);await b.sleep(300);t.ok(await b.eval(`document.querySelectorAll(".fqt-topic[open] .fq-row").length===5`),"topic opens with its formulas");await b.shot(S+`t-${tag}-booktopic.png`);
+await b.eval(`document.querySelector(".fqt-topic summary").click()`);await b.sleep(300);t.ok(await b.eval(`(()=>{const n=document.querySelectorAll(".fqt-topic[open] .fq-row").length;return n>=5&&document.querySelector(".fqt-topic[open] summary").innerText.includes(String(n))})()`),"topic opens with its formulas");await b.shot(S+`t-${tag}-booktopic.png`);
 await b.eval(`document.querySelector(".fqt-topic[open] .fq-row").click()`);await b.waitFor(".fq-detail");await b.sleep(500);await b.shot(S+`t-${tag}-formula.png`);
 const x0=await b.eval(`R.state.activity.length`);
 t.ok(await b.eval(`["Worked example","Common mistakes","When it applies"].every(h=>new RegExp(h,"i").test(document.querySelector("#view").innerText))||document.querySelector("#view").innerText.slice(0,900)`)===true,"reference page has the worked example, mistakes and conditions",await b.eval(`[...document.querySelectorAll("#view h2")].map(x=>x.textContent)`));

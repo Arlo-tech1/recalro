@@ -2,7 +2,7 @@
 
 A guided path for learning formulas: see one, take it apart, rebuild it, rearrange it, use it, and recall it on later days.
 
-**Status:** 166 formulas in 31 paths (Mathematics 64 formulas, Physics 50, Engineering 33, Chemistry 19). A formula used by several subjects is stored once and shares one progress record. All are `ai-draft`: no academic has reviewed them, so the public build contains none of them and Formula Quest stays hidden.
+**Status:** 248 formulas in 32 paths (Mathematics 87 formulas, Physics 77, Engineering 51, Chemistry 33), released as **Beta**. A formula used by several subjects is stored once and shares one progress record. AI and automated tests checked them; no academic has reviewed them. See [FORMULA_QUEST_LAUNCH.md](FORMULA_QUEST_LAUNCH.md).
 
 ## How it fits the app
 
@@ -74,4 +74,4 @@ See [FORMULA_QUEST_LAUNCH.md](FORMULA_QUEST_LAUNCH.md).
 
 ## Not included
 
-- **Shared formula leaderboards.** See the [proposal](proposals/RANKED_CHALLENGES.md). Nothing is ranked today: Learning tiers shows only a student's own formula XP.
+- **Ranking by XP.** XP is saved by the student's own browser, so it stays personal. The [weekly leaderboard](proposals/LEADERBOARD.md) uses separate challenges that the database marks.

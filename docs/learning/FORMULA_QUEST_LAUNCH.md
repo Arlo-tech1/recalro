@@ -1,8 +1,8 @@
 # Formula Quest Beta: launch and operation
 
-**Status:** 166 formulas in 31 paths are released as **Beta**, as the owner decided on 31 December 2026. AI and automated tests checked them. No academic has reviewed any of them, and the app says so.
+**Status:** 248 formulas in 32 paths are released as **Beta**, as the owner decided on 31 December 2026. AI and automated tests checked them. No academic has reviewed any of them, and the app says so.
 
-Access is automatic. There is no account flag, invitation or activation. No database migration is needed: progress is saved in the existing `user_app_state` row, and error reports are ordinary support tickets.
+Access is automatic. There is no account flag, invitation or activation. Formula Quest needs no database migration: progress is saved in the existing `user_app_state` row, and error reports are ordinary support tickets.
 
 ## Take a formula down quickly
 
@@ -24,6 +24,7 @@ npm run formula:off -- all
 - The formula leaves every path, challenge, exam, search result, saved vault item and flashcard. Students keep their records, and everything returns when it is switched back on.
 - A mistyped id or broken file stops the deployment, so check that the deployment succeeded.
 - The file is public. Don't write anything private in `why`.
+- If the [weekly leaderboard](proposals/LEADERBOARD.md) is on, it keeps its own copy of the questions. `npm run formula:off` prints one line to run in Supabase so that it stops using them too.
 
 ## Error reports
 

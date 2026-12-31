@@ -479,6 +479,7 @@
   let ui = null;
   const script = (src) => new Promise((ok, bad) => { const s = document.createElement("script"); s.src = src; s.async = false; /* downloads together, runs in order: the quiz needs the maths */ s.onload = ok; s.onerror = () => { s.remove(); bad(new Error(`Could not load ${src}`)); }; document.head.append(s); });
   const ensureUI = () => (ui ||= Promise.all(["app/formula-math.js", "app/formula-quiz.js", "app/formula-sim.js", "app/formula-editor.js"].map(script)).then(() => script("app/formulas-ui.js")).catch((e) => { ui = null; throw e; }));
+  R.formulas.ensureUI = () => Promise.all([load(), ensureUI()]);
   R.page("formulas", {
     title: "Formula Quest",
     crumb: (ctx) => { const [a, b] = ctx.sub; return a === "path" ? path(b)?.section || null : a === "formula" ? summary(b)?.name || null : a === "revision" ? "Revision" : a === "book" ? "Formula Book" : a === "practice" ? "Practice" : a === "exam" ? "Exam" : a === "progress" ? "Progress" : a === "session" ? "Challenge" : null; },
