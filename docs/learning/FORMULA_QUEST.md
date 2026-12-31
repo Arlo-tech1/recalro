@@ -41,7 +41,7 @@ Questions are generated from the file, so no separate question bank is needed.
 
 The commands are the same as for lessons (see [ACADEMIC_REVIEW_WORKFLOW.md](ACADEMIC_REVIEW_WORKFLOW.md)): `npm run review -- sheet|submit|verify|approve|publish <formula id>`. The automatic checks prove the algebra. They do not judge wording, scope or suitability for a course: that is the reviewer's job.
 
-The public build fails if an unpublished formula appears in the index, a path file or the search index.
+The public build fails if a formula that is neither published nor beta appears in the index, a path file or the search index.
 
 ## Tools beyond the paths
 

@@ -27,6 +27,10 @@ any state ──▶ archived
 - Every step is appended to the lesson's `review.history` with who, when, the content version and a **hash of the content**. If anyone edits a verified lesson, the hash no longer matches: the build refuses to publish it and the lesson must be reviewed again.
 - `npm run review -- bump <id> --by "Name" --note "…"` records an edit: the version goes up by one, and a verified lesson returns to `awaiting-review`.
 
+### Beta (formulas only)
+
+The owner can release a formula as **beta** before it is reviewed. The record lists who allowed it and which AI and automated checks passed. It never names a reviewer, any edit ends it, and the app labels it as not reviewed by an academic. A beta formula cannot become `published` without the full review above. See [FORMULA_QUEST_LAUNCH.md](FORMULA_QUEST_LAUNCH.md).
+
 ## The checklist
 
 | Key | The reviewer confirms |

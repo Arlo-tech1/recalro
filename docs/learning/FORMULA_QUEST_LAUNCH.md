@@ -1,47 +1,73 @@
-# Formula Quest launch steps
+# Formula Quest Beta: launch and operation
 
-**Waiting for:** academic approval. No formula has it yet, so all 31 paths are blocked. The code is ready. No database migration is needed, because progress is saved in the existing `user_app_state` row.
+**Status:** 166 formulas in 31 paths are released as **Beta**, as the owner decided on 31 December 2026. AI and automated tests checked them. No academic has reviewed any of them, and the app says so.
 
-Access is automatic. There is no account flag, invitation or activation: when a formula is published, every signed-in student gets it, new or existing.
+Access is automatic. There is no account flag, invitation or activation. No database migration is needed: progress is saved in the existing `user_app_state` row, and error reports are ordinary support tickets.
 
-## What to have checked first
+## Take a formula down quickly
 
-| Order | Path | Formulas | Also opens |
-| --- | --- | --- | --- |
-| 1 | Mechanics | 19 | Weight, friction and moments in Engineering mechanics |
-| 2 | Algebra | 9 | Nothing else |
-| 3 | Differentiation | 11 | Nothing else |
+Edit one file, `data/formulas-off.json`, then commit and push. This also works on the GitHub website.
 
-A launch can start with any one path. Formulas without approval stay hidden even inside a path that is partly open.
-
-## When a signed sheet comes back
-
-Run these for each formula. Use the reviewer's real name and the results they wrote on the sheet. A failed check sends the formula back for correction.
-
-```
-npm run review -- submit  <formula id> --by "Owner name"
-npm run review -- verify  <formula id> --reviewer "Reviewer name" --checklist accuracy=pass,... --note "..."
-npm run review -- approve <formula id> --by "Owner name"
-npm run review -- publish <formula id> --by "Owner name" --confirm
+```json
+{ "all": false, "off": ["physics.vault.newton2"] }
 ```
 
-The full checklist for `verify` is printed by `npm run review -- sheet <formula id>`.
+Or use the command, which checks the id first:
 
-## Launch
+```
+npm run formula:off -- physics.vault.newton2 --why "Wrong unit in the worked example"
+npm run formula:on  -- physics.vault.newton2
+npm run formula:off -- all
+```
 
-1. `npm run library:build`, then commit the review records **and** `data/library/`. Vercel runs only `node tools/build-public.mjs`, so uncommitted library files would leave Formula Quest hidden.
-2. `npm test`, then build in a copy: `git archive HEAD | tar -x -C <empty folder>`, link `node_modules`, and run `node tools/build-public.mjs` there. Its last line should show the expected number of published formulas. It refuses to finish if an unpublished one is included.
-3. Merge `formula-quest` into `main` and push. Vercel deploys it to https://recalro.vercel.app.
-4. On the live site, check that the published paths open at `/#/app/formulas`, the banners show on the dashboard and Learn page, and `/data/library/formulas/<unpublished path>.json` returns 404.
+- It takes effect when Vercel finishes deploying. A page that is already open notices when the student next moves around Formula Quest or returns to the tab. A challenge or exam in progress is not interrupted.
+- The formula leaves every path, challenge, exam, search result, saved vault item and flashcard. Students keep their records, and everything returns when it is switched back on.
+- A mistyped id or broken file stops the deployment, so check that the deployment succeeded.
+- The file is public. Don't write anything private in `why`.
 
-**To undo:** revert the merge on `main` and push, or use Vercel's instant rollback. Student progress is kept.
+## Error reports
 
-## Rehearsal
+"Report an error" is on every formula page, challenge step, exam question and exam result. In a 90 second round it waits for the results. A report names the formula, its version and the exact question. Reports arrive as **bug** tickets titled "Formula error: ..." in the admin dashboard. Each student can send 5 tickets a day. If sending fails, the app offers an email to info@recalro.com.
 
-`tests/e2e/launch.mjs` runs the launch on local staging. The test copy treats Mechanics and Algebra as published, without writing any approval. It uses the real sign-up and log-in screens, with email confirmation on, for two new students and one existing student. All 42 checks passed on 31 December 2026.
+## Correct a formula
 
-## Pending production test
+1. Switch it off.
+2. Fix the file in `content/library/formulas/`, then run `npm run review -- bump <id> --by "Name" --note "What changed"`. This ends its beta release.
+3. Run the checks below, then `npm run review -- beta <id> --by "Owner" --checks structure,worked,questions,marking,demonstration,reading --confirm`.
+4. `npm run library:build`, switch it back on, commit and push. Copies in students' vaults and flashcards are corrected too.
 
-Signing in and saving on the live database has not been tested, because it needs a real email confirmation. To run it, create one test account on the live site, put its `EMAIL=` and `PASSWORD=` in a private file outside the project, start the app locally against the live database, and run `tests/e2e/one-account.mjs`. The test stops if the account already has study progress.
+## Content checks
 
-Real iPhones and Android phones have not been tested either.
+| Check | Command |
+| --- | --- |
+| Structure, units, rearrangements | `npm run library:check` |
+| Worked examples and questions | `npm test` |
+| Independent check, sharing no code with the app | `node tests/e2e/answers-dump.mjs answers.json && python3 tests/formula-check.py answers.json` |
+| Question generation and marking | `node tests/e2e/bulk.mjs`, `node tests/e2e/num.mjs` |
+| Every demonstration | `node tests/e2e/demos.mjs 9811` |
+
+## Academic review continues
+
+A beta formula can be verified while it is live. Give the reviewer its review sheet, then:
+
+```
+npm run review -- verify  <id> --reviewer "Reviewer name" --checklist accuracy=pass,... --note "..."
+npm run review -- approve <id> --by "Owner name"
+npm run review -- publish <id> --by "Owner name" --confirm
+```
+
+Only then does its page say "Reviewed by an academic". A failed check takes the formula down.
+
+## Release steps
+
+1. `npm run library:build`, then commit the review records **and** `data/library/`. Vercel runs only `node tools/build-public.mjs`. `npm test` fails if the committed files are out of date.
+2. Export a clean copy with `git archive`, link `node_modules`, and run `node tools/build-public.mjs` there.
+3. Rehearse with `tests/e2e/launch.mjs` on local staging, from that copy.
+4. Merge into `main` and push. Vercel deploys to https://recalro.vercel.app.
+
+**To undo:** revert on `main` and push, or use Vercel's instant rollback. Progress is kept.
+
+## Not verified
+
+- Signing in and saving on the **live** database. It needs an account with a confirmed email address. The live table's columns and its refusal of signed-out visitors were confirmed. The ordinary save code is unchanged from production. The new code for two devices saving at once was tested only on local staging. To test it, run `tests/e2e/one-account.mjs` with one test account.
+- Real iPhones and Android phones.
