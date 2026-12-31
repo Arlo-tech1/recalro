@@ -1,5 +1,5 @@
 /* The leaderboard database, against local staging only:
-   node tools/dev/staging/start.mjs docs/learning/proposals/leaderboard.sql   then   node tests/e2e/leaderboard-db.mjs [gateway port] */
+   node tools/dev/staging/start.mjs   then   node tests/e2e/leaderboard-db.mjs [gateway port] */
 import { execFileSync } from "node:child_process";
 const G = +(process.argv[2] || 5191), PG = G + 2, run = Date.now(); let bad = 0;
 const ok = (n, c, x = "") => { if (!c) bad++; console.log(c ? "PASS" : "FAIL", n, c ? "" : JSON.stringify(x)); };

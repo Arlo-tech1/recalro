@@ -6,7 +6,7 @@
    The file holds the answers, so it is written outside this repository and run in the
    Supabase SQL Editor. Running a newer file updates the questions and retires any whose
    formula has been changed, switched off or removed. Past results are never touched.
-   --with-setup puts the tables and functions (docs/learning/proposals/leaderboard.sql) first.
+   --with-setup puts the tables and functions (the tracked leaderboard migration) first.
    --check also writes the numbers behind each question for tests/leaderboard-check.py. */
 import fs from "node:fs";
 import path from "node:path";
@@ -67,7 +67,7 @@ insert into recalro_private.ranked_bank(question_id,subject,formula_id,content_v
 ${rows.map((q) => `(${[S(q.id), S(q.subject), S(q.formula), S(q.version), S(q.prompt), S(q.show), S(JSON.stringify(q.options)), q.answer, S(q.explanation)].join(",")})`).join(",\n")}
 on conflict(question_id) do update set subject=excluded.subject,formula_id=excluded.formula_id,content_version=excluded.content_version,prompt=excluded.prompt,show=excluded.show,options=excluded.options,answer=excluded.answer,explanation=excluded.explanation,status='beta',reviewed_by=null,active=true;
 `;
-const setup = process.argv.includes("--with-setup") ? fs.readFileSync(path.join(ROOT, "docs/learning/proposals/leaderboard.sql"), "utf8") : "";
+const setup = process.argv.includes("--with-setup") ? fs.readFileSync(path.join(ROOT, "supabase/migrations/20261231083354_recalro_ranked_leaderboard_20261231.sql"), "utf8") : "";
 fs.writeFileSync(out, setup ? `begin;\n${setup}\n${seed}\ncommit;\nselect subject,count(*) questions from recalro_private.ranked_bank where active group by subject order by subject;\n` : `begin;\n${seed}commit;\n`);
 if (arg("--check")) fs.writeFileSync(arg("--check"), JSON.stringify(rows));
 console.log(counts, `${Math.round(fs.statSync(out).size / 1024)} KB`, out);
